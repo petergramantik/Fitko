@@ -1,343 +1,20 @@
 import { useState } from "react";
+import { More, Navigation, type Tab } from "./components/Navigation";
+import { ExerciseGuide } from "./components/ExerciseGuide";
+import { exerciseDatabase } from "./data/exercises";
 import { initial } from "./data/initial";
 import type { CalendarEvent, Data, HealthStatus, SetLog } from "./domain/data";
 import { fmt, today, uid } from "./domain/date";
 import { downloadBackup, useLocalData } from "./storage/useLocalData";
 import { validateData, validDate } from "./dataValidation.js";
 import {
-  Activity,
-  CalendarDays,
   Dumbbell,
-  History,
-  Settings,
   Check,
   Download,
   Upload,
   Trash2,
   ChevronRight,
 } from "lucide-react";
-const exerciseGuides: Record<
-  string,
-  {
-    setup: string;
-    movement: string;
-    breathing: string;
-    avoid: string;
-    focus: string;
-  }
-> = {
-  "Low Row s jednoručkami": {
-    setup: "Opři ruku a koleno o lavici, záda rovná, činka pod ramenem.",
-    movement: "Táhni loket podél těla k boku, pak činku pomalu spusť.",
-    breathing: "Vydechni při tahu, nadechni při spouštění.",
-    avoid: "Neotáčej trupem ani necukej.",
-    focus: "Loket vede pohyb; rameno netahej k uchu.",
-  },
-  Shyby: {
-    setup: "Uchop hrazdu, aktivuj ramena a zpevni trup.",
-    movement: "Stáhni lopatky a vytáhni se; kontrolovaně se vrať do visu.",
-    breathing: "Vydechni vzhůru, nadechni dolů.",
-    avoid: "Nekopej a nešvihej.",
-    focus: "Začni pohyb lopatkami.",
-  },
-  "Bench press": {
-    setup: "Lehni pod osu, chodidla na zemi, lopatky stažené, zápěstí rovná.",
-    movement: "Spusť osu k dolní části hrudníku a vytlač nad ramena.",
-    breathing: "Nadechni při spouštění, vydechni při tlaku.",
-    avoid: "Neodrážej osu a nezvedej hýždě; použij dorazy či dopomoc.",
-    focus: "Stabilní lopatky a zápěstí nad lokty.",
-  },
-  "Rumunský mrtvý tah": {
-    setup: "Kolena lehce povolená, činka před stehny, záda neutrální.",
-    movement:
-      "Posuň boky dozadu, veď činku těsně podél nohou a vrať se tlakem boků vpřed.",
-    breathing: "Zpevni s nádechem, vydechni při návratu.",
-    avoid: "Nezaobluj záda a nedělej z pohybu dřep.",
-    focus: "Pohyb vychází z kyčlí; napětí v zadní straně stehen.",
-  },
-  "Tlaky s jednoručkami": {
-    setup: "Stabilní sed či leh, činky u ramen, zápěstí rovná.",
-    movement:
-      "Plynule vytlač vzhůru a kontrolovaně spusť do pohodlného rozsahu.",
-    breathing: "Vydechni při tlaku, nadechni při spouštění.",
-    avoid: "Neprohýbej záda a nekrč ramena.",
-    focus: "Lokty a zápěstí v přirozené ose.",
-  },
-  "Hamstring glide": {
-    setup: "Leh na zádech, paty na kluzné podložce, pánev zvednutá.",
-    movement: "Pomalu vysuň paty a přitáhni je zpět, pánev drž stabilně.",
-    breathing: "Dýchej plynule.",
-    avoid: "Nenech propadnout pánev ani necukej.",
-    focus: "Kontroluj zejména vysouvání pat.",
-  },
-  Roller: {
-    setup: "Zaujmi stabilní polohu, zpevni trup a pánev.",
-    movement:
-      "Pracuj v krátkém rozsahu bez prohnutí beder a vrať se kontrolovaně.",
-    breathing: "Dýchej plynule.",
-    avoid: "Neprohýbej bedra ani neprodlužuj rozsah za cenu kontroly.",
-    focus: "Zpevnění trupu je důležitější než délka pohybu.",
-  },
-  "Mrtvý tah": {
-    setup: "Chodidla na šíři boků, osa nad středem chodidla, záda neutrální.",
-    movement:
-      "Tlač podlahu nohama, zvedej osu těsně podél těla; vrať ji kontrolovaně.",
-    breathing: "Nadechni a zpevni před zdvihem, vydechni po něm.",
-    avoid: "Nezvedej trhnutím, nezaobluj záda ani se nahoře nezakláněj.",
-    focus: "Osa blízko těla; začni lehkou zátěží.",
-  },
-  "Výpady s jednoručkami": {
-    setup: "Stůj vzpřímeně, činky podél těla.",
-    movement: "Udělej krok, klesej oběma koleny a vrať se odrazem přední nohy.",
-    breathing: "Nadechni při klesání, vydechni při návratu.",
-    avoid: "Koleno nesmí padat dovnitř; drž rovnováhu.",
-    focus: "Koleno sleduje směr špičky.",
-  },
-  Dřep: {
-    setup: "Chodidla zhruba na šíři ramen, špičky mírně ven, trup zpevněný.",
-    movement:
-      "Klesej mezi chodidla a vrať se vzhůru; drž celé chodidlo na zemi.",
-    breathing: "Nadechni a zpevni před klesáním, vydechni při vstávání.",
-    avoid: "Neodlepuj paty, nepropadej koleny dovnitř.",
-    focus: "Hloubka jen taková, kterou zvládneš stabilně.",
-  },
-  "Stahování horní kladky": {
-    setup: "Sedni a zajisti stehna, hrudník otevřený, ramena dole.",
-    movement:
-      "Stáhni lokty k bokům a hrazdu k horní části hrudníku; pomalu vrať.",
-    breathing: "Vydechni při stahování, nadechni při návratu.",
-    avoid: "Netáhni za hlavu, necukej a výrazně se nezakláněj.",
-    focus: "Táhni lokty dolů, ne pouze rukama.",
-  },
-  "Rotátory P + L": {
-    setup: "Loket u těla v 90°, použij velmi lehkou zátěž či gumu.",
-    movement: "Pomalu otáčej předloktím ven a zpět, procvič obě strany.",
-    breathing: "Dýchej plynule.",
-    avoid: "Nehýbej trupem a nepokračuj přes bolest.",
-    focus: "Malý rozsah, nízká zátěž; při bolesti přeruš.",
-  },
-  "OSA Row": {
-    setup: "Předkloň se v kyčlích, kolena lehce pokrčená, záda rovná.",
-    movement:
-      "Táhni osu k dolní části břicha a pomalu spusť; trup zůstává stabilní.",
-    breathing: "Vydechni při tahu, nadechni při spouštění.",
-    avoid: "Nešvihej trupem a nezaobluj záda.",
-    focus: "Udrž stejný předklon po celou sérii.",
-  },
-  "Roller / zvedání kolen ve visu": {
-    setup: "Vyber variantu; ve visu aktivní ramena a zpevněný trup.",
-    movement:
-      "Kolena zvedej bez houpání a pomalu spusť; u rolleru nepřekračuj rozsah s prohnutím beder.",
-    breathing: "Vydechni při zvedání, nadechni při návratu.",
-    avoid: "Nepoužívej švih a nepřetěžuj bedra.",
-    focus: "Jde o dvě alternativy — zvol tu, kterou skutečně provádíš.",
-  },
-  "Tricepsové stlačování lana na kladce": {
-    setup: "Stůj u kladky, lokty u těla, ramena dole.",
-    movement: "Propni lokty dolů, lehce odděl konce lana a pomalu vrať.",
-    breathing: "Vydechni při stlačení, nadechni při návratu.",
-    avoid: "Nehoupej trupem a neposouvej lokty.",
-    focus: "Pohybují se předloktí.",
-  },
-};
-const guideFor = (n: string) => {
-  const direct = exerciseGuides[n];
-  if (direct) return direct;
-  const key = n.trim().toLocaleLowerCase("cs-CZ");
-  const alias = Object.keys(exerciseGuides).find(
-    (k) =>
-      k.toLocaleLowerCase("cs-CZ") === key ||
-      key.startsWith(k.toLocaleLowerCase("cs-CZ") + " ·") ||
-      key.startsWith(k.toLocaleLowerCase("cs-CZ") + " ("),
-  );
-  if (alias) return exerciseGuides[alias];
-  return null;
-};
-function ExerciseAnimation({ name }: { name: string }) {
-  const key = name.toLocaleLowerCase("cs-CZ");
-  const type = key.includes("shyb")
-    ? "pullup"
-    : key.includes("bench")
-      ? "bench"
-      : key.includes("tlaky")
-        ? "press"
-        : key.includes("dřep")
-          ? "squat"
-          : key.includes("výpad")
-            ? "lunge"
-            : key.includes("rumunský")
-              ? "rdl"
-              : key.includes("mrtvý tah")
-                ? "deadlift"
-                : key.includes("row")
-                  ? "row"
-                  : key.includes("kladky") || key.includes("triceps")
-                    ? "cable"
-                    : key.includes("hamstring")
-                      ? "hamstring"
-                      : key.includes("rotátor")
-                        ? "rotator"
-                        : key.includes("visu")
-                          ? "knees"
-                          : "roller";
-  const scenes: Record<string, any> = {
-    pullup: (
-      <>
-        <path className="equipment" d="M38 18H202M42 18V102M198 18V102" />
-        <g className="athlete">
-          <circle className="head" cx="120" cy="47" r="7" />
-          <path d="M120 55V76M120 59L91 23L75 23M120 59L149 23L165 23M120 76L104 91L94 91M120 76L136 91L146 91" />
-          <path className="weight" d="M68 17H82M158 17H172" />
-        </g>
-      </>
-    ),
-    bench: (
-      <>
-        <path
-          className="equipment"
-          d="M42 79H198M57 79V100M183 79V100M76 71H164"
-        />
-        <g className="athlete">
-          <circle className="head" cx="66" cy="65" r="7" />
-          <path d="M74 68L122 72L158 72M92 70L93 43L146 43M92 70L93 43L67 43M158 72L177 87L190 87M122 72L145 87L157 87" />
-          <path className="weight" d="M59 37H75M139 37H155" />
-        </g>
-        <path className="equipment" d="M57 35H157" />
-      </>
-    ),
-    press: (
-      <>
-        <path className="equipment" d="M55 96H185M72 96V102M168 96V102" />
-        <g className="athlete">
-          <circle className="head" cx="120" cy="33" r="7" />
-          <path d="M120 41V70M120 48L92 34L92 17M120 48L148 34L148 17M120 70L105 94L95 94M120 70L135 94L145 94" />
-          <path className="weight" d="M84 12H100M140 12H156" />
-        </g>
-      </>
-    ),
-    squat: (
-      <>
-        <path className="equipment" d="M72 24H168M80 18V30M160 18V30" />
-        <g className="athlete">
-          <circle className="head" cx="120" cy="37" r="7" />
-          <path d="M120 45L120 67M120 50L99 55L91 66M120 50L141 55L149 66M120 67L96 79L98 96L80 96M120 67L144 79L142 96L160 96" />
-          <path className="weight" d="M72 21H88M152 21H168" />
-        </g>
-      </>
-    ),
-    lunge: (
-      <>
-        <path className="equipment" d="M12 99H228" />
-        <g className="athlete">
-          <circle className="head" cx="120" cy="27" r="7" />
-          <path d="M120 35L120 62M120 43L100 57L91 68M120 43L140 57L149 68M120 62L91 75L74 96L57 96M120 62L145 77L158 96L177 96" />
-          <path className="weight" d="M51 91H63M171 91H183" />
-        </g>
-      </>
-    ),
-    deadlift: (
-      <>
-        <path className="equipment" d="M45 85H195M57 79V91M183 79V91" />
-        <g className="athlete">
-          <circle className="head" cx="120" cy="34" r="7" />
-          <path d="M120 42L130 65M124 49L99 70L88 82M124 49L151 68L160 82M130 65L117 82L112 95L95 95M130 65L145 82L149 95L166 95" />
-          <path className="weight" d="M52 78H76M164 78H188" />
-        </g>
-      </>
-    ),
-    rdl: (
-      <>
-        <path className="equipment" d="M48 72H192M60 66V78M180 66V78" />
-        <g className="athlete">
-          <circle className="head" cx="120" cy="27" r="7" />
-          <path d="M120 35L139 57M129 43L104 62L91 71M129 43L153 60L164 71M139 57L126 79L123 96L105 96M139 57L153 79L155 96L173 96" />
-          <path className="weight" d="M53 65H77M163 65H187" />
-        </g>
-      </>
-    ),
-    row: (
-      <>
-        <path className="equipment" d="M35 99H205" />
-        <g className="athlete">
-          <circle className="head" cx="120" cy="30" r="7" />
-          <path d="M120 38L142 62M130 46L103 60L90 69M130 46L156 60L169 69M142 62L128 81L126 96L108 96M142 62L157 81L159 96L177 96" />
-          <path className="weight" d="M82 67H98M162 67H178" />
-        </g>
-      </>
-    ),
-    cable: (
-      <>
-        <path className="equipment" d="M202 16V101M190 16H214M202 34L150 62" />
-        <g className="athlete">
-          <circle className="head" cx="112" cy="29" r="7" />
-          <path d="M112 37V65M112 45L137 55L150 62M112 45L96 58L94 76M112 65L98 94L84 94M112 65L126 94L140 94" />
-          <path className="weight" d="M145 58H155" />
-        </g>
-      </>
-    ),
-    hamstring: (
-      <>
-        <path className="equipment" d="M35 93H205" />
-        <g className="athlete">
-          <circle className="head" cx="49" cy="78" r="7" />
-          <path d="M57 81L105 82L145 82M105 82L151 64L190 64M105 82L151 64L190 64" />
-          <path className="weight" d="M185 58H197" />
-        </g>
-      </>
-    ),
-    rotator: (
-      <>
-        <path className="equipment" d="M45 99H195" />
-        <g className="athlete">
-          <circle className="head" cx="120" cy="27" r="7" />
-          <path d="M120 35V67M120 45L98 57L98 75L112 75M120 45L142 57L142 75L128 75M120 67L105 96L94 96M120 67L135 96L146 96" />
-          <path className="weight" d="M108 70H116M124 70H132" />
-        </g>
-      </>
-    ),
-    knees: (
-      <>
-        <path className="equipment" d="M38 18H202M42 18V102M198 18V102" />
-        <g className="athlete">
-          <circle className="head" cx="120" cy="43" r="7" />
-          <path d="M120 51V70M120 55L91 23H75M120 55L149 23H165M120 70L105 83L112 95M120 70L135 83L128 95" />
-          <path className="weight" d="M68 17H82M158 17H172" />
-        </g>
-      </>
-    ),
-    roller: (
-      <>
-        <path className="equipment" d="M35 96H205" />
-        <g className="athlete">
-          <circle className="head" cx="54" cy="74" r="7" />
-          <path d="M62 78L108 83L151 83M108 83L154 65L184 65M108 83L154 65L184 65M84 80L78 63L68 58" />
-        </g>
-        <circle className="weight" cx="190" cy="65" r="7" />
-      </>
-    ),
-  };
-  return (
-    <div
-      className={"motion-demo exercise-animation " + type}
-      role="img"
-      aria-label={"Názorné schéma cviku: " + name}
-    >
-      <svg viewBox="0 0 240 116" aria-hidden="true">
-        <path className="floor" d="M12 103H228" />
-        {scenes[type] || scenes.roller}
-        <path
-          className="motion-arrow"
-          d="M213 82Q226 61 213 43M209 44L213 43L216 48"
-        />
-      </svg>
-      <div className="animation-caption">
-        <b>{name}</b>
-        <span>Výchozí poloha a dráha pohybu</span>
-      </div>
-    </div>
-  );
-}
-let storageReadFailed = false;
 export default function App() {
   const storage = useLocalData();
   const { data } = storage;
@@ -361,7 +38,7 @@ export default function App() {
   ) => {
     editDraft((d) => ({ ...d, logs: update(d.logs) }));
   };
-  const [tab, setTab] = useState("today"),
+  const [tab, setTab] = useState<Tab>("today"),
     [toast, setToast] = useState(""),
     [m, setM] = useState({
       weight: "",
@@ -440,12 +117,12 @@ export default function App() {
       ? doneToday[doneToday.length - 1].event.title + " dokončeno"
       : plannedToday.length
         ? plannedToday[0].event.title
-        : "Regenerace";
+        : "Dnes bez naplánované aktivity";
   const dayDetail = plannedToday.length
     ? "Dnes: " + plannedToday.map((x) => x.event.title).join(" · ")
     : nextEvent
       ? "Další: " + nextEvent.event.title + " · " + fmt(nextEvent.date)
-      : "Dnes bez plánované aktivity";
+      : "Přidej aktivitu do kalendáře nebo vyber trénink.";
   const start = async (id: string) => {
     if (draft) {
       setToast("Rozpracovaný trénink je připravený k pokračování.");
@@ -587,19 +264,25 @@ export default function App() {
     setM({ weight: "", fat: "", muscle: "", waist: "", note: "" });
     setToast("Měření uloženo.");
   };
+  const navigate = (tab: Tab) => {
+    setTab(tab);
+    window.scrollTo(0, 0);
+  };
   return (
     <div className="app-shell">
+      <a href="#main" className="skip-link">
+        Přeskočit na obsah
+      </a>
       <header className="topbar">
         <div className="brand-mark">
           <Dumbbell size={20} />
         </div>
         <div>
           <div className="brand">Fitko</div>
-          <div className="subtitle">Tréninkový deník</div>
         </div>
-        <span className="local-pill">● Lokálně v zařízení</span>
+        <span className="local-pill">Data v zařízení</span>
       </header>
-      <main>
+      <main id="main">
         {storage.issue && (
           <p className="panel" role="alert">
             {storage.issue}
@@ -656,6 +339,7 @@ export default function App() {
                             S{i + 1}
                             <input
                               type="number"
+                              aria-label={"Váha, série " + (i + 1)}
                               placeholder="kg"
                               value={logs[e.id]?.[i]?.weight || ""}
                               onChange={(v) => {
@@ -678,7 +362,7 @@ export default function App() {
                               }}
                             />
                             <input
-                              aria-label="opakování"
+                              aria-label={"Opakování, série " + (i + 1)}
                               type="number"
                               placeholder="op."
                               value={logs[e.id]?.[i]?.reps || ""}
@@ -709,6 +393,7 @@ export default function App() {
                 ))}
                 <textarea
                   className="field"
+                  aria-label="Poznámka k tréninku"
                   placeholder="Poznámka…"
                   value={note}
                   onChange={(e) => {
@@ -725,14 +410,13 @@ export default function App() {
                 <section className="panel workout-panel">
                   <div className="panel-head">
                     <div>
-                      <p className="eyebrow">MODELové PLÁNY</p>
-                      <h2>Vyber trénink A / B</h2>
+                      <h2>Vyber silový trénink</h2>
                     </div>
                     <span className="icon-tile">
                       <Dumbbell />
                     </span>
                   </div>
-                  <p className="muted">Pracovní návrhy, zítra je upravíme.</p>
+
                   {data.workouts.map((w) => (
                     <button
                       className="choice"
@@ -804,40 +488,7 @@ export default function App() {
                           {e.sets} × {e.reps}
                         </small>
                       </summary>
-                      <div className="guide-body">
-                        <>
-                          {guideFor(e.name) ? (
-                            <>
-                              <ExerciseAnimation name={e.name} />
-                              <p>
-                                <b>Výchozí poloha</b>
-                                {guideFor(e.name)!.setup}
-                              </p>
-                              <p>
-                                <b>Provedení</b>
-                                {guideFor(e.name)!.movement}
-                              </p>
-                              <p>
-                                <b>Dýchání</b>
-                                {guideFor(e.name)!.breathing}
-                              </p>
-                              <p>
-                                <b>Časté chyby</b>
-                                {guideFor(e.name)!.avoid}
-                              </p>
-                              <p className="guide-focus">
-                                <b>Technický bod</b>
-                                {guideFor(e.name)!.focus}
-                              </p>
-                            </>
-                          ) : (
-                            <p className="guide-focus">
-                              Pro tento název cviku zatím není ověřený návod.
-                              Animaci ani univerzální pokyny nezobrazujeme.
-                            </p>
-                          )}
-                        </>
-                      </div>
+                      <ExerciseGuide name={e.name} />
                     </details>
                   </div>
                 ))}
@@ -848,7 +499,7 @@ export default function App() {
         {tab === "history" && (
           <section className="page-section">
             <p className="eyebrow">ZÁZNAMY A PROGRES</p>
-            <h1>Historie</h1>
+            <h1>Progres</h1>
             <h2 className="subhead">Tréninky</h2>
             {[...data.sessions]
               .sort((a, b) => b.date.localeCompare(a.date))
@@ -877,6 +528,7 @@ export default function App() {
                   </div>
                   <button
                     className="icon-button"
+                    aria-label="Smazat záznam"
                     onClick={() =>
                       setData((d) => ({
                         ...d,
@@ -910,6 +562,7 @@ export default function App() {
               </div>
               <input
                 className="field"
+                aria-label="Poznámka"
                 placeholder="Poznámka"
                 value={m.note}
                 onChange={(e) => setM((v) => ({ ...v, note: e.target.value }))}
@@ -936,6 +589,7 @@ export default function App() {
                   {x.id !== "baseline" && (
                     <button
                       className="icon-button"
+                      aria-label="Smazat měření"
                       onClick={() =>
                         setData((d) => ({
                           ...d,
@@ -1043,6 +697,7 @@ export default function App() {
               </div>
               <input
                 className="field"
+                aria-label="Poznámka (např. sezónní / mimo zimu)"
                 placeholder="Poznámka (např. sezónní / mimo zimu)"
                 value={ev.note}
                 onChange={(e) => setEv((v) => ({ ...v, note: e.target.value }))}
@@ -1184,6 +839,7 @@ export default function App() {
                   </button>
                   <button
                     className="icon-button"
+                    aria-label="Smazat záznam"
                     onClick={() =>
                       setData((d) => ({
                         ...d,
@@ -1233,6 +889,7 @@ export default function App() {
               </div>
               <input
                 className="field"
+                aria-label="Název / popis"
                 placeholder="Název / popis"
                 value={hs.title}
                 onChange={(e) =>
@@ -1241,6 +898,7 @@ export default function App() {
               />
               <textarea
                 className="field"
+                aria-label="Příznaky, omezení, poznámky (bez diagnóz)"
                 placeholder="Příznaky, omezení, poznámky (bez diagnóz)"
                 value={hs.details}
                 onChange={(e) =>
@@ -1384,6 +1042,7 @@ export default function App() {
               </div>
               <input
                 className="field"
+                aria-label="Zdroj / poznámka (např. Kalorické tabulky)"
                 placeholder="Zdroj / poznámka (např. Kalorické tabulky)"
                 value={nd.note}
                 onChange={(e) => setNd((v) => ({ ...v, note: e.target.value }))}
@@ -1466,6 +1125,7 @@ export default function App() {
                   </div>
                   <button
                     className="icon-button"
+                    aria-label="Smazat záznam"
                     onClick={() =>
                       setData((d) => ({
                         ...d,
@@ -1477,6 +1137,23 @@ export default function App() {
                   </button>
                 </article>
               ))}
+          </section>
+        )}
+        {tab === "more" && <More navigate={navigate} />}
+        {tab === "library" && (
+          <section className="page-section">
+            <h1>Knihovna cviků</h1>
+            <div className="panel">
+              {Object.values(exerciseDatabase).map((exercise) => (
+                <details key={exercise.id} className="exercise-guide">
+                  <summary>
+                    <span>{exercise.name}</span>
+                  </summary>
+                  <p className="muted">{exercise.equipment}</p>
+                  <ExerciseGuide name={exercise.name} />
+                </details>
+              ))}
+            </div>
           </section>
         )}
         {tab === "settings" && (
@@ -1505,6 +1182,7 @@ export default function App() {
                 <input
                   type="file"
                   accept=".json,application/json"
+                  aria-label="Importovat zálohu"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
                     e.target.value = "";
@@ -1578,32 +1256,13 @@ export default function App() {
         {toast && (
           <div className="toast" role="status">
             {toast}
-            <button onClick={() => setToast("")}>×</button>
+            <button aria-label="Zavřít oznámení" onClick={() => setToast("")}>
+              ×
+            </button>
           </div>
         )}
       </main>
-      <nav className="bottom-nav">
-        {(
-          [
-            { id: "today", label: "Dnes", icon: Activity },
-            { id: "plan", label: "Trénink", icon: CalendarDays },
-            { id: "history", label: "Historie", icon: History },
-            { id: "calendar", label: "Kalendář", icon: CalendarDays },
-            { id: "health", label: "Zdraví", icon: Check },
-            { id: "nutrition", label: "Výživa", icon: Activity },
-            { id: "settings", label: "Nastavení", icon: Settings },
-          ] as const
-        ).map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            className={tab === id ? "nav-item active" : "nav-item"}
-            onClick={() => setTab(id)}
-          >
-            <Icon size={20} />
-            <span>{label}</span>
-          </button>
-        ))}
-      </nav>
+      <Navigation tab={tab} navigate={navigate} />
     </div>
   );
 }
