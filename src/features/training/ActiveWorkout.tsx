@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Timer } from "lucide-react";
 import { ExerciseGuide } from "../../components/ExerciseGuide";
-import { catalogId, getExercise } from "../../data/exercises";
+import { catalogId, exerciseGuideId, getExercise } from "../../data/exercises";
 import {
   completeSet,
   confirmed,
@@ -34,13 +34,9 @@ export function ActiveWorkout({
   const index = Math.min(draft.exerciseIndex ?? 0, exercises.length - 1);
   const exercise = exercises[index];
   const id = catalogId(exercise);
-  const definition = getExercise(id);
-  const bothCore =
-    exercise.id === "B-10" &&
-    exercise.name === "Roller / zvedání kolen ve visu";
-  const alternatives = bothCore
-    ? ["roller", "knees"]
-    : (definition?.alternatives ?? []);
+  const guideId = exerciseGuideId(exercise);
+  const definition = getExercise(guideId);
+  const alternatives = definition?.alternatives ?? [];
   const sets = draft.logs[exercise.id] ?? [];
   const visibleSets = Math.max(
     sets.length,
@@ -220,7 +216,7 @@ export function ActiveWorkout({
           <summary>
             <span>Technika provedení</span>
           </summary>
-          <ExerciseGuide exerciseId={id} />
+          <ExerciseGuide exerciseId={guideId} />
         </details>
         <div className="workout-actions">
           <label className="stack-label">

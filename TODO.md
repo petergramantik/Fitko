@@ -17,7 +17,7 @@ Stav k 29. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 - Původní `App.tsx` soustředil formuláře, data a logiku kalendáře. Stránky jsou nyní ve `features/`, sdílené modely v `domain/`, pravidla v `engine/` a místní zápisy ve `storage/`.
 - Stav výskytů se odvozuje v jednom místě. Přesun na jiné datum a změna časového pásma ve výpočtu kalendářních dnů používají civilní data. Starší označení absolvování bez skutečné délky zůstává dostupné.
 - Lokální skóre zátěže používá skutečné minuty × RPE a vyžaduje obě hodnoty. Prahy RPE 7/10, únavy 4/5 a spánku pod 6 hodin jsou aplikační rozhodnutí. Střídání A/B je organizační pravidlo a návrh lze změnit ručním výběrem. [Foster a kol.](https://pubmed.ncbi.nlm.nih.gov/11708692/) · [ACSM 2026](https://pubmed.ncbi.nlm.nih.gov/41843416/)
-- Technika bench pressu a RDL vychází z návodů NSCA a ACE. Při zhoršené bolesti aplikace radí přerušit problematický cvik. Termíny posilování kolem ponoru posuzuje podle kalendářních dnů a doporučení DAN. [NSCA](https://www.nsca.com/contentassets/116c55d64e1343d2b264e05aaf158a91/basics_of_strength_and_conditioning_manual.pdf) · [ACE](https://www.acefitness.org/continuing-education/certified/may-2025/8865/the-ace-do-it-better-series-the-romanian-deadlift/) · [NHS](https://www.nhs.uk/symptoms/shoulder-pain/) · [DAN](https://dan.org/health-medicine/health-resources/diseases-conditions/juggling-physical-exercise-and-diving/)
+- Technika bench pressu vychází z ukázek Miami Dade College a Oklahoma State University. Postup RDL je porovnán s příručkami NSCA a ACE. Při zhoršené bolesti aplikace radí přerušit problematický cvik. Termíny posilování kolem ponoru posuzuje podle kalendářních dnů a doporučení DAN. [Miami Dade College](https://www.mdc.edu/wolfsonfitness/virtual-trainer/chest-muscle-group-part-2/) · [NSCA](https://dxpprod.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/) · [ACE](https://www.acefitness.org/continuing-education/certified/may-2025/8865/the-ace-do-it-better-series-the-romanian-deadlift/) · [NHS](https://www.nhs.uk/symptoms/shoulder-pain/) · [DAN](https://dan.org/health-medicine/health-resources/diseases-conditions/juggling-physical-exercise-and-diving/)
 
 ## Ověření
 
@@ -27,7 +27,7 @@ Stav k 29. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 ## Otevřeno
 
-1. **Anatomické karty.** Bench press má vizuálně zkontrolovanou ilustraci zvednutých hýždí a text všech tří fází. Dva vícepanelové návrhy pro bench nebyly použity kvůli nejasné poloze osy nebo vyznačení chyby. Ostatní cviky mají pouze text. Další anatomické fáze a chyby přidávat samostatně se záznamem kontroly úchopu, vybavení, dráhy a návaznosti.
+1. **Anatomické ilustrace.** Bench press, kolečko z kleku, rumunský tah s osou a dřep s osou mají tři vizuálně zkontrolované fáze. U dalších cviků jsou k dispozici úplné textové karty a odborné odkazy. Při doplňování ilustrací kontrolovat úchop, vybavení, oporu, dráhu zátěže a návaznost fází.
 2. **Původní varianty.** Tlaky s jednoručkami, Hamstring glide, rotátory a část RDL mají v dodaném plánu nejednoznačné označení. Katalog nabízí označené varianty pro ruční výběr. Původní série, cíle a zátěže zůstávají v historickém formátu.
 3. **Prohlížeče.** Zbývá skutečná instalace v Safari na iOS, VoiceOver a ověření souběhu v prohlížečích bez Web Locks. Základní ochrana tam porovnává poslední známou hodnotu úložiště.
 4. **Zálohy.** Podle rozhodnutí uživatele se používá ruční export JSON a případné ruční nahrání do soukromé složky. Pro budoucí přímou funkci je potřeba webový OAuth klient s povoleným původem GitHub Pages, souhlas uživatele a návrh konfliktů mezi zařízeními. [Google Drive API](https://developers.google.com/workspace/drive/api/quickstart/js)
@@ -41,4 +41,15 @@ Stav k 29. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 ## Kontroly před dalším nasazením
 
 - Sada Playwright běží v Chromium a WebKit při kontrole PR i před nasazením. Pokrývá zachování rozepsaného tréninku při neúspěšném zápisu, neplatný import, obnovu předchozího stavu a čekání aktualizace PWA na zavření poslední karty.
-- Další krok v katalogu je doplnit tři správné fáze bench pressu a ověřit jejich úchop, polohu těla a dráhu osy. Instalace a VoiceOver na skutečném iOS zařízení jsou nadále otevřené.
+- Instalace a VoiceOver na skutečném iOS zařízení jsou nadále otevřené.
+
+
+## Karty techniky
+
+- Všech 18 položek výchozích plánů A a B má přímou kartu nebo výběr konkrétního provedení. Katalog obsahuje 21 konkrétních postupů se zdroji. Údaje o již zaznamenaných variantách používají původní identifikátory.
+- Každá karta obsahuje nastavení, tři fáze, dýchání, kontrolní znak, chyby s opravami a bezpečnost. Vyhledávání přijímá české názvy bez diakritiky i běžné zkratky včetně RDL a OSA Row.
+- **Bench press** má tři fáze v boční projekci se zkontrolovanou oporou, úchopem a dráhou osy. Samostatná ilustrace zdvižených hýždí ukazuje chybu. [Miami Dade College](https://www.mdc.edu/wolfsonfitness/virtual-trainer/chest-muscle-group-part-2/) · [Noteboom a kol.](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/full)
+- **Rumunský tah s osou** má tři boční fáze se zkontrolovaným pohybem v kyčlích a vedením osy u nohou. [NSCA](https://dxpprod.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/)
+- **Dřep s osou** má tři boční fáze se zkontrolovaným uložením osy na horních zádech a oporou chodidel. [NSCA](https://www.nsca.com/education/articles/nsca-coach/stability-and-the-squat-front-loaded-versus-back-loaded-squattingpart-4/)
+- **Kolečko z kleku** má tři boční fáze se zkontrolovanou oporou kolen, pohybem kolečka a polohou trupu. [Catalyst Athletics](https://www.catalystathletics.com/exercise/135/Ab-Rollout/)
+- Varianty Hamstring glide zahrnují zakopávání s klouzáním pat a Asklingův Glider. Rotace ramene mají vlastní karty pro zevní a vnitřní rotaci s gumou a zevní rotaci vleže. Výběr varianty respektuje původní obecný název plánu. [UCSF](https://sportsrehab.ucsf.edu/hamstring) · [Askling a kol.](https://tampereenurheiluakatemia.fi/wp-content/uploads/2020/05/Askling-et-al..pdf#page=3) · [AAOS](https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-and-shoulder-conditioning-program/)

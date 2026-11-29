@@ -675,3 +675,102 @@ textarea.field {
 .technique-error figcaption {
   margin-bottom: 7px;
 }
+
+.technique-search {
+  margin-bottom: 12px;
+}
+
+.technique-facts,
+.technique-corrections dl {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.technique-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.technique-facts dt,
+.technique-corrections dt {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.technique-facts dd,
+.technique-corrections dd {
+  margin: 4px 0 0;
+}
+
+.technique-phases li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.technique-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.technique-check svg {
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.technique-check p {
+  margin: 0;
+}
+
+.technique-corrections dl > div {
+  border-left: 2px solid #f2bc66;
+  padding-left: 10px;
+}
+
+.technique-sources ul {
+  padding-left: 0;
+  list-style: none;
+  margin: 4px 0 0;
+}
+
+.technique-sources a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.technique-variant {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 10px;
+  margin-top: 8px;
+}
+
+.technique-diagram-note {
+  font-size: 0.9rem;
+}
+
+.technique-frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  margin: 8px 0 14px;
+  border-radius: 8px;
+  background: #212224;
+}
+
+.technique-frame img {
+  display: block;
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
