@@ -19,5 +19,5 @@ self.addEventListener("fetch",event=>{
       event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)));
     }
     return response;
-  }).catch(()=>caches.match(request).then(cached=>cached||caches.match(BASE))));
+  }).catch(()=>caches.match(request).then(cached=>cached||(request.mode==="navigate"?caches.match(BASE):undefined))));
 });
