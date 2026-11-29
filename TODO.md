@@ -37,3 +37,8 @@ Stav k 29. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 - [PR #16](https://github.com/petergramantik/Fitko/pull/16) nasadil progres, výživu a ilustraci bench pressu v commitu `fdc6b97`. GitHub Pages hlásily úspěšné nasazení. Produkční JavaScript měl stejný kontrolní součet jako místní build.
 - Na produkční URL prošel Chromium test navigace, offline zobrazení aplikace i ilustrace, obnovy draftu po chybě zápisu a obnovení předchozích dat po importu. Pro testovací Chromium byl použit izolovaný profil s vypnutým ověřením certifikátu kvůli důvěře v certifikační autoritu prostředí. HTTPS přenos a kontrolní součty byly ověřeny také přes curl se standardním ověřením.
 - Kontrola běhu nasazení zaznamenala zastarávající runtime akcí. Workflow přechází na aktuální vydání akcí checkout, setup-node, configure-pages, upload-pages-artifact a deploy-pages.
+
+## Kontroly před dalším nasazením
+
+- Sada Playwright běží v Chromium a WebKit při kontrole PR i před nasazením. Pokrývá zachování rozepsaného tréninku při neúspěšném zápisu, neplatný import, obnovu předchozího stavu a čekání aktualizace PWA na zavření poslední karty.
+- Další krok v katalogu je doplnit tři správné fáze bench pressu a ověřit jejich úchop, polohu těla a dráhu osy. Instalace a VoiceOver na skutečném iOS zařízení jsou nadále otevřené.

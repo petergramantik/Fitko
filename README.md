@@ -29,3 +29,15 @@ npm run preview
 Sestavení i lokální náhled používají cestu `/Fitko/`. Nasazení spouští GitHub Actions po změně `main`. Výsledný commit je v [release.json](https://petergramantik.github.io/Fitko/release.json). Pro návrat použij reverzní commit na `main` a ověř nasazení na skutečné URL.
 
 Evidenci revize, zdroje, ověření a otevřené úkoly najdeš v [TODO.md](TODO.md).
+
+## Testy v prohlížeči
+
+Po sestavení lze spustit stejnou sadu pro Chromium a WebKit jako v GitHub Actions.
+
+```sh
+npm run build
+npx playwright install chromium webkit
+npm run test:e2e
+```
+
+Testy používají oddělené lokální instance Fitko a syntetické záznamy. Kontrolují offline restart a selhání zápisu tréninku, import a obnovu rozepsaného tréninku a aktualizaci PWA při otevřených kartách.
