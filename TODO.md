@@ -17,3 +17,11 @@
 6. Ilustrace. Ověřit varianty u tlaků s jednoručkami, hamstring glide, rotátorů a RDL. Přidávat jednotlivé anatomické karty po kontrole úchopu, poloh, vybavení a drah.
 
 Na testy používat syntetická data. Soukromé exporty uložit mimo repozitář.
+
+## PWA a navigace
+
+- PR #12 sloučen do `ca98e13`. GitHub Pages deploy prošel. Produkční HTML odkazovalo na JavaScript sestavený z této změny.
+- PWA cachuje úplnou sadu souborů sestavení a odkládá aktivaci aktualizace do zavření starých karet. Přidané PNG ikony byly odvozeny ze stávající ikony Fitko.
+- Navigace Dnes / Trénink / Kalendář / Progres / Více má pět viditelných položek. Sekce Více odkazuje na nastavení, zdraví, výživu a knihovnu. Generické animace byly odstraněny.
+- Chromium ověřilo rozvržení na 320, 360 a 1440 px, navigaci, instalovatelnost v běžném profilu, offline reload s draftem a výměnu service workeru při otevřené kartě. Automatická kontrola axe A/AA prošla v hlavních sekcích.
+- Safari, iOS instalace a manuální prověření čtečky obrazovky jsou otevřené.
