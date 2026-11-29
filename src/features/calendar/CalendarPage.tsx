@@ -1,0 +1,653 @@
+import { useState } from "react";
+import { CalendarDays, Plus } from "lucide-react";
+import { validDate } from "../../dataValidation.js";
+import { addDays, fmt, uid } from "../../domain/date";
+import {
+  activityKinds,
+  intensities,
+  occurrenceStatuses,
+  projectCalendar,
+  seasonallyPaused,
+  sessionLoad,
+  type Occurrence,
+} from "../../domain/calendar";
+import type {
+  CalendarEvent,
+  Data,
+  OccurrenceOverride,
+  OccurrenceStatus,
+} from "../../domain/data";
+
+type Props = {
+  data: Data;
+  date: string;
+  write: (update: (data: Data) => Data) => Promise<boolean>;
+};
+type SeriesForm = {
+  original?: CalendarEvent;
+  title: string;
+  date: string;
+  durationMin: string;
+  kind: CalendarEvent["kind"];
+  recurrence: CalendarEvent["recurrence"];
+  intensity: CalendarEvent["intensity"];
+  endDate: string;
+  seasonal: boolean;
+  note: string;
+};
+type OccurrenceForm = {
+  original: Occurrence;
+  date: string;
+  title: string;
+  status: OccurrenceStatus;
+  durationMin: string;
+  intensity: CalendarEvent["intensity"];
+  actualDurationMin: string;
+  actualRpe: string;
+  actualIntensity: CalendarEvent["intensity"] | "";
+};
+const optionalNumber = (value: string) =>
+  value === "" ? undefined : Number(value);
+const duration = (value: number | undefined) =>
+  value === undefined || (Number.isFinite(value) && value > 0);
+const rpe = (value: number | undefined) =>
+  value === undefined || (Number.isInteger(value) && value >= 0 && value <= 10);
+const recurrenceLabels = {
+  none: "Jednorázově",
+  weekly: "Každý týden",
+  biweekly: "Každé 2 týdny",
+};
+
+export function CalendarPage({ data, date, write }: Props) {
+  const [range, setRange] = useState<string>();
+  const [series, setSeries] = useState<SeriesForm>();
+  const [single, setSingle] = useState<OccurrenceForm>();
+  const [error, setError] = useState("");
+  const start = range || addDays(date, -14);
+  const end = addDays(start, 83);
+  const entries = projectCalendar(data.events, data.sessions, start, end);
+  const openSeries = (event?: CalendarEvent) => {
+    setError("");
+    setSeries(
+      event
+        ? {
+            original: event,
+            title: event.title,
+            date: event.date,
+            kind: event.kind,
+            durationMin: String(event.durationMin),
+            intensity: event.intensity,
+            recurrence: event.recurrence,
+            endDate: event.endDate ?? "",
+            seasonal: event.seasonal ?? seasonallyPaused(event, "2026-01-01"),
+            note: event.note,
+          }
+        : {
+            title: "",
+            date,
+            kind: "table-tennis",
+            durationMin: "60",
+            intensity: "moderate",
+            recurrence: "none",
+            endDate: "",
+            seasonal: false,
+            note: "",
+          },
+    );
+  };
+
+  if (series) {
+    return (
+      <section className="page-section">
+        <h1>{series.original ? "Upravit plán aktivity" : "Nová aktivita"}</h1>
+        <form
+          className="panel"
+          onSubmit={async (event) => {
+            event.preventDefault();
+            const minutes = Number(series.durationMin);
+            if (
+              !series.title.trim() ||
+              !validDate(series.date) ||
+              minutes <= 0 ||
+              !duration(minutes) ||
+              (series.endDate && !validDate(series.endDate))
+            ) {
+              setError("Vyplň název, datum a kladnou plánovanou délku.");
+              return;
+            }
+            const { original } = series;
+            const saved = await write((current) => {
+              const previous =
+                original &&
+                current.events.find((entry) => entry.id === original.id);
+              if (
+                original &&
+                JSON.stringify(previous) !== JSON.stringify(original)
+              )
+                return current;
+              const updated: CalendarEvent = {
+                ...previous,
+                id: original?.id ?? uid(),
+                title: series.title.trim(),
+                date: series.date,
+                kind: series.kind,
+                durationMin: minutes,
+                intensity: series.intensity,
+                recurrence: series.recurrence,
+                note: series.note,
+                seasonal: series.seasonal,
+                endDate:
+                  series.recurrence === "none"
+                    ? undefined
+                    : series.endDate || undefined,
+              };
+              if (previous) {
+                const overrides = { ...previous.overrides };
+                const doneDates = new Set([
+                  ...(previous.actualDates ?? []),
+                  ...Object.entries(overrides)
+                    .filter(([, value]) => value.status === "completed")
+                    .map(([key]) => key),
+                  ...current.sessions
+                    .filter(
+                      (session) =>
+                        session.calendarOccurrence?.eventId === previous.id,
+                    )
+                    .map((session) => session.calendarOccurrence!.originalDate),
+                ]);
+                for (const originalDate of doneDates) {
+                  const was = overrides[originalDate];
+                  overrides[originalDate] = {
+                    title: previous.title,
+                    durationMin: previous.durationMin,
+                    intensity: previous.intensity,
+                    ...was,
+                    status: was?.status ?? "completed",
+                  };
+                }
+                updated.overrides = overrides;
+                return {
+                  ...current,
+                  events: current.events.map((entry) =>
+                    entry.id === previous.id ? updated : entry,
+                  ),
+                };
+              }
+              return { ...current, events: [...current.events, updated] };
+            });
+            if (saved) setSeries(undefined);
+            else
+              setError("Plán se nepodařilo uložit. Zkontroluj aktuální data.");
+          }}
+        >
+          <label className="stack-label">
+            Název
+            <input
+              required
+              value={series.title}
+              onChange={(event) =>
+                setSeries({ ...series, title: event.target.value })
+              }
+            />
+          </label>
+          <div className="form-grid">
+            <label>
+              Typ
+              <select
+                aria-label="Typ"
+                value={series.kind}
+                disabled={Boolean(series.original)}
+                onChange={(event) =>
+                  setSeries({
+                    ...series,
+                    kind: event.target.value as CalendarEvent["kind"],
+                  })
+                }
+              >
+                {Object.entries(activityKinds).map(([kind, label]) => (
+                  <option key={kind} value={kind}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              První datum
+              <input
+                type="date"
+                required
+                value={series.date}
+                onChange={(event) =>
+                  setSeries({ ...series, date: event.target.value })
+                }
+              />
+            </label>
+            <label>
+              Plánované minuty
+              <input
+                type="number"
+                min="0.1"
+                step="any"
+                required
+                value={series.durationMin}
+                onChange={(event) =>
+                  setSeries({ ...series, durationMin: event.target.value })
+                }
+              />
+            </label>
+            <label>
+              Plánovaná intenzita
+              <select
+                value={series.intensity}
+                onChange={(event) =>
+                  setSeries({
+                    ...series,
+                    intensity: event.target.value as CalendarEvent["intensity"],
+                  })
+                }
+              >
+                {Object.entries(intensities).map(([key, label]) => (
+                  <option key={key} value={key}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Opakování
+              <select
+                value={series.recurrence}
+                onChange={(event) =>
+                  setSeries({
+                    ...series,
+                    recurrence: event.target
+                      .value as CalendarEvent["recurrence"],
+                  })
+                }
+              >
+                {Object.entries(recurrenceLabels).map(([key, label]) => (
+                  <option key={key} value={key}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {series.recurrence !== "none" && (
+              <label>
+                Poslední datum série
+                <input
+                  type="date"
+                  value={series.endDate}
+                  onChange={(event) =>
+                    setSeries({ ...series, endDate: event.target.value })
+                  }
+                />
+              </label>
+            )}
+          </div>
+          <label className="check-label">
+            <input
+              type="checkbox"
+              checked={series.seasonal}
+              onChange={(event) =>
+                setSeries({ ...series, seasonal: event.target.checked })
+              }
+            />{" "}
+            Vynechat prosinec až únor
+          </label>
+          <label className="stack-label">
+            Poznámka
+            <textarea
+              className="field"
+              value={series.note}
+              onChange={(event) =>
+                setSeries({ ...series, note: event.target.value })
+              }
+            />
+          </label>
+          {error && <p role="alert">{error}</p>}
+          <button className="primary" type="submit">
+            Uložit plán aktivity
+          </button>
+          <button
+            className="secondary"
+            type="button"
+            onClick={() => setSeries(undefined)}
+          >
+            Zpět do kalendáře
+          </button>
+        </form>
+      </section>
+    );
+  }
+
+  if (single) {
+    return (
+      <section className="page-section">
+        <h1>Upravit výskyt</h1>
+        <form
+          className="panel"
+          onSubmit={async (event) => {
+            event.preventDefault();
+            const actualDurationMin = optionalNumber(single.actualDurationMin);
+            const actualRpe = optionalNumber(single.actualRpe);
+            const plannedDuration = optionalNumber(single.durationMin);
+            if (
+              !single.title.trim() ||
+              !validDate(single.date) ||
+              !duration(plannedDuration) ||
+              (single.status === "completed" &&
+                (single.date > date ||
+                  !duration(actualDurationMin) ||
+                  !rpe(actualRpe)))
+            ) {
+              setError(
+                "Zkontroluj datum, kladné minuty a RPE od 0 do 10. Aktivity v budoucnu nelze označit za absolvované.",
+              );
+              return;
+            }
+            const source = single.original.event;
+            if (!source) return;
+            const saved = await write((current) => {
+              const latest = current.events.find(
+                (entry) => entry.id === source.id,
+              );
+              if (JSON.stringify(latest) !== JSON.stringify(source))
+                return current;
+              const override: OccurrenceOverride = {
+                title: single.title.trim(),
+                date: single.date,
+                status: single.status,
+                durationMin: plannedDuration,
+                intensity: single.intensity,
+                ...(single.status === "completed" && {
+                  actualDurationMin,
+                  actualRpe,
+                  actualIntensity: single.actualIntensity || undefined,
+                }),
+              };
+              return {
+                ...current,
+                events: current.events.map((entry) =>
+                  entry.id === source.id
+                    ? {
+                        ...entry,
+                        overrides: {
+                          ...entry.overrides,
+                          [single.original.originalDate]: override,
+                        },
+                      }
+                    : entry,
+                ),
+              };
+            });
+            if (saved) setSingle(undefined);
+            else
+              setError(
+                "Výskyt se nepodařilo uložit. Zkontroluj aktuální data.",
+              );
+          }}
+        >
+          <label className="stack-label">
+            Název výskytu
+            <input
+              required
+              value={single.title}
+              onChange={(event) =>
+                setSingle({ ...single, title: event.target.value })
+              }
+            />
+          </label>
+          <div className="form-grid">
+            <label>
+              Datum výskytu
+              <input
+                required
+                type="date"
+                value={single.date}
+                onChange={(event) =>
+                  setSingle({ ...single, date: event.target.value })
+                }
+              />
+            </label>
+            <label>
+              Stav
+              <select
+                value={single.status}
+                onChange={(event) =>
+                  setSingle({
+                    ...single,
+                    status: event.target.value as OccurrenceStatus,
+                  })
+                }
+              >
+                {Object.entries(occurrenceStatuses).map(([key, label]) => (
+                  <option key={key} value={key}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Plánované minuty
+              <input
+                type="number"
+                min="0.1"
+                step="any"
+                value={single.durationMin}
+                onChange={(event) =>
+                  setSingle({ ...single, durationMin: event.target.value })
+                }
+              />
+            </label>
+            <label>
+              Plánovaná intenzita
+              <select
+                value={single.intensity}
+                onChange={(event) =>
+                  setSingle({
+                    ...single,
+                    intensity: event.target.value as CalendarEvent["intensity"],
+                  })
+                }
+              >
+                {Object.entries(intensities).map(([key, label]) => (
+                  <option key={key} value={key}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {single.status === "completed" && (
+              <>
+                <label>
+                  Skutečné minuty
+                  <input
+                    type="number"
+                    min="0.1"
+                    step="any"
+                    value={single.actualDurationMin}
+                    onChange={(event) =>
+                      setSingle({
+                        ...single,
+                        actualDurationMin: event.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  Skutečná náročnost (RPE 0–10)
+                  <input
+                    type="number"
+                    min="0"
+                    max="10"
+                    step="1"
+                    value={single.actualRpe}
+                    onChange={(event) =>
+                      setSingle({ ...single, actualRpe: event.target.value })
+                    }
+                  />
+                </label>
+                <label>
+                  Skutečná intenzita
+                  <select
+                    value={single.actualIntensity}
+                    onChange={(event) =>
+                      setSingle({
+                        ...single,
+                        actualIntensity: event.target
+                          .value as OccurrenceForm["actualIntensity"],
+                      })
+                    }
+                  >
+                    <option value="">Neuvedena</option>
+                    {Object.entries(intensities).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </>
+            )}
+          </div>
+          {error && <p role="alert">{error}</p>}
+          <button type="submit" className="primary">
+            Uložit výskyt
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => setSingle(undefined)}
+          >
+            Zpět do kalendáře
+          </button>
+        </form>
+      </section>
+    );
+  }
+
+  return (
+    <section className="page-section">
+      <h1>Kalendář</h1>
+      <div className="panel">
+        <button className="primary" onClick={() => openSeries()}>
+          <Plus size={17} /> Nová aktivita
+        </button>
+        <div className="form-grid">
+          <label>
+            Zobrazit od
+            <input
+              type="date"
+              value={start}
+              onChange={(event) => {
+                if (validDate(event.target.value)) setRange(event.target.value);
+              }}
+            />
+          </label>
+          <button className="text-button" onClick={() => setRange(undefined)}>
+            <CalendarDays size={17} /> Období kolem dneška
+          </button>
+        </div>
+        <p className="muted">Do {fmt(end)}</p>
+      </div>
+      {entries.length === 0 && (
+        <p className="muted">V tomto období nejsou záznamy.</p>
+      )}
+      {entries.map((entry) => {
+        const load = sessionLoad(entry);
+        return (
+          <article className="history-card" key={entry.id}>
+            <div>
+              <b>{entry.title}</b>
+              <small>
+                {fmt(entry.date)} · {activityKinds[entry.kind]} ·{" "}
+                {occurrenceStatuses[entry.status]}
+              </small>
+              {entry.date !== entry.originalDate && (
+                <small>Přesunuto z {fmt(entry.originalDate)}</small>
+              )}
+              {entry.plannedDurationMin !== undefined && (
+                <small>
+                  Plán {entry.plannedDurationMin} min ·{" "}
+                  {entry.plannedIntensity &&
+                    intensities[entry.plannedIntensity]}{" "}
+                  intenzita
+                </small>
+              )}
+              {entry.status === "completed" && (
+                <small>
+                  Skutečnost{" "}
+                  {entry.actualDurationMin !== undefined
+                    ? `${entry.actualDurationMin} min`
+                    : "délka neuvedena"}
+                  {entry.actualRpe !== undefined && ` · RPE ${entry.actualRpe}`}
+                  {entry.actualIntensity &&
+                    ` · ${intensities[entry.actualIntensity]} intenzita`}
+                  {load !== undefined &&
+                    ` · zátěž ${Math.round(load * 10) / 10} j.`}
+                </small>
+              )}
+              {entry.event?.note && <p>{entry.event.note}</p>}
+              {entry.session && <small>Silový trénink z deníku</small>}
+            </div>
+            {entry.event && (
+              <div className="calendar-actions">
+                {!entry.session && (
+                  <button
+                    className="text-button"
+                    onClick={() => {
+                      setError("");
+                      setSingle({
+                        original: entry,
+                        date: entry.date,
+                        title: entry.title,
+                        status: entry.status,
+                        durationMin: String(entry.plannedDurationMin ?? ""),
+                        intensity: entry.plannedIntensity ?? "moderate",
+                        actualDurationMin: String(
+                          entry.actualDurationMin ?? "",
+                        ),
+                        actualRpe: String(entry.actualRpe ?? ""),
+                        actualIntensity: entry.actualIntensity ?? "",
+                      });
+                    }}
+                  >
+                    Upravit výskyt
+                  </button>
+                )}
+                <button
+                  className="text-button"
+                  onClick={() => openSeries(entry.event)}
+                >
+                  {entry.event.recurrence === "none"
+                    ? "Upravit plán"
+                    : "Upravit sérii"}
+                </button>
+              </div>
+            )}
+          </article>
+        );
+      })}
+      {data.events.length > 0 && (
+        <details className="panel workout-plans">
+          <summary>Spravovat všechny plány aktivit</summary>
+          {data.events.map((event) => (
+            <button
+              key={event.id}
+              className="choice"
+              onClick={() => openSeries(event)}
+            >
+              <span>
+                <b>{event.title}</b>
+                <small>
+                  {fmt(event.date)} · {recurrenceLabels[event.recurrence]}
+                </small>
+              </span>
+            </button>
+          ))}
+        </details>
+      )}
+    </section>
+  );
+}
