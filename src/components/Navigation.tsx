@@ -26,11 +26,15 @@ const secondary = [
   { id: "settings", label: "Nastavení a zálohy", Icon: Settings },
 ] as const;
 
-export type Tab = (typeof primary | typeof secondary)[number]["id"];
+export type Tab = (typeof primary | typeof secondary)[number]["id"] | "workout";
 type NavigationProps = { tab: Tab; navigate: (tab: Tab) => void };
 
 export function Navigation({ tab, navigate }: NavigationProps) {
-  const active = secondary.some((item) => item.id === tab) ? "more" : tab;
+  const active = secondary.some((item) => item.id === tab)
+    ? "more"
+    : tab === "workout"
+      ? "plan"
+      : tab;
   return (
     <nav className="bottom-nav" aria-label="Hlavní navigace">
       {primary.map(({ id, label, Icon }) => (

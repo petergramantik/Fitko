@@ -515,3 +515,58 @@ textarea.field {
     animation-duration: 0.01ms !important;
   }
 }
+
+.stack-label {
+  display: grid;
+  gap: 6px;
+}
+.workout-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.workout-actions > span {
+  flex: 1;
+}
+.plan-item,
+.training-set {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 13px 0;
+}
+.plan-item > .stack-label + .stack-label {
+  margin-top: 10px;
+}
+.training-set legend,
+.plan-item legend {
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.training-active > .panel {
+  margin: 12px 0;
+}
+.training-active .exercise-guide {
+  margin-top: 6px;
+}
+.rest-display {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.technique-phases {
+  padding-left: 22px;
+}
+.technique-phases li {
+  margin: 8px 0;
+}
+.session-note textarea {
+  margin-top: 0;
+}

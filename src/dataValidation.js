@@ -26,6 +26,7 @@ function workout(value) {
         text(e.name) &&
         text(e.reps) &&
         optionalText(e.exerciseId) &&
+        optionalText(e.plannedName) &&
         (e.id === undefined || (text(e.id) && e.id.trim())) &&
         Number.isSafeInteger(e.sets) &&
         e.sets > 0,
@@ -61,12 +62,20 @@ function validLogs(logs, number) {
             object(set) &&
             number(set.weight) &&
             number(set.reps) &&
+            (set.confirmed === undefined ||
+              typeof set.confirmed === "boolean") &&
+            (set.weightEntered === undefined ||
+              typeof set.weightEntered === "boolean") &&
             (set.rir === undefined ||
               (Number.isInteger(set.rir) && set.rir >= 0 && set.rir <= 10)) &&
             (set.loadUnit === undefined ||
-              ["total", "per-hand", "bodyweight", "assistance"].includes(
-                set.loadUnit,
-              )),
+              [
+                "total",
+                "per-hand",
+                "bodyweight",
+                "assistance",
+                "unmeasured",
+              ].includes(set.loadUnit)),
         ),
     )
   );
@@ -78,10 +87,18 @@ function normalizeDraft(value) {
     !text(value.id) ||
     !validDate(value.date) ||
     !text(value.note) ||
-    !validLogs(value.logs, Number.isFinite)
+    !validLogs(value.logs, Number.isFinite) ||
+    (value.exerciseIndex !== undefined &&
+      (!Number.isSafeInteger(value.exerciseIndex) ||
+        value.exerciseIndex < 0)) ||
+    (value.restUntil !== undefined && !nonnegative(value.restUntil)) ||
+    (value.skipped !== undefined &&
+      (!Array.isArray(value.skipped) || !value.skipped.every(text)))
   )
     throw Error("Invalid draft");
-  return { ...value, workout: workout(value.workout) };
+  const plan = workout(value.workout);
+  if (!plan.exercises.length) throw Error("Empty draft workout");
+  return { ...value, workout: plan };
 }
 
 export function migrateLegacyDraft(value, workouts, date) {
