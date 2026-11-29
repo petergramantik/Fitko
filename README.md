@@ -6,7 +6,7 @@ Soukromý tréninkový asistent pro silový trénink, sportovní aktivity, regen
 - **Trénink** nabízí editor plánů a evidenci skutečných sérií, variant, pauz a RIR.
 - **Kalendář** pracuje s jednotlivými výskyty i opakováním. Posilování lze propojit s tréninkem z deníku.
 - **Progres** zobrazuje výkon po cvicích a jednotkách, týdenní aktivity a měření těla.
-- **Více** otevírá zdraví, výživu, katalog cviků a nastavení záloh.
+- **Více** otevírá zdraví, výživu, vyhledávatelnou knihovnu cviků a nastavení záloh. Karty techniky jsou dostupné také v tréninkových plánech a při tréninku.
 
 ## Data a offline režim
 

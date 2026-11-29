@@ -194,3 +194,74 @@ test("a new service worker waits for all open tabs and preserves a draft", async
     reopened.getByText("12.5 kg na ruku × 8", { exact: true }),
   ).toBeVisible();
 });
+
+test("offline exercise cards show verified phases and their sources in the library and training plans", async ({
+  app,
+  page,
+  context,
+}) => {
+  await openControlled(page, app.url);
+  await context.setOffline(true);
+  await page.reload();
+
+  await page.getByRole("button", { name: "Více", exact: true }).click();
+  await page.getByRole("button", { name: "Knihovna cviků" }).click();
+  await page.getByRole("searchbox", { name: "Vyhledat cvik" }).fill("DREP");
+  await page
+    .locator("summary")
+    .filter({ hasText: "Dřep s osou na zádech" })
+    .click();
+  await expect(
+    page.getByRole("list", { name: "Fáze pohybu" }).getByRole("listitem"),
+  ).toHaveCount(3);
+  await expect(
+    page.getByRole("region", { name: "Časté chyby a opravy" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "ACE · Dřep s osou na zádech" }),
+  ).toHaveAttribute("href", /acefitness\.org/);
+
+  await page
+    .getByRole("searchbox", { name: "Vyhledat cvik" })
+    .fill("bench press");
+  const bench = page.locator("details.exercise-guide").filter({
+    has: page.locator("summary").filter({ hasText: /^Bench press$/ }),
+  });
+  await bench.locator("summary").click();
+  const illustrations = bench
+    .getByRole("list", { name: "Fáze pohybu" })
+    .getByRole("img");
+  await expect(illustrations).toHaveCount(3);
+  for (const illustration of await illustrations.all()) {
+    await illustration.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        illustration.evaluate((img: HTMLImageElement) => img.naturalWidth),
+      )
+      .toBe(1536);
+  }
+  await expect(
+    bench.getByRole("link", { name: "Zvětšit fázi · Osa nad rameny" }),
+  ).toHaveAttribute("href", /bench-phases-/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    360,
+  );
+
+  await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  const mixedCard = page.locator("details.exercise-guide").filter({
+    has: page
+      .locator("summary")
+      .filter({ hasText: "Roller / zvedání kolen ve visu" }),
+  });
+  await mixedCard.locator("summary").first().click();
+  await mixedCard
+    .locator("summary")
+    .filter({ hasText: /^Zvedání kolen ve visu$/ })
+    .click();
+  await expect(
+    mixedCard.getByRole("list", { name: "Fáze pohybu" }).getByRole("listitem"),
+  ).toHaveCount(3);
+  await expect(
+    mixedCard.getByRole("link", { name: /Swim England/ }),
+  ).toBeVisible();
+});

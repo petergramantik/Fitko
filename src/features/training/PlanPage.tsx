@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
 import { ExerciseGuide } from "../../components/ExerciseGuide";
-import { catalogId, exerciseDatabase, getExercise } from "../../data/exercises";
+import {
+  catalogId,
+  exerciseDatabase,
+  exerciseGuideId,
+  getExercise,
+} from "../../data/exercises";
 import type { Ex, Workout } from "../../domain/data";
 import { uid } from "../../domain/date";
 
@@ -287,7 +292,7 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
                   {ex.sets} × {ex.reps}
                 </small>
               </summary>
-              <ExerciseGuide exerciseId={catalogId(ex)} />
+              <ExerciseGuide exerciseId={exerciseGuideId(ex)} />
             </details>
           ))}
           {!workout.exercises.length && (
