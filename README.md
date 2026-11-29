@@ -1,29 +1,31 @@
 # Fitko
 
-Soukromý tréninkový deník a základ pro AI trenéra. Aplikace je navržená pro používání na telefonu; osobní tréninková data se nemají ukládat do tohoto repozitáře.
+Soukromý tréninkový asistent pro silový trénink, sportovní aktivity, regeneraci a výživu. Aplikace ukládá záznamy v prohlížeči. Produkční verze běží jako PWA na GitHub Pages. [Otevřít Fitko](https://petergramantik.github.io/Fitko/)
 
-## Záměr
+- **Dnes** zobrazuje denní stav, vysvětlené doporučení a nadcházející aktivity.
+- **Trénink** nabízí editor plánů a evidenci skutečných sérií, variant, pauz a RIR.
+- **Kalendář** pracuje s jednotlivými výskyty i opakováním. Posilování lze propojit s tréninkem z deníku.
+- **Progres** zobrazuje výkon po cvicích a jednotkách, týdenní aktivity a měření těla.
+- **Více** otevírá zdraví, výživu, katalog cviků a nastavení záloh.
 
-- Mobilní webová aplikace / PWA
-- Lokální ukládání dat v prohlížeči (localStorage)
-- Export/import zálohy jako JSON
-- Oddělení plánovaných a skutečně odcvičených hodnot
-- Pozdější možnost synchronizace mezi zařízeními
-- AI analýza nejprve přes export do ChatGPT; případné API pouze přes zabezpečený serverový prostředník
+## Data a offline režim
 
-## Vývoj
+JSON zálohu vyexportuješ v Nastavení. Import před nahrazením dat ukládá jednu místní kopii předchozího stavu včetně draftu. Export můžeš ručně uložit mimo zařízení. Do repozitáře patří kód a syntetické testovací záznamy.
 
-```bash
+Offline režim funguje po dokončení prvního online načtení. Aktualizovaná verze se aktivuje po zavření otevřených karet a oken Fitko. Nový obsah lze následně otevřít i bez připojení.
+
+## Vývoj a nasazení
+
+Použij Node.js 22 podle konfigurace CI.
+
+```sh
 npm ci
 npm run dev
+npm test
+npm run build
+npm run preview
 ```
 
-## Stav
+Sestavení i lokální náhled používají cestu `/Fitko/`. Nasazení spouští GitHub Actions po změně `main`. Výsledný commit je v [release.json](https://petergramantik.github.io/Fitko/release.json). Pro návrat použij reverzní commit na `main` a ověř nasazení na skutečné URL.
 
-Základní prototyp s navigací, výchozími tréninkovými plány, záznamem tréninků, měření, aktivit, zdravotního stavu a výživy. Data se ukládají lokálně v prohlížeči a lze je exportovat/importovat jako JSON. Tréninkové plány a další části aplikace budeme dál upravovat podle ověřených údajů z projektu Posilka.
-
-Produkční sestavení je dostupné přes `npm run build` a lze je spustit příkazem
-`npm run preview` na cestě `/Fitko/`. Offline režim funguje po dokončení prvního
-online načtení. Nová verze se aktivuje po zavření všech otevřených karet a oken
-Fitko. Při návratu k předchozímu kódu vytvoř reverzní commit na `main` a zkontroluj
-`/Fitko/release.json` po dokončení nasazení.
+Evidenci revize, zdroje, ověření a otevřené úkoly najdeš v [TODO.md](TODO.md).

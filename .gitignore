@@ -4,3 +4,4 @@ dist/
 .env*
 fitko-zaloha*.json
 fitko-obnova*.json
+fitko-vyziva*.csv

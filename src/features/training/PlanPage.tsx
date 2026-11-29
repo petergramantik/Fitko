@@ -17,9 +17,11 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
     original?: Workout;
   }>();
   const [error, setError] = useState("");
+  const [loads, setLoads] = useState<Record<string, string>>({});
   const [newExercise, setNewExercise] = useState("");
   const open = (original?: Workout) => {
     setError("");
+    setLoads({});
     setNewExercise("");
     setEditor({
       draft: original
@@ -62,7 +64,38 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
               );
               return;
             }
-            if (await onSave({ ...draft, name: draft.name.trim() }, original))
+            const exercises = draft.exercises.map((ex) => {
+              const input = loads[ex.id];
+              if (input === undefined) return ex;
+              const availableLoads = input.trim()
+                ? input
+                    .trim()
+                    .split(/\s+/)
+                    .map((value) => Number(value.replace(",", ".")))
+                : undefined;
+              return { ...ex, availableLoads };
+            });
+            if (
+              exercises.some(
+                (ex) =>
+                  ex.availableLoads?.length &&
+                  (!ex.availableLoadUnit ||
+                    ex.availableLoads.some(
+                      (load) => !Number.isFinite(load) || load < 0,
+                    )),
+              )
+            ) {
+              setError(
+                "Zkontroluj jednotku a seznam dostupných zátěží oddělených mezerou.",
+              );
+              return;
+            }
+            if (
+              await onSave(
+                { ...draft, name: draft.name.trim(), exercises },
+                original,
+              )
+            )
               setEditor(undefined);
           }}
         >
@@ -132,6 +165,33 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
                   />
                 </label>
               </div>
+              <label className="stack-label">
+                Jednotka dostupných zátěží
+                <select
+                  value={ex.availableLoadUnit ?? ""}
+                  onChange={(event) => {
+                    const value = event.target.value as
+                      Ex["availableLoadUnit"] | "";
+                    editExercise(ex.id, {
+                      availableLoadUnit: value || undefined,
+                    });
+                  }}
+                >
+                  <option value="">Vyber jednotku</option>
+                  <option value="total">kg celkem</option>
+                  <option value="per-hand">kg na ruku</option>
+                  <option value="assistance">kg asistence</option>
+                </select>
+              </label>
+              <label className="stack-label">
+                Dostupné zátěže nebo asistence (kg, oddělené mezerou)
+                <input
+                  value={loads[ex.id] ?? ex.availableLoads?.join(" ") ?? ""}
+                  onChange={(event) =>
+                    setLoads({ ...loads, [ex.id]: event.target.value })
+                  }
+                />
+              </label>
               <button
                 type="button"
                 className="text-button"
