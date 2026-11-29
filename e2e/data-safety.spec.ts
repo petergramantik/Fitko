@@ -1,0 +1,196 @@
+import { readFile } from "node:fs/promises";
+import { expect, test as base, type Page } from "@playwright/test";
+import { preview } from "vite";
+
+const updatedTitle = "Fitko · testovací aktualizace";
+
+const test = base.extend<{ app: { url: string; publishUpdate: () => void } }>({
+  app: async ({}, use) => {
+    const [html, worker] = await Promise.all([
+      readFile("dist/index.html", "utf8"),
+      readFile("dist/sw.js", "utf8"),
+    ]);
+    const nextHtml = html.replace(
+      "<title>Fitko</title>",
+      `<title>${updatedTitle}</title>`,
+    );
+    const nextWorker = worker.replace(
+      /(const CACHE = CACHE_PREFIX \+ )"[a-f0-9]+"/,
+      '$1"regression-update"',
+    );
+    expect(nextHtml).not.toBe(html);
+    expect(nextWorker).not.toBe(worker);
+
+    let updated = false;
+    const server = await preview({
+      preview: { host: "127.0.0.1", port: 0 },
+      plugins: [
+        {
+          name: "regression-update",
+          configurePreviewServer({ config, middlewares }) {
+            middlewares.use((request, response, next) => {
+              if (!updated) return next();
+              const path = request.url?.split("?")[0];
+              if (path === config.base + "sw.js") {
+                response.setHeader("Content-Type", "application/javascript");
+                return response.end(nextWorker);
+              }
+              if (path === config.base || path === config.base + "index.html") {
+                response.setHeader("Content-Type", "text/html; charset=utf-8");
+                return response.end(nextHtml);
+              }
+              next();
+            });
+          },
+        },
+      ],
+    });
+    try {
+      await use({
+        url: server.resolvedUrls!.local[0],
+        publishUpdate: () => {
+          updated = true;
+        },
+      });
+    } finally {
+      await server.close();
+    }
+  },
+});
+
+async function openControlled(page: Page, url: string) {
+  await page.goto(url);
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+}
+
+async function recordSet(page: Page) {
+  await page.getByRole("button", { name: /Trénink A/ }).click();
+  await page.getByLabel("Váha, série 1", { exact: true }).fill("12.5");
+  await page.getByLabel("Opakování, série 1", { exact: true }).fill("8");
+  await page
+    .getByRole("button", { name: "Potvrdit sérii 1", exact: true })
+    .click();
+  await expect(
+    page.getByText("12.5 kg na ruku × 8", { exact: true }),
+  ).toBeVisible();
+}
+
+async function openSettings(page: Page) {
+  await page.getByRole("button", { name: "Více", exact: true }).click();
+  await page.getByRole("button", { name: "Nastavení a zálohy" }).click();
+}
+
+test("offline draft survives a failed save and can then be saved once", async ({
+  app,
+  page,
+  context,
+}) => {
+  await openControlled(page, app.url);
+  await recordSet(page);
+  const draft = page.getByText("12.5 kg na ruku × 8", { exact: true });
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(draft).toBeVisible();
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === "fitko-data-v1" && JSON.parse(value).draft === null) {
+        throw new DOMException("Simulated full storage", "QuotaExceededError");
+      }
+      original.call(this, key, value);
+    };
+  });
+  await page.getByRole("button", { name: "Uložit trénink" }).click();
+  await expect(page.getByRole("alert")).toContainText("nepodařilo uložit");
+
+  await page.reload();
+  await expect(draft).toBeVisible();
+  await page.getByRole("button", { name: "Uložit trénink" }).click();
+  const history = page.getByText("Low Row s jednoručkami: 12.5 kg na ruku × 8");
+  await expect(history).toHaveCount(1);
+
+  await page.reload();
+  await page.getByRole("button", { name: "Progres", exact: true }).click();
+  await expect(history).toHaveCount(1);
+});
+
+test("import rejects an invalid backup and can restore the previous draft", async ({
+  app,
+  page,
+}) => {
+  await openControlled(page, app.url);
+  await recordSet(page);
+  await openSettings(page);
+
+  const input = page.getByLabel("Importovat zálohu");
+  const status = page.getByRole("status");
+  await input.setInputFiles({
+    name: "neplatna.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
+  await expect(status).toContainText("neplatný formát");
+  await expect(
+    page.getByRole("button", { name: "Obnovit předchozí stav" }),
+  ).toHaveCount(0);
+
+  page.on("dialog", (dialog) => dialog.accept());
+  await input.setInputFiles({
+    name: "synteticka.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ workouts: [] })),
+  });
+  await expect(status).toContainText("Záloha obnovena");
+  const today = page.getByRole("button", { name: "Dnes", exact: true });
+  const resume = page.getByRole("button", { name: /Pokračovat v tréninku/ });
+  await today.click();
+  await expect(resume).toHaveCount(0);
+  await openSettings(page);
+  await page.getByRole("button", { name: "Obnovit předchozí stav" }).click();
+  await today.click();
+  await expect(resume).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByText("12.5 kg na ruku × 8", { exact: true }),
+  ).toBeVisible();
+});
+
+test("a new service worker waits for all open tabs and preserves a draft", async ({
+  app,
+  page,
+  context,
+}) => {
+  await openControlled(page, app.url);
+  await recordSet(page);
+  const other = await context.newPage();
+  await openControlled(other, app.url);
+
+  app.publishUpdate();
+  await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    await registration!.update();
+  });
+  await page.waitForFunction(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return registration?.waiting?.state === "installed";
+  });
+
+  await page.close();
+  await other.reload();
+  await expect(other).toHaveTitle("Fitko");
+  await other.close();
+
+  const reopened = await context.newPage();
+  await openControlled(reopened, app.url);
+  await expect
+    .poll(() => reopened.evaluate(() => caches.keys()))
+    .toEqual(["fitko-shell-regression-update"]);
+
+  await context.setOffline(true);
+  await reopened.reload();
+  await expect(reopened).toHaveTitle(updatedTitle);
+  await expect(
+    reopened.getByText("12.5 kg na ruku × 8", { exact: true }),
+  ).toBeVisible();
+});

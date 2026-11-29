@@ -5,3 +5,5 @@ dist/
 fitko-zaloha*.json
 fitko-obnova*.json
 fitko-vyziva*.csv
+test-results/
+playwright-report/
