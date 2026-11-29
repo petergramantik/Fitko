@@ -2,6 +2,13 @@ import { useState } from "react";
 import { More, Navigation, type Tab } from "./components/Navigation";
 import { ExerciseGuide } from "./components/ExerciseGuide";
 import { exerciseDatabase } from "./data/exercises";
+import {
+  ActiveWorkout,
+  confirmed,
+  describeSet,
+  entered,
+} from "./features/training/ActiveWorkout";
+import { PlanPage } from "./features/training/PlanPage";
 import { initial } from "./data/initial";
 import type { CalendarEvent, Data, HealthStatus, SetLog } from "./domain/data";
 import { fmt, today, uid } from "./domain/date";
@@ -19,26 +26,18 @@ export default function App() {
   const storage = useLocalData();
   const { data } = storage;
   const draft = data.draft;
-  const logs = draft?.logs ?? {};
-  const note = draft?.note ?? "";
   const setData = (update: (current: Data) => Data) => {
     void storage.write(update);
   };
   const editDraft = (
     update: (current: NonNullable<Data["draft"]>) => NonNullable<Data["draft"]>,
-  ) => {
-    void storage.write((d) =>
+  ) =>
+    storage.write((d) =>
       d.draft && d.draft.id === draft?.id
         ? { ...d, draft: update(d.draft) }
         : d,
     );
-  };
-  const setLogs = (
-    update: (current: Record<string, SetLog[]>) => Record<string, SetLog[]>,
-  ) => {
-    editDraft((d) => ({ ...d, logs: update(d.logs) }));
-  };
-  const [tab, setTab] = useState<Tab>("today"),
+  const [screen, setTab] = useState<Tab>(draft ? "workout" : "today"),
     [toast, setToast] = useState(""),
     [m, setM] = useState({
       weight: "",
@@ -72,6 +71,7 @@ export default function App() {
       fatG: "",
       note: "",
     });
+  const tab = screen === "workout" && !draft ? "plan" : screen;
   const dayEvents = data.events
     .flatMap((x) => {
       const interval = x.recurrence === "biweekly" ? 14 : 7,
@@ -125,8 +125,7 @@ export default function App() {
       : "Přidej aktivitu do kalendáře nebo vyber trénink.";
   const start = async (id: string) => {
     if (draft) {
-      setToast("Rozpracovaný trénink je připravený k pokračování.");
-      setTab("today");
+      navigate("workout");
       return;
     }
     const plan = data.workouts.find((w) => w.id === id);
@@ -148,35 +147,28 @@ export default function App() {
         },
       };
     });
-    if (saved) setTab("today");
+    if (saved) navigate("workout");
   };
   const finish = async () => {
     if (!draft) return;
-    const entered = Object.fromEntries(
+    const logs = Object.fromEntries(
       Object.entries(draft.logs)
-        .map(([id, sets]) => [
-          id,
-          sets.filter((s) => s.weight !== 0 || s.reps !== 0),
-        ])
+        .map(([id, sets]) => [id, sets.filter(confirmed)] as const)
         .filter(([, sets]) => sets.length),
-    ) as Record<string, SetLog[]>;
-    const sets = Object.values(entered).flat();
-    if (!sets.length) {
-      setToast("Zaznamenej alespoň jednu sérii, nebo trénink zruš.");
+    );
+    if (!Object.keys(logs).length) {
+      setToast("Potvrď alespoň jednu sérii, nebo trénink zruš.");
       return;
     }
     if (
-      sets.some(
-        (s) =>
-          !Number.isFinite(s.weight) ||
-          s.weight < 0 ||
-          !Number.isSafeInteger(s.reps) ||
-          s.reps < 1,
+      Object.values(draft.logs).some((sets) =>
+        sets.some((set) => entered(set) && !confirmed(set)),
+      ) &&
+      !confirm(
+        "Některé série jsou rozepsané. Uložit trénink s potvrzenými sériemi?",
       )
-    ) {
-      setToast("Zkontroluj nezápornou váhu a celý kladný počet opakování.");
+    )
       return;
-    }
     const saved = await storage.write((d) => {
       if (d.draft !== draft) return d;
       return {
@@ -188,14 +180,17 @@ export default function App() {
             id: draft.id,
             workoutId: draft.workout.id,
             date: draft.date,
-            logs: entered,
+            logs,
             note: draft.note,
             workoutSnapshot: draft.workout,
           },
         ],
       };
     });
-    if (saved) setToast("Trénink uložen.");
+    if (saved) {
+      navigate("history");
+      setToast("Trénink uložen.");
+    }
   };
   const backup = () =>
     downloadBackup(
@@ -301,111 +296,12 @@ export default function App() {
               <h1>{dayStatus}</h1>
               <p className="muted">{dayDetail}</p>
             </section>
-            {draft ? (
-              <section className="panel">
-                <div className="panel-head">
-                  <div>
-                    <p className="eyebrow">TRÉNINK PROBÍHÁ</p>
-                    <h2>{draft.workout.name}</h2>
-                  </div>
-                  <button
-                    className="text-button"
-                    onClick={() => {
-                      if (confirm("Zrušit rozpracovaný trénink?"))
-                        setData((d) =>
-                          d.draft === draft ? { ...d, draft: null } : d,
-                        );
-                    }}
-                  >
-                    Zrušit
-                  </button>
-                </div>
-                {draft.workout.exercises.map((e) => (
-                  <div className="exercise-log" key={e.id}>
-                    <strong>{e.name}</strong>
-                    <small>
-                      {e.sets} série · {e.reps}
-                    </small>
-                    <div className="set-inputs">
-                      {Array.from(
-                        {
-                          length: Math.max(
-                            logs[e.id]?.length ?? 0,
-                            Math.min(e.sets, 30),
-                          ),
-                        },
-                        (_, i) => (
-                          <label key={i}>
-                            S{i + 1}
-                            <input
-                              type="number"
-                              aria-label={"Váha, série " + (i + 1)}
-                              placeholder="kg"
-                              value={logs[e.id]?.[i]?.weight || ""}
-                              onChange={(v) => {
-                                const value = Number(v.target.value);
-                                setLogs((l) => ({
-                                  ...l,
-                                  [e.id]: Array.from(
-                                    {
-                                      length: Math.max(
-                                        l[e.id]?.length ?? 0,
-                                        Math.min(e.sets, 30),
-                                      ),
-                                    },
-                                    (_, j) =>
-                                      l[e.id]?.[j] || { weight: 0, reps: 0 },
-                                  ).map((s, j) =>
-                                    j === i ? { ...s, weight: value } : s,
-                                  ),
-                                }));
-                              }}
-                            />
-                            <input
-                              aria-label={"Opakování, série " + (i + 1)}
-                              type="number"
-                              placeholder="op."
-                              value={logs[e.id]?.[i]?.reps || ""}
-                              onChange={(v) => {
-                                const value = Number(v.target.value);
-                                setLogs((l) => ({
-                                  ...l,
-                                  [e.id]: Array.from(
-                                    {
-                                      length: Math.max(
-                                        l[e.id]?.length ?? 0,
-                                        Math.min(e.sets, 30),
-                                      ),
-                                    },
-                                    (_, j) =>
-                                      l[e.id]?.[j] || { weight: 0, reps: 0 },
-                                  ).map((s, j) =>
-                                    j === i ? { ...s, reps: value } : s,
-                                  ),
-                                }));
-                              }}
-                            />
-                          </label>
-                        ),
-                      )}
-                    </div>
-                  </div>
-                ))}
-                <textarea
-                  className="field"
-                  aria-label="Poznámka k tréninku"
-                  placeholder="Poznámka…"
-                  value={note}
-                  onChange={(e) => {
-                    const note = e.target.value;
-                    editDraft((d) => ({ ...d, note }));
-                  }}
-                />
-                <button className="primary" onClick={finish}>
-                  <Check size={17} /> Uložit trénink
-                </button>
-              </section>
-            ) : (
+            {draft && (
+              <button className="primary" onClick={() => navigate("workout")}>
+                <Dumbbell size={17} /> Pokračovat v tréninku
+              </button>
+            )}
+            {!draft && (
               <>
                 <section className="panel workout-panel">
                   <div className="panel-head">
@@ -465,36 +361,51 @@ export default function App() {
             )}
           </>
         )}
+        {tab === "workout" && draft && (
+          <ActiveWorkout
+            key={draft.id}
+            draft={draft}
+            sessions={data.sessions}
+            onEdit={editDraft}
+            onFinish={finish}
+            onCancel={async () => {
+              if (
+                confirm("Zrušit rozpracovaný trénink?") &&
+                (await storage.write((d) =>
+                  d.draft === draft ? { ...d, draft: null } : d,
+                ))
+              )
+                navigate("plan");
+            }}
+          />
+        )}
         {tab === "plan" && (
-          <section className="page-section">
-            <p className="eyebrow">PROGRAM</p>
-            <h1>Trénink</h1>
-            {data.workouts.map((w) => (
-              <article className="panel plan-card" key={w.id}>
-                <div className="panel-head">
-                  <h2>{w.name}</h2>
-                  <button className="primary small" onClick={() => start(w.id)}>
-                    Trénovat
-                  </button>
-                </div>
-                {w.exercises.map((e, i) => (
-                  <div className="plan-ex" key={e.id}>
-                    <details className="exercise-guide">
-                      <summary>
-                        <span>
-                          {i + 1}. {e.name}
-                        </span>
-                        <small>
-                          {e.sets} × {e.reps}
-                        </small>
-                      </summary>
-                      <ExerciseGuide name={e.name} />
-                    </details>
-                  </div>
-                ))}
-              </article>
-            ))}
-          </section>
+          <PlanPage
+            workouts={data.workouts}
+            onStart={start}
+            onSave={async (plan, original) => {
+              const saved = await storage.write((d) => {
+                if (!original) return { ...d, workouts: [...d.workouts, plan] };
+                const latest = d.workouts.find(
+                  (workout) => workout.id === original.id,
+                );
+                if (JSON.stringify(latest) !== JSON.stringify(original))
+                  return d;
+                return {
+                  ...d,
+                  workouts: d.workouts.map((workout) =>
+                    workout.id === plan.id ? plan : workout,
+                  ),
+                };
+              });
+              if (saved) setToast("Plán uložen.");
+              else if (original)
+                setToast(
+                  "Plán se nepodařilo uložit. Zkontroluj aktuální data.",
+                );
+              return saved;
+            }}
+          />
         )}
         {tab === "history" && (
           <section className="page-section">
@@ -521,7 +432,7 @@ export default function App() {
                         :{" "}
                         {sets
                           .filter((x) => x.weight || x.reps)
-                          .map((x) => x.weight + " kg × " + x.reps)
+                          .map(describeSet)
                           .join(", ")}
                       </small>
                     ))}
@@ -1144,13 +1055,13 @@ export default function App() {
           <section className="page-section">
             <h1>Knihovna cviků</h1>
             <div className="panel">
-              {Object.values(exerciseDatabase).map((exercise) => (
-                <details key={exercise.id} className="exercise-guide">
+              {Object.entries(exerciseDatabase).map(([id, exercise]) => (
+                <details key={id} className="exercise-guide">
                   <summary>
                     <span>{exercise.name}</span>
                   </summary>
                   <p className="muted">{exercise.equipment}</p>
-                  <ExerciseGuide name={exercise.name} />
+                  <ExerciseGuide exerciseId={id} />
                 </details>
               ))}
             </div>

@@ -1,0 +1,243 @@
+import { useState } from "react";
+import { Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
+import { ExerciseGuide } from "../../components/ExerciseGuide";
+import { catalogId, exerciseDatabase, getExercise } from "../../data/exercises";
+import type { Ex, Workout } from "../../domain/data";
+import { uid } from "../../domain/date";
+
+type PlanProps = {
+  workouts: Workout[];
+  onStart: (id: string) => void;
+  onSave: (plan: Workout, original?: Workout) => Promise<boolean>;
+};
+
+export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
+  const [editor, setEditor] = useState<{
+    draft: Workout;
+    original?: Workout;
+  }>();
+  const [error, setError] = useState("");
+  const [newExercise, setNewExercise] = useState("");
+  const open = (original?: Workout) => {
+    setError("");
+    setNewExercise("");
+    setEditor({
+      draft: original
+        ? structuredClone(original)
+        : { id: uid(), name: "", exercises: [] },
+      original,
+    });
+  };
+  if (editor) {
+    const { draft, original } = editor;
+    const update = (changes: Partial<Workout>) =>
+      setEditor({ ...editor, draft: { ...draft, ...changes } });
+    const editExercise = (id: string, changes: Partial<Ex>) =>
+      update({
+        exercises: draft.exercises.map((entry) =>
+          entry.id === id ? { ...entry, ...changes } : entry,
+        ),
+      });
+    return (
+      <section className="page-section">
+        <h1>{original ? "Upravit plán" : "Nový plán"}</h1>
+        <form
+          className="panel"
+          onSubmit={async (event) => {
+            event.preventDefault();
+            if (
+              !draft.name.trim() ||
+              !draft.exercises.length ||
+              draft.exercises.some(
+                (e) =>
+                  !e.name.trim() ||
+                  !e.reps.trim() ||
+                  !Number.isInteger(e.sets) ||
+                  e.sets < 1 ||
+                  e.sets > 30,
+              )
+            ) {
+              setError(
+                "Vyplň název plánu a u každého cviku název, cíl a 1 až 30 sérií.",
+              );
+              return;
+            }
+            if (await onSave({ ...draft, name: draft.name.trim() }, original))
+              setEditor(undefined);
+          }}
+        >
+          <label className="stack-label">
+            Název plánu
+            <input
+              value={draft.name}
+              onChange={(event) => update({ name: event.target.value })}
+            />
+          </label>
+          {draft.exercises.map((ex, index) => (
+            <fieldset key={ex.id} className="plan-item">
+              <legend>Cvik {index + 1}</legend>
+              <label className="stack-label">
+                Název cviku
+                <input
+                  value={ex.name}
+                  onChange={(event) =>
+                    editExercise(ex.id, {
+                      name: event.target.value,
+                      exerciseId: catalogId(ex),
+                    })
+                  }
+                />
+              </label>
+              <label className="stack-label">
+                Varianta z katalogu
+                <select
+                  value={catalogId(ex) ?? ""}
+                  onChange={(event) => {
+                    const id = event.target.value;
+                    const entry = getExercise(id);
+                    editExercise(ex.id, {
+                      exerciseId: id,
+                      ...(entry && { name: entry.name }),
+                    });
+                  }}
+                >
+                  <option value="">Vlastní nebo historický název</option>
+                  {Object.entries(exerciseDatabase).map(([id, exercise]) => (
+                    <option key={id} value={id}>
+                      {exercise.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="form-grid">
+                <label>
+                  Počet sérií
+                  <input
+                    type="number"
+                    min="1"
+                    max="30"
+                    value={ex.sets || ""}
+                    onChange={(event) =>
+                      editExercise(ex.id, { sets: Number(event.target.value) })
+                    }
+                  />
+                </label>
+                <label>
+                  Cíl a plánovaná zátěž
+                  <input
+                    value={ex.reps}
+                    onChange={(event) =>
+                      editExercise(ex.id, { reps: event.target.value })
+                    }
+                  />
+                </label>
+              </div>
+              <button
+                type="button"
+                className="text-button"
+                onClick={() =>
+                  update({
+                    exercises: draft.exercises.filter(
+                      (entry) => entry.id !== ex.id,
+                    ),
+                  })
+                }
+              >
+                <Trash2 size={16} /> Odebrat cvik
+              </button>
+            </fieldset>
+          ))}
+          <div className="plan-item">
+            <label className="stack-label">
+              Přidat cvik
+              <select
+                value={newExercise}
+                onChange={(event) => setNewExercise(event.target.value)}
+              >
+                <option value="">Vlastní cvik</option>
+                {Object.entries(exerciseDatabase).map(([id, exercise]) => (
+                  <option key={id} value={id}>
+                    {exercise.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => {
+                const entry = getExercise(newExercise);
+                update({
+                  exercises: [
+                    ...draft.exercises,
+                    {
+                      id: uid(),
+                      name: entry?.name ?? "",
+                      sets: 3,
+                      reps: "",
+                      ...(entry && { exerciseId: newExercise }),
+                    },
+                  ],
+                });
+              }}
+            >
+              <Plus size={16} /> Přidat cvik
+            </button>
+          </div>
+          {error && <p role="alert">{error}</p>}
+          <button type="submit" className="primary">
+            Uložit plán
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => setEditor(undefined)}
+          >
+            Zpět k plánům
+          </button>
+        </form>
+      </section>
+    );
+  }
+  return (
+    <section className="page-section">
+      <h1>Trénink</h1>
+      {workouts.map((workout) => (
+        <article className="panel plan-card" key={workout.id}>
+          <div className="panel-head">
+            <h2>{workout.name}</h2>
+          </div>
+          <div className="workout-actions">
+            <button
+              className="primary small"
+              disabled={!workout.exercises.length}
+              onClick={() => onStart(workout.id)}
+            >
+              <Dumbbell size={16} /> Trénovat
+            </button>
+            <button className="text-button" onClick={() => open(workout)}>
+              <Pencil size={16} /> Upravit plán
+            </button>
+          </div>
+          {workout.exercises.map((ex) => (
+            <details key={ex.id} className="exercise-guide">
+              <summary>
+                <span>{ex.name}</span>
+                <small>
+                  {ex.sets} × {ex.reps}
+                </small>
+              </summary>
+              <ExerciseGuide exerciseId={catalogId(ex)} />
+            </details>
+          ))}
+          {!workout.exercises.length && (
+            <p className="muted">Přidej cviky do plánu.</p>
+          )}
+        </article>
+      ))}
+      <button type="button" className="secondary" onClick={() => open()}>
+        <Plus size={17} /> Nový plán
+      </button>
+    </section>
+  );
+}

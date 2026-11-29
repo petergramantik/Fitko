@@ -1,6 +1,22 @@
-export type Ex = { id: string; name: string; sets: number; reps: string };
+export type Ex = {
+  id: string;
+  name: string;
+  sets: number;
+  reps: string;
+  exerciseId?: string;
+  plannedName?: string;
+};
 export type Workout = { id: string; name: string; exercises: Ex[] };
-export type SetLog = { weight: number; reps: number };
+export type LoadUnit =
+  "total" | "per-hand" | "bodyweight" | "assistance" | "unmeasured";
+export type SetLog = {
+  weight: number;
+  reps: number;
+  loadUnit?: LoadUnit;
+  rir?: number;
+  confirmed?: boolean;
+  weightEntered?: boolean;
+};
 export type Session = {
   id: string;
   workoutId: string;
@@ -64,6 +80,9 @@ export type Draft = {
   id: string;
   date: string;
   workout: Workout;
+  exerciseIndex?: number;
+  restUntil?: number;
+  skipped?: string[];
   logs: Record<string, SetLog[]>;
   note: string;
 };
