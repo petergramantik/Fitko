@@ -1,4 +1,7 @@
 import { getExercise } from "../data/exercises";
+import benchHips from "../assets/exercises/bench-hips.webp";
+
+const images = { "bench-hips": benchHips };
 
 const phaseLabels = ["Výchozí pozice", "Pohyb", "Návrat nebo dokončení"];
 
@@ -41,6 +44,28 @@ export function ExerciseGuide({ exerciseId }: { exerciseId?: string }) {
         <b>Časté chyby</b>
         {technique.errors}
       </p>
+      {exercise.illustrations?.map((illustration) => (
+        <figure className="technique-error" key={illustration.asset}>
+          <figcaption>
+            <b>{illustration.label}</b>
+          </figcaption>
+          <a
+            href={images[illustration.asset]}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={"Zvětšit ilustraci: " + illustration.label}
+          >
+            <img
+              src={images[illustration.asset]}
+              alt={illustration.alt}
+              loading="lazy"
+              width="1448"
+              height="1086"
+            />
+          </a>
+          <p>Při tlaku drž hýždě opřené o lavici.</p>
+        </figure>
+      ))}
       <p className="guide-focus">
         <b>Bezpečnost</b>
         {technique.safety}

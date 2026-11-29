@@ -16,11 +16,12 @@ type ExerciseRecord = {
   perSide?: boolean;
   technique?: Technique;
   alternatives: string[];
-  illustration?: {
+  illustrations?: {
+    asset: "bench-hips";
     status: "reviewed";
-    phases: [string, string, string];
-    errors: string[];
-  };
+    label: string;
+    alt: string;
+  }[];
 };
 
 export const exerciseDatabase: Readonly<Record<string, ExerciseRecord>> = {
@@ -68,6 +69,14 @@ export const exerciseDatabase: Readonly<Record<string, ExerciseRecord>> = {
     muscles: "Velký prsní sval, přední část deltového svalu, triceps",
     defaultLoad: "total",
     alternatives: ["db-flat-press"],
+    illustrations: [
+      {
+        asset: "bench-hips",
+        status: "reviewed",
+        label: "Chyba při tlaku · zvednuté hýždě",
+        alt: "Hýždě jsou nad podložkou, zatímco horní záda a chodidla zůstávají opřená.",
+      },
+    ],
     technique: {
       setup:
         "Polož chodidla pevně na zem. Opři horní záda a hýždě o lavici. Uchop osu nadhmatem s palcem kolem osy.",

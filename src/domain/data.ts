@@ -5,6 +5,8 @@ export type Ex = {
   reps: string;
   exerciseId?: string;
   plannedName?: string;
+  availableLoads?: number[];
+  availableLoadUnit?: "total" | "per-hand" | "assistance";
 };
 export type Workout = { id: string; name: string; exercises: Ex[] };
 export type LoadUnit =
@@ -16,6 +18,7 @@ export type SetLog = {
   rir?: number;
   confirmed?: boolean;
   weightEntered?: boolean;
+  techniqueStable?: boolean;
 };
 export type Session = {
   id: string;
@@ -69,6 +72,7 @@ export type NutritionDay = {
   proteinG?: number;
   carbsG?: number;
   fatG?: number;
+  source?: string;
   note: string;
 };
 export type Data = {
@@ -78,6 +82,7 @@ export type Data = {
   events: CalendarEvent[];
   health: HealthStatus[];
   nutrition: NutritionDay[];
+  bodyEntries?: BodyEntry[];
   schemaVersion?: 1;
   draft?: Draft | null;
   checkins?: DailyCheckin[];
@@ -89,6 +94,7 @@ export type Draft = {
   exerciseIndex?: number;
   restUntil?: number;
   skipped?: string[];
+  setCounts?: Record<string, number>;
   durationMin?: number;
   rpe?: number;
   calendarOccurrence?: OccurrenceRef;
@@ -114,5 +120,18 @@ export type DailyCheckin = {
   sleepHours?: number;
   fatigue?: number;
   pain?: "none" | "stable" | "worse";
+  painArea?: "shoulder" | "back" | "lower" | "other";
   illness?: boolean;
+};
+
+export type BodyEntry = {
+  id: string;
+  date: string;
+  weight?: number;
+  fat?: number;
+  muscle?: number;
+  muscleUnit?: "kg" | "percent";
+  waist?: number;
+  water?: number;
+  note: string;
 };

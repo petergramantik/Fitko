@@ -16,6 +16,11 @@
 * {
   box-sizing: border-box;
 }
+html {
+  scroll-padding-bottom: calc(
+    var(--nav-height) + env(safe-area-inset-bottom) + 12px
+  );
+}
 body {
   margin: 0;
   min-height: 100dvh;
@@ -600,12 +605,73 @@ textarea.field {
 .recommendation p {
   line-height: 1.5;
 }
-.calendar-actions {
+.history-card > .calendar-actions {
   display: flex;
-  flex: 0 1 auto !important;
+  flex: 0 1 auto;
   flex-wrap: wrap;
   gap: 7px;
 }
 .workout-plans {
   margin: 12px 0;
+}
+
+.trend {
+  margin: 16px 0;
+}
+.trend figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.trend-canvas {
+  display: block;
+  width: 100%;
+  height: 190px;
+}
+.chart-values summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--text);
+}
+.chart-values table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.chart-values th,
+.chart-values td {
+  text-align: left;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.chart-values td:last-child {
+  font-variant-numeric: tabular-nums;
+}
+.progress-page .panel-head h2 {
+  margin-bottom: 10px;
+}
+.nutrition-note {
+  margin-top: 12px;
+}
+
+.technique-error {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-left: 3px solid #f2bc66;
+  border-radius: 9px;
+  padding: 10px;
+}
+.technique-error a {
+  display: block;
+}
+.technique-error img {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  border-radius: 6px;
+}
+.technique-error figcaption {
+  margin-bottom: 7px;
 }

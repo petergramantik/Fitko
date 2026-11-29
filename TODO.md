@@ -1,42 +1,33 @@
-# Fitko – stav vývoje
+# Fitko – evidence vývoje
 
-## 29. 11. 2026
+Stav k 29. 11. 2026. Produkční commit zveřejňuje [release.json](https://petergramantik.github.io/Fitko/release.json). GitHub Pages nasazuje větev `main`.
 
-- Výchozí stav: `main` na `a333e99`. Sestavené CSS a JavaScript měly stejné kontrolní součty jako soubory na GitHub Pages. Výchozí stav prošel 12 testy.
-- PR #12: úvodní stav `248742c` byl slučitelný a prošel CI i místním sestavením. Revize našla oddělený zápis historie a smazání draftu, volbu náhradního plánu při chybějícím ID, migraci logů podle živého plánu a nedostupnou cestu k předimportní kopii.
-- Úpravy: rozpracovaný trénink a historie se ukládají společně pod stávajícím klíčem. Draft má svůj plán a datum. Historie uchovává snapshot; u starších záznamů je odvozený plán označen. Nastavení umožňuje stažení a obnovu stavu před posledním importem nebo resetem. Čtení poškozeného úložiště nepřepisuje původní obsah.
-- Ověření: čisté `npm ci`, 18 jednotkových testů, produkční build, Chromium na 360 a 1440 px. Syntetická data pokryla reload, druhou kartu, selhání zápisu při dokončení, následné uložení, neplatný import a obnovení původního stavu.
+## Dokončeno
 
-## Priorita další práce
+| Změna | Výsledek a ověření |
+| --- | --- |
+| [PR #12](https://github.com/petergramantik/Fitko/pull/12) · `ca98e13` | Výchozí produkční soubory odpovídaly sestavení `a333e99`. Revize PR odstranila oddělené zápisy draftu a historie, vznikla obnova předimportní kopie. Starší logy se migrují podle snapshotu nebo známého plánu. Přibyly deterministické opravy duplicitních ID, kontroly verzí a lockfile. |
+| [PR #13](https://github.com/petergramantik/Fitko/pull/13) · `fdb73f3` | Pět položek navigace. Úplná offline sada souborů, ikony a postupná aktivace service workeru. Chromium ověřilo první offline reload i přechod mezi dvěma verzemi s uloženým draftem. |
+| [PR #14](https://github.com/petergramantik/Fitko/pull/14) · `3d1d77e` | Editor plánů, režim jednoho cviku, potvrzení série, jednotky zátěže, RIR, pauza, přehled, přeskočení a skutečný cvik v historii. Stabilní ID katalogu a explicitní výběr nejednoznačných variant. |
+| [PR #15](https://github.com/petergramantik/Fitko/pull/15) · `afad69d` | Sdílená projekce kalendáře, změny série i jednoho výskytu, přesun, zrušení, skutečné minuty a intenzita. Propojení s uloženým silovým tréninkem brání dvojímu záznamu. Dashboard zobrazuje denní stav, vysvětlený návrh a plánovanou i skutečnou zátěž. |
+| Progres, výživa a katalog | Grafy podle cviku a jednotky, týdenní aktivity, osobní rekordy, oddělené svaly v kg a procentech, neúplná měření, výživa se zdrojem a CSV exportem. Progrese vyžaduje dosažený cíl, stabilní techniku, RIR alespoň 2 a odpovídající jednotku pro výběr dostupné zátěže. Bench press má zvětšitelnou ilustraci jedné chyby. |
 
-1. PWA. Precache musí zahrnout hashované soubory sestavení. Ověřit instalaci, první offline reload, aktualizaci otevřených karet a obnovu po návratu sítě.
-2. Rozhraní. Pět navigačních položek bez posuvu. Přístupné formuláře, náhrada generických animací textem, postupné rozdělení App.tsx.
-3. Trénink. Stabilní ID katalogu, přehled a režim jednoho cviku, potvrzování sérií, jednotky zátěže, alternativy, editace plánů, časovač, RIR.
-4. Kalendář a doporučení. Jedna projekce výskytů, úprava výskytu a série, skutečná zátěž, check-in a konzervativní vysvětlitelná pravidla.
-5. Progres a výživa. Oddělit historické jednotky, grafy, období, zdroje a chybějící hodnoty. Export mimo zařízení a případná synchronizace Google Drive vyžadují samostatný návrh přístupu.
-6. Ilustrace. Ověřit varianty u tlaků s jednoručkami, hamstring glide, rotátorů a RDL. Přidávat jednotlivé anatomické karty po kontrole úchopu, poloh, vybavení a drah.
+## Revize a odborné podklady
 
-Na testy používat syntetická data. Soukromé exporty uložit mimo repozitář.
+- Původní `App.tsx` soustředil formuláře, data a logiku kalendáře. Stránky jsou nyní ve `features/`, sdílené modely v `domain/`, pravidla v `engine/` a místní zápisy ve `storage/`.
+- Stav výskytů se odvozuje v jednom místě. Přesun na jiné datum a změna časového pásma ve výpočtu kalendářních dnů používají civilní data. Starší označení absolvování bez skutečné délky zůstává dostupné.
+- Lokální skóre zátěže používá skutečné minuty × RPE a vyžaduje obě hodnoty. Prahy RPE 7/10, únavy 4/5 a spánku pod 6 hodin jsou aplikační rozhodnutí. Střídání A/B je organizační pravidlo a návrh lze změnit ručním výběrem. [Foster a kol.](https://pubmed.ncbi.nlm.nih.gov/11708692/) · [ACSM 2026](https://pubmed.ncbi.nlm.nih.gov/41843416/)
+- Technika bench pressu a RDL vychází z návodů NSCA a ACE. Při zhoršené bolesti aplikace radí přerušit problematický cvik. Termíny posilování kolem ponoru posuzuje podle kalendářních dnů a doporučení DAN. [NSCA](https://www.nsca.com/contentassets/116c55d64e1343d2b264e05aaf158a91/basics_of_strength_and_conditioning_manual.pdf) · [ACE](https://www.acefitness.org/continuing-education/certified/may-2025/8865/the-ace-do-it-better-series-the-romanian-deadlift/) · [NHS](https://www.nhs.uk/symptoms/shoulder-pain/) · [DAN](https://dan.org/health-medicine/health-resources/diseases-conditions/juggling-physical-exercise-and-diving/)
 
-## PWA a navigace
+## Ověření
 
-- PR #12 sloučen do `ca98e13`. GitHub Pages deploy prošel. Produkční HTML odkazovalo na JavaScript sestavený z této změny.
-- PWA cachuje úplnou sadu souborů sestavení a odkládá aktivaci aktualizace do zavření starých karet. Přidané PNG ikony byly odvozeny ze stávající ikony Fitko.
-- Navigace Dnes / Trénink / Kalendář / Progres / Více má pět viditelných položek. Sekce Více odkazuje na nastavení, zdraví, výživu a knihovnu. Generické animace byly odstraněny.
-- Chromium ověřilo rozvržení na 320, 360 a 1440 px, navigaci, instalovatelnost v běžném profilu, offline reload s draftem a výměnu service workeru při otevřené kartě. Automatická kontrola axe A/AA prošla v hlavních sekcích.
-- Safari, iOS instalace a manuální prověření čtečky obrazovky jsou otevřené.
+- `npm ci`, `npm test` a `npm run build` prošly. Testy pracují se syntetickými záznamy. Pokrývají čtení starších záloh, snapshoty, výskyty přes změnu času, doporučení při chybějících údajích a zdravotním omezení, oddělené jednotky a progresi.
+- Chromium při 320, 360 a 1440 px. Ověřena navigace, automatická kontrola axe WCAG A/AA na hlavních obrazovkách, první offline reload, ilustrace offline, alternativní cvik s RIR 0, zachování draftu při selhání zápisu, obnovení po importu a export výživy.
+- Produkční URL se kontroluje po nasazení. Pro návrat verze použij reverzní commit a ověř build i hodnotu v `release.json`. Místní klíč je `fitko-data-v1`. Ruční import vytváří jednu obnovitelnou kopii předchozích dat. Při ověřování rollbacku pracuj se syntetickou kopií.
 
-## Tréninkový režim
+## Otevřeno
 
-- Jeden cvik na obrazovce, přehled, potvrzování sérií, jednotky zátěže, RIR, pauza, přeskočení a úprava počtu sérií. Draft i aktivní cvik a pauza přežijí reload. Editor plánu nemění probíhající ani uložený trénink.
-- Stabilní ID variant v katalogu a zpětné mapování názvů starších A/B. U nejasných položek nabídne aplikace explicitní výběr. Názvy a cíle původních plánů zůstávají dostupné.
-- Technické texty k bench pressu a RDL byly revidovány podle [NSCA](https://www.nsca.com/contentassets/116c55d64e1343d2b264e05aaf158a91/basics_of_strength_and_conditioning_manual.pdf) a [ACE](https://www.acefitness.org/continuing-education/certified/may-2025/8865/the-ace-do-it-better-series-the-romanian-deadlift/). U zhoršující se bolesti ramene vychází formulace z [NHS](https://www.nhs.uk/symptoms/shoulder-pain/). U katalogu zatím chybí schválené anatomické soubory.
-- Chromium ověřilo variantu Roller / kolena, desetinnou asistenci, RIR 0, offline reload s časovačem, editaci plánu a snapshot skutečného cviku. Kontrola axe WCAG A/AA na mobilním tréninku bez nálezů.
-
-## Kalendář a denní doporučení
-
-- Jednotná projekce výskytů pro dashboard i kalendář. Jednotlivý výskyt má datum, stav a vlastní plán i skutečné údaje. Série lze měnit a časově ukončit. Původní actualDates zůstávají čitelné jako absolvované výskyty s neznámou skutečnou délkou.
-- Uložení tréninku může odkazovat na konkrétní výskyt v kalendáři. Projekce zobrazí propojené posilování jednou a oddělí plán od skutečnosti. Ukazatel zátěže = skutečné minuty × zaznamenané RPE; nulové RPE je platné. [Foster a kol.](https://pubmed.ncbi.nlm.nih.gov/11708692/)
-- Denní check-in eviduje spánek, únavu, bolest a nemoc. Doporučení reaguje také na nedávné posilování, vysokou skutečnou zátěž a plánovaný zápas či ponor. Hodnoty 6 hodin spánku, únava 4/5 a RPE 7/10 jsou konzervativní aplikační pravidla. Pořadí výchozích plánů A/B je organizační volba. [ACSM](https://pubmed.ncbi.nlm.nih.gov/41843416/)
-- Pro silový trénink kolem ponorů app používá doporučení DAN a vykládá kalendářní dny konzervativně. Přesný odstup vyžaduje čas ponoru. [DAN](https://dan.org/health-medicine/health-resources/diseases-conditions/juggling-physical-exercise-and-diving/)
-- Ověření: 26 testů včetně přechodu letního času, přesunu výskytu přes okraj období, duplicity silového tréninku a různých vstupů doporučení. Chromium prošlo editací série, zrušením a přesunem výskytu, zhoršenou bolestí, propojením tréninku a výpočtem zátěže. Axe A/AA bez nálezů v kalendáři.
+1. **Anatomické karty.** Bench press má vizuálně zkontrolovanou ilustraci zvednutých hýždí a text všech tří fází. Dva vícepanelové návrhy pro bench nebyly použity kvůli nejasné poloze osy nebo vyznačení chyby. Ostatní cviky mají pouze text. Další anatomické fáze a chyby přidávat samostatně se záznamem kontroly úchopu, vybavení, dráhy a návaznosti.
+2. **Původní varianty.** Tlaky s jednoručkami, Hamstring glide, rotátory a část RDL mají v dodaném plánu nejednoznačné označení. Katalog nabízí označené varianty pro ruční výběr. Původní série, cíle a zátěže zůstávají v historickém formátu.
+3. **Prohlížeče.** Zbývá skutečná instalace v Safari na iOS, VoiceOver a ověření souběhu v prohlížečích bez Web Locks. Základní ochrana tam porovnává poslední známou hodnotu úložiště.
+4. **Zálohy.** Podle rozhodnutí uživatele se používá ruční export JSON a případné ruční nahrání do soukromé složky. Pro budoucí přímou funkci je potřeba webový OAuth klient s povoleným původem GitHub Pages, souhlas uživatele a návrh konfliktů mezi zařízeními. [Google Drive API](https://developers.google.com/workspace/drive/api/quickstart/js)

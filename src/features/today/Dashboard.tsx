@@ -38,6 +38,9 @@ function Checkin({
   const [pain, setPain] = useState<NonNullable<DailyCheckin["pain"]> | "">(
     existing?.pain ?? "",
   );
+  const [area, setArea] = useState<NonNullable<DailyCheckin["painArea"]> | "">(
+    existing?.painArea ?? "",
+  );
   const [illness, setIllness] = useState(
     existing?.illness === undefined ? "" : String(existing.illness),
   );
@@ -53,6 +56,10 @@ function Checkin({
           sleepHours: sleep === "" ? undefined : Number(sleep),
           fatigue: fatigue === "" ? undefined : Number(fatigue),
           pain: pain || undefined,
+          painArea:
+            pain === "stable" || pain === "worse"
+              ? area || undefined
+              : undefined,
           illness: illness === "" ? undefined : illness === "true",
         };
         if (
@@ -119,6 +126,21 @@ function Checkin({
             <option value="worse">Nová nebo horší</option>
           </select>
         </label>
+        {(pain === "stable" || pain === "worse") && (
+          <label>
+            Oblast bolesti
+            <select
+              value={area}
+              onChange={(event) => setArea(event.target.value as typeof area)}
+            >
+              <option value="">Neuvedena</option>
+              <option value="shoulder">Rameno</option>
+              <option value="back">Záda</option>
+              <option value="lower">Dolní končetiny</option>
+              <option value="other">Jinde</option>
+            </select>
+          </label>
+        )}
         <label>
           Nemoc
           <select

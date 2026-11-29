@@ -8,6 +8,7 @@ const collections = [
   "health",
   "nutrition",
   "checkins",
+  "bodyEntries",
 ];
 const object = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const text = (v) => typeof v === "string";
@@ -28,6 +29,11 @@ function workout(value) {
         text(e.reps) &&
         optionalText(e.exerciseId) &&
         optionalText(e.plannedName) &&
+        (e.availableLoadUnit === undefined ||
+          ["total", "per-hand", "assistance"].includes(e.availableLoadUnit)) &&
+        (e.availableLoads === undefined ||
+          (Array.isArray(e.availableLoads) &&
+            e.availableLoads.every(nonnegative))) &&
         (e.id === undefined || (text(e.id) && e.id.trim())) &&
         Number.isSafeInteger(e.sets) &&
         e.sets > 0,
@@ -65,6 +71,8 @@ function validLogs(logs, number) {
             number(set.reps) &&
             (set.confirmed === undefined ||
               typeof set.confirmed === "boolean") &&
+            (set.techniqueStable === undefined ||
+              typeof set.techniqueStable === "boolean") &&
             (set.weightEntered === undefined ||
               typeof set.weightEntered === "boolean") &&
             (set.rir === undefined ||
@@ -113,6 +121,11 @@ function normalizeDraft(value) {
     !text(value.note) ||
     !validLogs(value.logs, Number.isFinite) ||
     !validActivityMetrics(value) ||
+    (value.setCounts !== undefined &&
+      (!object(value.setCounts) ||
+        !Object.values(value.setCounts).every(
+          (count) => Number.isSafeInteger(count) && count >= 1 && count <= 30,
+        ))) ||
     (value.exerciseIndex !== undefined &&
       (!Number.isSafeInteger(value.exerciseIndex) ||
         value.exerciseIndex < 0)) ||
@@ -281,12 +294,40 @@ export function validateData(value, initial) {
         object(v) &&
         text(v.id) &&
         validDate(v.date) &&
+        optionalText(v.source) &&
         ["intakeKcal", "expenditureKcal", "proteinG", "carbsG", "fatG"].every(
           (key) => v[key] === undefined || nonnegative(v[key]),
         ),
     )
   )
     throw Error("Invalid nutrition");
+
+  const bodyEntries = value.bodyEntries ?? [];
+  if (
+    !bodyEntries.every(
+      (entry) =>
+        object(entry) &&
+        text(entry.id) &&
+        validDate(entry.date) &&
+        optional(entry.weight, positive) &&
+        optional(entry.fat, percentage) &&
+        optional(entry.water, percentage) &&
+        optional(entry.waist, positive) &&
+        optional(
+          entry.muscleUnit,
+          (unit) => unit === "kg" || unit === "percent",
+        ) &&
+        optional(entry.muscle, (amount) =>
+          entry.muscleUnit === "kg"
+            ? nonnegative(amount)
+            : entry.muscleUnit === "percent" && percentage(amount),
+        ) &&
+        ["weight", "fat", "muscle", "waist", "water"].some(
+          (field) => entry[field] !== undefined,
+        ),
+    )
+  )
+    throw Error("Invalid body entries");
 
   const checkins = value.checkins ?? [];
   if (
@@ -305,6 +346,9 @@ export function validateData(value, initial) {
         ) &&
         optional(entry.pain, (pain) =>
           ["none", "stable", "worse"].includes(pain),
+        ) &&
+        optional(entry.painArea, (area) =>
+          ["shoulder", "back", "lower", "other"].includes(area),
         ) &&
         optional(entry.illness, (illness) => typeof illness === "boolean"),
     ) ||
@@ -330,6 +374,7 @@ export function validateData(value, initial) {
       details: text(v.details) ? v.details : "",
     })),
     nutrition: notes(nutrition),
+    bodyEntries: notes(bodyEntries),
     checkins,
     ...(value.draft !== undefined && {
       draft: value.draft === null ? null : normalizeDraft(value.draft),

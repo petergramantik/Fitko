@@ -2,47 +2,16 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Timer } from "lucide-react";
 import { ExerciseGuide } from "../../components/ExerciseGuide";
 import { catalogId, getExercise } from "../../data/exercises";
+import {
+  completeSet,
+  confirmed,
+  describeSet,
+  entered,
+  loadLabels,
+} from "../../domain/training";
 import { occurrenceId, type Occurrence } from "../../domain/calendar";
+import { progression } from "../../engine/progression";
 import type { Draft, Ex, LoadUnit, Session, SetLog } from "../../domain/data";
-
-export const loadLabels: Record<LoadUnit, string> = {
-  total: "kg celkem",
-  "per-hand": "kg na ruku",
-  bodyweight: "Vlastní váha",
-  assistance: "kg asistence",
-  unmeasured: "Neměřený odpor",
-};
-
-export function describeSet(set: SetLog) {
-  const load = set.loadUnit
-    ? ["unmeasured", "bodyweight"].includes(set.loadUnit)
-      ? loadLabels[set.loadUnit]
-      : `${set.weight} ${loadLabels[set.loadUnit]}`
-    : `${set.weight} kg (dříve bez jednotky zátěže)`;
-  return `${load} × ${set.reps}${set.rir === undefined ? "" : ` · RIR ${set.rir}`}`;
-}
-
-export function completeSet(set: SetLog) {
-  return (
-    Number.isSafeInteger(set.reps) &&
-    set.reps > 0 &&
-    Number.isFinite(set.weight) &&
-    set.weight >= 0
-  );
-}
-
-export function confirmed(set: SetLog) {
-  return set.confirmed !== false && completeSet(set);
-}
-
-export function entered(set: SetLog) {
-  return (
-    set.reps !== 0 ||
-    set.weight !== 0 ||
-    set.rir !== undefined ||
-    Boolean(set.weightEntered)
-  );
-}
 
 type Props = {
   draft: Draft;
@@ -73,7 +42,10 @@ export function ActiveWorkout({
     ? ["roller", "knees"]
     : (definition?.alternatives ?? []);
   const sets = draft.logs[exercise.id] ?? [];
-  const visibleSets = Math.max(sets.length, Math.min(exercise.sets, 30));
+  const visibleSets = Math.max(
+    sets.length,
+    Math.min(draft.setCounts?.[exercise.id] ?? exercise.sets, 30),
+  );
   const confirmedCount = sets.filter(confirmed).length;
   const [overview, setOverview] = useState(false);
   const [rest, setRest] = useState(90);
@@ -143,6 +115,8 @@ export function ActiveWorkout({
     })
     .sort((a, b) => b.date.localeCompare(a.date))[0];
 
+  const suggestion = matching && progression(exercise, matching.entries);
+
   return (
     <section className="page-section training-active">
       <h1>{draft.workout.name}</h1>
@@ -198,6 +172,15 @@ export function ActiveWorkout({
             Minule {matching.entries.map(describeSet).join(" · ")}
           </p>
         )}
+        {suggestion && (
+          <p className="guide-focus">
+            Minule byla technika stabilní a všechny série měly alespoň 2
+            opakování v rezervě.{" "}
+            {suggestion.weight === undefined
+              ? "Dostupný přírůstek můžeš doplnit v plánu."
+              : `Pokud to dnešní doporučení a stav dovolují, zvaž ${suggestion.weight} ${loadLabels[suggestion.unit]}.`}
+          </p>
+        )}
         {!!alternatives.length && (
           <label className="stack-label">
             {definition?.technique ? "Alternativa" : "Varianta cviku"}
@@ -214,6 +197,8 @@ export function ActiveWorkout({
                       name: variant.name,
                       exerciseId: variantId,
                       plannedName: exercise.plannedName ?? exercise.name,
+                      availableLoads: undefined,
+                      availableLoadUnit: undefined,
                     })(d);
                   });
               }}
@@ -385,6 +370,30 @@ export function ActiveWorkout({
                         }}
                       />
                     </label>
+                    <label>
+                      Technika
+                      <select
+                        aria-label={`Technika, série ${i + 1}`}
+                        value={
+                          set?.techniqueStable === undefined
+                            ? ""
+                            : String(set.techniqueStable)
+                        }
+                        onChange={(event) => {
+                          const value = event.target.value;
+                          updateSet(i, {
+                            techniqueStable:
+                              value === "" ? undefined : value === "true",
+                            loadUnit: unit,
+                            confirmed: false,
+                          });
+                        }}
+                      >
+                        <option value="">Neuvedena</option>
+                        <option value="true">Stabilní</option>
+                        <option value="false">Nejistá</option>
+                      </select>
+                    </label>
                   </div>
                   <button
                     className="text-button"
@@ -417,7 +426,10 @@ export function ActiveWorkout({
             className="text-button"
             disabled={visibleSets >= 30}
             onClick={() =>
-              void onEdit(updateExercise({ sets: visibleSets + 1 }))
+              void onEdit((d) => ({
+                ...d,
+                setCounts: { ...d.setCounts, [exercise.id]: visibleSets + 1 },
+              }))
             }
           >
             Přidat sérii
@@ -438,9 +450,9 @@ export function ActiveWorkout({
                   entered(current[visibleSets - 1])
                 )
                   return d;
-                const updated = updateExercise({ sets: visibleSets - 1 })(d);
                 return {
-                  ...updated,
+                  ...d,
+                  setCounts: { ...d.setCounts, [exercise.id]: visibleSets - 1 },
                   logs: {
                     ...d.logs,
                     [exercise.id]: current.slice(0, visibleSets - 1),

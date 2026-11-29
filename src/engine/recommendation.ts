@@ -64,14 +64,22 @@ export function recommend(
       caution: true,
       source: sources.diving,
     };
-  if (active.length || checkin?.pain === "stable")
+  if (active.length || checkin?.pain === "stable") {
+    const context =
+      checkin?.pain === "stable" && checkin.painArea === "shoulder"
+        ? "Je uvedená bolest ramene. U tlaků, tahů a visů se řiď tím, které pohyby obtíže vyvolávají."
+        : checkin?.pain === "stable" && checkin.painArea === "lower"
+          ? "Je uvedená bolest dolních končetin. Přizpůsob cviky pro nohy i plánovanou sportovní zátěž."
+          : "Je zaznamenané zdravotní omezení nebo bolest.";
     return {
       title: "Uprav pohyby podle omezení",
       details:
-        "Je zaznamenané zdravotní omezení nebo bolest. Vynech pohyb, který obtíže zhoršuje, a náročnost uprav ručně.",
+        context +
+        " Vynech pohyb, který obtíže zhoršuje, a náročnost uprav ručně.",
       caution: true,
-      source: sources.pain,
+      source: checkin?.painArea === "shoulder" ? sources.pain : undefined,
     };
+  }
   if (
     entries.some(
       (entry) =>
