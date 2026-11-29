@@ -1,1 +1,23 @@
-const CACHE="fitko-shell-v1";const BASE="/Fitko/";const CORE=[BASE,BASE+"manifest.webmanifest",BASE+"fitko-icon.svg"];self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&u.pathname.startsWith(BASE)){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match(BASE))))});
+const CACHE="fitko-shell-v2";
+const BASE="/Fitko/";
+const CORE=[BASE,BASE+"manifest.webmanifest",BASE+"fitko-icon.svg"];
+self.addEventListener("install",event=>{
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
+});
+self.addEventListener("activate",event=>{
+  event.waitUntil(caches.keys().then(keys=>Promise.all(
+    keys.filter(key=>key.startsWith("fitko-shell-")&&key!==CACHE).map(key=>caches.delete(key))
+  )).then(()=>self.clients.claim()));
+});
+self.addEventListener("fetch",event=>{
+  const request=event.request;
+  const url=new URL(request.url);
+  if(request.method!=="GET"||url.origin!==self.location.origin||!url.pathname.startsWith(BASE))return;
+  event.respondWith(fetch(request).then(response=>{
+    if(response.ok){
+      const copy=response.clone();
+      event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)));
+    }
+    return response;
+  }).catch(()=>caches.match(request).then(cached=>cached||caches.match(BASE))));
+});
