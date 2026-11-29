@@ -39,7 +39,7 @@ export function ExerciseLibrary() {
           </p>
         )}
         {exercises.map(([id, exercise]) => (
-          <details key={id} className="exercise-guide">
+          <details key={id} className="exercise-guide library-exercise">
             <summary>
               <span>{exercise.name}</span>
             </summary>

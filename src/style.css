@@ -680,6 +680,13 @@ textarea.field {
   margin-bottom: 12px;
 }
 
+.library-exercise[open] {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+}
+
 .technique-facts,
 .technique-corrections dl {
   display: grid;
