@@ -31,3 +31,9 @@ Stav k 29. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 2. **Původní varianty.** Tlaky s jednoručkami, Hamstring glide, rotátory a část RDL mají v dodaném plánu nejednoznačné označení. Katalog nabízí označené varianty pro ruční výběr. Původní série, cíle a zátěže zůstávají v historickém formátu.
 3. **Prohlížeče.** Zbývá skutečná instalace v Safari na iOS, VoiceOver a ověření souběhu v prohlížečích bez Web Locks. Základní ochrana tam porovnává poslední známou hodnotu úložiště.
 4. **Zálohy.** Podle rozhodnutí uživatele se používá ruční export JSON a případné ruční nahrání do soukromé složky. Pro budoucí přímou funkci je potřeba webový OAuth klient s povoleným původem GitHub Pages, souhlas uživatele a návrh konfliktů mezi zařízeními. [Google Drive API](https://developers.google.com/workspace/drive/api/quickstart/js)
+
+## Produkční kontrola
+
+- [PR #16](https://github.com/petergramantik/Fitko/pull/16) nasadil progres, výživu a ilustraci bench pressu v commitu `fdc6b97`. GitHub Pages hlásily úspěšné nasazení. Produkční JavaScript měl stejný kontrolní součet jako místní build.
+- Na produkční URL prošel Chromium test navigace, offline zobrazení aplikace i ilustrace, obnovy draftu po chybě zápisu a obnovení předchozích dat po importu. Pro testovací Chromium byl použit izolovaný profil s vypnutým ověřením certifikátu kvůli důvěře v certifikační autoritu prostředí. HTTPS přenos a kontrolní součty byly ověřeny také přes curl se standardním ověřením.
+- Kontrola běhu nasazení zaznamenala zastarávající runtime akcí. Workflow přechází na aktuální vydání akcí checkout, setup-node, configure-pages, upload-pages-artifact a deploy-pages.
