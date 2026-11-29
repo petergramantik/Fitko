@@ -14,7 +14,7 @@ Soukromý tréninkový deník a základ pro AI trenéra. Aplikace je navržená 
 ## Vývoj
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 

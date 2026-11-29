@@ -1,3 +1,9 @@
-export type DataShape = { workouts: any[]; sessions: any[]; measurements: any[]; events: any[]; health: any[]; nutrition: any[] };
-export function validateData(value: unknown, initial: DataShape): DataShape;
+import type { Data, Draft, Workout } from "./domain/data";
+
+export function validateData(value: unknown, initial: Data): Data;
+export function migrateLegacyDraft(
+  value: unknown,
+  workouts: Workout[],
+  date: string,
+): Draft;
 export function validDate(value: unknown): value is string;

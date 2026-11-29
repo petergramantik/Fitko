@@ -1,5 +1,273 @@
-import {migrateSessionLogs} from "./sessionLogMigration.js";
+import { migrateSessionLogs } from "./sessionLogMigration.js";
 
-export function validateData(value, initial){if(!value||typeof value!=="object"||Array.isArray(value))throw Error("Invalid data");const arrays=["workouts","sessions","measurements","events","health","nutrition"];for(const k of arrays)if(value[k]!==undefined&&!Array.isArray(value[k]))throw Error("Invalid "+k);const rawWorkouts=value.workouts??initial.workouts,rawSessions=value.sessions??[],measurements=value.measurements??[],events=value.events??[],health=value.health??[],nutrition=value.nutrition??[];if(!rawWorkouts.every((w)=>w&&typeof w.id==="string"&&typeof w.name==="string"&&Array.isArray(w.exercises)&&w.exercises.every((e)=>e&&typeof e.name==="string"&&(e.id===undefined||(typeof e.id==="string"&&e.id.trim().length>0))&&Number.isInteger(e.sets)&&e.sets>0&&typeof e.reps==="string")))throw Error("Invalid workouts");const workouts=rawWorkouts.map((w)=>({...w,exercises:w.exercises.map((e,i)=>({...e,id:typeof e.id==="string"&&e.id.trim()?e.id:`${w.id}-exercise-${i+1}`}))}));if(workouts.some(w=>new Set(w.exercises.map(e=>e.id)).size!==w.exercises.length))throw Error("Duplicate exercise IDs");if(!rawSessions.every((v)=>v&&typeof v.id==="string"&&typeof v.workoutId==="string"&&validDate(v.date)&&v.logs&&typeof v.logs==="object"&&!Array.isArray(v.logs)&&Object.values(v.logs).every((sets)=>Array.isArray(sets)&&sets.every((z)=>z&&Number.isFinite(z.weight)&&Number.isFinite(z.reps)&&z.weight>=0&&z.reps>=0))))throw Error("Invalid sessions");const sessions=rawSessions.map((v)=>({...v,logs:migrateSessionLogs(workouts.find(w=>w.id===v.workoutId),v.logs)}));if(!measurements.every((v)=>v&&typeof v.id==="string"&&validDate(v.date)&&Number.isFinite(v.weight)&&v.weight>0&&Number.isFinite(v.fat)&&v.fat>=0&&v.fat<=100&&Number.isFinite(v.muscle)&&v.muscle>=0&&v.muscle<=100&&(v.waist===undefined||(Number.isFinite(v.waist)&&v.waist>0))))throw Error("Invalid measurements");if(!events.every((v)=>v&&typeof v.id==="string"&&typeof v.title==="string"&&validDate(v.date)&&Number.isFinite(v.durationMin)&&v.durationMin>0&&["table-tennis","match","football","dive","strength","other"].includes(v.kind)&&["low","moderate","high"].includes(v.intensity)&&["none","weekly","biweekly"].includes(v.recurrence)&&(v.actualDates===undefined||(Array.isArray(v.actualDates)&&v.actualDates.every(validDate)))))throw Error("Invalid events");if(!health.every((v)=>v&&typeof v.id==="string"&&typeof v.title==="string"&&validDate(v.startDate)&&["illness","injury","limitation"].includes(v.kind)&&typeof v.active==="boolean"&&(v.endDate===undefined||(validDate(v.endDate)&&v.endDate>=v.startDate))))throw Error("Invalid health");if(!nutrition.every((v)=>v&&typeof v.id==="string"&&validDate(v.date)&&["intakeKcal","expenditureKcal","proteinG","carbsG","fatG"].every(k=>v[k]===undefined||(Number.isFinite(v[k])&&v[k]>=0))))throw Error("Invalid nutrition");return {...initial,...value,workouts,sessions,measurements,events,health,nutrition}}
+const collections = [
+  "workouts",
+  "sessions",
+  "measurements",
+  "events",
+  "health",
+  "nutrition",
+];
+const object = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const text = (v) => typeof v === "string";
+const nonnegative = (v) => Number.isFinite(v) && v >= 0;
+const percentage = (v) => nonnegative(v) && v <= 100;
+const optionalText = (v) => v === undefined || text(v);
 
-export function validDate(v){if(typeof v!=="string"||!/^(\d{4})-(\d{2})-(\d{2})$/.test(v))return false;const [y,m,d]=v.split("-").map(Number),date=new Date(0);date.setUTCHours(0,0,0,0);date.setUTCFullYear(y,m-1,d);return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d}
+function workout(value) {
+  if (
+    !object(value) ||
+    !text(value.id) ||
+    !text(value.name) ||
+    !Array.isArray(value.exercises) ||
+    !value.exercises.every(
+      (e) =>
+        object(e) &&
+        text(e.name) &&
+        text(e.reps) &&
+        optionalText(e.exerciseId) &&
+        (e.id === undefined || (text(e.id) && e.id.trim())) &&
+        Number.isSafeInteger(e.sets) &&
+        e.sets > 0,
+    )
+  )
+    throw Error("Invalid workouts");
+
+  const used = new Set(
+    value.exercises.filter((e) => e.id !== undefined).map((e) => e.id),
+  );
+  if (used.size !== value.exercises.filter((e) => e.id !== undefined).length) {
+    throw Error("Duplicate exercise IDs");
+  }
+  const exercises = value.exercises.map((e, i) => {
+    if (e.id !== undefined) return { ...e };
+    const base = `${value.id}-exercise-${i + 1}`;
+    let id = base;
+    for (let suffix = 2; used.has(id); suffix++) id = `${base}-${suffix}`;
+    used.add(id);
+    return { ...e, id };
+  });
+  return { ...value, exercises };
+}
+
+function validLogs(logs, number) {
+  return (
+    object(logs) &&
+    Object.values(logs).every(
+      (sets) =>
+        Array.isArray(sets) &&
+        sets.every(
+          (set) =>
+            object(set) &&
+            number(set.weight) &&
+            number(set.reps) &&
+            (set.rir === undefined ||
+              (Number.isInteger(set.rir) && set.rir >= 0 && set.rir <= 10)) &&
+            (set.loadUnit === undefined ||
+              ["total", "per-hand", "bodyweight", "assistance"].includes(
+                set.loadUnit,
+              )),
+        ),
+    )
+  );
+}
+
+function normalizeDraft(value) {
+  if (
+    !object(value) ||
+    !text(value.id) ||
+    !validDate(value.date) ||
+    !text(value.note) ||
+    !validLogs(value.logs, Number.isFinite)
+  )
+    throw Error("Invalid draft");
+  return { ...value, workout: workout(value.workout) };
+}
+
+export function migrateLegacyDraft(value, workouts, date) {
+  if (
+    !object(value) ||
+    !text(value.wid) ||
+    !text(value.note) ||
+    !validLogs(value.logs, Number.isFinite)
+  )
+    throw Error("Invalid legacy draft");
+  const plan = workouts.find((w) => w.id === value.wid);
+  if (!plan?.exercises.length) throw Error("Missing legacy draft workout");
+  return normalizeDraft({
+    id: `legacy-draft-${value.wid}-${date}`,
+    date,
+    workout: plan,
+    logs: migrateSessionLogs(plan, value.logs),
+    note: value.note,
+  });
+}
+
+// Older versions accepted duplicate record IDs. Assign new IDs without dropping records.
+function distinctRecords(records) {
+  const reserved = new Set(records.map((v) => v.id));
+  const seen = new Set();
+  return records.map((record) => {
+    let id = record.id;
+    if (seen.has(id)) {
+      for (let suffix = 2; reserved.has(id); suffix++)
+        id = `${record.id}-${suffix}`;
+      reserved.add(id);
+    }
+    seen.add(id);
+    return { ...record, id };
+  });
+}
+
+export function validateData(value, initial) {
+  if (!object(value) || !collections.some((k) => Object.hasOwn(value, k)))
+    throw Error("Invalid data");
+  if (value.schemaVersion !== undefined && value.schemaVersion !== 1)
+    throw Error("Unsupported schema");
+  for (const key of collections) {
+    if (value[key] !== undefined && !Array.isArray(value[key]))
+      throw Error("Invalid " + key);
+  }
+
+  const workouts = (value.workouts ?? initial.workouts).map(workout);
+  if (new Set(workouts.map((w) => w.id)).size !== workouts.length)
+    throw Error("Duplicate workout IDs");
+  const rawSessions = value.sessions ?? [];
+  if (
+    !rawSessions.every(
+      (v) =>
+        object(v) &&
+        text(v.id) &&
+        text(v.workoutId) &&
+        validDate(v.date) &&
+        validLogs(v.logs, nonnegative),
+    )
+  )
+    throw Error("Invalid sessions");
+  const sessions = rawSessions.map((v) => {
+    const snapshot =
+      v.workoutSnapshot === undefined
+        ? workouts.find((w) => w.id === v.workoutId)
+        : workout(v.workoutSnapshot);
+    if (snapshot && snapshot.id !== v.workoutId)
+      throw Error("Invalid workout snapshot");
+    return {
+      ...v,
+      note: text(v.note) ? v.note : "",
+      logs: migrateSessionLogs(snapshot, v.logs),
+      workoutSnapshot: snapshot,
+      snapshotInferred: Boolean(
+        snapshot &&
+        (v.workoutSnapshot === undefined || v.snapshotInferred === true),
+      ),
+    };
+  });
+
+  const measurements = value.measurements ?? [];
+  if (
+    !measurements.every(
+      (v) =>
+        object(v) &&
+        text(v.id) &&
+        validDate(v.date) &&
+        Number.isFinite(v.weight) &&
+        v.weight > 0 &&
+        percentage(v.fat) &&
+        percentage(v.muscle) &&
+        (v.waist === undefined || (Number.isFinite(v.waist) && v.waist > 0)),
+    )
+  )
+    throw Error("Invalid measurements");
+
+  const events = value.events ?? [];
+  if (
+    !events.every(
+      (v) =>
+        object(v) &&
+        text(v.id) &&
+        text(v.title) &&
+        validDate(v.date) &&
+        Number.isFinite(v.durationMin) &&
+        v.durationMin > 0 &&
+        [
+          "table-tennis",
+          "match",
+          "football",
+          "dive",
+          "strength",
+          "other",
+        ].includes(v.kind) &&
+        ["low", "moderate", "high"].includes(v.intensity) &&
+        ["none", "weekly", "biweekly"].includes(v.recurrence) &&
+        (v.seasonal === undefined || typeof v.seasonal === "boolean") &&
+        (v.actualDates === undefined ||
+          (Array.isArray(v.actualDates) && v.actualDates.every(validDate))),
+    )
+  )
+    throw Error("Invalid events");
+
+  const health = value.health ?? [];
+  if (
+    !health.every(
+      (v) =>
+        object(v) &&
+        text(v.id) &&
+        text(v.title) &&
+        validDate(v.startDate) &&
+        ["illness", "injury", "limitation"].includes(v.kind) &&
+        typeof v.active === "boolean" &&
+        (v.endDate === undefined ||
+          (validDate(v.endDate) && v.endDate >= v.startDate)),
+    )
+  )
+    throw Error("Invalid health");
+
+  const nutrition = value.nutrition ?? [];
+  if (
+    !nutrition.every(
+      (v) =>
+        object(v) &&
+        text(v.id) &&
+        validDate(v.date) &&
+        ["intakeKcal", "expenditureKcal", "proteinG", "carbsG", "fatG"].every(
+          (key) => v[key] === undefined || nonnegative(v[key]),
+        ),
+    )
+  )
+    throw Error("Invalid nutrition");
+
+  const notes = (records) =>
+    distinctRecords(records).map((v) => ({
+      ...v,
+      note: text(v.note) ? v.note : "",
+    }));
+  return {
+    ...initial,
+    ...value,
+    schemaVersion: 1,
+    workouts,
+    sessions: distinctRecords(sessions),
+    measurements: notes(measurements),
+    events: notes(events),
+    health: distinctRecords(health).map((v) => ({
+      ...v,
+      details: text(v.details) ? v.details : "",
+    })),
+    nutrition: notes(nutrition),
+    ...(value.draft !== undefined && {
+      draft: value.draft === null ? null : normalizeDraft(value.draft),
+    }),
+  };
+}
+
+export function validDate(v) {
+  if (!text(v) || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const [y, m, d] = v.split("-").map(Number);
+  const date = new Date(0);
+  date.setUTCFullYear(y, m - 1, d);
+  return (
+    date.getUTCFullYear() === y &&
+    date.getUTCMonth() === m - 1 &&
+    date.getUTCDate() === d
+  );
+}
