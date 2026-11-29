@@ -1,0 +1,69 @@
+export type Ex = { id: string; name: string; sets: number; reps: string };
+export type Workout = { id: string; name: string; exercises: Ex[] };
+export type SetLog = { weight: number; reps: number };
+export type Session = {
+  id: string;
+  workoutId: string;
+  date: string;
+  logs: Record<string, SetLog[]>;
+  note: string;
+  workoutSnapshot?: Workout;
+  snapshotInferred?: boolean;
+};
+export type Measurement = {
+  id: string;
+  date: string;
+  weight: number;
+  fat: number;
+  muscle: number;
+  waist?: number;
+  note: string;
+};
+export type CalendarEvent = {
+  id: string;
+  title: string;
+  kind: "table-tennis" | "match" | "football" | "dive" | "strength" | "other";
+  date: string;
+  durationMin: number;
+  intensity: "low" | "moderate" | "high";
+  recurrence: "none" | "weekly" | "biweekly";
+  note: string;
+  seasonal?: boolean;
+  actualDates?: string[];
+};
+export type HealthStatus = {
+  id: string;
+  kind: "illness" | "injury" | "limitation";
+  title: string;
+  startDate: string;
+  endDate?: string;
+  active: boolean;
+  details: string;
+};
+export type NutritionDay = {
+  id: string;
+  date: string;
+  intakeKcal?: number;
+  expenditureKcal?: number;
+  proteinG?: number;
+  carbsG?: number;
+  fatG?: number;
+  note: string;
+};
+export type Data = {
+  workouts: Workout[];
+  sessions: Session[];
+  measurements: Measurement[];
+  events: CalendarEvent[];
+  health: HealthStatus[];
+  nutrition: NutritionDay[];
+  schemaVersion?: 1;
+  draft?: Draft | null;
+};
+export type Draft = {
+  id: string;
+  date: string;
+  workout: Workout;
+  logs: Record<string, SetLog[]>;
+  note: string;
+};
