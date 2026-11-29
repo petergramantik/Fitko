@@ -1,4 +1,8 @@
 import { useState } from "react";
+import { Dashboard } from "./features/today/Dashboard";
+import { CalendarPage } from "./features/calendar/CalendarPage";
+import { occurrenceId, projectCalendar } from "./domain/calendar";
+import { useToday } from "./domain/useToday";
 import { More, Navigation, type Tab } from "./components/Navigation";
 import { ExerciseGuide } from "./components/ExerciseGuide";
 import { exerciseDatabase } from "./data/exercises";
@@ -10,18 +14,11 @@ import {
 } from "./features/training/ActiveWorkout";
 import { PlanPage } from "./features/training/PlanPage";
 import { initial } from "./data/initial";
-import type { CalendarEvent, Data, HealthStatus, SetLog } from "./domain/data";
+import type { Data, HealthStatus } from "./domain/data";
 import { fmt, today, uid } from "./domain/date";
 import { downloadBackup, useLocalData } from "./storage/useLocalData";
 import { validateData, validDate } from "./dataValidation.js";
-import {
-  Dumbbell,
-  Check,
-  Download,
-  Upload,
-  Trash2,
-  ChevronRight,
-} from "lucide-react";
+import { Dumbbell, Download, Upload, Trash2 } from "lucide-react";
 export default function App() {
   const storage = useLocalData();
   const { data } = storage;
@@ -32,11 +29,11 @@ export default function App() {
   const editDraft = (
     update: (current: NonNullable<Data["draft"]>) => NonNullable<Data["draft"]>,
   ) =>
-    storage.write((d) =>
-      d.draft && d.draft.id === draft?.id
-        ? { ...d, draft: update(d.draft) }
-        : d,
-    );
+    storage.write((d) => {
+      if (!d.draft || d.draft.id !== draft?.id) return d;
+      const next = update(d.draft);
+      return next === d.draft ? d : { ...d, draft: next };
+    });
   const [screen, setTab] = useState<Tab>(draft ? "workout" : "today"),
     [toast, setToast] = useState(""),
     [m, setM] = useState({
@@ -44,16 +41,6 @@ export default function App() {
       fat: "",
       muscle: "",
       waist: "",
-      note: "",
-    }),
-    [ev, setEv] = useState({
-      title: "",
-      date: today(),
-      kind: "table-tennis" as CalendarEvent["kind"],
-      durationMin: "60",
-      intensity: "moderate" as CalendarEvent["intensity"],
-      recurrence: "none" as CalendarEvent["recurrence"],
-      seasonal: false,
       note: "",
     }),
     [hs, setHs] = useState({
@@ -72,57 +59,21 @@ export default function App() {
       note: "",
     });
   const tab = screen === "workout" && !draft ? "plan" : screen;
-  const dayEvents = data.events
-    .flatMap((x) => {
-      const interval = x.recurrence === "biweekly" ? 14 : 7,
-        base = new Date(x.date + "T12:00:00"),
-        delta = Math.round(
-          (Date.parse(today() + "T00:00:00Z") -
-            Date.parse(x.date + "T00:00:00Z")) /
-            86400000,
-        ),
-        n =
-          x.recurrence === "none"
-            ? 1
-            : Math.max(0, Math.floor((delta + 90) / interval) + 1);
-      return Array.from({ length: n }, (_, i) => {
-        const d = new Date(base);
-        d.setDate(d.getDate() + i * interval);
-        const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        return { event: x, date };
-      }).filter(
-        (v) =>
-          v.date >= today() &&
-          !(
-            v.event.seasonal &&
-            [11, 0, 1].includes(new Date(v.date + "T12:00:00").getMonth())
-          ),
-      );
-    })
-    .sort((a, b) => a.date.localeCompare(b.date));
-  const todayEvents = dayEvents.filter((x) => x.date === today()),
-    doneToday = todayEvents.filter((x) =>
-      (x.event.actualDates || []).includes(x.date),
-    ),
-    plannedToday = todayEvents.filter(
-      (x) => !(x.event.actualDates || []).includes(x.date),
-    ),
-    nextEvent = dayEvents.find(
-      (x) => x.date > today() && !(x.event.actualDates || []).includes(x.date),
-    ),
-    todaySession = data.sessions.some((x) => x.date === today());
-  const dayStatus = todaySession
-    ? "Posilování dokončeno"
-    : doneToday.length
-      ? doneToday[doneToday.length - 1].event.title + " dokončeno"
-      : plannedToday.length
-        ? plannedToday[0].event.title
-        : "Dnes bez naplánované aktivity";
-  const dayDetail = plannedToday.length
-    ? "Dnes: " + plannedToday.map((x) => x.event.title).join(" · ")
-    : nextEvent
-      ? "Další: " + nextEvent.event.title + " · " + fmt(nextEvent.date)
-      : "Přidej aktivitu do kalendáře nebo vyber trénink.";
+  const date = useToday();
+  const strengthOptions = draft
+    ? projectCalendar(
+        data.events,
+        data.sessions,
+        draft.date,
+        draft.date,
+      ).filter(
+        (entry) =>
+          entry.kind === "strength" &&
+          entry.event &&
+          !entry.session &&
+          entry.status !== "cancelled",
+      )
+    : [];
   const start = async (id: string) => {
     if (draft) {
       navigate("workout");
@@ -171,6 +122,25 @@ export default function App() {
       return;
     const saved = await storage.write((d) => {
       if (d.draft !== draft) return d;
+      const ref = draft.calendarOccurrence;
+      if (ref) {
+        const matches = projectCalendar(
+          d.events,
+          d.sessions,
+          draft.date,
+          draft.date,
+        );
+        if (
+          !matches.some(
+            (entry) =>
+              entry.id === occurrenceId(ref.eventId, ref.originalDate) &&
+              entry.kind === "strength" &&
+              !entry.session &&
+              entry.status !== "cancelled",
+          )
+        )
+          return d;
+      }
       return {
         ...d,
         draft: null,
@@ -183,6 +153,9 @@ export default function App() {
             logs,
             note: draft.note,
             workoutSnapshot: draft.workout,
+            durationMin: draft.durationMin,
+            rpe: draft.rpe,
+            calendarOccurrence: draft.calendarOccurrence,
           },
         ],
       };
@@ -190,7 +163,10 @@ export default function App() {
     if (saved) {
       navigate("history");
       setToast("Trénink uložen.");
-    }
+    } else
+      setToast(
+        "Trénink se nepodařilo uložit. Zkontroluj aktuální data a spojení s kalendářem.",
+      );
   };
   const backup = () =>
     downloadBackup(
@@ -284,88 +260,21 @@ export default function App() {
           </p>
         )}
         {tab === "today" && (
-          <>
-            <section className="welcome">
-              <p className="eyebrow">
-                {new Date().toLocaleDateString("cs-CZ", {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                })}
-              </p>
-              <h1>{dayStatus}</h1>
-              <p className="muted">{dayDetail}</p>
-            </section>
-            {draft && (
-              <button className="primary" onClick={() => navigate("workout")}>
-                <Dumbbell size={17} /> Pokračovat v tréninku
-              </button>
-            )}
-            {!draft && (
-              <>
-                <section className="panel workout-panel">
-                  <div className="panel-head">
-                    <div>
-                      <h2>Vyber silový trénink</h2>
-                    </div>
-                    <span className="icon-tile">
-                      <Dumbbell />
-                    </span>
-                  </div>
-
-                  {data.workouts.map((w) => (
-                    <button
-                      className="choice"
-                      key={w.id}
-                      onClick={() => start(w.id)}
-                    >
-                      <span>
-                        <b>{w.name}</b>
-                        <small>{w.exercises.length} cviků</small>
-                      </span>
-                      <ChevronRight />
-                    </button>
-                  ))}
-                </section>
-                <section className="stats-grid">
-                  <div className="stat-card">
-                    <span className="muted">Tréninky</span>
-                    <strong>{data.sessions.length}</strong>
-                    <small>uložené záznamy</small>
-                  </div>
-                  <div className="stat-card">
-                    <span className="muted">Poslední trénink</span>
-                    <strong>
-                      {data.sessions.length
-                        ? fmt(
-                            [...data.sessions].sort((a, b) =>
-                              b.date.localeCompare(a.date),
-                            )[0].date,
-                          )
-                        : "—"}
-                    </strong>
-                    <small>
-                      {data.sessions.length
-                        ? data.workouts.find(
-                            (w) =>
-                              w.id ===
-                              [...data.sessions].sort((a, b) =>
-                                b.date.localeCompare(a.date),
-                              )[0].workoutId,
-                          )?.name
-                        : "Zatím žádný"}
-                    </small>
-                  </div>
-                </section>
-              </>
-            )}
-          </>
+          <Dashboard
+            date={date}
+            data={data}
+            write={storage.write}
+            start={start}
+            resume={() => navigate("workout")}
+            calendar={() => navigate("calendar")}
+          />
         )}
         {tab === "workout" && draft && (
           <ActiveWorkout
             key={draft.id}
             draft={draft}
             sessions={data.sessions}
+            strengthOptions={strengthOptions}
             onEdit={editDraft}
             onFinish={finish}
             onCancel={async () => {
@@ -518,251 +427,7 @@ export default function App() {
           </section>
         )}
         {tab === "calendar" && (
-          <section className="page-section">
-            <p className="eyebrow">AKTIVITY A ZÁTĚŽ</p>
-            <h1>Kalendář</h1>
-            <div className="panel">
-              <h2>Nová aktivita</h2>
-              <div className="form-grid">
-                <label>
-                  Název
-                  <input
-                    value={ev.title}
-                    onChange={(e) =>
-                      setEv((v) => ({ ...v, title: e.target.value }))
-                    }
-                  />
-                </label>
-                <label>
-                  Datum
-                  <input
-                    type="date"
-                    value={ev.date}
-                    onChange={(e) =>
-                      setEv((v) => ({ ...v, date: e.target.value }))
-                    }
-                  />
-                </label>
-                <label>
-                  Typ
-                  <select
-                    value={ev.kind}
-                    onChange={(e) =>
-                      setEv((v) => ({
-                        ...v,
-                        kind: e.target.value as CalendarEvent["kind"],
-                      }))
-                    }
-                  >
-                    <option value="table-tennis">Stolní tenis</option>
-                    <option value="match">Zápas</option>
-                    <option value="football">Fotbal</option>
-                    <option value="dive">Potápění</option>
-                    <option value="strength">Posilovna</option>
-                    <option value="other">Jiné</option>
-                  </select>
-                </label>
-                <label>
-                  Trvání (min)
-                  <input
-                    type="number"
-                    value={ev.durationMin}
-                    onChange={(e) =>
-                      setEv((v) => ({ ...v, durationMin: e.target.value }))
-                    }
-                  />
-                </label>
-                <label>
-                  Intenzita
-                  <select
-                    value={ev.intensity}
-                    onChange={(e) =>
-                      setEv((v) => ({
-                        ...v,
-                        intensity: e.target.value as CalendarEvent["intensity"],
-                      }))
-                    }
-                  >
-                    <option value="low">Nízká</option>
-                    <option value="moderate">Střední</option>
-                    <option value="high">Vysoká</option>
-                  </select>
-                </label>
-                <label>
-                  Opakování
-                  <select
-                    value={ev.recurrence}
-                    onChange={(e) =>
-                      setEv((v) => ({
-                        ...v,
-                        recurrence: e.target
-                          .value as CalendarEvent["recurrence"],
-                      }))
-                    }
-                  >
-                    <option value="none">Jednorázově</option>
-                    <option value="weekly">Každý týden</option>
-                    <option value="biweekly">Každé 2 týdny</option>
-                  </select>
-                </label>
-              </div>
-              <input
-                className="field"
-                aria-label="Poznámka (např. sezónní / mimo zimu)"
-                placeholder="Poznámka (např. sezónní / mimo zimu)"
-                value={ev.note}
-                onChange={(e) => setEv((v) => ({ ...v, note: e.target.value }))}
-              />
-              <label className="check-label">
-                <input
-                  type="checkbox"
-                  checked={!!ev.seasonal}
-                  onChange={(e) =>
-                    setEv((v) => ({ ...v, seasonal: e.target.checked }))
-                  }
-                />
-                Sezónní aktivita (neplánovat v prosinci až únoru)
-              </label>
-              <button
-                className="primary"
-                onClick={async () => {
-                  if (
-                    !ev.title.trim() ||
-                    !validDate(ev.date) ||
-                    !Number.isFinite(Number(ev.durationMin)) ||
-                    Number(ev.durationMin) <= 0
-                  ) {
-                    setToast("Vyplň název, platné datum a kladné trvání.");
-                    return;
-                  }
-                  const saved = await storage.write((d) => ({
-                    ...d,
-                    events: [
-                      ...d.events,
-                      { ...ev, id: uid(), durationMin: Number(ev.durationMin) },
-                    ],
-                  }));
-                  setEv((v) => ({ ...v, title: "", note: "" }));
-                  if (!saved) return;
-                  setToast("Aktivita přidána.");
-                }}
-              >
-                Přidat aktivitu
-              </button>
-            </div>
-            {data.events
-              .flatMap((x) => {
-                const base = new Date(x.date + "T12:00:00"),
-                  out: { event: CalendarEvent; date: string }[] = [],
-                  interval = x.recurrence === "biweekly" ? 14 : 7,
-                  days = Math.floor(
-                    (Date.parse(today() + "T00:00:00Z") -
-                      Date.parse(x.date + "T00:00:00Z")) /
-                      86400000,
-                  ),
-                  first =
-                    x.recurrence === "none"
-                      ? 0
-                      : Math.max(0, Math.ceil((days - 14) / interval)),
-                  last = x.recurrence === "none" ? 0 : first + 11;
-                for (let i = first; i <= last; i++) {
-                  const d = new Date(base);
-                  d.setDate(d.getDate() + i * interval);
-                  const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-                  if (
-                    (x.seasonal ??
-                      String(x.note ?? "")
-                        .toLowerCase()
-                        .includes("mimo zimu")) &&
-                    [11, 0, 1].includes(d.getMonth())
-                  )
-                    continue;
-                  if (
-                    ds >=
-                    (() => {
-                      const d = new Date();
-                      d.setDate(d.getDate() - 14);
-                      return (
-                        d.getFullYear() +
-                        "-" +
-                        String(d.getMonth() + 1).padStart(2, "0") +
-                        "-" +
-                        String(d.getDate()).padStart(2, "0")
-                      );
-                    })()
-                  )
-                    out.push({ event: x, date: ds });
-                }
-                return out;
-              })
-              .sort((a, b) => a.date.localeCompare(b.date))
-              .map(({ event: x, date }) => (
-                <article className="history-card" key={x.id + date}>
-                  <div>
-                    <b>{x.title}</b>
-                    <small>
-                      {fmt(date)} ·{" "}
-                      {x.durationMin > 0
-                        ? x.durationMin + " min"
-                        : "délka neuvedena"}{" "}
-                      ·{" "}
-                      {x.intensity === "high"
-                        ? "vysoká"
-                        : x.intensity === "moderate"
-                          ? "střední"
-                          : "nízká"}{" "}
-                      zátěž
-                      {x.recurrence !== "none"
-                        ? " · " +
-                          (x.recurrence === "weekly" ? "týdně" : "po 2 týdnech")
-                        : ""}
-                    </small>
-                    {x.note && <p>{x.note}</p>}
-                    <small className="status">
-                      {(x.actualDates || []).includes(date)
-                        ? "Absolvováno"
-                        : "Plánováno"}
-                    </small>
-                  </div>
-                  <button
-                    className="text-button"
-                    onClick={() =>
-                      setData((d) => ({
-                        ...d,
-                        events: d.events.map((y) =>
-                          y.id === x.id
-                            ? {
-                                ...y,
-                                actualDates: (y.actualDates || []).includes(
-                                  date,
-                                )
-                                  ? y.actualDates!.filter((z) => z !== date)
-                                  : [...(y.actualDates || []), date],
-                              }
-                            : y,
-                        ),
-                      }))
-                    }
-                  >
-                    {(x.actualDates || []).includes(date)
-                      ? "Vrátit na plán"
-                      : "Označit splněno"}
-                  </button>
-                  <button
-                    className="icon-button"
-                    aria-label="Smazat záznam"
-                    onClick={() =>
-                      setData((d) => ({
-                        ...d,
-                        events: d.events.filter((y) => y.id !== x.id),
-                      }))
-                    }
-                  >
-                    <Trash2 size={17} />
-                  </button>
-                </article>
-              ))}
-          </section>
+          <CalendarPage data={data} date={date} write={storage.write} />
         )}
         {tab === "health" && (
           <section className="page-section">

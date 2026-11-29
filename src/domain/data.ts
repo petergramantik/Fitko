@@ -25,6 +25,9 @@ export type Session = {
   note: string;
   workoutSnapshot?: Workout;
   snapshotInferred?: boolean;
+  durationMin?: number;
+  rpe?: number;
+  calendarOccurrence?: OccurrenceRef;
 };
 export type Measurement = {
   id: string;
@@ -46,6 +49,8 @@ export type CalendarEvent = {
   note: string;
   seasonal?: boolean;
   actualDates?: string[];
+  endDate?: string;
+  overrides?: Record<string, OccurrenceOverride>;
 };
 export type HealthStatus = {
   id: string;
@@ -75,6 +80,7 @@ export type Data = {
   nutrition: NutritionDay[];
   schemaVersion?: 1;
   draft?: Draft | null;
+  checkins?: DailyCheckin[];
 };
 export type Draft = {
   id: string;
@@ -83,6 +89,30 @@ export type Draft = {
   exerciseIndex?: number;
   restUntil?: number;
   skipped?: string[];
+  durationMin?: number;
+  rpe?: number;
+  calendarOccurrence?: OccurrenceRef;
   logs: Record<string, SetLog[]>;
   note: string;
+};
+
+export type OccurrenceStatus =
+  "planned" | "confirmed" | "completed" | "cancelled";
+export type OccurrenceRef = { eventId: string; originalDate: string };
+export type OccurrenceOverride = {
+  status: OccurrenceStatus;
+  date?: string;
+  title?: string;
+  durationMin?: number;
+  intensity?: CalendarEvent["intensity"];
+  actualDurationMin?: number;
+  actualRpe?: number;
+  actualIntensity?: CalendarEvent["intensity"];
+};
+export type DailyCheckin = {
+  date: string;
+  sleepHours?: number;
+  fatigue?: number;
+  pain?: "none" | "stable" | "worse";
+  illness?: boolean;
 };

@@ -570,3 +570,42 @@ textarea.field {
 .session-note textarea {
   margin-top: 0;
 }
+
+.dashboard > .panel {
+  margin-bottom: 13px;
+}
+.dashboard-list {
+  padding: 0;
+  list-style: none;
+}
+.dashboard-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.dashboard-list li small {
+  display: block;
+  margin-top: 4px;
+}
+.recommendation {
+  border-left: 3px solid var(--accent);
+}
+.recommendation.caution {
+  border-left-color: #f2bc66;
+}
+.recommendation h3 {
+  margin: 8px 0;
+  font-size: 21px;
+}
+.recommendation p {
+  line-height: 1.5;
+}
+.calendar-actions {
+  display: flex;
+  flex: 0 1 auto !important;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.workout-plans {
+  margin: 12px 0;
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Timer } from "lucide-react";
 import { ExerciseGuide } from "../../components/ExerciseGuide";
 import { catalogId, getExercise } from "../../data/exercises";
+import { occurrenceId, type Occurrence } from "../../domain/calendar";
 import type { Draft, Ex, LoadUnit, Session, SetLog } from "../../domain/data";
 
 export const loadLabels: Record<LoadUnit, string> = {
@@ -46,6 +47,7 @@ export function entered(set: SetLog) {
 type Props = {
   draft: Draft;
   sessions: Session[];
+  strengthOptions: Occurrence[];
   onEdit: (update: (draft: Draft) => Draft) => Promise<boolean>;
   onFinish: () => void;
   onCancel: () => void;
@@ -54,6 +56,7 @@ type Props = {
 export function ActiveWorkout({
   draft,
   sessions,
+  strengthOptions,
   onEdit,
   onFinish,
   onCancel,
@@ -485,6 +488,106 @@ export function ActiveWorkout({
           )}
         </div>
       </article>
+      <details className="exercise-guide panel">
+        <summary>
+          <span>Celý trénink a kalendář</span>
+        </summary>
+        <div className="form-grid">
+          <label>
+            Skutečné minuty
+            <input
+              type="number"
+              min="0.1"
+              step="any"
+              value={draft.durationMin ?? ""}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === "" || Number(value) > 0)
+                  void onEdit((d) => ({
+                    ...d,
+                    durationMin: value === "" ? undefined : Number(value),
+                  }));
+              }}
+            />
+          </label>
+          <label>
+            Náročnost (RPE 0–10)
+            <input
+              type="number"
+              min="0"
+              max="10"
+              step="1"
+              value={draft.rpe ?? ""}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (
+                  value === "" ||
+                  (Number.isInteger(Number(value)) &&
+                    Number(value) >= 0 &&
+                    Number(value) <= 10)
+                ) {
+                  void onEdit((d) => ({
+                    ...d,
+                    rpe: value === "" ? undefined : Number(value),
+                  }));
+                }
+              }}
+            />
+          </label>
+        </div>
+        {(strengthOptions.length > 0 || draft.calendarOccurrence) && (
+          <label className="stack-label">
+            Propojit s aktivitou v kalendáři
+            <select
+              value={
+                draft.calendarOccurrence
+                  ? occurrenceId(
+                      draft.calendarOccurrence.eventId,
+                      draft.calendarOccurrence.originalDate,
+                    )
+                  : ""
+              }
+              onChange={(event) => {
+                const choice = strengthOptions.find(
+                  (entry) => entry.id === event.target.value,
+                );
+                const ref = choice?.event
+                  ? {
+                      eventId: choice.event.id,
+                      originalDate: choice.originalDate,
+                    }
+                  : undefined;
+                void onEdit((d) => ({ ...d, calendarOccurrence: ref }));
+              }}
+            >
+              <option value="">Samostatný silový trénink</option>
+              {draft.calendarOccurrence &&
+                !strengthOptions.some(
+                  (entry) =>
+                    entry.id ===
+                    occurrenceId(
+                      draft.calendarOccurrence!.eventId,
+                      draft.calendarOccurrence!.originalDate,
+                    ),
+                ) && (
+                  <option
+                    value={occurrenceId(
+                      draft.calendarOccurrence.eventId,
+                      draft.calendarOccurrence.originalDate,
+                    )}
+                  >
+                    Aktivita už není dostupná
+                  </option>
+                )}
+              {strengthOptions.map((entry) => (
+                <option key={entry.id} value={entry.id}>
+                  {entry.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </details>
       <label className="stack-label session-note">
         Poznámka k tréninku
         <textarea

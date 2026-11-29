@@ -7,6 +7,7 @@ const collections = [
   "events",
   "health",
   "nutrition",
+  "checkins",
 ];
 const object = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const text = (v) => typeof v === "string";
@@ -81,6 +82,29 @@ function validLogs(logs, number) {
   );
 }
 
+const validRpe = (value) =>
+  Number.isInteger(value) && value >= 0 && value <= 10;
+const positive = (value) => Number.isFinite(value) && value > 0;
+const activityIntensity = (value) =>
+  ["low", "moderate", "high"].includes(value);
+const optional = (value, predicate) => value === undefined || predicate(value);
+const validOccurrenceRef = (value) =>
+  object(value) && text(value.eventId) && validDate(value.originalDate);
+const validActivityMetrics = (entry) =>
+  optional(entry.durationMin, positive) &&
+  optional(entry.rpe, validRpe) &&
+  optional(entry.calendarOccurrence, validOccurrenceRef);
+const validOverride = (entry) =>
+  object(entry) &&
+  ["planned", "confirmed", "completed", "cancelled"].includes(entry.status) &&
+  optional(entry.date, validDate) &&
+  optionalText(entry.title) &&
+  optional(entry.durationMin, positive) &&
+  optional(entry.intensity, activityIntensity) &&
+  optional(entry.actualDurationMin, positive) &&
+  optional(entry.actualRpe, validRpe) &&
+  optional(entry.actualIntensity, activityIntensity);
+
 function normalizeDraft(value) {
   if (
     !object(value) ||
@@ -88,6 +112,7 @@ function normalizeDraft(value) {
     !validDate(value.date) ||
     !text(value.note) ||
     !validLogs(value.logs, Number.isFinite) ||
+    !validActivityMetrics(value) ||
     (value.exerciseIndex !== undefined &&
       (!Number.isSafeInteger(value.exerciseIndex) ||
         value.exerciseIndex < 0)) ||
@@ -157,7 +182,8 @@ export function validateData(value, initial) {
         text(v.id) &&
         text(v.workoutId) &&
         validDate(v.date) &&
-        validLogs(v.logs, nonnegative),
+        validLogs(v.logs, nonnegative) &&
+        validActivityMetrics(v),
     )
   )
     throw Error("Invalid sessions");
@@ -216,6 +242,15 @@ export function validateData(value, initial) {
         ].includes(v.kind) &&
         ["low", "moderate", "high"].includes(v.intensity) &&
         ["none", "weekly", "biweekly"].includes(v.recurrence) &&
+        optional(v.endDate, validDate) &&
+        optional(
+          v.overrides,
+          (value) =>
+            object(value) &&
+            Object.entries(value).every(
+              ([date, override]) => validDate(date) && validOverride(override),
+            ),
+        ) &&
         (v.seasonal === undefined || typeof v.seasonal === "boolean") &&
         (v.actualDates === undefined ||
           (Array.isArray(v.actualDates) && v.actualDates.every(validDate))),
@@ -253,6 +288,30 @@ export function validateData(value, initial) {
   )
     throw Error("Invalid nutrition");
 
+  const checkins = value.checkins ?? [];
+  if (
+    !checkins.every(
+      (entry) =>
+        object(entry) &&
+        validDate(entry.date) &&
+        optional(
+          entry.sleepHours,
+          (hours) => nonnegative(hours) && hours <= 24,
+        ) &&
+        optional(
+          entry.fatigue,
+          (fatigue) =>
+            Number.isInteger(fatigue) && fatigue >= 1 && fatigue <= 5,
+        ) &&
+        optional(entry.pain, (pain) =>
+          ["none", "stable", "worse"].includes(pain),
+        ) &&
+        optional(entry.illness, (illness) => typeof illness === "boolean"),
+    ) ||
+    new Set(checkins.map((entry) => entry.date)).size !== checkins.length
+  )
+    throw Error("Invalid checkins");
+
   const notes = (records) =>
     distinctRecords(records).map((v) => ({
       ...v,
@@ -271,6 +330,7 @@ export function validateData(value, initial) {
       details: text(v.details) ? v.details : "",
     })),
     nutrition: notes(nutrition),
+    checkins,
     ...(value.draft !== undefined && {
       draft: value.draft === null ? null : normalizeDraft(value.draft),
     }),

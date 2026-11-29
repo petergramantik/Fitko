@@ -32,3 +32,11 @@ Na testy používat syntetická data. Soukromé exporty uložit mimo repozitář
 - Stabilní ID variant v katalogu a zpětné mapování názvů starších A/B. U nejasných položek nabídne aplikace explicitní výběr. Názvy a cíle původních plánů zůstávají dostupné.
 - Technické texty k bench pressu a RDL byly revidovány podle [NSCA](https://www.nsca.com/contentassets/116c55d64e1343d2b264e05aaf158a91/basics_of_strength_and_conditioning_manual.pdf) a [ACE](https://www.acefitness.org/continuing-education/certified/may-2025/8865/the-ace-do-it-better-series-the-romanian-deadlift/). U zhoršující se bolesti ramene vychází formulace z [NHS](https://www.nhs.uk/symptoms/shoulder-pain/). U katalogu zatím chybí schválené anatomické soubory.
 - Chromium ověřilo variantu Roller / kolena, desetinnou asistenci, RIR 0, offline reload s časovačem, editaci plánu a snapshot skutečného cviku. Kontrola axe WCAG A/AA na mobilním tréninku bez nálezů.
+
+## Kalendář a denní doporučení
+
+- Jednotná projekce výskytů pro dashboard i kalendář. Jednotlivý výskyt má datum, stav a vlastní plán i skutečné údaje. Série lze měnit a časově ukončit. Původní actualDates zůstávají čitelné jako absolvované výskyty s neznámou skutečnou délkou.
+- Uložení tréninku může odkazovat na konkrétní výskyt v kalendáři. Projekce zobrazí propojené posilování jednou a oddělí plán od skutečnosti. Ukazatel zátěže = skutečné minuty × zaznamenané RPE; nulové RPE je platné. [Foster a kol.](https://pubmed.ncbi.nlm.nih.gov/11708692/)
+- Denní check-in eviduje spánek, únavu, bolest a nemoc. Doporučení reaguje také na nedávné posilování, vysokou skutečnou zátěž a plánovaný zápas či ponor. Hodnoty 6 hodin spánku, únava 4/5 a RPE 7/10 jsou konzervativní aplikační pravidla. Pořadí výchozích plánů A/B je organizační volba. [ACSM](https://pubmed.ncbi.nlm.nih.gov/41843416/)
+- Pro silový trénink kolem ponorů app používá doporučení DAN a vykládá kalendářní dny konzervativně. Přesný odstup vyžaduje čas ponoru. [DAN](https://dan.org/health-medicine/health-resources/diseases-conditions/juggling-physical-exercise-and-diving/)
+- Ověření: 26 testů včetně přechodu letního času, přesunu výskytu přes okraj období, duplicity silového tréninku a různých vstupů doporučení. Chromium prošlo editací série, zrušením a přesunem výskytu, zhoršenou bolestí, propojením tréninku a výpočtem zátěže. Axe A/AA bez nálezů v kalendáři.

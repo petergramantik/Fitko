@@ -1,0 +1,169 @@
+import type { Occurrence } from "../domain/calendar.ts";
+import { sessionLoad } from "../domain/calendar.ts";
+import type { DailyCheckin, Data } from "../domain/data.ts";
+import { addDays } from "../domain/date.ts";
+
+export const sources = {
+  resistance: "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+  sessionRpe: "https://pubmed.ncbi.nlm.nih.gov/11708692/",
+  diving:
+    "https://dan.org/health-medicine/health-resources/diseases-conditions/juggling-physical-exercise-and-diving/",
+  pain: "https://www.nhs.uk/symptoms/shoulder-pain/",
+};
+
+type Recommendation = {
+  title: string;
+  details: string;
+  planId?: string;
+  caution?: boolean;
+  source?: string;
+};
+
+export function recommend(
+  data: Data,
+  entries: Occurrence[],
+  now: string,
+  checkin?: DailyCheckin,
+): Recommendation {
+  const yesterday = addDays(now, -1);
+  const tomorrow = addDays(now, 1);
+  const active = data.health.filter(
+    (record) =>
+      record.active &&
+      record.startDate <= now &&
+      (!record.endDate || record.endDate >= now),
+  );
+  if (active.some((record) => record.kind === "illness") || checkin?.illness) {
+    return {
+      title: "Odlož silový trénink",
+      details: "V denním stavu nebo zdravotních záznamech je uvedená nemoc.",
+      caution: true,
+    };
+  }
+  if (checkin?.pain === "worse") {
+    return {
+      title: "Přeruš cvik, který bolest zhoršuje",
+      details:
+        "V denním stavu je zhoršená bolest. Při přetrvávajících nebo zhoršujících se obtížích vyhledej odborné posouzení.",
+      caution: true,
+      source: sources.pain,
+    };
+  }
+  const dive = entries.find(
+    (entry) =>
+      entry.kind === "dive" &&
+      entry.status !== "cancelled" &&
+      entry.date >= yesterday &&
+      entry.date <= tomorrow,
+  );
+  if (dive)
+    return {
+      title: "Zvaž přesun náročného tréninku",
+      details:
+        "V kalendáři je blízký ponor. DAN doporučuje vynechat intenzivní cvičení 24 hodin před a po ponoru. Přesný odstup z kalendářního data nelze určit.",
+      caution: true,
+      source: sources.diving,
+    };
+  if (active.length || checkin?.pain === "stable")
+    return {
+      title: "Uprav pohyby podle omezení",
+      details:
+        "Je zaznamenané zdravotní omezení nebo bolest. Vynech pohyb, který obtíže zhoršuje, a náročnost uprav ručně.",
+      caution: true,
+      source: sources.pain,
+    };
+  if (
+    entries.some(
+      (entry) =>
+        entry.kind === "strength" &&
+        entry.date === now &&
+        entry.status === "completed",
+    )
+  ) {
+    return {
+      title: "Silový trénink je dnes zaznamenaný",
+      details:
+        "Při plánování další zátěže zohledni dnešní trénink a aktuální stav.",
+    };
+  }
+  const demanding = entries.find(
+    (entry) =>
+      (entry.date === now || entry.date === tomorrow) &&
+      entry.kind !== "strength" &&
+      (entry.status === "planned" || entry.status === "confirmed") &&
+      (entry.kind === "match" || entry.plannedIntensity === "high"),
+  );
+  if (demanding)
+    return {
+      title: "Ponech rezervu na naplánovanou zátěž",
+      details: `Dnes nebo zítra je v kalendáři ${demanding.title}. Zvaž kratší silový trénink nebo jiný termín.`,
+    };
+  if (
+    !checkin ||
+    checkin.fatigue === undefined ||
+    checkin.sleepHours === undefined ||
+    checkin.pain === undefined ||
+    checkin.illness === undefined
+  ) {
+    return {
+      title: "Doplň denní stav",
+      details:
+        "Pro doporučení chybí některé údaje o spánku, únavě, bolesti nebo nemoci.",
+    };
+  }
+  const recent = entries.filter(
+    (entry) =>
+      entry.status === "completed" &&
+      (entry.date === yesterday || entry.date === now),
+  );
+  const strenuous = recent.some(
+    (entry) => (entry.actualRpe ?? 0) >= 7 || entry.actualIntensity === "high",
+  );
+  const strengthYesterday = recent.some(
+    (entry) => entry.kind === "strength" && entry.date === yesterday,
+  );
+  if (
+    checkin.fatigue >= 4 ||
+    checkin.sleepHours < 6 ||
+    strenuous ||
+    strengthYesterday
+  ) {
+    const reasons = [
+      ...(checkin.fatigue >= 4 ? ["vyšší únava"] : []),
+      ...(checkin.sleepHours < 6 ? ["krátký spánek"] : []),
+      ...(strenuous ? ["nedávná vysoká skutečná zátěž"] : []),
+      ...(strengthYesterday ? ["včerejší silový trénink"] : []),
+    ];
+    return {
+      title: "Zvaž lehčí trénink nebo přesun",
+      details: `Důvody jsou ${reasons.join(", ")}. Podle stavu uber série nebo zátěž.`,
+      source: sources.resistance,
+    };
+  }
+  const prior = data.sessions
+    .filter((s) => s.date < now)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const preferred =
+    prior.find((s) => s.workoutId === "A" || s.workoutId === "B")?.workoutId ===
+    "A"
+      ? "B"
+      : "A";
+  const choices = data.workouts.filter((w) => w.exercises.length);
+  const plan = choices.find((w) => w.id === preferred) ?? choices[0];
+  if (!plan)
+    return {
+      title: "Připrav silový plán",
+      details: "Pro doporučení silového tréninku přidej plán s cviky.",
+    };
+  const recordedLoad = recent.some((entry) => sessionLoad(entry) !== undefined);
+  return {
+    title: `Zvaž ${plan.name}`,
+    details:
+      (prior.length
+        ? "Návrh zohledňuje denní stav a poslední zaznamenané tréninky A/B."
+        : "Návrh vychází z denního stavu a výchozího plánu.") +
+      (recordedLoad ? "" : " Pro ověření nedávné zátěže chybí délka nebo RPE."),
+    planId: plan.id,
+    source: sources.resistance,
+  };
+}
