@@ -1,173 +1,237 @@
 import { useState } from "react";
-import { hiitRounds, routineSteps } from "../../data/timedRoutines";
-import { timedLabels } from "../../domain/calendar";
-import type { TimedDraft, TimedKind } from "../../domain/data";
+import { Archive, Copy, Pencil, Plus } from "lucide-react";
+import { ExerciseGuide } from "../../components/ExerciseGuide";
+import {
+  prepareTimedPlan,
+  timedPlans,
+  timedStepExerciseId,
+} from "../../data/timedRoutines";
+import type { Data, TimedDraft, TimedPlan } from "../../domain/data";
+import { uid } from "../../domain/date";
 import type { timedReadiness } from "../../engine/timedReadiness";
+import { TimedPlanEditor } from "./TimedPlanEditor";
 
 type Props = {
+  data: Data;
+  write: (update: (data: Data) => Data) => Promise<boolean>;
   readiness: ReturnType<typeof timedReadiness>;
   draft?: TimedDraft | null;
-  onStart: (kind: TimedKind, work: number, rest: number) => Promise<void>;
+  onStart: (planId: string) => Promise<void>;
   onResume: () => void;
 };
 
-export function TimedPlans({ readiness, draft, onStart, onResume }: Props) {
-  const [work, setWork] = useState("20");
-  const [rest, setRest] = useState("30");
-  const [saving, setSaving] = useState(false);
-  const start = async (kind: TimedKind) => {
-    setSaving(true);
+export function TimedPlans({
+  data,
+  write,
+  readiness,
+  draft,
+  onStart,
+  onResume,
+}: Props) {
+  const [editor, setEditor] = useState<{
+    plan: TimedPlan;
+    original?: TimedPlan;
+  }>();
+  const [status, setStatus] = useState("");
+  const [starting, setStarting] = useState(false);
+  const plans = timedPlans(data);
+  const archived = plans.filter((plan) => plan.archived);
+
+  const save = async (plan: TimedPlan, original?: TimedPlan) => {
+    const saved = await write((current) => {
+      const list = timedPlans(current);
+      const existing = list.find((item) => item.id === plan.id);
+      if (
+        original
+          ? JSON.stringify(existing) !== JSON.stringify(original)
+          : existing
+      )
+        return current;
+      return {
+        ...current,
+        timedPlans: original
+          ? list.map((item) => (item.id === plan.id ? plan : item))
+          : [...list, plan],
+      };
+    });
+    setStatus(
+      saved
+        ? plan.archived
+          ? "Plán je v archivu."
+          : "Plán uložen."
+        : "Plán se nepodařilo uložit. Zkontroluj aktuální data.",
+    );
+    return saved;
+  };
+  const edit = (plan: TimedPlan, original?: TimedPlan) => {
+    setStatus("");
+    setEditor({ plan: structuredClone(plan), original });
+  };
+  const start = async (id: string) => {
+    setStarting(true);
     try {
-      await onStart(kind, Number(work), Number(rest));
+      await onStart(id);
     } finally {
-      setSaving(false);
+      setStarting(false);
     }
   };
-  const workSeconds = Number(work);
-  const restSeconds = Number(rest);
-  const estimated = routineSteps(
-    "hiit",
-    workSeconds,
-    restSeconds,
-    readiness.areas,
-  ).reduce((sum, step) => sum + step.seconds, 0);
-  const mobilityMinutes = Math.round(
-    routineSteps("mobility", 0, 0, readiness.areas).reduce(
-      (sum, step) => sum + step.seconds,
-      0,
-    ) / 60,
-  );
   return (
     <section className="panel timed-plans">
       <h2>Nárazové tréninky</h2>
-      {draft && (
-        <button className="primary small" onClick={onResume}>
-          Pokračovat v rozpracovaném tréninku
-        </button>
-      )}
-      <details className="exercise-guide">
-        <summary>
-          <span>{timedLabels.mobility}</span>
-          {mobilityMinutes > 0 && <small>{mobilityMinutes} min</small>}
-        </summary>
-        <p>
-          Klidná sestava bez zátěže. Pohybuj se pomalu v bezbolestném rozsahu a
-          nezadržuj dech.
-        </p>
-        <ul className="timed-moves">
-          {readiness.mobility.map((step) => (
-            <li key={step.title}>{step.title}</li>
-          ))}
-        </ul>
-        {readiness.blocked.mobility && (
-          <p className="guide-focus">{readiness.blocked.mobility}</p>
-        )}
-        {!draft && (
-          <button
-            type="button"
-            className="primary small"
-            disabled={saving || !!readiness.blocked.mobility}
-            onClick={() => void start("mobility")}
-          >
-            Zahájit mobilitu
-          </button>
-        )}
-        <p className="muted">
-          <a
-            href="https://leedscommunityhealthcare.nhs.uk/our-services-a-z/physiotherapy-ican/physiotherapy-exercises-ican-physio/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            NHS · Mobilita páteře a kyčlí
-          </a>
-        </p>
-      </details>
-      <details className="exercise-guide">
-        <summary>
-          <span>{timedLabels.hiit}</span>
-          <small>5 kol</small>
-        </summary>
-        <ol className="timed-moves">
-          {hiitRounds.map((round) => (
-            <li key={round[1].title}>
-              {round.map((move) => move.title).join(" · ")}
-            </li>
-          ))}
-        </ol>
-        <p>
-          Zvol lehkou zátěž, se kterou zvládáš snatch i tlak nad hlavu. Při
-          ztrátě techniky interval ukonči nebo přeskoč.
-        </p>
-        {readiness.advice && !readiness.blocked.hiit && (
-          <p className="guide-focus">{readiness.advice}</p>
-        )}
-        {readiness.blocked.hiit && (
-          <p className="guide-focus">{readiness.blocked.hiit}</p>
-        )}
-        {!draft && (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              void start("hiit");
-            }}
-          >
-            <div className="form-grid">
-              <label>
-                Práce (s)
-                <input
-                  type="number"
-                  required
-                  min="10"
-                  max="60"
-                  step="1"
-                  value={work}
-                  onChange={(event) => setWork(event.target.value)}
-                />
-              </label>
-              <label>
-                Pauza (s)
-                <input
-                  type="number"
-                  required
-                  min="10"
-                  max="120"
-                  step="1"
-                  value={rest}
-                  onChange={(event) => setRest(event.target.value)}
-                />
-              </label>
-            </div>
-            <p className="muted">
-              Asi {Math.round(estimated / 60)} min včetně rozcvičení a
-              zklidnění.
-            </p>
-            <button
-              type="submit"
-              className="primary small"
-              disabled={saving || !!readiness.blocked.hiit}
-            >
-              Zahájit HIIT
+      {editor ? (
+        <TimedPlanEditor
+          plan={editor.plan}
+          editing={!!editor.original}
+          onCancel={() => setEditor(undefined)}
+          onSave={async (plan) => {
+            if (await save(plan, editor.original)) setEditor(undefined);
+          }}
+        />
+      ) : (
+        <>
+          {draft && (
+            <button className="primary small" onClick={onResume}>
+              Pokračovat v rozpracovaném tréninku
             </button>
-          </form>
-        )}
-        <p className="muted">
-          <a
-            href="https://journals.physiology.org/doi/10.1152/advan.00315.2025"
-            target="_blank"
-            rel="noreferrer"
+          )}
+          {plans
+            .filter((plan) => !plan.archived)
+            .map((plan) => {
+              const steps = prepareTimedPlan(plan, readiness.areas);
+              const hasWork = steps.some((step) => step.phase === "work");
+              const minutes =
+                steps.reduce((sum, step) => sum + step.seconds, 0) / 60;
+              const reason = readiness.ill
+                ? readiness.illness
+                : plan.kind === "hiit"
+                  ? readiness.hiitBlock(minutes)
+                  : !hasWork
+                    ? "Pro aktuální omezení chybí vhodné cviky."
+                    : undefined;
+              return (
+                <details className="exercise-guide timed-plan" key={plan.id}>
+                  <summary>
+                    <span>{plan.name}</span>
+                    {hasWork && (
+                      <small>
+                        {Math.round(minutes)
+                          ? Math.round(minutes) + " min"
+                          : "do 1 min"}
+                      </small>
+                    )}
+                  </summary>
+                  {reason && <p className="guide-focus">{reason}</p>}
+                  {readiness.advice && plan.kind === "hiit" && !reason && (
+                    <p className="guide-focus">{readiness.advice}</p>
+                  )}
+                  {hasWork &&
+                    plan.kind === "mobility" &&
+                    steps.length !== plan.steps.length && (
+                      <p className="muted">
+                        Výběr cviků je upravený podle aktuálního omezení.
+                      </p>
+                    )}
+                  {plan.kind === "hiit" && (
+                    <p>
+                      Zvol lehkou zátěž a při ztrátě techniky úsek ukonči nebo
+                      přeskoč.
+                    </p>
+                  )}
+                  <div className="workout-actions">
+                    {!draft && (
+                      <button
+                        className="primary small"
+                        disabled={starting || !!reason}
+                        onClick={() => void start(plan.id)}
+                      >
+                        {plan.kind === "hiit"
+                          ? "Zahájit HIIT"
+                          : "Zahájit mobilitu"}
+                      </button>
+                    )}
+                    <button
+                      className="text-button"
+                      onClick={() => edit(plan, plan)}
+                    >
+                      <Pencil size={16} aria-hidden="true" /> Upravit plán
+                    </button>
+                    <button
+                      className="text-button"
+                      onClick={() =>
+                        edit({
+                          ...plan,
+                          id: uid(),
+                          name: plan.name + " – kopie",
+                        })
+                      }
+                    >
+                      <Copy size={16} aria-hidden="true" /> Kopírovat
+                    </button>
+                    <button
+                      className="text-button"
+                      onClick={() =>
+                        void save({ ...plan, archived: true }, plan)
+                      }
+                    >
+                      <Archive size={16} aria-hidden="true" /> Archivovat
+                    </button>
+                  </div>
+                  <ol className="timed-moves">
+                    {steps.map((step, index) => {
+                      const exerciseId = timedStepExerciseId(step);
+                      return (
+                        <li key={index}>
+                          {exerciseId ? (
+                            <details className="exercise-guide">
+                              <summary>
+                                <span>{step.title}</span>
+                                <small>{step.seconds} s</small>
+                              </summary>
+                              <ExerciseGuide exerciseId={exerciseId} />
+                            </details>
+                          ) : (
+                            <span>
+                              {step.title} · {step.seconds} s
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </details>
+              );
+            })}
+          {archived.length > 0 && (
+            <details className="exercise-guide">
+              <summary>
+                <span>Archiv nárazových plánů</span>
+              </summary>
+              {archived.map((plan) => (
+                <div className="personal-slot" key={plan.id}>
+                  <b>{plan.name}</b>
+                  <button
+                    className="text-button"
+                    onClick={() =>
+                      void save({ ...plan, archived: false }, plan)
+                    }
+                  >
+                    Obnovit plán
+                  </button>
+                </div>
+              ))}
+            </details>
+          )}
+          <button
+            className="secondary small timed-new"
+            onClick={() =>
+              edit({ id: uid(), name: "", kind: "mobility", steps: [] })
+            }
           >
-            American Physiological Society · Intervaly
-          </a>
-          {" · "}
-          <a
-            href="https://www.crossfit.com/essentials/the-kettlebell-snatch"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Technika kettlebell snatche
-          </a>
-        </p>
-      </details>
+            <Plus size={16} aria-hidden="true" /> Nový nárazový plán
+          </button>
+        </>
+      )}
+      {status && <p role="status">{status}</p>}
     </section>
   );
 }

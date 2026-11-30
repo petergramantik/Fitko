@@ -6,6 +6,7 @@ import {
 
 import { exerciseTechniques, type Technique } from "./exerciseTechniques.ts";
 
+import { timedExerciseCards } from "./timedExerciseCards.ts";
 import { expandedExercises } from "./expandedExercises.ts";
 
 export type ExerciseRecord = {
@@ -406,6 +407,7 @@ export const exerciseDatabase: Readonly<Record<string, ExerciseRecord>> = {
     technique: exerciseTechniques["trx-row"],
   },
   ...expandedExercises,
+  ...timedExerciseCards,
 };
 
 const legacyIds: Record<string, [name: string, id: string]> = {

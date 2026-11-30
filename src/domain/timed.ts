@@ -46,13 +46,14 @@ export function recordedTimedSession(
   return {
     id: draft.id,
     date: draft.date,
-    workoutId: "timed-" + draft.kind,
+    workoutId: draft.planId ?? "timed-" + draft.kind,
     logs: {},
     note: "",
     durationMin: Math.max(0.1, Math.round(draft.elapsedMs / 6000) / 10),
     rpe,
     timedActivity: {
       kind: draft.kind,
+      ...(draft.name && { name: draft.name, steps: draft.steps }),
       completedIntervals: draft.completedIntervals,
       totalIntervals: draft.steps.filter((step) => step.phase === "work")
         .length,

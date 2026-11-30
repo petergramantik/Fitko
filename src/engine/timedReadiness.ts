@@ -42,21 +42,26 @@ export function timedReadiness(
   );
   const tired = (checkin?.fatigue ?? 0) >= 4 || (checkin?.sleepHours ?? 8) < 6;
   const illness = "Při zaznamenané nemoci je trénink pozastavený.";
+  const hiitBlock = (duration: number) =>
+    ill
+      ? illness
+      : limited
+        ? "Kvůli aktuální bolesti nebo omezení zvol vhodnou mobilitu, nebo trénink odlož."
+        : nearDive(entries, date, time, duration)
+          ? "V blízkosti ponoru se intenzivní intervaly odkládají."
+          : undefined;
   const blocked: Partial<Record<TimedKind, string>> = {
     mobility: ill
       ? illness
       : !mobility.length
         ? "Pro aktuální omezení chybí vhodná sestava mobility."
         : undefined,
-    hiit: ill
-      ? illness
-      : limited
-        ? "Kvůli aktuální bolesti nebo omezení zvol vhodnou mobilitu, nebo trénink odlož."
-        : nearDive(entries, date, time, minutes)
-          ? "V blízkosti ponoru se intenzivní intervaly odkládají."
-          : undefined,
+    hiit: hiitBlock(minutes),
   };
   return {
+    ill,
+    illness,
+    hiitBlock,
     areas,
     mobility,
     blocked,

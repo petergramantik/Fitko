@@ -67,6 +67,8 @@ export type Session = {
   calendarOccurrence?: OccurrenceRef;
   timedActivity?: {
     kind: TimedKind;
+    name?: string;
+    steps?: TimedStep[];
     completedIntervals: number;
     totalIntervals: number;
   };
@@ -78,11 +80,21 @@ export type TimedStep = {
   seconds: number;
   phase: "warmup" | "work" | "rest" | "cooldown";
   round?: number;
+  exerciseId?: string;
+};
+export type TimedPlan = {
+  id: string;
+  name: string;
+  kind: TimedKind;
+  steps: TimedStep[];
+  archived?: boolean;
 };
 export type TimedDraft = {
   id: string;
   date: string;
   kind: TimedKind;
+  planId?: string;
+  name?: string;
   steps: TimedStep[];
   stepIndex: number;
   remainingMs: number;
@@ -148,6 +160,7 @@ export type Data = {
   schemaVersion?: 1;
   draft?: Draft | null;
   timedDraft?: TimedDraft | null;
+  timedPlans?: TimedPlan[];
   checkins?: DailyCheckin[];
   equipment?: Equipment[];
   planRevisions?: PlanRevision[];
