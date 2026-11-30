@@ -9,6 +9,8 @@ import {
   Utensils,
   ChevronRight,
   BookOpen,
+  Boxes,
+  ClipboardList,
 } from "lucide-react";
 
 const primary = [
@@ -23,6 +25,8 @@ const secondary = [
   { id: "health", label: "Zdraví", Icon: HeartPulse },
   { id: "nutrition", label: "Výživa", Icon: Utensils },
   { id: "library", label: "Knihovna cviků", Icon: BookOpen },
+  { id: "equipment", label: "Vybavení posilovny", Icon: Boxes },
+  { id: "coach", label: "Trenér", Icon: ClipboardList },
   { id: "settings", label: "Nastavení a zálohy", Icon: Settings },
 ] as const;
 

@@ -7,10 +7,30 @@ export type Ex = {
   plannedName?: string;
   availableLoads?: number[];
   availableLoadUnit?: "total" | "per-hand" | "assistance";
+  targetWeight?: number;
+  targetUnit?: "total" | "per-hand" | "assistance";
 };
-export type Workout = { id: string; name: string; exercises: Ex[] };
+export type Workout = {
+  id: string;
+  name: string;
+  exercises: Ex[];
+  slot?: "A" | "B";
+  rampUp?: boolean;
+};
+export type Equipment = {
+  id: string;
+  name: string;
+  count: number;
+  kind?: "dumbbell" | "kettlebell" | "bar" | "plate";
+  kg?: number;
+};
+export type PlanRevision = { previous: Workout; next: Workout };
 export type LoadUnit =
-  "total" | "per-hand" | "bodyweight" | "assistance" | "unmeasured";
+  | "total"
+  | "per-hand"
+  | "bodyweight"
+  | "assistance"
+  | "unmeasured";
 export type SetLog = {
   weight: number;
   reps: number;
@@ -46,6 +66,9 @@ export type CalendarEvent = {
   title: string;
   kind: "table-tennis" | "match" | "football" | "dive" | "strength" | "other";
   date: string;
+  time?: string;
+  workoutId?: string;
+  skipMatchDays?: boolean;
   durationMin: number;
   intensity: "low" | "moderate" | "high";
   recurrence: "none" | "weekly" | "biweekly";
@@ -86,6 +109,11 @@ export type Data = {
   schemaVersion?: 1;
   draft?: Draft | null;
   checkins?: DailyCheckin[];
+  equipment?: Equipment[];
+  planRevisions?: PlanRevision[];
+  setupIds?: string[];
+  coachAuto?: boolean;
+  lastAutoWeek?: string;
 };
 export type Draft = {
   id: string;
@@ -96,6 +124,8 @@ export type Draft = {
   skipped?: string[];
   setCounts?: Record<string, number>;
   durationMin?: number;
+  startedAt?: number;
+  elapsedMs?: number;
   rpe?: number;
   calendarOccurrence?: OccurrenceRef;
   logs: Record<string, SetLog[]>;
@@ -103,11 +133,15 @@ export type Draft = {
 };
 
 export type OccurrenceStatus =
-  "planned" | "confirmed" | "completed" | "cancelled";
+  | "planned"
+  | "confirmed"
+  | "completed"
+  | "cancelled";
 export type OccurrenceRef = { eventId: string; originalDate: string };
 export type OccurrenceOverride = {
   status: OccurrenceStatus;
   date?: string;
+  time?: string;
   title?: string;
   durationMin?: number;
   intensity?: CalendarEvent["intensity"];

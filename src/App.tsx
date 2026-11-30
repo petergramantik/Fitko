@@ -1,24 +1,43 @@
 import { HealthPage } from "./features/health/HealthPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
 import { ExerciseLibrary } from "./features/library/ExerciseLibrary";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dashboard } from "./features/today/Dashboard";
 import { ProgressPage } from "./features/progress/ProgressPage";
 import { NutritionPage } from "./features/nutrition/NutritionPage";
 import { CalendarPage } from "./features/calendar/CalendarPage";
-import { occurrenceId, projectCalendar } from "./domain/calendar";
+import {
+  occurrenceId,
+  projectCalendar,
+  type Occurrence,
+} from "./domain/calendar";
 import { useToday } from "./domain/useToday";
 import { More, Navigation, type Tab } from "./components/Navigation";
 import { ActiveWorkout } from "./features/training/ActiveWorkout";
-import { confirmed, entered } from "./domain/training";
+import { confirmed, entered, draftMinutes } from "./domain/training";
 import { PlanPage } from "./features/training/PlanPage";
 import type { Data } from "./domain/data";
 import { today, uid } from "./domain/date";
 import { useLocalData } from "./storage/useLocalData";
 import { Dumbbell } from "lucide-react";
+import { EquipmentPage } from "./features/equipment/EquipmentPage";
+import { CoachPage } from "./features/coach/CoachPage";
+import { automaticWeeklyProgress, prepareWorkout } from "./engine/weekly";
 export default function App() {
   const storage = useLocalData();
   const { data } = storage;
+  const [setupCode, setSetupCode] = useState(
+    () => /^#setup=(.+)$/.exec(location.hash)?.[1],
+  );
+  useEffect(() => {
+    if (setupCode && location.hash.startsWith("#setup=")) {
+      const clean = new URL(location.href);
+      clean.hash = "";
+      if (clean.searchParams.get("setup") === "1")
+        clean.searchParams.delete("setup");
+      history.replaceState(history.state, "", clean);
+    }
+  }, [setupCode]);
   const draft = data.draft;
   const editDraft = (
     update: (current: NonNullable<Data["draft"]>) => NonNullable<Data["draft"]>,
@@ -28,10 +47,16 @@ export default function App() {
       const next = update(d.draft);
       return next === d.draft ? d : { ...d, draft: next };
     });
-  const [screen, setTab] = useState<Tab>(draft ? "workout" : "today"),
+  const [screen, setTab] = useState<Tab>(
+      setupCode ? "settings" : draft ? "workout" : "today",
+    ),
     [toast, setToast] = useState("");
   const tab = screen === "workout" && !draft ? "plan" : screen;
   const date = useToday();
+  useEffect(() => {
+    if (automaticWeeklyProgress(data, date) !== data)
+      void storage.write((current) => automaticWeeklyProgress(current, date));
+  }, [data, date, storage.write]);
   const strengthOptions = draft
     ? projectCalendar(
         data.events,
@@ -46,8 +71,17 @@ export default function App() {
           entry.status !== "cancelled",
       )
     : [];
-  const start = async (id: string) => {
+  const start = async (id: string, entry?: Occurrence) => {
     if (draft) {
+      if (
+        entry &&
+        entry.id !==
+          occurrenceId(
+            draft.calendarOccurrence?.eventId ?? "",
+            draft.calendarOccurrence?.originalDate ?? "",
+          )
+      )
+        setToast("Nejprve dokonči rozpracovaný trénink.");
       navigate("workout");
       return;
     }
@@ -59,18 +93,43 @@ export default function App() {
     const saved = await storage.write((d) => {
       const latestPlan = d.workouts.find((w) => w.id === id);
       if (d.draft || !latestPlan?.exercises.length) return d;
+      const date = today();
+      const candidates = projectCalendar(
+        d.events,
+        d.sessions,
+        date,
+        date,
+      ).filter(
+        (known) =>
+          known.kind === "strength" &&
+          known.event?.workoutId === id &&
+          (known.status === "planned" || known.status === "confirmed"),
+      );
+      const linked = entry
+        ? candidates.find((known) => known.id === entry.id)
+        : candidates.length === 1
+          ? candidates[0]
+          : undefined;
+      if (entry && !linked) return d;
       return {
         ...d,
         draft: {
           id: uid(),
-          date: today(),
-          workout: structuredClone(latestPlan),
+          date,
+          startedAt: Date.now(),
+          calendarOccurrence: linked?.event && {
+            eventId: linked.event.id,
+            originalDate: linked.originalDate,
+          },
+          workout: structuredClone(prepareWorkout(latestPlan, d, date)),
           logs: {},
           note: "",
         },
       };
     });
     if (saved) navigate("workout");
+    else if (entry)
+      setToast("Aktivita se mezitím změnila. Zkontroluj kalendář.");
   };
   const finish = async () => {
     if (!draft) return;
@@ -125,7 +184,7 @@ export default function App() {
             logs,
             note: draft.note,
             workoutSnapshot: draft.workout,
-            durationMin: draft.durationMin,
+            durationMin: draft.durationMin ?? draftMinutes(draft, Date.now()),
             rpe: draft.rpe,
             calendarOccurrence: draft.calendarOccurrence,
           },
@@ -179,6 +238,7 @@ export default function App() {
             key={draft.id}
             draft={draft}
             sessions={data.sessions}
+            equipment={data.equipment ?? []}
             strengthOptions={strengthOptions}
             onEdit={editDraft}
             onFinish={finish}
@@ -225,7 +285,12 @@ export default function App() {
           <ProgressPage data={data} date={date} write={storage.write} />
         )}
         {tab === "calendar" && (
-          <CalendarPage data={data} date={date} write={storage.write} />
+          <CalendarPage
+            data={data}
+            date={date}
+            write={storage.write}
+            start={start}
+          />
         )}
         {tab === "health" && (
           <HealthPage storage={storage} date={date} setToast={setToast} />
@@ -235,8 +300,20 @@ export default function App() {
         )}
         {tab === "more" && <More navigate={navigate} />}
         {tab === "library" && <ExerciseLibrary />}
+        {tab === "equipment" && (
+          <EquipmentPage data={data} write={storage.write} />
+        )}
+        {tab === "coach" && (
+          <CoachPage data={data} date={date} write={storage.write} />
+        )}
         {tab === "settings" && (
-          <SettingsPage storage={storage} date={date} setToast={setToast} />
+          <SettingsPage
+            storage={storage}
+            date={date}
+            setToast={setToast}
+            setupCode={setupCode}
+            onSetupDone={() => setSetupCode(undefined)}
+          />
         )}
         {toast && (
           <div className="toast" role="status">

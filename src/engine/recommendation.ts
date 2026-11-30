@@ -2,6 +2,7 @@ import type { Occurrence } from "../domain/calendar.ts";
 import { sessionLoad } from "../domain/calendar.ts";
 import type { DailyCheckin, Data } from "../domain/data.ts";
 import { addDays } from "../domain/date.ts";
+import { nearDive, strengthWeek } from "./weekly.ts";
 
 export const sources = {
   resistance: "https://pubmed.ncbi.nlm.nih.gov/41843416/",
@@ -49,18 +50,23 @@ export function recommend(
       source: sources.pain,
     };
   }
-  const dive = entries.find(
+  const plannedStrength = entries.find(
     (entry) =>
-      entry.kind === "dive" &&
-      entry.status !== "cancelled" &&
-      entry.date >= yesterday &&
-      entry.date <= tomorrow,
+      entry.date === now &&
+      entry.kind === "strength" &&
+      (entry.status === "planned" || entry.status === "confirmed"),
+  );
+  const dive = nearDive(
+    entries,
+    now,
+    plannedStrength?.time,
+    plannedStrength?.plannedDurationMin,
   );
   if (dive)
     return {
       title: "Zvaž přesun náročného tréninku",
       details:
-        "V kalendáři je blízký ponor. DAN doporučuje vynechat intenzivní cvičení 24 hodin před a po ponoru. Přesný odstup z kalendářního data nelze určit.",
+        "V kalendáři je blízký ponor. DAN doporučuje vynechat intenzivní cvičení 24 hodin před a po ponoru. U aktivit bez času počítáme s celým dnem.",
       caution: true,
       source: sources.diving,
     };
@@ -156,6 +162,22 @@ export function recommend(
     "A"
       ? "B"
       : "A";
+  const planned = strengthWeek(data, now);
+  const today = planned.find(
+    (entry) => entry.day === now && entry.assigned?.status !== "completed",
+  );
+  if (planned.length && !today)
+    return {
+      title: "Dnes není silový trénink v týdenním rozvrhu",
+      details: "Termíny osobních sestav najdeš v sekci Trenér.",
+    };
+  if (today)
+    return {
+      title: today.workout.name,
+      details: [today.details, today.caution].filter(Boolean).join(" "),
+      planId: today.workout.id,
+      source: sources.resistance,
+    };
   const choices = data.workouts.filter((w) => w.exercises.length);
   const plan = choices.find((w) => w.id === preferred) ?? choices[0];
   if (!plan)

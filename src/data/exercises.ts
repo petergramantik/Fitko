@@ -14,7 +14,10 @@ type ExerciseRecord = {
   alternatives: string[];
   phaseIllustrations?: {
     asset:
-      "bench-phases" | "roller-phases" | "rdl-barbell-phases" | "squat-phases";
+      | "bench-phases"
+      | "roller-phases"
+      | "rdl-barbell-phases"
+      | "squat-phases";
     status: "reviewed";
     width: number;
     height: number;
@@ -354,6 +357,40 @@ export const exerciseDatabase: Readonly<Record<string, ExerciseRecord>> = {
     alternatives: [],
     technique: exerciseTechniques["triceps"],
   },
+  "seated-leg-curl": {
+    name: "Zakopávání na stroji vsedě",
+    equipment: "Stroj na předkopávání a zakopávání",
+    muscles: "Hamstringy",
+    defaultLoad: "total",
+    alternatives: ["sliding-leg-curl"],
+    technique: exerciseTechniques["seated-leg-curl"],
+  },
+  "split-squat": {
+    name: "Dřep ve výpadu s jednoručkami",
+    equipment: "Dvě jednoručky",
+    muscles: "Čtyřhlavý sval stehenní a hýžďové svaly",
+    defaultLoad: "per-hand",
+    perSide: true,
+    alternatives: ["lunge"],
+    technique: exerciseTechniques["split-squat"],
+  },
+  "dead-bug": {
+    name: "Dead bug",
+    equipment: "Podložka",
+    muscles: "Břišní svaly",
+    defaultLoad: "bodyweight",
+    perSide: true,
+    alternatives: [],
+    technique: exerciseTechniques["dead-bug"],
+  },
+  "trx-row": {
+    name: "Přítahy na TRX",
+    equipment: "Závěsný systém",
+    muscles: "Široký sval zádový, mezilopatkové svaly a ohybače lokte",
+    defaultLoad: "bodyweight",
+    alternatives: ["db-row"],
+    technique: exerciseTechniques["trx-row"],
+  },
 };
 
 const legacyIds: Record<string, [name: string, id: string]> = {
@@ -393,11 +430,24 @@ export function catalogId(exercise: Ex): string | undefined {
 
 export function exerciseGuideId(exercise: Ex): string | undefined {
   const id = catalogId(exercise);
-  if (id || exercise.exerciseId !== undefined) return id;
-  if (
-    exercise.id === "B-10" &&
-    exercise.name === "Roller / zvedání kolen ve visu"
-  ) {
+  if (id) return id;
+  const normalize = (name: string) =>
+    name.trim().replace(/\s+/g, " ").toLocaleLowerCase("cs-CZ");
+  const name = normalize(exercise.name);
+  if (name === normalize("Roller / zvedání kolen ve visu")) {
     return "roller-or-knees";
   }
+  const candidates = new Set([
+    ...Object.entries(exerciseDatabase)
+      .filter(([, entry]) =>
+        [entry.name, ...(entry.aliases ?? [])].some(
+          (label) => normalize(label) === name,
+        ),
+      )
+      .map(([key]) => key),
+    ...Object.values(legacyIds)
+      .filter(([label]) => normalize(label) === name)
+      .map(([, key]) => key),
+  ]);
+  return candidates.size === 1 ? [...candidates][0] : undefined;
 }

@@ -9,6 +9,7 @@ import {
 } from "../../data/exercises";
 import type { Ex, Workout } from "../../domain/data";
 import { uid } from "../../domain/date";
+import { loadLabels } from "../../domain/training";
 
 type PlanProps = {
   workouts: Workout[];
@@ -111,6 +112,21 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
               onChange={(event) => update({ name: event.target.value })}
             />
           </label>
+          <label className="stack-label">
+            Místo v týdenním rozvrhu
+            <select
+              value={draft.slot ?? ""}
+              onChange={(event) =>
+                update({
+                  slot: (event.target.value || undefined) as Workout["slot"],
+                })
+              }
+            >
+              <option value="">Bez týdenního rozvrhu</option>
+              <option value="A">Trénink A</option>
+              <option value="B">Trénink B</option>
+            </select>
+          </label>
           {draft.exercises.map((ex, index) => (
             <fieldset key={ex.id} className="plan-item">
               <legend>Cvik {index + 1}</legend>
@@ -129,12 +145,14 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
               <label className="stack-label">
                 Varianta z katalogu
                 <select
-                  value={catalogId(ex) ?? ""}
+                  value={catalogId(ex) ?? exerciseGuideId(ex) ?? ""}
                   onChange={(event) => {
                     const id = event.target.value;
                     const entry = getExercise(id);
                     editExercise(ex.id, {
                       exerciseId: id,
+                      targetUnit: undefined,
+                      targetWeight: undefined,
                       ...(entry && { name: entry.name }),
                     });
                   }}
@@ -176,7 +194,8 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
                   value={ex.availableLoadUnit ?? ""}
                   onChange={(event) => {
                     const value = event.target.value as
-                      Ex["availableLoadUnit"] | "";
+                      | Ex["availableLoadUnit"]
+                      | "";
                     editExercise(ex.id, {
                       availableLoadUnit: value || undefined,
                     });
@@ -292,7 +311,50 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
                   {ex.sets} × {ex.reps}
                 </small>
               </summary>
+              {ex.targetWeight !== undefined && ex.targetUnit && (
+                <p className="guide-focus">
+                  Cílová zátěž {ex.targetWeight.toLocaleString("cs-CZ")}{" "}
+                  {loadLabels[ex.targetUnit]}
+                </p>
+              )}
               <ExerciseGuide exerciseId={exerciseGuideId(ex)} />
+              {!exerciseGuideId(ex) && (
+                <label className="stack-label">
+                  Vybrat cvik z katalogu
+                  <select
+                    value=""
+                    onChange={(event) => {
+                      const exerciseId = event.target.value;
+                      if (!getExercise(exerciseId)) return;
+                      void onSave(
+                        {
+                          ...workout,
+                          exercises: workout.exercises.map((item) =>
+                            item.id === ex.id
+                              ? {
+                                  ...item,
+                                  exerciseId,
+                                  targetUnit: undefined,
+                                  targetWeight: undefined,
+                                }
+                              : item,
+                          ),
+                        },
+                        workout,
+                      );
+                    }}
+                  >
+                    <option value="" disabled>
+                      Vyber variantu
+                    </option>
+                    {Object.entries(exerciseDatabase).map(([id, exercise]) => (
+                      <option key={id} value={id}>
+                        {exercise.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
             </details>
           ))}
           {!workout.exercises.length && (
