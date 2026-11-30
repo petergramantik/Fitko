@@ -217,7 +217,7 @@ export function availableGear(items: Equipment[]) {
 
 export function compatibleVariants(
   id: string,
-  gear: Set<Gear>,
+  gear: Set<Gear> | undefined,
   restrictions: Set<BodyArea>,
 ) {
   const role = getProfile(id)?.role;
@@ -225,7 +225,7 @@ export function compatibleVariants(
   return Object.entries(profiles).flatMap(([key, profile]) =>
     profile.role === role &&
     getExercise(key) &&
-    profile.gear.every((need) => gear.has(need)) &&
+    (!gear || profile.gear.every((need) => gear.has(need))) &&
     !profile.areas.some((area) => restrictions.has(area))
       ? [key]
       : [],

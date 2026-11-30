@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { replaceTimedExercise } from "./planAlternatives";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
-import { exerciseDatabase, getExercise } from "../../data/exercises";
+import { exerciseDatabase } from "../../data/exercises";
 import { mobilityAreas, timedStepExerciseId } from "../../data/timedRoutines";
 import type { TimedPlan, TimedStep } from "../../domain/data";
 
@@ -139,12 +140,16 @@ export function TimedPlanEditor({ plan, editing, onSave, onCancel }: Props) {
                 value={timedStepExerciseId(step) ?? ""}
                 onChange={(event) => {
                   const exerciseId = event.target.value;
-                  const exercise = getExercise(exerciseId);
-                  editStep(index, {
-                    exerciseId,
-                    title: exercise?.name ?? "",
-                    instruction: exercise?.technique?.check ?? "",
-                  });
+                  editStep(
+                    index,
+                    exerciseId
+                      ? replaceTimedExercise(step, exerciseId)
+                      : {
+                          exerciseId: undefined,
+                          title: "",
+                          instruction: "",
+                        },
+                  );
                 }}
               >
                 <option value="">Vyber cvik</option>

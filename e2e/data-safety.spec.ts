@@ -185,10 +185,12 @@ test("a timed plan can be copied, rearranged, renamed and archived without chang
     .fill("25");
   await timed.getByRole("button", { name: "Uložit nárazový plán" }).click();
   await timed.getByText("Krátká mobilita", { exact: true }).click();
-  const ankleCard = timed.locator(".timed-plan[open] > ol details").filter({
-    has: page.getByText("Kotníky u stěny", { exact: true }),
-  });
-  await ankleCard.locator("summary").click();
+  const ankleCard = timed
+    .locator(".timed-plan[open] > ol .plan-exercise")
+    .filter({
+      has: page.getByText("Kotníky u stěny", { exact: true }),
+    });
+  await ankleCard.locator(".plan-exercise-name").click();
   await expect(ankleCard.locator("img")).toHaveCount(3);
   await timed.getByRole("button", { name: "Zahájit mobilitu" }).click();
   await expect(page.getByRole("timer")).toHaveText("0:25");
@@ -402,12 +404,12 @@ test("offline exercise cards show verified phases and their sources in the libra
   );
 
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  const mixedCard = page.locator("details.exercise-guide").filter({
+  const mixedCard = page.locator(".plan-exercise").filter({
     has: page
-      .locator("summary")
+      .locator(".plan-exercise-name")
       .filter({ hasText: "Roller / zvedání kolen ve visu" }),
   });
-  await mixedCard.locator("summary").first().click();
+  await mixedCard.locator(".plan-exercise-name").click();
   await mixedCard
     .locator("summary")
     .filter({ hasText: /^Zvedání kolen ve visu$/ })
@@ -538,4 +540,162 @@ test("reads a Czech report image offline, reviews data and builds a deduplicated
   const raw = await page.evaluate(() => localStorage.getItem("fitko-data-v1"));
   expect(raw).not.toContain("example.invalid");
   expect(raw).not.toContain("synteticky-report.png");
+});
+
+test("a plan exercise highlights independently of its alternatives and keeps snapshots", async ({
+  app,
+  page,
+}) => {
+  const old = {
+    id: "first",
+    name: "Bench press",
+    exerciseId: "bench",
+    sets: 3,
+    reps: "6–8",
+    targetWeight: 25,
+    targetUnit: "total",
+  };
+  const second = {
+    id: "second",
+    name: "Dřep s osou na zádech",
+    exerciseId: "squat",
+    sets: 2,
+    reps: "6–8",
+  };
+  const workout = {
+    id: "fixture-strength",
+    name: "Zkušební pár cviků",
+    exercises: [second, old],
+  };
+  await page.addInitScript(
+    ({ old, workout }) => {
+      const key = "fitko-data-v1";
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(
+        key,
+        JSON.stringify({
+          workouts: [workout],
+          sessions: [
+            {
+              id: "logged",
+              workoutId: workout.id,
+              workoutSnapshot: workout,
+              date: "2026-04-05",
+              note: "",
+              logs: {},
+            },
+          ],
+          draft: {
+            id: "draft",
+            workout,
+            date: "2026-04-06",
+            note: "",
+            logs: {},
+          },
+          variantPicks: [
+            { planId: workout.id, position: old.id, key: "db-flat-press" },
+          ],
+        }),
+      );
+    },
+    { old, workout },
+  );
+  await openControlled(page, app.url);
+  const plan = page.locator(".plan-card").filter({
+    has: page.getByRole("heading", { name: workout.name, exact: true }),
+  });
+  await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  const chosen = plan.locator(".plan-exercise").last();
+  const prior = plan.locator(".plan-exercise").first();
+  const openGuide = chosen.locator(".plan-exercise-name");
+  await chosen.getByText("Bench press", { exact: true }).click();
+  await expect(openGuide).toHaveAttribute("aria-expanded", "true");
+  expect(
+    await chosen.evaluate(
+      (element) => getComputedStyle(element).backgroundColor,
+    ),
+  ).not.toBe(
+    await prior.evaluate(
+      (element) => getComputedStyle(element).backgroundColor,
+    ),
+  );
+  const swap = chosen.getByRole("button", { name: "Vyměnit cvik Bench press" });
+  await swap.focus();
+  await swap.press("Enter");
+  const options = chosen.getByRole("region", {
+    name: "Alternativy pro Bench press",
+  });
+  await expect(options).toBeVisible();
+  expect((await options.boundingBox())!.y).toBeLessThan(
+    (await chosen.locator(".plan-exercise-content").boundingBox())!.y,
+  );
+  await expect(openGuide).toHaveAttribute("aria-expanded", "true");
+  await swap.press("Escape");
+  await expect(options).toBeHidden();
+  await expect(swap).toBeFocused();
+  await swap.click();
+  await options
+    .getByRole("button", { name: /Tlaky jednoruček vleže na zemi/ })
+    .click();
+  await expect(
+    chosen.getByText(/Tlaky jednoruček vleže na zemi/),
+  ).toBeVisible();
+  await expect(chosen.getByText("Cílová zátěž", { exact: false })).toHaveCount(
+    0,
+  );
+  await page.reload();
+  await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await expect(
+    chosen.getByRole("button", {
+      name: /Vyměnit cvik Tlaky jednoruček vleže na zemi/,
+    }),
+  ).toBeVisible();
+  const persisted = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("fitko-data-v1")!),
+  );
+  expect(persisted.workouts[0].exercises[1].exerciseId).toBe("db-floor-press");
+  expect(persisted.draft.workout.exercises[1].exerciseId).toBe("bench");
+  expect(persisted.sessions[0].workoutSnapshot.exercises[1].exerciseId).toBe(
+    "bench",
+  );
+  expect(persisted.variantPicks).toEqual([]);
+});
+
+test("timed exercise replacement leaves the guide and the draft intact", async ({
+  app,
+  page,
+}) => {
+  await openControlled(page, app.url);
+  await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  const plan = page
+    .locator(".timed-plan")
+    .filter({ has: page.getByText("HIIT s kettlebellem", { exact: true }) });
+  await plan.locator(":scope > summary").click();
+  await plan.getByRole("button", { name: "Zahájit HIIT" }).click();
+  await expect(page.getByRole("heading", { name: "Rozcvičení" })).toBeVisible();
+  await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await plan.locator(":scope > summary").click();
+  const first = plan.locator(".plan-exercise").first();
+  await first
+    .getByRole("button", { name: "Vyměnit cvik Kettlebell swing" })
+    .click();
+  await expect(first.locator(".plan-exercise-name")).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await first
+    .getByRole("button", { name: /^Pomalý předklon v kyčlích/ })
+    .click();
+  await expect(first.locator(".plan-exercise-name")).toContainText(
+    "Pomalý předklon v kyčlích",
+  );
+  await expect(first.locator(".plan-exercise-name")).toContainText("20 s");
+  const stored = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("fitko-data-v1")!),
+  );
+  expect(
+    stored.timedPlans.find((item: { id: string }) => item.id === "timed-hiit")
+      .steps[1].exerciseId,
+  ).toBe("bodyweight-hip-hinge");
+  expect(stored.timedDraft.steps[1].exerciseId).toBe("kb-swing");
 });

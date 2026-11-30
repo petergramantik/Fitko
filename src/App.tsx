@@ -20,6 +20,7 @@ import {
   entered,
   draftMinutes,
 } from "./domain/training";
+import { exerciseGuideId } from "./data/exercises";
 import { PlanPage } from "./features/training/PlanPage";
 import { TimedPlans } from "./features/training/TimedPlans";
 import { TimedWorkout } from "./features/training/TimedWorkout";
@@ -462,6 +463,8 @@ export default function App() {
         {tab === "plan" && (
           <PlanPage
             workouts={data.workouts}
+            equipment={data.equipment ?? []}
+            areas={health.areas}
             onStart={start}
             timedPlans={
               <TimedPlans
@@ -494,6 +497,20 @@ export default function App() {
                   return d;
                 return {
                   ...d,
+                  variantPicks: d.variantPicks?.filter((pick) => {
+                    if (pick.planId !== plan.id) return true;
+                    const before = original.exercises.find(
+                      (exercise) => exercise.id === pick.position,
+                    );
+                    const after = plan.exercises.find(
+                      (exercise) => exercise.id === pick.position,
+                    );
+                    return (
+                      before &&
+                      after &&
+                      exerciseGuideId(before) === exerciseGuideId(after)
+                    );
+                  }),
                   workouts: d.workouts.map((workout) =>
                     workout.id === plan.id ? plan : workout,
                   ),
