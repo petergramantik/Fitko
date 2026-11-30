@@ -450,7 +450,8 @@ export function ProgressPage({ data, date, write }: Props) {
               <div>
                 <b>
                   {session.timedActivity
-                    ? timedLabels[session.timedActivity.kind]
+                    ? (session.timedActivity.name ??
+                      timedLabels[session.timedActivity.kind])
                     : (session.workoutSnapshot?.name ?? session.workoutId)}
                 </b>
                 <small>
@@ -466,6 +467,20 @@ export function ProgressPage({ data, date, write }: Props) {
                     {session.timedActivity.totalIntervals} celých úseků
                     {session.rpe !== undefined && ` · RPE ${session.rpe}`}
                   </small>
+                )}
+                {session.timedActivity?.steps && (
+                  <details className="exercise-guide">
+                    <summary>
+                      <span>Sestava při spuštění</span>
+                    </summary>
+                    <ol className="timed-moves">
+                      {session.timedActivity.steps.map((step, index) => (
+                        <li key={index}>
+                          {step.title} · {step.seconds} s
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
                 )}
                 {session.note && <p>{session.note}</p>}
                 {Object.entries(session.logs).map(([id, sets]) => {

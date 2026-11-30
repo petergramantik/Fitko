@@ -89,8 +89,18 @@ test("an offline HIIT draft keeps its intervals and saves exactly one non-streng
   await openControlled(page, app.url);
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
   await page.getByText("HIIT s kettlebellem", { exact: true }).click();
-  await page.getByLabel("Práce (s)", { exact: true }).fill("10");
-  await page.getByLabel("Pauza (s)", { exact: true }).fill("12");
+  await page
+    .locator(".timed-plans")
+    .getByRole("button", { name: "Upravit plán", exact: true })
+    .click();
+  const intervals = page.locator(".timed-edit-step");
+  await intervals.nth(1).getByLabel("Délka (s)", { exact: true }).fill("10");
+  await intervals.nth(2).getByLabel("Délka (s)", { exact: true }).fill("12");
+  await page.getByRole("button", { name: "Uložit nárazový plán" }).click();
+  await expect(page.locator(".timed-plans").getByRole("status")).toHaveText(
+    "Plán uložen.",
+  );
+  await page.getByText("HIIT s kettlebellem", { exact: true }).click();
   await page.getByRole("button", { name: "Zahájit HIIT", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Rozcvičení" })).toBeVisible();
   await page.getByRole("button", { name: "Další krok", exact: true }).click();
@@ -107,6 +117,18 @@ test("an offline HIIT draft keeps its intervals and saves exactly one non-streng
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole("timer")).toHaveText(remaining);
+  await page.getByText("Technika provedení", { exact: true }).click();
+  const art = page.locator(".timed-technique img");
+  await expect(art).toHaveCount(3);
+  for (const frame of await art.all()) {
+    await frame.scrollIntoViewIfNeeded();
+    expect(
+      await frame.evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        return img.naturalWidth;
+      }),
+    ).toBeGreaterThan(0);
+  }
   await page.getByRole("button", { name: "Pokračovat", exact: true }).click();
   await expect(page.getByRole("button", { name: "Pozastavit" })).toBeVisible();
   await page.clock.runFor(8000);
@@ -135,6 +157,75 @@ test("an offline HIIT draft keeps its intervals and saves exactly one non-streng
   await expect(
     page.locator(".history-card").filter({ hasText: "HIIT s kettlebellem" }),
   ).toHaveCount(1);
+});
+
+test("a timed plan can be copied, rearranged, renamed and archived without changing an active draft", async ({
+  app,
+  page,
+}) => {
+  await page.clock.install({ time: new Date("2026-04-06T13:00:00+02:00") });
+  await openControlled(page, app.url);
+  const openPlans = () =>
+    page.getByRole("button", { name: "Trénink", exact: true }).click();
+  const timed = page.locator(".timed-plans");
+  await openPlans();
+  await timed.getByText("Mobilita celého těla", { exact: true }).click();
+  await timed.getByRole("button", { name: "Kopírovat", exact: true }).click();
+  await timed
+    .getByLabel("Název plánu", { exact: true })
+    .fill("Krátká mobilita");
+  await timed.getByRole("button", { name: "Posunout úsek 1 dolů" }).click();
+  await timed
+    .getByRole("button", { name: "Odebrat úsek 1", exact: true })
+    .click();
+  await timed
+    .locator(".timed-edit-step")
+    .first()
+    .getByLabel("Délka (s)")
+    .fill("25");
+  await timed.getByRole("button", { name: "Uložit nárazový plán" }).click();
+  await timed.getByText("Krátká mobilita", { exact: true }).click();
+  const ankleCard = timed.locator(".timed-plan[open] > ol details").filter({
+    has: page.getByText("Kotníky u stěny", { exact: true }),
+  });
+  await ankleCard.locator("summary").click();
+  await expect(ankleCard.locator("img")).toHaveCount(3);
+  await timed.getByRole("button", { name: "Zahájit mobilitu" }).click();
+  await expect(page.getByRole("timer")).toHaveText("0:25");
+  await openPlans();
+  await timed.getByText("Krátká mobilita", { exact: true }).click();
+  await timed.getByRole("button", { name: "Upravit plán" }).click();
+  await timed
+    .getByLabel("Název plánu", { exact: true })
+    .fill("Mobilita po úpravě");
+  await timed
+    .locator(".timed-edit-step")
+    .first()
+    .getByLabel("Délka (s)")
+    .fill("35");
+  await timed.getByRole("button", { name: "Uložit nárazový plán" }).click();
+  await timed.getByText("Mobilita po úpravě", { exact: true }).click();
+  await timed.getByRole("button", { name: "Archivovat", exact: true }).click();
+  await expect(timed.getByRole("status")).toHaveText("Plán je v archivu.");
+  await timed.getByText("Archiv nárazových plánů", { exact: true }).click();
+  await timed.getByRole("button", { name: "Obnovit plán" }).click();
+  await timed
+    .getByRole("button", { name: "Pokračovat v rozpracovaném tréninku" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Krátká mobilita", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveText("0:25");
+  await page.getByRole("button", { name: "Spustit časovač" }).click();
+  await expect(page.getByRole("button", { name: "Pozastavit" })).toBeVisible();
+  await page.clock.runFor(2000);
+  await page.getByRole("button", { name: "Ukončit a zobrazit souhrn" }).click();
+  await page.getByRole("button", { name: "Uložit aktivitu" }).click();
+  const history = page
+    .locator(".history-card")
+    .filter({ hasText: "Krátká mobilita" });
+  await history.getByText("Sestava při spuštění", { exact: true }).click();
+  await expect(history).toContainText("Kotníky u stěny · 25 s");
 });
 
 test("offline draft survives a failed save and can then be saved once", async ({

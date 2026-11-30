@@ -109,13 +109,38 @@ const validRpe = (value) =>
   Number.isInteger(value) && value >= 0 && value <= 10;
 const validTimedKind = (kind) => kind === "mobility" || kind === "hiit";
 const count = (value) => Number.isSafeInteger(value) && value >= 0;
+const nonempty = (value) => text(value) && !!value.trim();
+const validTimedSteps = (steps) =>
+  Array.isArray(steps) &&
+  steps.length <= 40 &&
+  steps.some((step) => object(step) && step.phase === "work") &&
+  steps.every(
+    (step) =>
+      object(step) &&
+      nonempty(step.title) &&
+      text(step.instruction) &&
+      Number.isSafeInteger(step.seconds) &&
+      step.seconds >= 1 &&
+      step.seconds <= 600 &&
+      ["warmup", "work", "rest", "cooldown"].includes(step.phase) &&
+      optional(step.exerciseId, nonempty) &&
+      optional(
+        step.round,
+        (round) => count(round) && round >= 1 && round <= 40,
+      ),
+  );
 const validTimedResult = (value) =>
   object(value) &&
   validTimedKind(value.kind) &&
+  optional(value.name, nonempty) &&
+  optional(value.steps, validTimedSteps) &&
   count(value.completedIntervals) &&
   count(value.totalIntervals) &&
   value.totalIntervals > 0 &&
-  value.completedIntervals <= value.totalIntervals;
+  value.completedIntervals <= value.totalIntervals &&
+  (!value.steps ||
+    value.totalIntervals ===
+      value.steps.filter((step) => step.phase === "work").length);
 const positive = (value) => Number.isFinite(value) && value > 0;
 const activityIntensity = (value) =>
   ["low", "moderate", "high"].includes(value);
@@ -174,24 +199,9 @@ function validTimedDraft(value) {
     !text(value.id) ||
     !validDate(value.date) ||
     !validTimedKind(value.kind) ||
-    !Array.isArray(value.steps) ||
-    value.steps.length === 0 ||
-    value.steps.length > 40 ||
-    !value.steps.every(
-      (step) =>
-        object(step) &&
-        text(step.title) &&
-        text(step.instruction) &&
-        Number.isSafeInteger(step.seconds) &&
-        step.seconds >= 1 &&
-        step.seconds <= 600 &&
-        ["warmup", "work", "rest", "cooldown"].includes(step.phase) &&
-        optional(
-          step.round,
-          (round) => count(round) && round >= 1 && round <= 5,
-        ),
-    ) ||
-    !value.steps.some((step) => step.phase === "work") ||
+    !optional(value.planId, nonempty) ||
+    !optional(value.name, nonempty) ||
+    !validTimedSteps(value.steps) ||
     !count(value.stepIndex) ||
     value.stepIndex > value.steps.length ||
     !nonnegative(value.elapsedMs) ||
@@ -502,6 +512,22 @@ export function validateData(value, initial) {
     !validTimedDraft(value.timedDraft)
   )
     throw Error("Invalid timed draft");
+  if (
+    value.timedPlans !== undefined &&
+    (!Array.isArray(value.timedPlans) ||
+      !value.timedPlans.every(
+        (plan) =>
+          object(plan) &&
+          nonempty(plan.id) &&
+          nonempty(plan.name) &&
+          validTimedKind(plan.kind) &&
+          validTimedSteps(plan.steps) &&
+          optional(plan.archived, (archived) => typeof archived === "boolean"),
+      ) ||
+      new Set(value.timedPlans.map((plan) => plan.id)).size !==
+        value.timedPlans.length)
+  )
+    throw Error("Invalid timed plans");
   const variantPicks = value.variantPicks ?? [];
   if (
     !Array.isArray(variantPicks) ||

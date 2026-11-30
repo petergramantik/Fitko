@@ -23,8 +23,12 @@ import {
 import { PlanPage } from "./features/training/PlanPage";
 import { TimedPlans } from "./features/training/TimedPlans";
 import { TimedWorkout } from "./features/training/TimedWorkout";
-import { routineSteps } from "./data/timedRoutines";
-import type { Data, TimedDraft, TimedKind } from "./domain/data";
+import {
+  allowsMobility,
+  prepareTimedPlan,
+  timedPlans,
+} from "./data/timedRoutines";
+import type { Data, TimedDraft } from "./domain/data";
 import { addDays, today, uid } from "./domain/date";
 import { pauseTimedDraft, recordedTimedSession } from "./domain/timed";
 import { useLocalData } from "./storage/useLocalData";
@@ -84,15 +88,18 @@ export default function App() {
   const remainingMoves = timedDraft?.steps.slice(timedDraft.stepIndex);
   const blockedTimed =
     timedDraft &&
-    (timed.blocked[timedDraft.kind] ||
-      (timedDraft.kind === "mobility" &&
-      remainingMoves?.some(
-        (step) =>
-          step.phase === "work" &&
-          !timed.mobility.some((allowed) => allowed.title === step.title),
-      )
-        ? "Aktuální omezení se změnilo. Ukonči trénink a otevři upravenou mobilitu."
-        : undefined));
+    (timed.ill
+      ? timed.illness
+      : timedDraft.kind === "hiit"
+        ? timed.hiitBlock(
+            (remainingMoves ?? []).reduce(
+              (sum, step) => sum + step.seconds,
+              0,
+            ) / 60,
+          )
+        : remainingMoves?.some((step) => !allowsMobility(step, timed.areas))
+          ? "Aktuální omezení se změnilo. Ukonči trénink a otevři upravenou mobilitu."
+          : undefined);
   useEffect(() => {
     if (automaticWeeklyProgress(data, date) !== data)
       void storage.write((current) => automaticWeeklyProgress(current, date));
@@ -294,7 +301,7 @@ export default function App() {
         ? current
         : { ...current, timedDraft: next };
     });
-  const startTimed = async (kind: TimedKind, work: number, rest: number) => {
+  const startTimed = async (planId: string) => {
     if (data.draft) {
       setToast("Nejprve dokonči rozpracovaný silový trénink.");
       navigate("workout");
@@ -304,30 +311,28 @@ export default function App() {
       navigate("timed");
       return;
     }
-    if (
-      kind === "hiit" &&
-      (!Number.isInteger(work) ||
-        work < 10 ||
-        work > 60 ||
-        !Number.isInteger(rest) ||
-        rest < 10 ||
-        rest > 120)
-    ) {
-      setToast("Zkontroluj délku práce a pauzy.");
-      return;
-    }
     let message = "Trénink se nepodařilo připravit.";
     const saved = await storage.write((current) => {
       if (current.draft || current.timedDraft) return current;
       const day = today();
       const clock = new Date().toTimeString().slice(0, 5);
       const areas = currentHealth(current, day).areas;
-      const steps = routineSteps(kind, work, rest, areas);
+      const plan = timedPlans(current).find(
+        (item) => item.id === planId && !item.archived,
+      );
+      if (!plan) return current;
+      const { kind } = plan;
+      const steps = prepareTimedPlan(plan, areas);
       const minutes =
         steps.reduce((total, step) => total + step.seconds, 0) / 60;
       const readiness = timedReadiness(current, day, clock, minutes);
-      if (readiness.blocked[kind] || !steps.length) {
-        message = readiness.blocked[kind] ?? message;
+      const blocked = readiness.ill
+        ? readiness.illness
+        : kind === "hiit"
+          ? readiness.blocked.hiit
+          : undefined;
+      if (blocked || !steps.some((step) => step.phase === "work")) {
+        message = blocked ?? "Pro aktuální omezení chybí vhodné cviky.";
         return current;
       }
       return {
@@ -336,7 +341,9 @@ export default function App() {
           id: uid(),
           date: day,
           kind,
-          steps,
+          planId,
+          name: plan.name,
+          steps: structuredClone(steps),
           stepIndex: 0,
           remainingMs: steps[0].seconds * 1000,
           elapsedMs: 0,
@@ -458,6 +465,8 @@ export default function App() {
             onStart={start}
             timedPlans={
               <TimedPlans
+                data={data}
+                write={storage.write}
                 readiness={timed}
                 draft={timedDraft}
                 onStart={startTimed}

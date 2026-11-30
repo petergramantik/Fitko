@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { routineSteps } from "../src/data/timedRoutines.ts";
+import {
+  prepareTimedPlan,
+  routineSteps,
+  timedPlans,
+  timedStepExerciseId,
+} from "../src/data/timedRoutines.ts";
+import { getExercise } from "../src/data/exercises.ts";
 import { validateData } from "../src/dataValidation.js";
 import { projectCalendar } from "../src/domain/calendar.ts";
 import { recentWeeks } from "../src/domain/progress.ts";
@@ -143,6 +149,8 @@ test("pausing, skipping and restoring a timed entry preserve elapsed time withou
   assert.equal(session.durationMin, 1.1);
   assert.deepEqual(session.timedActivity, {
     kind: "mobility",
+    name: undefined,
+    steps,
     completedIntervals: 1,
     totalIntervals: 6,
   });
@@ -160,5 +168,63 @@ test("pausing, skipping and restoring a timed entry preserve elapsed time withou
         fixture,
       ),
     /timed draft/,
+  );
+});
+
+test("default interval plans link every move to its card and saved versions retain their names", () => {
+  const defaults = timedPlans(fixture);
+  for (const { steps } of defaults)
+    for (const step of steps.filter((step) => step.phase === "work"))
+      assert.ok(getExercise(timedStepExerciseId(step))?.technique, step.title);
+
+  const [defaultMobility] = defaults;
+  const plan = {
+    ...defaultMobility,
+    name: "Zkušební mobilita",
+    steps: defaultMobility.steps.map((step) =>
+      step.exerciseId === "open-book-rotation"
+        ? { ...step, title: "Vlastní název rotace" }
+        : step,
+    ),
+  };
+  const backup = validateData({ ...fixture, timedPlans: [plan] }, fixture);
+  const restored = timedPlans(backup)[0];
+  const filtered = prepareTimedPlan(restored, new Set(["shoulder"]));
+  assert.ok(filtered.some((step) => step.exerciseId === "wall-ankle-mobility"));
+  assert.ok(!filtered.some((step) => step.exerciseId === "open-book-rotation"));
+  assert.equal(
+    timedStepExerciseId({ ...plan.steps[0], exerciseId: undefined }),
+    "wall-ankle-mobility",
+  );
+
+  const draft = {
+    id: "timed-record",
+    kind: plan.kind,
+    date,
+    planId: plan.id,
+    name: plan.name,
+    steps: structuredClone(plan.steps),
+    stepIndex: plan.steps.length,
+    remainingMs: 0,
+    elapsedMs: 60000,
+    completedIntervals: 1,
+  };
+  const record = recordedTimedSession(draft, 4);
+  const renamed = validateData(
+    {
+      ...backup,
+      timedPlans: [{ ...plan, name: "Nový název" }],
+      sessions: [record],
+    },
+    fixture,
+  );
+  assert.equal(
+    projectCalendar([], renamed.sessions, date, date)[0].title,
+    "Zkušební mobilita",
+  );
+  assert.equal(renamed.sessions[0].timedActivity.steps[0].seconds, 60);
+  assert.throws(
+    () => validateData({ ...fixture, timedPlans: [plan, plan] }, fixture),
+    /timed plans/,
   );
 });

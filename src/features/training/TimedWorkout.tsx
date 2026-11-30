@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { ExerciseGuide } from "../../components/ExerciseGuide";
+import { timedStepExerciseId } from "../../data/timedRoutines";
 import { timedLabels } from "../../domain/calendar";
 import type { TimedDraft } from "../../domain/data";
 import {
@@ -34,7 +36,9 @@ export function TimedWorkout({
   const { activeSince, stepIndex } = draft;
   const remaining = phaseRemaining(draft, now);
   const step = draft.steps[stepIndex];
+  const exerciseId = step && timedStepExerciseId(step);
   const next = draft.steps[stepIndex + 1];
+  const lastRound = Math.max(0, ...draft.steps.map((step) => step.round ?? 0));
   const total = draft.steps.filter((step) => step.phase === "work").length;
 
   useEffect(() => {
@@ -101,11 +105,15 @@ export function TimedWorkout({
 
   return (
     <section className="page-section">
-      <h1>{timedLabels[draft.kind]}</h1>
+      <h1>{draft.name ?? timedLabels[draft.kind]}</h1>
       <article className="panel timed-player">
         {step ? (
           <>
-            {step.round && <p className="muted">Kolo {step.round} z 5</p>}
+            {step.round && (
+              <p className="muted">
+                Kolo {step.round} z {lastRound}
+              </p>
+            )}
             {draft.kind === "mobility" && step.phase === "work" && (
               <p className="muted">
                 Cvik{" "}
@@ -125,7 +133,7 @@ export function TimedWorkout({
             >
               {clock(remaining)}
             </strong>
-            <p>{step.instruction}</p>
+            {!!step.instruction && <p>{step.instruction}</p>}
             {next && (
               <p className="muted">
                 Následuje{" "}
@@ -202,6 +210,17 @@ export function TimedWorkout({
                 Ukončit a zobrazit souhrn
               </button>
             </div>
+            {exerciseId && (
+              <details
+                className="exercise-guide timed-technique"
+                key={stepIndex}
+              >
+                <summary>
+                  <span>Technika provedení</span>
+                </summary>
+                <ExerciseGuide exerciseId={exerciseId} />
+              </details>
+            )}
           </>
         ) : (
           <>

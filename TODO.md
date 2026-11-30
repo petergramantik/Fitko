@@ -15,6 +15,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 | Archiv modelových plánů a ilustrace techniky | Modelovou sestavu lze odebrat z nabídky a později obnovit. Historie, rozepsané tréninky a vazby v kalendáři jsou zachované. Všech 25 konkrétních karet má ilustrace tří fází s alternativními popisy. |
 | Týdenní návrhy, zdravotní stav a technika | Návrhy A/B s výměnou a předvolbami, úprava kalendáře při nemoci, vratná místní revize osobních plánů a 30 nových karet. |
 | Nárazové tréninky | Mobilita celého těla a pětikolový HIIT s kettlebellem. Oba plány mají časovač a obnovitelný rozepsaný trénink. HIIT má nastavitelné pracovní úseky a pauzy. Uložené aktivity se promítají do historie, kalendáře a týdenního souhrnu. |
+| Editor nárazových plánů a ilustrace | Vytváření, přejmenování, kopírování, změna pořadí a nastavení úseků, archiv a obnova. Časovač a historie zachovávají kopii plánu při spuštění. Karty 12 cviků pro mobilitu a HIIT jsou dostupné v plánu, v časovači a offline v knihovně. |
 
 ## Revize a odborné podklady
 
@@ -38,7 +39,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 - Výchozí práce HIIT trvá 20 sekund a pauza 30 sekund. Délky jsou výchozí nastavení aplikace. Příprava trvá 5 minut, závěrečné zklidnění 3 minuty. [American Physiological Society](https://journals.physiology.org/doi/10.1152/advan.00315.2025)
 - Při nemoci jsou oba návrhy pozastavené. Při omezení se mobilita sestaví z vhodných cviků. U HIIT se kontroluje aktuální omezení, blízký ponor a upozornění na plánovanou nebo nedávnou intenzivní zátěž. [NHS](https://leedscommunityhealthcare.nhs.uk/our-services-a-z/physiotherapy-ican/physiotherapy-exercises-ican-physio/) · [DAN](https://dan.org/health-medicine/health-resources/diseases-conditions/juggling-physical-exercise-and-diving/)
-- Automatické kontroly prověřují pořadí pěti kol, filtrování mobility, zachování času při pauze, obnovení HIIT offline a jeden záznam aktivity v deníku.
+- Automatické kontroly prověřují pořadí pěti kol, filtrování mobility, úpravy a archivaci plánů, zachování rozepsané verze a uložené historie, obnovení časovače offline a lokální načítání ilustrovaných fází.
 
 ## Týdenní výběr cviků
 
@@ -66,7 +67,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 ## Karty techniky
 
-- Všech 18 položek výchozích plánů A a B má přímou kartu nebo výběr konkrétního provedení. Katalog obsahuje 55 konkrétních postupů se zdroji a ilustracemi. Údaje o již zaznamenaných variantách používají původní identifikátory.
+- Všech 18 položek výchozích plánů A a B má přímou kartu nebo výběr konkrétního provedení. Katalog obsahuje 67 konkrétních postupů se zdroji a ilustracemi. Údaje o již zaznamenaných variantách používají původní identifikátory.
 - Každá karta obsahuje nastavení, tři fáze, dýchání, kontrolní znak, chyby s opravami a bezpečnost. Vyhledávání přijímá české názvy bez diakritiky i běžné zkratky včetně RDL a OSA Row.
 - **Bench press** má tři fáze v boční projekci se zkontrolovanou oporou, úchopem a dráhou osy. Samostatná ilustrace zdvižených hýždí ukazuje chybu. [Miami Dade College](https://www.mdc.edu/wolfsonfitness/virtual-trainer/chest-muscle-group-part-2/) · [Noteboom a kol.](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/full)
 - **Rumunský tah s osou** má tři boční fáze se zkontrolovaným pohybem v kyčlích a vedením osy u nohou. [NSCA](https://dxpprod.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/)

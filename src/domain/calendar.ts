@@ -162,7 +162,8 @@ export function projectCalendar(
         originalDate: session.date,
         date: session.date,
         title: session.timedActivity
-          ? timedLabels[session.timedActivity.kind]
+          ? (session.timedActivity.name ??
+            timedLabels[session.timedActivity.kind])
           : (session.workoutSnapshot?.name ?? "Silový trénink"),
         kind: session.timedActivity?.kind ?? "strength",
         status: "completed",
