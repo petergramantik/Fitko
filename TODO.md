@@ -35,7 +35,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 ## Otevřeno
 
 1. **Původní varianty.** Fotky sestav potvrdily tlaky s jednoručkami nad hlavu, klouzání pat vleže a rumunský tah s jednoručkami v sestavě B. Návody pro odpovídající historické položky ukazují potvrzenou variantu. U rumunského tahu v sestavě A a původních rotátorů není konkrétní provedení doložené. Katalog nabízí výběr variant, historické identifikátory zůstávají zachované.
-2. **Kalendář.** U osobního nastavení zadat potvrzené datum prvního kola dvoutýdenního cyklu. Fotbal v zimním období se podle dosavadní konvence nevypisuje od prosince do února. Skutečnou délku zápasů a fotbalu zadává uživatel.
+2. **Kalendář.** U osobního nastavení zadat potvrzené datum prvního kola dvoutýdenního cyklu. Fotbal v zimním období se podle dosavadní konvence nevypisuje od prosince do února. Skutečnou délku zápasů a fotbalu zadává uživatel.3. **Plovoucí řádek rozbaleného cviku.** V knihovně cviků i na kartě Trénink má řádek s názvem při posouvání rozbaleného popisu zůstat u horního okraje obrazovky. Klepnutím na název lze popis ihned sbalit. Na konci popisu se řádek od horního okraje odpojí.
 
 ## Analýza tělesného složení
 
