@@ -40,7 +40,16 @@ export function ExerciseLibrary() {
         )}
         {exercises.map(([id, exercise]) => (
           <details key={id} className="exercise-guide library-exercise">
-            <summary>
+            <summary
+              onClick={(event) => {
+                const title = event.currentTarget;
+                if (title.parentElement?.hasAttribute("open")) {
+                  requestAnimationFrame(() =>
+                    title.scrollIntoView({ block: "nearest" }),
+                  );
+                }
+              }}
+            >
               <span>{exercise.name}</span>
             </summary>
             <ExerciseGuide exerciseId={id} />

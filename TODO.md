@@ -18,6 +18,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 | Editor nárazových plánů a ilustrace | Vytváření, přejmenování, kopírování, změna pořadí a nastavení úseků, archiv a obnova. Časovač a historie zachovávají kopii plánu při spuštění. Karty 12 cviků pro mobilitu a HIIT jsou dostupné v plánu, v časovači a offline v knihovně. |
 | Analýza tělesného složení | Místní import českého reportu z obrázku a podporovaných CSV/JSON. Kontrola údajů a duplicit, poslední hodnoty a trendy v Progresu. Strukturovaný přehled funguje se staršími měřeními. |
 | Rozbalení a výměna cviku v plánu | Kliknutí na název otevře techniku a zavře předchozí cvik na stránce. Otevřený cvik má kontrastní pozadí a vlastní okraj. Samostatná ikona se dvěma protisměrnými šipkami nabídne náhrady pod názvem. Výběr se uloží do plánu a zachová historii i rozepsaný trénink. |
+| Plovoucí řádek rozbaleného cviku | V knihovně a v pravidelných i nárazových plánech drží název u horního okraje po dobu posouvání popisu. Klepnutím na název lze popis sbalit. Na konci popisu řádek odscrolluje s cvikem. |
 
 ## Revize a odborné podklady
 
@@ -36,7 +37,6 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 1. **Původní varianty.** Fotky sestav potvrdily tlaky s jednoručkami nad hlavu, klouzání pat vleže a rumunský tah s jednoručkami v sestavě B. Návody pro odpovídající historické položky ukazují potvrzenou variantu. U rumunského tahu v sestavě A a původních rotátorů není konkrétní provedení doložené. Katalog nabízí výběr variant, historické identifikátory zůstávají zachované.
 2. **Kalendář.** U osobního nastavení zadat potvrzené datum prvního kola dvoutýdenního cyklu. Fotbal v zimním období se podle dosavadní konvence nevypisuje od prosince do února. Skutečnou délku zápasů a fotbalu zadává uživatel.
-3. **Plovoucí řádek rozbaleného cviku.** V knihovně cviků i na kartě Trénink má řádek s názvem při posouvání rozbaleného popisu zůstat u horního okraje obrazovky. Klepnutím na název lze popis ihned sbalit. Na konci popisu se řádek od horního okraje odpojí.
 
 ## Analýza tělesného složení
 

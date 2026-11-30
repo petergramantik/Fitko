@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { expect, test as base, type Page } from "@playwright/test";
+import { expect, test as base, type Locator, type Page } from "@playwright/test";
 import { preview } from "vite";
 
 const updatedTitle = "Fitko · testovací aktualizace";
@@ -426,6 +426,87 @@ test("offline exercise cards show verified phases and their sources in the libra
   await expect(
     mixedCard.getByRole("link", { name: /Swim England/ }),
   ).toBeVisible();
+});
+
+test("expanded exercise titles stay reachable while scrolling through a guide", async ({
+  app,
+  page,
+}) => {
+  async function scrollIntoGuide(row: Locator, header: Locator) {
+    await row.evaluate((element) =>
+      window.scrollBy(0, element.getBoundingClientRect().top + 140),
+    );
+    await expect.poll(async () => (await header.boundingBox())?.y).toBe(0);
+    expect(
+      await header.evaluate((element) => getComputedStyle(element).backgroundColor),
+    ).not.toBe("rgba(0, 0, 0, 0)");
+  }
+
+  async function checkGuideEnd(row: Locator, header: Locator) {
+    const height = (await header.boundingBox())!.height;
+    await row.evaluate(
+      (element, distance) =>
+        window.scrollBy(0, element.getBoundingClientRect().bottom - distance),
+      height / 2,
+    );
+    await expect
+      .poll(async () => (await header.boundingBox())!.y)
+      .toBeLessThan(0);
+  }
+
+  await openControlled(page, app.url);
+  await page.getByRole("button", { name: "Více", exact: true }).click();
+  await page.getByRole("button", { name: "Knihovna cviků" }).click();
+  const libraryTitle = page
+    .locator(".library-exercise > summary")
+    .filter({ hasText: /^Bench press$/ });
+  const libraryCard = libraryTitle.locator("..");
+  await libraryTitle.click();
+  await scrollIntoGuide(libraryCard, libraryTitle);
+  await checkGuideEnd(libraryCard, libraryTitle);
+  await scrollIntoGuide(libraryCard, libraryTitle);
+  await libraryTitle.click();
+  await expect(libraryCard).not.toHaveAttribute("open");
+  await expect(libraryTitle).toBeInViewport();
+
+  await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  const strengthPlan = page.locator(".plan-card").filter({
+    has: page.getByRole("heading", { name: /^Trénink A/ }),
+  });
+  const swapButton = { name: "Vyměnit cvik Bench press", exact: true };
+  const strengthRow = strengthPlan.locator(".plan-exercise").filter({
+    has: page.getByRole("button", swapButton),
+  });
+  const swap = strengthRow.getByRole("button", swapButton);
+  const strengthTitle = strengthRow.locator(".plan-exercise-name");
+  const strengthHeader = strengthRow.locator(".plan-exercise-head");
+  await strengthTitle.click();
+  await scrollIntoGuide(strengthRow, strengthHeader);
+  await checkGuideEnd(strengthRow, strengthHeader);
+  await scrollIntoGuide(strengthRow, strengthHeader);
+  await swap.click();
+  const option = strengthRow
+    .getByRole("region", { name: "Alternativy pro Bench press" })
+    .getByRole("button")
+    .first();
+  await expect(option).toBeInViewport();
+  await swap.click();
+  await scrollIntoGuide(strengthRow, strengthHeader);
+  await strengthTitle.click();
+  await expect(strengthTitle).toHaveAttribute("aria-expanded", "false");
+  await expect(strengthTitle).toBeInViewport();
+
+  const timedPlan = page.locator(".timed-plan").filter({
+    has: page.getByText("HIIT s kettlebellem", { exact: true }),
+  });
+  await timedPlan.locator(":scope > summary").click();
+  const timedRow = timedPlan.locator(".plan-exercise").first();
+  const timedTitle = timedRow.locator(".plan-exercise-name");
+  await timedTitle.click();
+  await scrollIntoGuide(timedRow, timedRow.locator(".plan-exercise-head"));
+  await timedTitle.press("Enter");
+  await expect(timedTitle).toHaveAttribute("aria-expanded", "false");
+  await expect(timedTitle).toBeInViewport();
 });
 
 test("reads a Czech report image offline, reviews data and builds a deduplicated trend", async ({
