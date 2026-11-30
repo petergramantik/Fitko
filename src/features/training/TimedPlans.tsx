@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Archive, Copy, Pencil, Plus } from "lucide-react";
 import { PlanExerciseRow } from "./PlanExerciseRow";
-import { planAlternatives, replaceTimedExercise } from "./planAlternatives";
+import {
+  applyTimedAlternative,
+  originalTimedExercise,
+  planAlternatives,
+} from "./planAlternatives";
 import {
   prepareTimedPlan,
   timedPlans,
@@ -181,6 +185,10 @@ export function TimedPlans({
                     {steps.map((step) => {
                       const index = plan.steps.indexOf(step);
                       const exerciseId = timedStepExerciseId(step);
+                      const original =
+                        step.phase === "work"
+                          ? originalTimedExercise(plan, index)
+                          : undefined;
                       return (
                         <li key={index}>
                           {step.phase === "work" ? (
@@ -188,11 +196,14 @@ export function TimedPlans({
                               title={step.title}
                               detail={step.seconds + " s"}
                               guideId={exerciseId}
+                              originalExercise={original}
                               alternatives={planAlternatives(
                                 exerciseId,
                                 data.equipment ?? [],
                                 readiness.areas,
                                 plan.kind,
+                                undefined,
+                                original?.exerciseId,
                               )}
                               onSelect={(key) =>
                                 save(
@@ -200,7 +211,11 @@ export function TimedPlans({
                                     ...plan,
                                     steps: plan.steps.map((item, pos) =>
                                       pos === index
-                                        ? replaceTimedExercise(item, key)
+                                        ? applyTimedAlternative(
+                                            item,
+                                            key,
+                                            original,
+                                          )
                                         : item,
                                     ),
                                   },

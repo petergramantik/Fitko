@@ -19,6 +19,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 | Analýza tělesného složení | Místní import českého reportu z obrázku a podporovaných CSV/JSON. Kontrola údajů a duplicit, poslední hodnoty a trendy v Progresu. Strukturovaný přehled funguje se staršími měřeními. |
 | Rozbalení a výměna cviku v plánu | Kliknutí na název otevře techniku a zavře předchozí cvik na stránce. Otevřený cvik má kontrastní pozadí a vlastní okraj. Samostatná ikona se dvěma protisměrnými šipkami nabídne náhrady pod názvem. Výběr se uloží do plánu a zachová historii i rozepsaný trénink. |
 | Plovoucí řádek rozbaleného cviku | V knihovně a v pravidelných i nárazových plánech drží název u horního okraje po dobu posouvání popisu. Klepnutím na název lze popis sbalit. Na konci popisu řádek odscrolluje s cvikem. |
+| Návrat k původnímu cviku | V nárazových plánech se původní cvik nabízí mezi alternativami i po dalších výměnách. Obnova vrací název a pokyny původního cviku při zachování délky a kola. Starší modelové výměny lze obnovit podle odpovídajícího úseku. |
 
 ## Revize a odborné podklady
 

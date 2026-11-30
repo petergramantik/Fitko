@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { timedPlans } from "../src/data/timedRoutines.ts";
 import {
+  applyTimedAlternative,
+  originalTimedExercise,
   planAlternatives,
   replacePlannedExercise,
   replaceTimedExercise,
@@ -41,6 +44,78 @@ test("plan replacements use real movement alternatives and respect known limits 
       "db-press",
     ).includes("db-incline-press"),
   );
+});
+
+test("timed alternatives keep the original side and instructions after repeated swaps", () => {
+  const start = {
+    exerciseId: "kb-snatch",
+    title: "Kettlebell snatch levou",
+    instruction: "Krátký pokyn pro levou ruku.",
+    seconds: 25,
+    phase: "work",
+    round: 3,
+  };
+  const custom = { id: "custom-hiit", kind: "hiit", name: "Vlastní HIIT" };
+  const first = applyTimedAlternative(start, "kb-swing");
+  const second = applyTimedAlternative(
+    first,
+    "bodyweight-hip-hinge",
+    originalTimedExercise({ ...custom, steps: [first] }, 0),
+  );
+  const stored = JSON.parse(JSON.stringify({ ...second, seconds: 27 }));
+  const original = originalTimedExercise({ ...custom, steps: [stored] }, 0);
+  assert.equal(
+    planAlternatives(
+      stored.exerciseId,
+      [],
+      new Set(),
+      "hiit",
+      undefined,
+      original.exerciseId,
+    )[0],
+    "kb-snatch",
+  );
+  assert.ok(
+    !planAlternatives(
+      stored.exerciseId,
+      [],
+      new Set(["shoulder"]),
+      "hiit",
+      undefined,
+      original.exerciseId,
+    ).includes("kb-snatch"),
+  );
+  assert.deepEqual(applyTimedAlternative(stored, "kb-snatch", original), {
+    ...start,
+    seconds: 27,
+    originalExercise: null,
+  });
+});
+
+test("a legacy model HIIT plan can recover its matching original interval", () => {
+  const plan = structuredClone(
+    timedPlans({}).find((item) => item.kind === "hiit"),
+  );
+  const index = plan.steps.findIndex(
+    (step) => step.title === "Kettlebell snatch pravou",
+  );
+  const baseline = plan.steps[index];
+  const legacy = replaceTimedExercise({ ...baseline, seconds: 35 }, "kb-swing");
+  plan.steps[index] = legacy;
+  assert.equal(legacy.originalExercise, undefined);
+
+  const original = originalTimedExercise(plan, index);
+  assert.deepEqual(applyTimedAlternative(legacy, "kb-snatch", original), {
+    ...baseline,
+    seconds: 35,
+    originalExercise: null,
+  });
+  assert.equal(
+    originalTimedExercise({ ...plan, steps: plan.steps.slice(1) }, index - 1),
+    undefined,
+  );
+  plan.steps[index] = { ...legacy, originalExercise: null };
+  assert.equal(originalTimedExercise(plan, index), undefined);
 });
 
 test("switching strength exercise resets loads; timed replacement preserves its slot", () => {
