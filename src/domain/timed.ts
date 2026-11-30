@@ -53,7 +53,8 @@ export function recordedTimedSession(
     rpe,
     timedActivity: {
       kind: draft.kind,
-      ...(draft.name && { name: draft.name, steps: draft.steps }),
+      name: draft.name,
+      steps: draft.steps,
       completedIntervals: draft.completedIntervals,
       totalIntervals: draft.steps.filter((step) => step.phase === "work")
         .length,

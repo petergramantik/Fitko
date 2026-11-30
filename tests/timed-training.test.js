@@ -149,6 +149,8 @@ test("pausing, skipping and restoring a timed entry preserve elapsed time withou
   assert.equal(session.durationMin, 1.1);
   assert.deepEqual(session.timedActivity, {
     kind: "mobility",
+    name: undefined,
+    steps,
     completedIntervals: 1,
     totalIntervals: 6,
   });
