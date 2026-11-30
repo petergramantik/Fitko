@@ -7,15 +7,27 @@ import {
   confirmed,
   describeSet,
   entered,
+  lastExerciseSets,
+  draftElapsed,
+  draftMinutes,
   loadLabels,
 } from "../../domain/training";
 import { occurrenceId, type Occurrence } from "../../domain/calendar";
 import { progression } from "../../engine/progression";
-import type { Draft, Ex, LoadUnit, Session, SetLog } from "../../domain/data";
+import { withEquipment } from "../../domain/equipment";
+import type {
+  Draft,
+  Equipment,
+  Ex,
+  LoadUnit,
+  Session,
+  SetLog,
+} from "../../domain/data";
 
 type Props = {
   draft: Draft;
   sessions: Session[];
+  equipment: Equipment[];
   strengthOptions: Occurrence[];
   onEdit: (update: (draft: Draft) => Draft) => Promise<boolean>;
   onFinish: () => void;
@@ -25,6 +37,7 @@ type Props = {
 export function ActiveWorkout({
   draft,
   sessions,
+  equipment,
   strengthOptions,
   onEdit,
   onFinish,
@@ -49,11 +62,23 @@ export function ActiveWorkout({
   const [error, setError] = useState("");
   const seconds = Math.max(0, Math.ceil(((draft.restUntil ?? 0) - now) / 1000));
   useEffect(() => {
-    if (!draft.restUntil || draft.restUntil <= Date.now()) return;
+    if (
+      draft.startedAt === undefined &&
+      (!draft.restUntil || draft.restUntil <= Date.now())
+    )
+      return;
     const update = () => setNow(Date.now());
     const timer = window.setInterval(update, 1000);
     return () => window.clearInterval(timer);
-  }, [draft.restUntil]);
+  }, [draft.restUntil, draft.startedAt]);
+
+  const matching = lastExerciseSets(sessions, exercise);
+  const prefill = (position: number): SetLog | undefined => {
+    const previous = matching?.entries[position] ?? matching?.entries.at(-1);
+    if (!previous?.loadUnit) return undefined;
+    const { weight, reps, loadUnit } = previous;
+    return { weight, reps, loadUnit, weightEntered: true, confirmed: false };
+  };
 
   const changeExercise = (next: number) => {
     setError("");
@@ -77,14 +102,17 @@ export function ActiveWorkout({
   ) => {
     void onEdit((d) => {
       const current = d.logs[exercise.id] ?? [];
+      if (startRest && current[setIndex] && confirmed(current[setIndex]))
+        return d;
       const items = Array.from(
         { length: Math.max(current.length, setIndex + 1) },
         (_, pos) => {
-          const previous = current[pos] ?? {
-            reps: 0,
-            weight: 0,
-            confirmed: false,
-          };
+          const previous = current[pos] ??
+            (pos === setIndex ? prefill(pos) : undefined) ?? {
+              reps: 0,
+              weight: 0,
+              confirmed: false,
+            };
           return pos === setIndex ? { ...previous, ...change } : previous;
         },
       );
@@ -98,20 +126,13 @@ export function ActiveWorkout({
     });
     if (startRest) setNow(Date.now());
   };
-  const matching = sessions
-    .flatMap((session) => {
-      const snapshot = session.workoutSnapshot;
-      const same = snapshot?.exercises.find((ex) =>
-        id ? catalogId(ex) === id : ex.name === exercise.name && !catalogId(ex),
-      );
-      const entries = same
-        ? session.logs[same.id]?.filter(completeSet)
-        : undefined;
-      return entries?.length ? [{ date: session.date, entries }] : [];
-    })
-    .sort((a, b) => b.date.localeCompare(a.date))[0];
-
-  const suggestion = matching && progression(exercise, matching.entries);
+  const suggestion =
+    matching &&
+    progression(
+      withEquipment({ ...exercise, exerciseId: id }, equipment),
+      matching.entries,
+    );
+  const elapsed = draftElapsed(draft, now);
 
   return (
     <section className="page-section training-active">
@@ -160,6 +181,12 @@ export function ActiveWorkout({
         <p className="muted">
           Plán {exercise.sets} × {exercise.reps}
         </p>
+        {exercise.targetWeight !== undefined && exercise.targetUnit && (
+          <p className="guide-focus">
+            Cílová zátěž {exercise.targetWeight.toLocaleString("cs-CZ")}{" "}
+            {loadLabels[exercise.targetUnit]}
+          </p>
+        )}
         {exercise.plannedName && (
           <p className="muted">Místo cviku {exercise.plannedName}</p>
         )}
@@ -195,6 +222,8 @@ export function ActiveWorkout({
                       plannedName: exercise.plannedName ?? exercise.name,
                       availableLoads: undefined,
                       availableLoadUnit: undefined,
+                      targetWeight: undefined,
+                      targetUnit: undefined,
                     })(d);
                   });
               }}
@@ -240,7 +269,9 @@ export function ActiveWorkout({
           )}
         </div>
         {Array.from({ length: visibleSets }, (_, i) => {
-          const set = sets[i];
+          const savedSet = sets[i];
+          const prefilled = !savedSet && prefill(i);
+          const set = savedSet ?? (prefilled || undefined);
           const locked = set && confirmed(set);
           const unit =
             set?.loadUnit ??
@@ -264,6 +295,11 @@ export function ActiveWorkout({
                 </div>
               ) : (
                 <>
+                  {prefilled && (
+                    <small className="muted">
+                      Předvyplněno podle posledního tréninku
+                    </small>
+                  )}
                   <div className="form-grid">
                     <label>
                       Zátěž
@@ -272,16 +308,11 @@ export function ActiveWorkout({
                         value={unit ?? ""}
                         onChange={(event) => {
                           const loadUnit = event.target.value as LoadUnit;
-                          const unweighed =
-                            loadUnit === "bodyweight" ||
-                            loadUnit === "unmeasured";
                           updateSet(i, {
                             loadUnit,
                             confirmed: false,
-                            ...(unweighed && {
-                              weight: 0,
-                              weightEntered: false,
-                            }),
+                            weight: 0,
+                            weightEntered: false,
                           });
                         }}
                       >
@@ -500,6 +531,33 @@ export function ActiveWorkout({
         <summary>
           <span>Celý trénink a kalendář</span>
         </summary>
+        {elapsed !== undefined && (
+          <div className="workout-actions">
+            <span>
+              Čas tréninku {Math.floor(elapsed / 60000)}:
+              {String(Math.floor(elapsed / 1000) % 60).padStart(2, "0")}
+            </span>
+            <button
+              className="text-button"
+              type="button"
+              onClick={() => {
+                const stamp = Date.now();
+                setNow(stamp);
+                void onEdit((d) =>
+                  d.startedAt === undefined
+                    ? { ...d, startedAt: stamp }
+                    : {
+                        ...d,
+                        startedAt: undefined,
+                        elapsedMs: draftElapsed(d, stamp),
+                      },
+                );
+              }}
+            >
+              {draft.startedAt === undefined ? "Spustit čas" : "Pozastavit čas"}
+            </button>
+          </div>
+        )}
         <div className="form-grid">
           <label>
             Skutečné minuty
@@ -507,6 +565,7 @@ export function ActiveWorkout({
               type="number"
               min="0.1"
               step="any"
+              placeholder={String(draftMinutes(draft, now) ?? "")}
               value={draft.durationMin ?? ""}
               onChange={(event) => {
                 const value = event.target.value;

@@ -9,6 +9,7 @@ const collections = [
   "nutrition",
   "checkins",
   "bodyEntries",
+  "equipment",
 ];
 const object = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const text = (v) => typeof v === "string";
@@ -21,6 +22,8 @@ function workout(value) {
     !object(value) ||
     !text(value.id) ||
     !text(value.name) ||
+    (value.slot !== undefined && !["A", "B"].includes(value.slot)) ||
+    (value.rampUp !== undefined && typeof value.rampUp !== "boolean") ||
     !Array.isArray(value.exercises) ||
     !value.exercises.every(
       (e) =>
@@ -29,6 +32,9 @@ function workout(value) {
         text(e.reps) &&
         optionalText(e.exerciseId) &&
         optionalText(e.plannedName) &&
+        (e.targetWeight === undefined || nonnegative(e.targetWeight)) &&
+        (e.targetUnit === undefined ||
+          ["total", "per-hand", "assistance"].includes(e.targetUnit)) &&
         (e.availableLoadUnit === undefined ||
           ["total", "per-hand", "assistance"].includes(e.availableLoadUnit)) &&
         (e.availableLoads === undefined ||
@@ -96,6 +102,8 @@ const positive = (value) => Number.isFinite(value) && value > 0;
 const activityIntensity = (value) =>
   ["low", "moderate", "high"].includes(value);
 const optional = (value, predicate) => value === undefined || predicate(value);
+const validTime = (value) =>
+  text(value) && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
 const validOccurrenceRef = (value) =>
   object(value) && text(value.eventId) && validDate(value.originalDate);
 const validActivityMetrics = (entry) =>
@@ -106,6 +114,7 @@ const validOverride = (entry) =>
   object(entry) &&
   ["planned", "confirmed", "completed", "cancelled"].includes(entry.status) &&
   optional(entry.date, validDate) &&
+  optional(entry.time, validTime) &&
   optionalText(entry.title) &&
   optional(entry.durationMin, positive) &&
   optional(entry.intensity, activityIntensity) &&
@@ -121,6 +130,8 @@ function normalizeDraft(value) {
     !text(value.note) ||
     !validLogs(value.logs, Number.isFinite) ||
     !validActivityMetrics(value) ||
+    !optional(value.startedAt, positive) ||
+    !optional(value.elapsedMs, nonnegative) ||
     (value.setCounts !== undefined &&
       (!object(value.setCounts) ||
         !Object.values(value.setCounts).every(
@@ -214,7 +225,7 @@ export function validateData(value, initial) {
       workoutSnapshot: snapshot,
       snapshotInferred: Boolean(
         snapshot &&
-        (v.workoutSnapshot === undefined || v.snapshotInferred === true),
+          (v.workoutSnapshot === undefined || v.snapshotInferred === true),
       ),
     };
   });
@@ -243,6 +254,9 @@ export function validateData(value, initial) {
         text(v.id) &&
         text(v.title) &&
         validDate(v.date) &&
+        optional(v.time, validTime) &&
+        optionalText(v.workoutId) &&
+        optional(v.skipMatchDays, (value) => typeof value === "boolean") &&
         Number.isFinite(v.durationMin) &&
         v.durationMin > 0 &&
         [
@@ -361,6 +375,42 @@ export function validateData(value, initial) {
       ...v,
       note: text(v.note) ? v.note : "",
     }));
+  const equipment = value.equipment ?? [];
+  if (
+    !equipment.every(
+      (item) =>
+        object(item) &&
+        text(item.id) &&
+        item.id.trim() &&
+        text(item.name) &&
+        item.name.trim() &&
+        Number.isSafeInteger(item.count) &&
+        item.count > 0 &&
+        optional(item.kind, (kind) =>
+          ["dumbbell", "kettlebell", "bar", "plate"].includes(kind),
+        ) &&
+        optional(item.kg, positive),
+    ) ||
+    new Set(equipment.map((item) => item.id)).size !== equipment.length
+  )
+    throw Error("Invalid equipment");
+  const planRevisions = value.planRevisions ?? [];
+  if (!Array.isArray(planRevisions)) throw Error("Invalid plan revisions");
+  const revisions = planRevisions.map((revision) => {
+    if (!object(revision)) throw Error("Invalid plan revision");
+    const previous = workout(revision.previous);
+    const next = workout(revision.next);
+    if (previous.id !== next.id) throw Error("Invalid plan revision");
+    return { previous, next };
+  });
+  const setupIds = value.setupIds ?? [];
+  if (!Array.isArray(setupIds) || !setupIds.every(text))
+    throw Error("Invalid setup IDs");
+  if (
+    !optional(value.coachAuto, (v) => typeof v === "boolean") ||
+    !optional(value.lastAutoWeek, validDate)
+  )
+    throw Error("Invalid coach settings");
   return {
     ...initial,
     ...value,
@@ -376,6 +426,9 @@ export function validateData(value, initial) {
     nutrition: notes(nutrition),
     bodyEntries: notes(bodyEntries),
     checkins,
+    equipment,
+    planRevisions: revisions,
+    setupIds,
     ...(value.draft !== undefined && {
       draft: value.draft === null ? null : normalizeDraft(value.draft),
     }),

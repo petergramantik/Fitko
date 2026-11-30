@@ -22,11 +22,15 @@ type Props = {
   data: Data;
   date: string;
   write: (update: (data: Data) => Data) => Promise<boolean>;
+  start: (planId: string, entry: Occurrence) => void;
 };
 type SeriesForm = {
   original?: CalendarEvent;
   title: string;
   date: string;
+  time: string;
+  workoutId: string;
+  skipMatchDays: boolean;
   durationMin: string;
   kind: CalendarEvent["kind"];
   recurrence: CalendarEvent["recurrence"];
@@ -38,6 +42,7 @@ type SeriesForm = {
 type OccurrenceForm = {
   original: Occurrence;
   date: string;
+  time: string;
   title: string;
   status: OccurrenceStatus;
   durationMin: string;
@@ -58,7 +63,12 @@ const recurrenceLabels = {
   biweekly: "Každé 2 týdny",
 };
 
-export function CalendarPage({ data, date, write }: Props) {
+export function CalendarPage({
+  data,
+  date,
+  write,
+  start: startWorkout,
+}: Props) {
   const [range, setRange] = useState<string>();
   const [series, setSeries] = useState<SeriesForm>();
   const [single, setSingle] = useState<OccurrenceForm>();
@@ -74,6 +84,9 @@ export function CalendarPage({ data, date, write }: Props) {
             original: event,
             title: event.title,
             date: event.date,
+            time: event.time ?? "",
+            workoutId: event.workoutId ?? "",
+            skipMatchDays: event.skipMatchDays ?? false,
             kind: event.kind,
             durationMin: String(event.durationMin),
             intensity: event.intensity,
@@ -85,6 +98,9 @@ export function CalendarPage({ data, date, write }: Props) {
         : {
             title: "",
             date,
+            time: "",
+            workoutId: "",
+            skipMatchDays: false,
             kind: "table-tennis",
             durationMin: "60",
             intensity: "moderate",
@@ -130,6 +146,15 @@ export function CalendarPage({ data, date, write }: Props) {
                 id: original?.id ?? uid(),
                 title: series.title.trim(),
                 date: series.date,
+                time: series.time || undefined,
+                workoutId:
+                  series.kind === "strength"
+                    ? series.workoutId || undefined
+                    : undefined,
+                skipMatchDays:
+                  series.kind === "football" && series.skipMatchDays
+                    ? true
+                    : undefined,
                 kind: series.kind,
                 durationMin: minutes,
                 intensity: series.intensity,
@@ -160,6 +185,7 @@ export function CalendarPage({ data, date, write }: Props) {
                   overrides[originalDate] = {
                     title: previous.title,
                     durationMin: previous.durationMin,
+                    time: previous.time,
                     intensity: previous.intensity,
                     ...was,
                     status: was?.status ?? "completed",
@@ -180,6 +206,48 @@ export function CalendarPage({ data, date, write }: Props) {
               setError("Plán se nepodařilo uložit. Zkontroluj aktuální data.");
           }}
         >
+          <div className="form-grid">
+            <label>
+              Čas začátku{" "}
+              <input
+                type="time"
+                value={series.time}
+                onChange={(event) =>
+                  setSeries({ ...series, time: event.target.value })
+                }
+              />
+            </label>
+            {series.kind === "strength" && (
+              <label>
+                Silová sestava{" "}
+                <select
+                  value={series.workoutId}
+                  onChange={(event) =>
+                    setSeries({ ...series, workoutId: event.target.value })
+                  }
+                >
+                  <option value="">Neurčena</option>
+                  {data.workouts.map((workout) => (
+                    <option key={workout.id} value={workout.id}>
+                      {workout.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+          {series.kind === "football" && (
+            <label className="check-label">
+              <input
+                type="checkbox"
+                checked={series.skipMatchDays}
+                onChange={(event) =>
+                  setSeries({ ...series, skipMatchDays: event.target.checked })
+                }
+              />
+              Vynechat ve dnech zápasů
+            </label>
+          )}
           <label className="stack-label">
             Název
             <input
@@ -357,6 +425,7 @@ export function CalendarPage({ data, date, write }: Props) {
               const override: OccurrenceOverride = {
                 title: single.title.trim(),
                 date: single.date,
+                time: single.time || undefined,
                 status: single.status,
                 durationMin: plannedDuration,
                 intensity: single.intensity,
@@ -388,6 +457,16 @@ export function CalendarPage({ data, date, write }: Props) {
               );
           }}
         >
+          <label className="stack-label">
+            Čas začátku
+            <input
+              type="time"
+              value={single.time}
+              onChange={(event) =>
+                setSingle({ ...single, time: event.target.value })
+              }
+            />
+          </label>
           <label className="stack-label">
             Název výskytu
             <input
@@ -561,8 +640,9 @@ export function CalendarPage({ data, date, write }: Props) {
             <div>
               <b>{entry.title}</b>
               <small>
-                {fmt(entry.date)} · {activityKinds[entry.kind]} ·{" "}
-                {occurrenceStatuses[entry.status]}
+                {fmt(entry.date)}
+                {entry.time && " · " + entry.time} · {activityKinds[entry.kind]}{" "}
+                · {occurrenceStatuses[entry.status]}
               </small>
               {entry.date !== entry.originalDate && (
                 <small>Přesunuto z {fmt(entry.originalDate)}</small>
@@ -593,6 +673,25 @@ export function CalendarPage({ data, date, write }: Props) {
             </div>
             {entry.event && (
               <div className="calendar-actions">
+                {entry.kind === "strength" &&
+                  entry.date === date &&
+                  (entry.status === "planned" ||
+                    entry.status === "confirmed") &&
+                  entry.event.workoutId &&
+                  data.workouts.some(
+                    (workout) =>
+                      workout.id === entry.event?.workoutId &&
+                      workout.exercises.length > 0,
+                  ) && (
+                    <button
+                      className="text-button"
+                      onClick={() =>
+                        startWorkout(entry.event!.workoutId!, entry)
+                      }
+                    >
+                      Zahájit trénink
+                    </button>
+                  )}
                 {!entry.session && (
                   <button
                     className="text-button"
@@ -601,6 +700,7 @@ export function CalendarPage({ data, date, write }: Props) {
                       setSingle({
                         original: entry,
                         date: entry.date,
+                        time: entry.time ?? "",
                         title: entry.title,
                         status: entry.status,
                         durationMin: String(entry.plannedDurationMin ?? ""),

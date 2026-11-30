@@ -785,4 +785,103 @@ export const exerciseTechniques = {
     safety: "Zkontroluj zapojení karabiny a stav lana. Závaží vracej plynule.",
     sources: [ace(185, "triceps-pushdowns", "Stlačování lana na kladce")],
   },
+  "seated-leg-curl": {
+    setup:
+      "Nastav sedadlo tak, aby osa otáčení stroje přibližně procházela kolenem. Spodní válec opři o dolní část lýtek nad patami. Horním válcem zajisti stehna.",
+    phases: [
+      [
+        "Výchozí poloha",
+        "Opři záda o opěrku a začni s koleny téměř nataženými.",
+      ],
+      ["Zakopnutí", "Plynule pokrč kolena a přitáhni paty pod sedadlo."],
+      ["Návrat", "Pomalu nech válec vrátit. Zastav před propnutím kolen."],
+    ],
+    breathing: "Při zakopnutí vydechni, při návratu se nadechni.",
+    check: "Pánev zůstává v sedadle a pohyb vychází z kolen.",
+    errors: [
+      ["Zvedání pánve", "Sniž zátěž a zkontroluj polohu opěrky."],
+      ["Válec tlačí do paty", "Posuň válec proti lýtkům těsně nad kotníky."],
+    ],
+    safety: "Začni s lehkou zátěží a vyber bezbolestný rozsah.",
+    sources: [
+      {
+        label: "NASM · Zakopávání vsedě",
+        url: "https://www.nasm.org/resource-center/exercise-library/seated-leg-curl",
+      },
+    ],
+  },
+  "split-squat": {
+    setup:
+      "Uchop jednoručky podél těla. Stoupni do rozkroku s jednou nohou vpředu a zadním chodidlem na špičce.",
+    phases: [
+      [
+        "Stabilní postoj",
+        "Obě chodidla drž na místě a trup mírně nakloň podle potřeby.",
+      ],
+      [
+        "Klesání",
+        "Pokračuj dolů ohnutím obou kolen. Přední koleno vede stejným směrem jako špička.",
+      ],
+      [
+        "Zvednutí",
+        "Tlač do podlahy celým předním chodidlem. Dokonči všechna opakování a vyměň strany.",
+      ],
+    ],
+    breathing: "Nadechni se při klesání, vydechni při zvednutí.",
+    check: "Patou přední nohy zůstáváš na podlaze a držíš rovnováhu.",
+    errors: [
+      ["Příliš úzký postoj", "Rozestav chodidla mírně do stran."],
+      ["Koleno padá dovnitř", "Sniž zátěž a veď koleno nad chodidlem."],
+    ],
+    safety: "Při nejisté rovnováze začni bez jednoruček.",
+    sources: [
+      {
+        label: "NSCA · Postavení nohou při výpadu",
+        url: "https://www.nsca.com/education/articles/ptq/the-undervalued-lunge/",
+      },
+    ],
+  },
+  "dead-bug": {
+    setup:
+      "Lehni si na záda, zvedni paže a nastav kyčle a kolena přibližně do pravého úhlu.",
+    phases: [
+      ["Zpevnění", "S výdechem zpevni břicho a drž žebra nad pánví."],
+      [
+        "Dosah",
+        "Pomalu natahuj jednu nohu a opačnou paži. Zastav dřív, než se změní poloha beder.",
+      ],
+      ["Návrat", "Vrať paži i nohu a vystřídej strany."],
+    ],
+    breathing: "Vydechuj při dosahu, nadechuj se při návratu.",
+    check: "Pánev a hrudník se při střídání stran nehýbou.",
+    errors: [
+      ["Prohnutí v bedrech", "Zkrať dosah."],
+      ["Zadržování dechu", "Zpomal a při natažení plynule vydechni."],
+    ],
+    safety: "Pokud vadí dosah paží, nech paže vzhůru a střídej jen nohy.",
+    sources: [
+      {
+        label: "NASM · Dead bug",
+        url: "https://www.nasm.org/resource-center/exercise-library/dead-bug",
+      },
+    ],
+  },
+  "trx-row": {
+    setup:
+      "Zkontroluj uchycení popruhů. Uchop obě madla, opři chodidla o podlahu a mírně se zakloň.",
+    phases: [
+      ["Výchozí poloha", "Natáhni paže a drž tělo v jedné linii."],
+      ["Přítah", "Přitáhni hrudník k madlům a veď lokty blízko trupu."],
+      ["Spuštění", "Plynule se vrať do natažení paží bez poklesu boků."],
+    ],
+    breathing: "Vydechni při přítahu a nadechni se při spuštění.",
+    check: "Popruhy jsou napnuté a hlava, trup a boky se pohybují společně.",
+    errors: [
+      ["Propadlé boky", "Zvol vzpřímenější polohu a zpevni trup."],
+      ["Ramena u uší", "Zmenši náklon a veď lokty dozadu."],
+    ],
+    safety:
+      "Začni s malým náklonem a zvaž menší rozsah, pokud rameno reaguje bolestí.",
+    sources: [ace(84, "trx-reg-back-row", "Přítah na TRX")],
+  },
 } satisfies Record<string, Technique>;

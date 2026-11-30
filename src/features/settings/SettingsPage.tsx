@@ -1,19 +1,74 @@
+import { useEffect, useState } from "react";
 import { Download, Upload } from "lucide-react";
 import { initial } from "../../data/initial";
-import { validateData } from "../../dataValidation.js";
+import { validDate, validateData } from "../../dataValidation.js";
 import type { Data } from "../../domain/data";
+import {
+  mergeSetup,
+  readSetup,
+  readSetupLink,
+  setupSports,
+  type Setup,
+} from "../../domain/setup";
 import { downloadBackup, type useLocalData } from "../../storage/useLocalData";
 
 export function SettingsPage({
   storage,
   date,
   setToast,
+  setupCode,
+  onSetupDone,
 }: {
   storage: ReturnType<typeof useLocalData>;
   date: string;
   setToast: (message: string) => void;
+  setupCode?: string;
+  onSetupDone: () => void;
 }) {
   const { data } = storage;
+  const [setup, setSetup] = useState<Setup>();
+  const [setupError, setSetupError] = useState("");
+  const [firstMatch, setFirstMatch] = useState("");
+  useEffect(() => {
+    if (!setupCode) return;
+    let mounted = true;
+    void readSetupLink(setupCode).then(
+      (result) => {
+        if (mounted) setSetup(result);
+      },
+      () => {
+        if (mounted)
+          setSetupError("Odkaz na osobní nastavení se nepodařilo načíst.");
+      },
+    );
+    return () => {
+      mounted = false;
+    };
+  }, [setupCode]);
+  const addSetup = async (candidate: Setup) => {
+    if (
+      firstMatch &&
+      (!validDate(firstMatch) ||
+        new Date(firstMatch + "T12:00:00").getDay() !== 5)
+    ) {
+      setSetupError("Vyber pátek, kterým začíná potvrzený dvojzápas.");
+      return;
+    }
+    setSetupError("");
+    const settings = setupSports(candidate, firstMatch, date);
+    const saved = await storage.write((current) =>
+      mergeSetup(current, settings),
+    );
+    setToast(
+      saved
+        ? "Osobní nastavení bylo přidáno."
+        : "Nastavení už je v zařízení nebo se ho nepodařilo uložit.",
+    );
+    if (saved || data.setupIds?.includes(candidate.id)) {
+      setSetup(undefined);
+      onSetupDone();
+    }
+  };
   const backup = () =>
     downloadBackup(
       JSON.stringify(data, null, 2),
@@ -75,6 +130,70 @@ export function SettingsPage({
               const file = e.target.files?.[0];
               e.target.value = "";
               if (file) void restore(() => file.text());
+            }}
+          />
+        </label>
+      </div>
+      <div className="panel backup">
+        <h2>Osobní nastavení</h2>
+        <p className="muted">
+          Přidá plány, vybavení, měření a aktivity k místním datům.
+        </p>
+        {setupError && <p role="alert">{setupError}</p>}
+        {setup && (
+          <div>
+            <p>
+              {setup.data.workouts.length} sestavy ·{" "}
+              {setup.data.equipment?.length ?? 0} položek vybavení ·{" "}
+              {setup.data.bodyEntries?.length ?? 0} měření ·{" "}
+              {setup.data.events.length} aktivity
+            </p>
+            {setup.sportCycle && (
+              <label className="stack-label">
+                První pátek se zápasy (volitelné)
+                <input
+                  type="date"
+                  value={firstMatch}
+                  onChange={(event) => setFirstMatch(event.target.value)}
+                />
+                <small>
+                  Od tohoto termínu se přidá páteční a sobotní zápas každé dva
+                  týdny. Termíny můžeš upravit v kalendáři.
+                </small>
+              </label>
+            )}
+            <div className="workout-actions">
+              <button className="primary" onClick={() => void addSetup(setup)}>
+                Přidat osobní nastavení
+              </button>
+              <button
+                className="text-button"
+                onClick={() => {
+                  setSetup(undefined);
+                  setFirstMatch("");
+                  onSetupDone();
+                }}
+              >
+                Zrušit
+              </button>
+            </div>
+          </div>
+        )}
+        <label className="secondary file-button">
+          <Upload size={17} /> Načíst osobní nastavení
+          <input
+            type="file"
+            accept=".json,application/json"
+            aria-label="Načíst osobní nastavení"
+            onChange={async (event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (!file) return;
+              try {
+                setSetup(readSetup(await file.text()));
+              } catch {
+                setToast("Soubor osobního nastavení se nepodařilo načíst.");
+              }
             }}
           />
         </label>

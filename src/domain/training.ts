@@ -1,4 +1,5 @@
-import type { LoadUnit, SetLog } from "./data.ts";
+import { catalogId } from "../data/exercises.ts";
+import type { Draft, Ex, LoadUnit, Session, SetLog } from "./data.ts";
 
 export const loadLabels: Record<LoadUnit, string> = {
   total: "kg celkem",
@@ -38,4 +39,37 @@ export function entered(set: SetLog) {
     Boolean(set.weightEntered) ||
     set.techniqueStable !== undefined
   );
+}
+
+export function lastExerciseSets(sessions: Session[], exercise: Ex) {
+  const id = catalogId(exercise);
+  for (const session of sessions
+    .slice()
+    .reverse()
+    .sort((a, b) => b.date.localeCompare(a.date))) {
+    const options = session.workoutSnapshot?.exercises.filter((ex) =>
+      id ? catalogId(ex) === id : ex.name === exercise.name && !catalogId(ex),
+    );
+    const same =
+      options?.find((ex) => ex.id === exercise.id) ??
+      (options?.length === 1 ? options[0] : undefined);
+    const entries = same && session.logs[same.id]?.filter(confirmed);
+    if (entries?.length) return { date: session.date, entries, session };
+  }
+}
+
+export function draftElapsed(draft: Draft, now: number) {
+  if (draft.startedAt === undefined && draft.elapsedMs === undefined)
+    return undefined;
+  return (
+    (draft.elapsedMs ?? 0) +
+    (draft.startedAt === undefined ? 0 : Math.max(0, now - draft.startedAt))
+  );
+}
+
+export function draftMinutes(draft: Draft, now: number) {
+  const elapsed = draftElapsed(draft, now);
+  return elapsed === undefined
+    ? undefined
+    : Math.max(0.1, Math.round(elapsed / 6000) / 10);
 }

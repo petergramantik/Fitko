@@ -25,6 +25,7 @@ export type Occurrence = {
   id: string;
   originalDate: string;
   date: string;
+  time?: string;
   title: string;
   kind: CalendarEvent["kind"];
   status: OccurrenceStatus;
@@ -118,6 +119,7 @@ export function projectCalendar(
           id,
           originalDate,
           date,
+          time: override?.time ?? event.time,
           title: override?.title ?? event.title,
           kind: event.kind,
           status,
@@ -154,10 +156,25 @@ export function projectCalendar(
         actualRpe: session.rpe,
       });
   }
-  return occurrences.sort(
-    (a, b) =>
-      a.date.localeCompare(b.date) || a.title.localeCompare(b.title, "cs"),
+  const matchDays = new Set(
+    occurrences
+      .filter((entry) => entry.kind === "match" && entry.status !== "cancelled")
+      .map((entry) => entry.date),
   );
+  return occurrences
+    .filter(
+      (entry) =>
+        !entry.event?.skipMatchDays ||
+        entry.status !== "planned" ||
+        entry.event.overrides?.[entry.originalDate] ||
+        !matchDays.has(entry.date),
+    )
+    .sort(
+      (a, b) =>
+        a.date.localeCompare(b.date) ||
+        (a.time ?? "").localeCompare(b.time ?? "") ||
+        a.title.localeCompare(b.title, "cs"),
+    );
 }
 
 export function sessionLoad(
