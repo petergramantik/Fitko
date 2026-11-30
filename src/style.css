@@ -399,12 +399,12 @@ textarea.field {
 .exercise-guide summary::-webkit-details-marker {
   display: none;
 }
-.exercise-guide summary::after {
+.exercise-guide > summary::after {
   content: "+";
   color: var(--accent);
   font-size: 20px;
 }
-.exercise-guide[open] summary::after {
+.exercise-guide[open] > summary::after {
   content: "−";
 }
 .exercise-guide summary small {
@@ -856,4 +856,65 @@ textarea.field {
 .body-latest small {
   display: block;
   color: var(--muted);
+}
+
+.plan-exercise {
+  border-radius: 10px;
+}
+.plan-exercise + .plan-exercise {
+  box-shadow: 0 -1px var(--line);
+}
+.plan-exercise[data-guide-open="true"] {
+  background: var(--surface-raised);
+}
+.plan-exercise-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 4px;
+  padding-inline-end: 2px;
+}
+.plan-exercise-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 7px 5px 7px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+.plan-exercise-name > span {
+  overflow-wrap: anywhere;
+}
+.plan-exercise-name > small {
+  max-width: 50%;
+  flex-shrink: 0;
+  color: var(--accent);
+  text-align: right;
+}
+.plan-exercise-content,
+.plan-alternatives {
+  padding-inline: 10px;
+}
+.plan-exercise-swap {
+  padding: 0;
+  color: var(--accent);
+}
+.plan-exercise-swap[aria-expanded="true"] {
+  background: #303b31;
+}
+.plan-alternatives {
+  padding-bottom: 10px;
+  border-top: 1px solid var(--line);
+}
+.plan-alternative-options {
+  max-block-size: min(50vh, 24rem);
+  overflow: auto;
+  padding-inline: 2px;
+  padding-bottom: 3px;
 }

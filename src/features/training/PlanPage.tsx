@@ -1,18 +1,21 @@
 import { useState, type ReactNode } from "react";
 import { Archive, Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
-import { ExerciseGuide } from "../../components/ExerciseGuide";
+import { PlanExerciseRow } from "./PlanExerciseRow";
+import { planAlternatives, replacePlannedExercise } from "./planAlternatives";
 import {
   catalogId,
   exerciseDatabase,
   exerciseGuideId,
   getExercise,
 } from "../../data/exercises";
-import type { Ex, Workout } from "../../domain/data";
+import type { BodyArea, Equipment, Ex, Workout } from "../../domain/data";
 import { uid } from "../../domain/date";
 import { isModelPlan, loadLabels } from "../../domain/training";
 
 type PlanProps = {
   workouts: Workout[];
+  equipment: Equipment[];
+  areas: Set<BodyArea>;
   onStart: (id: string) => void;
   onSave: (plan: Workout, original?: Workout) => Promise<boolean>;
   onArchive: (id: string, archived: boolean) => void;
@@ -21,6 +24,8 @@ type PlanProps = {
 
 export function PlanPage({
   workouts,
+  equipment,
+  areas,
   onStart,
   onSave,
   onArchive,
@@ -335,60 +340,44 @@ export function PlanPage({
               </button>
             )}
           </div>
-          {workout.exercises.map((ex) => (
-            <details key={ex.id} className="exercise-guide">
-              <summary>
-                <span>{ex.name}</span>
-                <small>
-                  {ex.sets} × {ex.reps}
-                </small>
-              </summary>
-              {ex.targetWeight !== undefined && ex.targetUnit && (
-                <p className="guide-focus">
-                  Cílová zátěž {ex.targetWeight.toLocaleString("cs-CZ")}{" "}
-                  {loadLabels[ex.targetUnit]}
-                </p>
-              )}
-              <ExerciseGuide exerciseId={exerciseGuideId(ex)} />
-              {!exerciseGuideId(ex) && (
-                <label className="stack-label">
-                  Vybrat cvik z katalogu
-                  <select
-                    value=""
-                    onChange={(event) => {
-                      const exerciseId = event.target.value;
-                      if (!getExercise(exerciseId)) return;
-                      void onSave(
-                        {
-                          ...workout,
-                          exercises: workout.exercises.map((item) =>
-                            item.id === ex.id
-                              ? {
-                                  ...item,
-                                  exerciseId,
-                                  targetUnit: undefined,
-                                  targetWeight: undefined,
-                                }
-                              : item,
-                          ),
-                        },
-                        workout,
-                      );
-                    }}
-                  >
-                    <option value="" disabled>
-                      Vyber variantu
-                    </option>
-                    {Object.entries(exerciseDatabase).map(([id, exercise]) => (
-                      <option key={id} value={id}>
-                        {exercise.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-            </details>
-          ))}
+          {workout.exercises.map((ex) => {
+            const guideId = exerciseGuideId(ex);
+            return (
+              <PlanExerciseRow
+                key={ex.id}
+                title={ex.name}
+                detail={`${ex.sets} × ${ex.reps}`}
+                guideId={guideId}
+                alternatives={planAlternatives(
+                  guideId,
+                  equipment,
+                  areas,
+                  "strength",
+                  catalogId(ex),
+                )}
+                onSelect={(key) =>
+                  onSave(
+                    {
+                      ...workout,
+                      exercises: workout.exercises.map((item) =>
+                        item.id === ex.id
+                          ? replacePlannedExercise(item, key)
+                          : item,
+                      ),
+                    },
+                    workout,
+                  )
+                }
+              >
+                {ex.targetWeight !== undefined && ex.targetUnit && (
+                  <p className="guide-focus">
+                    Cílová zátěž {ex.targetWeight.toLocaleString("cs-CZ")}{" "}
+                    {loadLabels[ex.targetUnit]}
+                  </p>
+                )}
+              </PlanExerciseRow>
+            );
+          })}
           {!workout.exercises.length && (
             <p className="muted">Přidej cviky do plánu.</p>
           )}

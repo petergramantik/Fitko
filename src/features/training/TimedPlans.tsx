@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Archive, Copy, Pencil, Plus } from "lucide-react";
-import { ExerciseGuide } from "../../components/ExerciseGuide";
+import { PlanExerciseRow } from "./PlanExerciseRow";
+import { planAlternatives, replaceTimedExercise } from "./planAlternatives";
 import {
   prepareTimedPlan,
   timedPlans,
@@ -177,18 +178,36 @@ export function TimedPlans({
                     </button>
                   </div>
                   <ol className="timed-moves">
-                    {steps.map((step, index) => {
+                    {steps.map((step) => {
+                      const index = plan.steps.indexOf(step);
                       const exerciseId = timedStepExerciseId(step);
                       return (
                         <li key={index}>
-                          {exerciseId ? (
-                            <details className="exercise-guide">
-                              <summary>
-                                <span>{step.title}</span>
-                                <small>{step.seconds} s</small>
-                              </summary>
-                              <ExerciseGuide exerciseId={exerciseId} />
-                            </details>
+                          {step.phase === "work" ? (
+                            <PlanExerciseRow
+                              title={step.title}
+                              detail={step.seconds + " s"}
+                              guideId={exerciseId}
+                              alternatives={planAlternatives(
+                                exerciseId,
+                                data.equipment ?? [],
+                                readiness.areas,
+                                plan.kind,
+                              )}
+                              onSelect={(key) =>
+                                save(
+                                  {
+                                    ...plan,
+                                    steps: plan.steps.map((item, pos) =>
+                                      pos === index
+                                        ? replaceTimedExercise(item, key)
+                                        : item,
+                                    ),
+                                  },
+                                  plan,
+                                )
+                              }
+                            />
                           ) : (
                             <span>
                               {step.title} · {step.seconds} s
