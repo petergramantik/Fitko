@@ -1,3 +1,5 @@
+import type { BodyValues } from "./bodyMetrics.ts";
+
 export type Ex = {
   id: string;
   name: string;
@@ -220,6 +222,7 @@ export type DailyCheckin = {
 export type BodyEntry = {
   id: string;
   date: string;
+  time?: string;
   weight?: number;
   fat?: number;
   muscle?: number;
@@ -227,4 +230,9 @@ export type BodyEntry = {
   waist?: number;
   water?: number;
   note: string;
+  analysis?: {
+    format: "image" | "csv" | "json";
+    values: BodyValues;
+    fingerprint?: string;
+  };
 };
