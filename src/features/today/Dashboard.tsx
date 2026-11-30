@@ -7,7 +7,7 @@ import {
   Dumbbell,
 } from "lucide-react";
 import {
-  activityKinds,
+  activityLabel,
   occurrenceStatuses,
   projectCalendar,
 } from "../../domain/calendar";
@@ -224,7 +224,7 @@ export function Dashboard({
             </a>
           </p>
         )}
-        {data.draft ? (
+        {data.draft || data.timedDraft ? (
           <button className="primary" onClick={resume}>
             <Dumbbell size={17} /> Pokračovat v tréninku
           </button>
@@ -252,7 +252,7 @@ export function Dashboard({
                 <b>{entry.title}</b>
                 <small>
                   {occurrenceStatuses[entry.status]} ·{" "}
-                  {activityKinds[entry.kind]}
+                  {activityLabel(entry.kind)}
                 </small>
               </li>
             ))}

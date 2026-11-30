@@ -30,13 +30,16 @@ const secondary = [
   { id: "settings", label: "Nastavení a zálohy", Icon: Settings },
 ] as const;
 
-export type Tab = (typeof primary | typeof secondary)[number]["id"] | "workout";
+export type Tab =
+  | (typeof primary | typeof secondary)[number]["id"]
+  | "workout"
+  | "timed";
 type NavigationProps = { tab: Tab; navigate: (tab: Tab) => void };
 
 export function Navigation({ tab, navigate }: NavigationProps) {
   const active = secondary.some((item) => item.id === tab)
     ? "more"
-    : tab === "workout"
+    : tab === "workout" || tab === "timed"
       ? "plan"
       : tab;
   return (

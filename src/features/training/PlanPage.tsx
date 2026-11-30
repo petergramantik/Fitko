@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Archive, Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
 import { ExerciseGuide } from "../../components/ExerciseGuide";
 import {
@@ -16,9 +16,16 @@ type PlanProps = {
   onStart: (id: string) => void;
   onSave: (plan: Workout, original?: Workout) => Promise<boolean>;
   onArchive: (id: string, archived: boolean) => void;
+  timedPlans: ReactNode;
 };
 
-export function PlanPage({ workouts, onStart, onSave, onArchive }: PlanProps) {
+export function PlanPage({
+  workouts,
+  onStart,
+  onSave,
+  onArchive,
+  timedPlans,
+}: PlanProps) {
   const [editor, setEditor] = useState<{
     draft: Workout;
     original?: Workout;
@@ -302,6 +309,7 @@ export function PlanPage({ workouts, onStart, onSave, onArchive }: PlanProps) {
   return (
     <section className="page-section">
       <h1>Trénink</h1>
+      {timedPlans}
       {activeWorkouts.map((workout) => (
         <article className="panel plan-card" key={workout.id}>
           <div className="panel-head">

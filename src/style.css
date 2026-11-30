@@ -805,3 +805,18 @@ textarea.field {
   margin-top: 6px;
   display: block;
 }
+.timed-plans > .exercise-guide {
+  margin-top: 0.75rem;
+}
+.timed-moves {
+  padding-inline-start: 1.5rem;
+}
+.timed-moves li + li {
+  margin-top: 0.4rem;
+}
+.timed-player .timed-clock {
+  display: block;
+  font-size: clamp(3rem, 12vw, 5rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}

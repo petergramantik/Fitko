@@ -65,6 +65,30 @@ export type Session = {
   durationMin?: number;
   rpe?: number;
   calendarOccurrence?: OccurrenceRef;
+  timedActivity?: {
+    kind: TimedKind;
+    completedIntervals: number;
+    totalIntervals: number;
+  };
+};
+export type TimedKind = "mobility" | "hiit";
+export type TimedStep = {
+  title: string;
+  instruction: string;
+  seconds: number;
+  phase: "warmup" | "work" | "rest" | "cooldown";
+  round?: number;
+};
+export type TimedDraft = {
+  id: string;
+  date: string;
+  kind: TimedKind;
+  steps: TimedStep[];
+  stepIndex: number;
+  remainingMs: number;
+  activeSince?: number;
+  elapsedMs: number;
+  completedIntervals: number;
 };
 export type Measurement = {
   id: string;
@@ -123,6 +147,7 @@ export type Data = {
   bodyEntries?: BodyEntry[];
   schemaVersion?: 1;
   draft?: Draft | null;
+  timedDraft?: TimedDraft | null;
   checkins?: DailyCheckin[];
   equipment?: Equipment[];
   planRevisions?: PlanRevision[];

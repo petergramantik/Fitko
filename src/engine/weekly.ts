@@ -93,6 +93,7 @@ export function strengthWeek(data: Data, date: string) {
         : preferred;
     const assigned = active.find(
       (entry) =>
+        entry.kind === "strength" &&
         entry.date >= first &&
         entry.date <= addDays(first, 6) &&
         (entry.event?.workoutId === workout.id ||
@@ -176,6 +177,7 @@ export function plannedExercises(plan: Workout, data: Data, date: string) {
   const health = currentHealth(data, date);
   const previous = data.sessions.filter(
     (session) =>
+      !session.timedActivity &&
       session.date <= date &&
       data.workouts.some(
         (workout) => workout.rampUp && workout.id === session.workoutId,
@@ -224,7 +226,8 @@ export function weeklyProgress(data: Data, date: string) {
   // Keep legacy plans available while using explicitly selected personal plans for coaching.
   const plans = data.workouts.filter((plan) => !plan.archived && plan.slot);
   const sessions = data.sessions.filter(
-    (session) => session.date >= start && session.date <= date,
+    (session) =>
+      !session.timedActivity && session.date >= start && session.date <= date,
   );
   const checkins =
     data.checkins?.filter(
@@ -278,7 +281,13 @@ export function weeklyProgress(data: Data, date: string) {
 
 export function automaticWeeklyProgress(data: Data, date: string): Data {
   const week = weekStart(date);
-  if (!data.coachAuto || data.draft || data.lastAutoWeek === week) return data;
+  if (
+    !data.coachAuto ||
+    data.draft ||
+    data.timedDraft ||
+    data.lastAutoWeek === week
+  )
+    return data;
   const state = currentHealth(data, date).checkin;
   if (
     state?.pain !== "none" ||

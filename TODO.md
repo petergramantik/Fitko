@@ -14,6 +14,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 | Osobní rozvrh, vybavení a trenér | Soukromé nastavení lze bezpečně přidat k existujícím datům. Import, vybavení, trénink z kalendáře, čas, předvyplnění sérií, místní týdenní hodnocení a vratná úprava cílové zátěže. Zpřesněno přiřazování starších názvů ke kartám a přidány čtyři nové karty techniky. |
 | Archiv modelových plánů a ilustrace techniky | Modelovou sestavu lze odebrat z nabídky a později obnovit. Historie, rozepsané tréninky a vazby v kalendáři jsou zachované. Všech 25 konkrétních karet má ilustrace tří fází s alternativními popisy. |
 | Týdenní návrhy, zdravotní stav a technika | Návrhy A/B s výměnou a předvolbami, úprava kalendáře při nemoci, vratná místní revize osobních plánů a 30 nových karet. |
+| Nárazové tréninky | Mobilita celého těla a pětikolový HIIT s kettlebellem. Oba plány mají časovač a obnovitelný rozepsaný trénink. HIIT má nastavitelné pracovní úseky a pauzy. Uložené aktivity se promítají do historie, kalendáře a týdenního souhrnu. |
 
 ## Revize a odborné podklady
 
@@ -32,6 +33,12 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 1. **Původní varianty.** Fotky sestav potvrdily tlaky s jednoručkami nad hlavu, klouzání pat vleže a rumunský tah s jednoručkami v sestavě B. Návody pro odpovídající historické položky ukazují potvrzenou variantu. U rumunského tahu v sestavě A a původních rotátorů není konkrétní provedení doložené. Katalog nabízí výběr variant, historické identifikátory zůstávají zachované.
 2. **Kalendář.** U osobního nastavení zadat potvrzené datum prvního kola dvoutýdenního cyklu. Fotbal v zimním období se podle dosavadní konvence nevypisuje od prosince do února. Skutečnou délku zápasů a fotbalu zadává uživatel.
+
+## Nárazové tréninky
+
+- Výchozí práce HIIT trvá 20 sekund a pauza 30 sekund. Délky jsou výchozí nastavení aplikace. Příprava trvá 5 minut, závěrečné zklidnění 3 minuty. [American Physiological Society](https://journals.physiology.org/doi/10.1152/advan.00315.2025)
+- Při nemoci jsou oba návrhy pozastavené. Při omezení se mobilita sestaví z vhodných cviků. U HIIT se kontroluje aktuální omezení, blízký ponor a upozornění na plánovanou nebo nedávnou intenzivní zátěž. [NHS](https://leedscommunityhealthcare.nhs.uk/our-services-a-z/physiotherapy-ican/physiotherapy-exercises-ican-physio/) · [DAN](https://dan.org/health-medicine/health-resources/diseases-conditions/juggling-physical-exercise-and-diving/)
+- Automatické kontroly prověřují pořadí pěti kol, filtrování mobility, zachování času při pauze, obnovení HIIT offline a jeden záznam aktivity v deníku.
 
 ## Týdenní výběr cviků
 
