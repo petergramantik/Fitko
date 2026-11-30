@@ -11,11 +11,13 @@ import {
 import { ArrowLeftRight } from "lucide-react";
 import { ExerciseGuide } from "../../components/ExerciseGuide";
 import { getExercise } from "../../data/exercises";
+import type { TimedExerciseReference } from "../../domain/data";
 
 type Props = {
   title: string;
   detail: string;
   guideId?: string;
+  originalExercise?: TimedExerciseReference;
   alternatives: string[];
   onSelect: (id: string) => Promise<boolean>;
   children?: ReactNode;
@@ -39,6 +41,7 @@ export function PlanExerciseRow({
   title,
   detail,
   guideId,
+  originalExercise,
   alternatives,
   onSelect,
   children,
@@ -138,6 +141,10 @@ export function PlanExerciseRow({
             <div className="plan-alternative-options">
               {alternatives.map((id) => {
                 const exercise = getExercise(id);
+                const original =
+                  id === originalExercise?.exerciseId
+                    ? originalExercise
+                    : undefined;
                 return (
                   exercise && (
                     <button
@@ -164,8 +171,11 @@ export function PlanExerciseRow({
                       }}
                     >
                       <span>
-                        <b>{exercise.name}</b>
-                        <small>{exercise.equipment}</small>
+                        <b>{original?.title ?? exercise.name}</b>
+                        <small>
+                          {original && "Původní cvik · "}
+                          {exercise.equipment}
+                        </small>
                       </span>
                     </button>
                   )

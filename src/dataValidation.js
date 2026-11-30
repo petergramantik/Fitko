@@ -126,6 +126,16 @@ const validTimedSteps = (steps) =>
       ["warmup", "work", "rest", "cooldown"].includes(step.phase) &&
       optional(step.exerciseId, nonempty) &&
       optional(
+        step.originalExercise,
+        (original) =>
+          original === null ||
+          (step.phase === "work" &&
+            object(original) &&
+            nonempty(original.exerciseId) &&
+            nonempty(original.title) &&
+            text(original.instruction)),
+      ) &&
+      optional(
         step.round,
         (round) => count(round) && round >= 1 && round <= 40,
       ),

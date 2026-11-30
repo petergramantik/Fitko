@@ -9,12 +9,18 @@ import {
   exerciseGuideId,
   getExercise,
 } from "../../data/exercises.ts";
-import { mobilityAreas } from "../../data/timedRoutines.ts";
+import {
+  mobilityAreas,
+  timedPlans,
+  timedStepExerciseId,
+} from "../../data/timedRoutines.ts";
 import type {
   BodyArea,
   Equipment,
   Ex,
+  TimedExerciseReference,
   TimedKind,
+  TimedPlan,
   TimedStep,
 } from "../../domain/data.ts";
 
@@ -51,6 +57,7 @@ export function planAlternatives(
   areas: Set<BodyArea>,
   kind: "strength" | TimedKind = "strength",
   familyId?: string,
+  originalId?: string,
 ) {
   const guide = getExercise(id);
   const gear = availableGear(equipment);
@@ -65,7 +72,8 @@ export function planAlternatives(
         ]
       : Object.keys(exerciseDatabase);
   if (areas.has("other")) return [];
-  return [...new Set(candidates)].filter((key) => {
+  const choices = originalId ? [originalId, ...candidates] : candidates;
+  return [...new Set(choices)].filter((key) => {
     if (key === id || !getExercise(key)?.technique) return false;
     const profile = getProfile(key);
     if (
@@ -123,5 +131,63 @@ export function replaceTimedExercise(step: TimedStep, key: string): TimedStep {
     exerciseId: key,
     title: exercise.name + side,
     instruction: exercise.technique?.check ?? "",
+  };
+}
+
+export function originalTimedExercise(
+  plan: TimedPlan,
+  index: number,
+): TimedExerciseReference | undefined {
+  const step = plan.steps[index];
+  if (step.originalExercise !== undefined)
+    return step.originalExercise ?? undefined;
+
+  // Older model plans can be restored when their interval order still matches.
+  const model = timedPlans({}).find(
+    (item) => item.id === plan.id && item.kind === plan.kind,
+  );
+  const base = model?.steps[index];
+  const currentId = timedStepExerciseId(step);
+  if (
+    !model ||
+    !base?.exerciseId ||
+    !currentId ||
+    base.exerciseId === currentId ||
+    model.steps.length !== plan.steps.length ||
+    model.steps.some(
+      (interval, position) =>
+        interval.phase !== plan.steps[position].phase ||
+        interval.round !== plan.steps[position].round,
+    ) ||
+    !planAlternatives(base.exerciseId, [], new Set(), plan.kind).includes(
+      currentId,
+    )
+  )
+    return undefined;
+  return {
+    exerciseId: base.exerciseId,
+    title: base.title,
+    instruction: base.instruction,
+  };
+}
+
+export function applyTimedAlternative(
+  step: TimedStep,
+  key: string,
+  original?: TimedExerciseReference,
+): TimedStep {
+  if (original?.exerciseId === key)
+    return { ...step, ...original, originalExercise: null };
+
+  const replacement = replaceTimedExercise(step, key);
+  if (replacement === step) return step;
+  const exerciseId = timedStepExerciseId(step);
+  return {
+    ...replacement,
+    originalExercise:
+      original ??
+      (exerciseId
+        ? { exerciseId, title: step.title, instruction: step.instruction }
+        : null),
   };
 }

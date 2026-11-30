@@ -76,6 +76,11 @@ export type Session = {
   };
 };
 export type TimedKind = "mobility" | "hiit";
+export type TimedExerciseReference = {
+  exerciseId: string;
+  title: string;
+  instruction: string;
+};
 export type TimedStep = {
   title: string;
   instruction: string;
@@ -83,6 +88,7 @@ export type TimedStep = {
   phase: "warmup" | "work" | "rest" | "cooldown";
   round?: number;
   exerciseId?: string;
+  originalExercise?: TimedExerciseReference | null;
 };
 export type TimedPlan = {
   id: string;

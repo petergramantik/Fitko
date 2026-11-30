@@ -758,7 +758,7 @@ test("a plan exercise highlights independently of its alternatives and keeps sna
   expect(persisted.variantPicks).toEqual([]);
 });
 
-test("timed exercise replacement leaves the guide and the draft intact", async ({
+test("timed exercise replacement can restore the original after reopening Fitko", async ({
   app,
   page,
 }) => {
@@ -800,4 +800,31 @@ test("timed exercise replacement leaves the guide and the draft intact", async (
   await expect(timedGuide).toHaveAttribute("aria-expanded", "true");
   await page.locator(".plan-card .plan-exercise-name").first().click();
   await expect(timedGuide).toHaveAttribute("aria-expanded", "false");
+
+  await page.reload();
+  await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await plan.locator(":scope > summary").click();
+  await first
+    .getByRole("button", { name: "Vyměnit cvik Pomalý předklon v kyčlích" })
+    .click();
+  const original = first.getByRole("button", {
+    name: /^Kettlebell swing Původní cvik/,
+  });
+  await expect(original).toBeVisible();
+  await original.click();
+  await expect(timedGuide).toContainText("Kettlebell swing");
+  await expect(timedGuide).toContainText("20 s");
+  const restored = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("fitko-data-v1")!),
+  );
+  const restoredStep = restored.timedPlans.find(
+    (item: { id: string }) => item.id === "timed-hiit",
+  ).steps[1];
+  expect(restoredStep).toMatchObject({
+    exerciseId: "kb-swing",
+    seconds: 20,
+    round: 1,
+  });
+  expect(restoredStep.instruction).toBe(stored.timedDraft.steps[1].instruction);
+  expect(restored.timedDraft).toEqual(stored.timedDraft);
 });

@@ -143,9 +143,13 @@ export function TimedPlanEditor({ plan, editing, onSave, onCancel }: Props) {
                   editStep(
                     index,
                     exerciseId
-                      ? replaceTimedExercise(step, exerciseId)
+                      ? {
+                          ...replaceTimedExercise(step, exerciseId),
+                          originalExercise: null,
+                        }
                       : {
                           exerciseId: undefined,
+                          originalExercise: null,
                           title: "",
                           instruction: "",
                         },
