@@ -33,6 +33,7 @@ export function archiveModelPlan(
 
 export const loadLabels: Record<LoadUnit, string> = {
   total: "kg celkem",
+  "landmine-plates": "kg kotoučů na konci osy",
   "per-hand": "kg na ruku",
   bodyweight: "Vlastní váha",
   assistance: "kg asistence",
@@ -45,7 +46,7 @@ export function describeSet(set: SetLog) {
       ? loadLabels[set.loadUnit]
       : `${set.weight} ${loadLabels[set.loadUnit]}`
     : `${set.weight} kg (dříve bez jednotky zátěže)`;
-  return `${load} × ${set.reps}${set.rir === undefined ? "" : ` · RIR ${set.rir}`}`;
+  return `${load} × ${set.reps}${set.repetitionUnit === "seconds" ? " s" : set.repetitionUnit === "steps" ? " kroků" : ""}${set.rir === undefined ? "" : ` · RIR ${set.rir}`}`;
 }
 
 export function completeSet(set: SetLog) {

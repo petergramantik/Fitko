@@ -6,9 +6,9 @@ export type Ex = {
   exerciseId?: string;
   plannedName?: string;
   availableLoads?: number[];
-  availableLoadUnit?: "total" | "per-hand" | "assistance";
+  availableLoadUnit?: MeasuredLoadUnit;
   targetWeight?: number;
-  targetUnit?: "total" | "per-hand" | "assistance";
+  targetUnit?: MeasuredLoadUnit;
 };
 export type Workout = {
   id: string;
@@ -17,24 +17,37 @@ export type Workout = {
   slot?: "A" | "B";
   rampUp?: boolean;
   archived?: boolean;
+  varied?: boolean;
 };
+export type BodyArea = "shoulder" | "back" | "lower" | "other";
+export type MeasuredLoadUnit =
+  | "total"
+  | "per-hand"
+  | "assistance"
+  | "landmine-plates";
+export type RepetitionUnit = "seconds" | "steps";
 export type Equipment = {
   id: string;
   name: string;
   count: number;
-  kind?: "dumbbell" | "kettlebell" | "bar" | "plate";
+  kind?:
+    | "dumbbell"
+    | "kettlebell"
+    | "bar"
+    | "plate"
+    | "landmine"
+    | "glute-roller"
+    | "ab-wheel"
+    | "cable-handle";
+  handSupport?: boolean;
   kg?: number;
 };
 export type PlanRevision = { previous: Workout; next: Workout };
-export type LoadUnit =
-  | "total"
-  | "per-hand"
-  | "bodyweight"
-  | "assistance"
-  | "unmeasured";
+export type LoadUnit = MeasuredLoadUnit | "bodyweight" | "unmeasured";
 export type SetLog = {
   weight: number;
   reps: number;
+  repetitionUnit?: RepetitionUnit;
   loadUnit?: LoadUnit;
   rir?: number;
   confirmed?: boolean;
@@ -87,6 +100,7 @@ export type HealthStatus = {
   endDate?: string;
   active: boolean;
   details: string;
+  area?: BodyArea;
 };
 export type NutritionDay = {
   id: string;
@@ -115,6 +129,12 @@ export type Data = {
   setupIds?: string[];
   coachAuto?: boolean;
   lastAutoWeek?: string;
+  variantPicks?: {
+    planId: string;
+    position: string;
+    key: string;
+    week?: string;
+  }[];
 };
 export type Draft = {
   id: string;
@@ -155,7 +175,7 @@ export type DailyCheckin = {
   sleepHours?: number;
   fatigue?: number;
   pain?: "none" | "stable" | "worse";
-  painArea?: "shoulder" | "back" | "lower" | "other";
+  painArea?: BodyArea;
   illness?: boolean;
 };
 

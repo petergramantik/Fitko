@@ -1,4 +1,4 @@
-import type { Ex, LoadUnit } from "../domain/data";
+import type { Ex, LoadUnit, RepetitionUnit } from "../domain/data";
 import {
   reviewedIllustrations,
   type PhaseIllustrations,
@@ -6,12 +6,15 @@ import {
 
 import { exerciseTechniques, type Technique } from "./exerciseTechniques.ts";
 
-type ExerciseRecord = {
+import { expandedExercises } from "./expandedExercises.ts";
+
+export type ExerciseRecord = {
   name: string;
   equipment: string;
   muscles: string;
   defaultLoad?: LoadUnit;
   perSide?: boolean;
+  repetitionUnit?: RepetitionUnit;
   aliases?: string[];
   technique?: Technique;
   variantPrompt?: string;
@@ -402,6 +405,7 @@ export const exerciseDatabase: Readonly<Record<string, ExerciseRecord>> = {
     alternatives: ["db-row"],
     technique: exerciseTechniques["trx-row"],
   },
+  ...expandedExercises,
 };
 
 const legacyIds: Record<string, [name: string, id: string]> = {

@@ -31,6 +31,10 @@ export function EquipmentPage({
           onSubmit={async (event) => {
             event.preventDefault();
             const item = { ...editing, name: editing.name.trim() };
+            const roller =
+              item.kind === "glute-roller" ||
+              item.name.toLocaleLowerCase("cs-CZ").includes("glute ham roller");
+            if (!roller) item.handSupport = undefined;
             if (
               !item.name ||
               !Number.isSafeInteger(item.count) ||
@@ -122,6 +126,21 @@ export function EquipmentPage({
               />
             </label>
           </div>
+          {(editing.kind === "glute-roller" ||
+            editing.name
+              .toLocaleLowerCase("cs-CZ")
+              .includes("glute ham roller")) && (
+            <label className="check-label">
+              <input
+                type="checkbox"
+                checked={editing.handSupport ?? false}
+                onChange={(event) =>
+                  setEditing({ ...editing, handSupport: event.target.checked })
+                }
+              />
+              Výrobce tohoto rolleru povoluje oporu rukou
+            </label>
+          )}
           <div className="workout-actions">
             <button className="primary" type="submit">
               Uložit náčiní

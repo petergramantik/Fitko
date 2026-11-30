@@ -2,7 +2,8 @@ import type { Occurrence } from "../domain/calendar.ts";
 import { sessionLoad } from "../domain/calendar.ts";
 import type { DailyCheckin, Data } from "../domain/data.ts";
 import { addDays } from "../domain/date.ts";
-import { nearDive, strengthWeek } from "./weekly.ts";
+import { currentHealth } from "./currentHealth.ts";
+import { nearDive, prepareWorkout, strengthWeek } from "./weekly.ts";
 
 export const sources = {
   resistance: "https://pubmed.ncbi.nlm.nih.gov/41843416/",
@@ -28,13 +29,8 @@ export function recommend(
 ): Recommendation {
   const yesterday = addDays(now, -1);
   const tomorrow = addDays(now, 1);
-  const active = data.health.filter(
-    (record) =>
-      record.active &&
-      record.startDate <= now &&
-      (!record.endDate || record.endDate >= now),
-  );
-  if (active.some((record) => record.kind === "illness") || checkin?.illness) {
+  const health = currentHealth(data, now, checkin);
+  if (health.ill) {
     return {
       title: "Odlož silový trénink",
       details: "V denním stavu nebo zdravotních záznamech je uvedená nemoc.",
@@ -70,7 +66,7 @@ export function recommend(
       caution: true,
       source: sources.diving,
     };
-  if (active.length || checkin?.pain === "stable") {
+  if (health.areas.size) {
     const context =
       checkin?.pain === "stable" && checkin.painArea === "shoulder"
         ? "Je uvedená bolest ramene. U tlaků, tahů a visů se řiď tím, které pohyby obtíže vyvolávají."
@@ -82,6 +78,12 @@ export function recommend(
       details:
         context +
         " Vynech pohyb, který obtíže zhoršuje, a náročnost uprav ručně.",
+      planId: strengthWeek(data, now).find(
+        (entry) =>
+          entry.day === now &&
+          !entry.blocked &&
+          prepareWorkout(entry.workout, data, now).exercises.length,
+      )?.workout.id,
       caution: true,
       source: checkin?.painArea === "shoulder" ? sources.pain : undefined,
     };

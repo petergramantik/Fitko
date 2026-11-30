@@ -1,13 +1,15 @@
 import { catalogId } from "../data/exercises.ts";
 import { projectCalendar, type Occurrence } from "../domain/calendar.ts";
 import type { Data, Ex, Workout } from "../domain/data.ts";
-import { addDays, dayNumber } from "../domain/date.ts";
+import { addDays } from "../domain/date.ts";
 import { withEquipment } from "../domain/equipment.ts";
 import { lastExerciseSets } from "../domain/training.ts";
 import { progression } from "./progression.ts";
 
-const monday = (date: string) =>
-  addDays(date, -(((dayNumber(date) + 3) % 7) + 7) % 7);
+import { currentHealth } from "./currentHealth.ts";
+import { resolveVariants, weekStart } from "./variants.ts";
+import { getProfile } from "../data/exerciseProfiles.ts";
+
 const dateTime = (date: string, time: string) =>
   new Date(date + "T" + time).getTime();
 const dayMs = 24 * 60 * 60 * 1000;
@@ -35,7 +37,7 @@ export function nearDive(
 }
 
 export function strengthWeek(data: Data, date: string) {
-  const first = monday(date);
+  const first = weekStart(date);
   const thursday = addDays(first, 3);
   const friday = addDays(first, 4);
   const entries = projectCalendar(
@@ -59,7 +61,7 @@ export function strengthWeek(data: Data, date: string) {
       entry.status !== "cancelled",
   );
   const active = entries.filter((entry) => entry.status !== "cancelled");
-  const checkin = data.checkins?.find((entry) => entry.date === date);
+
   const wednesday = addDays(first, 2);
   const demandingWednesday = active.some(
     (entry) =>
@@ -83,8 +85,10 @@ export function strengthWeek(data: Data, date: string) {
         : match || football
           ? undefined
           : thursday;
+    const blockedDay = (day: string) =>
+      currentHealth(data, day).ill || nearDive(active, day);
     const day =
-      fallback && nearDive(active, preferred) && !nearDive(active, fallback)
+      fallback && blockedDay(preferred) && !blockedDay(fallback)
         ? fallback
         : preferred;
     const assigned = active.find(
@@ -95,6 +99,25 @@ export function strengthWeek(data: Data, date: string) {
           entry.session?.workoutId === workout.id),
     );
     const planned = assigned?.date ?? day;
+    const health = currentHealth(data, planned);
+    const checkin = health.checkin;
+    const aroundDive = nearDive(
+      active,
+      planned,
+      assigned?.time,
+      assigned?.plannedDurationMin,
+    );
+    const strenuous = active.some(
+      (entry) =>
+        entry.date === addDays(planned, -1) &&
+        entry.status === "completed" &&
+        ((entry.actualRpe ?? 0) >= 7 || entry.actualIntensity === "high"),
+    );
+    const light =
+      (checkin?.fatigue ?? 0) >= 4 ||
+      strenuous ||
+      (planned === thursday && demandingWednesday);
+    const blocked = health.ill || aroundDive;
     const details =
       slot === "A"
         ? "Plná sestava podle denního stavu."
@@ -103,21 +126,15 @@ export function strengthWeek(data: Data, date: string) {
           : football
             ? "Nech větší rezervu u rumunského tahu. Zkrácená sestava vynechává dřepy ve výpadu."
             : "Plná sestava podle denního stavu.";
-    const caution = nearDive(
-      active,
-      planned,
-      assigned?.time,
-      assigned?.plannedDurationMin,
-    )
-      ? "Blízký ponor. Přesuň náročnou sestavu mimo doporučený odstup."
-      : planned === date &&
-          (checkin?.illness ||
-            checkin?.pain === "worse" ||
-            (checkin?.fatigue ?? 0) >= 4)
-        ? "Podle dnešního stavu trénink zkrať nebo odlož."
-        : planned === thursday && demandingWednesday
-          ? "Po středeční zátěži zkontroluj nohy a rameno. Při přetrvávající únavě sestavu vynech."
-          : undefined;
+    const caution = health.ill
+      ? "Nemoc. Silový trénink je pozastavený."
+      : aroundDive
+        ? "Blízký ponor. Přesuň silový trénink mimo doporučený odstup."
+        : health.areas.size
+          ? "Sestava je upravená podle aktuální bolesti nebo omezení."
+          : light
+            ? "Po zvýšené zátěži je sestava zkrácená."
+            : undefined;
     return [
       {
         workout,
@@ -127,20 +144,24 @@ export function strengthWeek(data: Data, date: string) {
         assigned,
         match,
         football,
+        light,
+        blocked,
+        ill: health.ill,
         alternative:
           assigned &&
           assigned.event &&
           !assigned.session &&
           assigned.date !== day &&
           day >= date &&
-          ((slot === "B" && (match || football)) ||
+          (health.ill ||
+            (slot === "B" && (match || football)) ||
             nearDive(
               active,
               assigned.date,
               assigned.time,
               assigned.plannedDurationMin,
             )) &&
-          !nearDive(active, day)
+          !blockedDay(day)
             ? day
             : undefined,
       },
@@ -148,39 +169,52 @@ export function strengthWeek(data: Data, date: string) {
   });
 }
 
+export function plannedExercises(plan: Workout, data: Data, date: string) {
+  const context = plan.slot
+    ? strengthWeek(data, date).find((entry) => entry.workout.id === plan.id)
+    : undefined;
+  const health = currentHealth(data, date);
+  const previous = data.sessions.filter(
+    (session) =>
+      session.date <= date &&
+      data.workouts.some(
+        (workout) => workout.rampUp && workout.id === session.workoutId,
+      ),
+  );
+  const ramp =
+    plan.rampUp &&
+    (previous.length < 2 ||
+      !previous.some((session) => session.date <= addDays(date, -14)));
+  const shortened = plan.slot === "B" && (context?.match || context?.football);
+  const light =
+    (health.checkin?.fatigue ?? 0) >= 4 ||
+    (context?.day === date && context.light);
+  const cap = ramp || shortened || light || health.areas.size > 0;
+  return resolveVariants(data, plan, date, { ...context, light }).map(
+    (entry) => {
+      if (!cap) return entry;
+      const hinge = getProfile(catalogId(entry.exercise))?.role === "hinge";
+      const limit = shortened && context?.football && hinge ? 1 : 2;
+      return {
+        ...entry,
+        exercise: {
+          ...entry.exercise,
+          sets: Math.min(entry.exercise.sets, limit),
+        },
+      };
+    },
+  );
+}
+
 export function prepareWorkout(
   workout: Workout,
   data: Data,
   date: string,
 ): Workout {
-  if (!workout.slot) return workout;
-  const context = strengthWeek(data, date).find(
-    (entry) => entry.workout.id === workout.id,
-  );
-  const personalIds = new Set(
-    data.workouts.filter((plan) => plan.rampUp).map((plan) => plan.id),
-  );
-  const previous = data.sessions.filter(
-    (session) => personalIds.has(session.workoutId) && session.date <= date,
-  );
-  const ramp =
-    workout.rampUp &&
-    (previous.length < 2 ||
-      !previous.some((session) => session.date <= addDays(date, -14)));
-  const shortened =
-    workout.slot === "B" && (context?.match || context?.football);
-  if (!ramp && !shortened) return workout;
-  const exercises = workout.exercises.filter((exercise) => {
-    if (!shortened) return true;
-    const id = catalogId(exercise);
-    return (
-      id !== "split-squat" && (!context?.match || id !== "db-incline-press")
-    );
-  });
   return {
     ...workout,
-    exercises: (exercises.length ? exercises : workout.exercises).map(
-      (exercise) => ({ ...exercise, sets: Math.min(exercise.sets, 2) }),
+    exercises: plannedExercises(workout, data, date).map(
+      (entry) => entry.exercise,
     ),
   };
 }
@@ -196,18 +230,13 @@ export function weeklyProgress(data: Data, date: string) {
     data.checkins?.filter(
       (entry) => entry.date >= start && entry.date <= date,
     ) ?? [];
-  const caution =
-    checkins.some((entry) => entry.illness || entry.pain === "worse") ||
-    data.health.some(
-      (entry) =>
-        entry.active &&
-        entry.startDate <= date &&
-        (!entry.endDate || entry.endDate >= start),
-    );
+  const { ill, areas } = currentHealth(data, date);
+  const caution = ill || areas.size > 0;
   const suggestions = caution
     ? []
     : plans.flatMap((workout) =>
         workout.exercises.flatMap((exercise) => {
+          if (getProfile(catalogId(exercise))?.role === "rotator") return [];
           const history = lastExerciseSets(sessions, exercise);
           if (!history || history.session.snapshotInferred) return [];
           const suggestion = progression(
@@ -248,9 +277,9 @@ export function weeklyProgress(data: Data, date: string) {
 }
 
 export function automaticWeeklyProgress(data: Data, date: string): Data {
-  const week = monday(date);
+  const week = weekStart(date);
   if (!data.coachAuto || data.draft || data.lastAutoWeek === week) return data;
-  const state = data.checkins?.find((entry) => entry.date === date);
+  const state = currentHealth(data, date).checkin;
   if (
     state?.pain !== "none" ||
     state.illness !== false ||

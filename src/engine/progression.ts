@@ -19,7 +19,7 @@ export function progression(
     !target ||
     sets.length < exercise.sets ||
     !unit ||
-    !["total", "per-hand", "assistance"].includes(unit)
+    !["total", "per-hand", "assistance", "landmine-plates"].includes(unit)
   )
     return undefined;
   if (

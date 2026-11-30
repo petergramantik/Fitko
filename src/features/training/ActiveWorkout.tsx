@@ -14,8 +14,16 @@ import {
 } from "../../domain/training";
 import { occurrenceId, type Occurrence } from "../../domain/calendar";
 import { progression } from "../../engine/progression";
+import {
+  availableGear,
+  compatibleVariants,
+  getProfile,
+  repetitionLabel,
+  requiresEquipmentConfirmation,
+} from "../../data/exerciseProfiles";
 import { withEquipment } from "../../domain/equipment";
 import type {
+  BodyArea,
   Draft,
   Equipment,
   Ex,
@@ -28,6 +36,7 @@ type Props = {
   draft: Draft;
   sessions: Session[];
   equipment: Equipment[];
+  restrictedAreas: Set<BodyArea>;
   strengthOptions: Occurrence[];
   onEdit: (update: (draft: Draft) => Draft) => Promise<boolean>;
   onFinish: () => void;
@@ -38,6 +47,7 @@ export function ActiveWorkout({
   draft,
   sessions,
   equipment,
+  restrictedAreas,
   strengthOptions,
   onEdit,
   onFinish,
@@ -49,7 +59,27 @@ export function ActiveWorkout({
   const id = catalogId(exercise);
   const guideId = exerciseGuideId(exercise);
   const definition = getExercise(guideId);
-  const alternatives = definition?.alternatives ?? [];
+  const gear = availableGear(equipment);
+  const profile = getProfile(id);
+  const affected =
+    restrictedAreas.has("other") ||
+    (restrictedAreas.size > 0 &&
+      (!profile || profile.areas.some((area) => restrictedAreas.has(area)))) ||
+    (!!id && requiresEquipmentConfirmation(id, gear));
+  const compatible = id ? compatibleVariants(id, gear, restrictedAreas) : [];
+  const legacy =
+    definition?.alternatives?.filter((key) => {
+      const candidate = getProfile(key);
+      return (
+        !requiresEquipmentConfirmation(key, gear) &&
+        (!restrictedAreas.size ||
+          (!!candidate &&
+            !candidate.areas.some((area) => restrictedAreas.has(area))))
+      );
+    }) ?? [];
+  const alternatives = restrictedAreas.has("other")
+    ? []
+    : [...new Set([...legacy, ...compatible])].filter((key) => key !== id);
   const sets = draft.logs[exercise.id] ?? [];
   const visibleSets = Math.max(
     sets.length,
@@ -76,8 +106,20 @@ export function ActiveWorkout({
   const prefill = (position: number): SetLog | undefined => {
     const previous = matching?.entries[position] ?? matching?.entries.at(-1);
     if (!previous?.loadUnit) return undefined;
-    const { weight, reps, loadUnit } = previous;
-    return { weight, reps, loadUnit, weightEntered: true, confirmed: false };
+    if (
+      definition?.defaultLoad === "landmine-plates" &&
+      previous.loadUnit !== definition.defaultLoad
+    )
+      return undefined;
+    const { weight, reps, loadUnit, repetitionUnit } = previous;
+    return {
+      weight,
+      reps,
+      loadUnit,
+      repetitionUnit,
+      weightEntered: true,
+      confirmed: false,
+    };
   };
 
   const changeExercise = (next: number) => {
@@ -127,6 +169,7 @@ export function ActiveWorkout({
     if (startRest) setNow(Date.now());
   };
   const suggestion =
+    !affected &&
     matching &&
     progression(
       withEquipment({ ...exercise, exerciseId: id }, equipment),
@@ -190,6 +233,13 @@ export function ActiveWorkout({
         {exercise.plannedName && (
           <p className="muted">Místo cviku {exercise.plannedName}</p>
         )}
+        {affected && (
+          <p className="guide-focus" role="status">
+            Tento cvik vynech kvůli aktuálnímu omezení nebo chybějícímu
+            vybavení. Můžeš vybrat vhodnou variantu nebo přeskočit na další
+            cvik.
+          </p>
+        )}
         {matching && (
           <p className="muted">
             Minule {matching.entries.map(describeSet).join(" · ")}
@@ -213,12 +263,17 @@ export function ActiveWorkout({
               onChange={(event) => {
                 const variantId = event.target.value;
                 const variant = getExercise(variantId);
-                if (variant)
+                if (variant && alternatives.includes(variantId))
                   void onEdit((d) => {
                     if ((d.logs[exercise.id] ?? []).some(entered)) return d;
                     return updateExercise({
                       name: variant.name,
                       exerciseId: variantId,
+                      reps:
+                        variant.perSide ||
+                        variant.repetitionUnit !== definition?.repetitionUnit
+                          ? (getProfile(variantId)?.reps ?? exercise.reps)
+                          : exercise.reps,
                       plannedName: exercise.plannedName ?? exercise.name,
                       availableLoads: undefined,
                       availableLoadUnit: undefined,
@@ -319,11 +374,18 @@ export function ActiveWorkout({
                         <option value="" disabled>
                           Vyber jednotku
                         </option>
-                        {Object.entries(loadLabels).map(([value, label]) => (
-                          <option key={value} value={value}>
-                            {label}
-                          </option>
-                        ))}
+                        {Object.entries(loadLabels)
+                          .filter(
+                            ([key]) =>
+                              (key === "landmine-plates") ===
+                                (definition?.defaultLoad ===
+                                  "landmine-plates") || key === set?.loadUnit,
+                          )
+                          .map(([value, label]) => (
+                            <option key={value} value={value}>
+                              {label}
+                            </option>
+                          ))}
                       </select>
                     </label>
                     {weighed && (
@@ -351,19 +413,21 @@ export function ActiveWorkout({
                       </label>
                     )}
                     <label>
-                      {definition?.perSide
-                        ? "Opakování na stranu"
-                        : "Opakování"}
+                      {repetitionLabel(
+                        definition?.repetitionUnit,
+                        definition?.perSide,
+                      )}
                       <input
                         type="number"
                         min="1"
                         step="1"
                         inputMode="numeric"
-                        aria-label={`Opakování, série ${i + 1}`}
+                        aria-label={`${repetitionLabel(definition?.repetitionUnit)}, série ${i + 1}`}
                         value={set?.reps || ""}
                         onChange={(event) =>
                           updateSet(i, {
                             reps: Number(event.target.value),
+                            repetitionUnit: definition?.repetitionUnit,
                             loadUnit: unit,
                             confirmed: false,
                           })
@@ -432,12 +496,20 @@ export function ActiveWorkout({
                         (weighed && !set.weightEntered && !set.weight)
                       ) {
                         setError(
-                          `Série ${i + 1} potřebuje kladný celý počet opakování, jednotku a případně váhu.`,
+                          `Série ${i + 1} potřebuje kladnou celou hodnotu, jednotku zátěže a případně váhu.`,
                         );
                         return;
                       }
                       setError("");
-                      updateSet(i, { confirmed: true, loadUnit: unit }, true);
+                      updateSet(
+                        i,
+                        {
+                          confirmed: true,
+                          loadUnit: unit,
+                          repetitionUnit: definition?.repetitionUnit,
+                        },
+                        true,
+                      );
                     }}
                   >
                     <Check size={16} /> Potvrdit sérii {i + 1}

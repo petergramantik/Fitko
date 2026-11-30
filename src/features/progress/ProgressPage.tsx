@@ -293,7 +293,18 @@ export function ProgressPage({ data, date, write }: Props) {
   ];
   const unit = units.find((option) => option === unitChoice) ?? units[0];
   const weightAvailable = unit !== "bodyweight" && unit !== "unmeasured";
-  const volumeAvailable = unit === "total" || unit === "per-hand";
+  const repetitionUnit = selected?.samples
+    .flatMap((sample) => sample.sets)
+    .find((set) => set.repetitionUnit)?.repetitionUnit;
+  const repetitionMetric =
+    repetitionUnit === "seconds"
+      ? "Nejdelší výdrž"
+      : repetitionUnit === "steps"
+        ? "Nejvíc kroků v sérii"
+        : metricLabel.reps;
+  const volumeAvailable =
+    !repetitionUnit &&
+    (unit === "total" || unit === "per-hand" || unit === "landmine-plates");
   const metric =
     !weightAvailable || (metricChoice === "volume" && !volumeAvailable)
       ? "reps"
@@ -303,12 +314,18 @@ export function ProgressPage({ data, date, write }: Props) {
   const label =
     metric === "weight" && unit === "assistance"
       ? "Nejnižší asistence"
-      : metricLabel[metric];
+      : metric === "reps"
+        ? repetitionMetric
+        : metricLabel[metric];
   const legend =
     metric === "reps"
-      ? "op."
+      ? repetitionUnit === "seconds"
+        ? "s"
+        : repetitionUnit === "steps"
+          ? "kroků"
+          : "op."
       : metric === "volume"
-        ? `${unit === "total" ? "kg celkem" : "kg na ruku"} × op.`
+        ? `${unit === "total" || unit === "per-hand" || unit === "landmine-plates" ? loadLabels[unit] : "kg"} × op.`
         : unit === "legacy"
           ? "kg podle staršího zápisu"
           : unit
@@ -381,7 +398,7 @@ export function ProgressPage({ data, date, write }: Props) {
                         : metricLabel.weight}
                     </option>
                   )}
-                  <option value="reps">{metricLabel.reps}</option>
+                  <option value="reps">{repetitionMetric}</option>
                   {volumeAvailable && (
                     <option value="volume">{metricLabel.volume}</option>
                   )}
