@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Archive, Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
-import { PlanExerciseRow } from "./PlanExerciseRow";
+import { PlanExerciseAccordion, PlanExerciseRow } from "./PlanExerciseRow";
 import { planAlternatives, replacePlannedExercise } from "./planAlternatives";
 import {
   catalogId,
@@ -312,98 +312,100 @@ export function PlanPage({
   const archived = workouts.filter((workout) => workout.archived);
   const activeWorkouts = workouts.filter((workout) => !workout.archived);
   return (
-    <section className="page-section">
-      <h1>Trénink</h1>
-      {timedPlans}
-      {activeWorkouts.map((workout) => (
-        <article className="panel plan-card" key={workout.id}>
-          <div className="panel-head">
-            <h2>{workout.name}</h2>
-          </div>
-          <div className="workout-actions">
-            <button
-              className="primary small"
-              disabled={!workout.exercises.length}
-              onClick={() => onStart(workout.id)}
-            >
-              <Dumbbell size={16} /> Trénovat
-            </button>
-            <button className="text-button" onClick={() => open(workout)}>
-              <Pencil size={16} /> Upravit plán
-            </button>
-            {isModelPlan(workout) && (
+    <PlanExerciseAccordion>
+      <section className="page-section">
+        <h1>Trénink</h1>
+        {timedPlans}
+        {activeWorkouts.map((workout) => (
+          <article className="panel plan-card" key={workout.id}>
+            <div className="panel-head">
+              <h2>{workout.name}</h2>
+            </div>
+            <div className="workout-actions">
               <button
-                className="text-button"
-                onClick={() => onArchive(workout.id, true)}
+                className="primary small"
+                disabled={!workout.exercises.length}
+                onClick={() => onStart(workout.id)}
               >
-                <Archive size={16} /> Přesunout do archivu
+                <Dumbbell size={16} /> Trénovat
               </button>
-            )}
-          </div>
-          {workout.exercises.map((ex) => {
-            const guideId = exerciseGuideId(ex);
-            return (
-              <PlanExerciseRow
-                key={ex.id}
-                title={ex.name}
-                detail={`${ex.sets} × ${ex.reps}`}
-                guideId={guideId}
-                alternatives={planAlternatives(
-                  guideId,
-                  equipment,
-                  areas,
-                  "strength",
-                  catalogId(ex),
-                )}
-                onSelect={(key) =>
-                  onSave(
-                    {
-                      ...workout,
-                      exercises: workout.exercises.map((item) =>
-                        item.id === ex.id
-                          ? replacePlannedExercise(item, key)
-                          : item,
-                      ),
-                    },
-                    workout,
-                  )
-                }
-              >
-                {ex.targetWeight !== undefined && ex.targetUnit && (
-                  <p className="guide-focus">
-                    Cílová zátěž {ex.targetWeight.toLocaleString("cs-CZ")}{" "}
-                    {loadLabels[ex.targetUnit]}
-                  </p>
-                )}
-              </PlanExerciseRow>
-            );
-          })}
-          {!workout.exercises.length && (
-            <p className="muted">Přidej cviky do plánu.</p>
-          )}
-        </article>
-      ))}
-      {archived.length > 0 && (
-        <details className="panel workout-plans">
-          <summary>Archiv modelových plánů</summary>
-          {archived.map((workout) => (
-            <article className="personal-slot" key={workout.id}>
-              <p>{workout.name}</p>
+              <button className="text-button" onClick={() => open(workout)}>
+                <Pencil size={16} /> Upravit plán
+              </button>
               {isModelPlan(workout) && (
                 <button
                   className="text-button"
-                  onClick={() => onArchive(workout.id, false)}
+                  onClick={() => onArchive(workout.id, true)}
                 >
-                  Obnovit plán
+                  <Archive size={16} /> Přesunout do archivu
                 </button>
               )}
-            </article>
-          ))}
-        </details>
-      )}
-      <button type="button" className="secondary" onClick={() => open()}>
-        <Plus size={17} /> Nový plán
-      </button>
-    </section>
+            </div>
+            {workout.exercises.map((ex) => {
+              const guideId = exerciseGuideId(ex);
+              return (
+                <PlanExerciseRow
+                  key={ex.id}
+                  title={ex.name}
+                  detail={`${ex.sets} × ${ex.reps}`}
+                  guideId={guideId}
+                  alternatives={planAlternatives(
+                    guideId,
+                    equipment,
+                    areas,
+                    "strength",
+                    catalogId(ex),
+                  )}
+                  onSelect={(key) =>
+                    onSave(
+                      {
+                        ...workout,
+                        exercises: workout.exercises.map((item) =>
+                          item.id === ex.id
+                            ? replacePlannedExercise(item, key)
+                            : item,
+                        ),
+                      },
+                      workout,
+                    )
+                  }
+                >
+                  {ex.targetWeight !== undefined && ex.targetUnit && (
+                    <p className="guide-focus">
+                      Cílová zátěž {ex.targetWeight.toLocaleString("cs-CZ")}{" "}
+                      {loadLabels[ex.targetUnit]}
+                    </p>
+                  )}
+                </PlanExerciseRow>
+              );
+            })}
+            {!workout.exercises.length && (
+              <p className="muted">Přidej cviky do plánu.</p>
+            )}
+          </article>
+        ))}
+        {archived.length > 0 && (
+          <details className="panel workout-plans">
+            <summary>Archiv modelových plánů</summary>
+            {archived.map((workout) => (
+              <article className="personal-slot" key={workout.id}>
+                <p>{workout.name}</p>
+                {isModelPlan(workout) && (
+                  <button
+                    className="text-button"
+                    onClick={() => onArchive(workout.id, false)}
+                  >
+                    Obnovit plán
+                  </button>
+                )}
+              </article>
+            ))}
+          </details>
+        )}
+        <button type="button" className="secondary" onClick={() => open()}>
+          <Plus size={17} /> Nový plán
+        </button>
+      </section>
+    </PlanExerciseAccordion>
   );
 }

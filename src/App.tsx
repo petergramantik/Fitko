@@ -13,6 +13,7 @@ import {
 } from "./domain/calendar";
 import { useToday } from "./domain/useToday";
 import { More, Navigation, type Tab } from "./components/Navigation";
+import { AppUpdateNotice } from "./components/AppUpdateNotice";
 import { ActiveWorkout } from "./features/training/ActiveWorkout";
 import {
   archiveModelPlan,
@@ -409,6 +410,7 @@ export default function App() {
         <span className="local-pill">Data v zařízení</span>
       </header>
       <main id="main">
+        <AppUpdateNotice />
         {storage.issue && (
           <p className="panel" role="alert">
             {storage.issue}
