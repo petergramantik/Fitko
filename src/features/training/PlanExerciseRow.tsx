@@ -45,6 +45,7 @@ export function PlanExerciseRow({
 }: Props) {
   const panelId = useId();
   const guidePanelId = useId();
+  const row = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const accordion = useContext(PlanDisclosure);
   if (!accordion) throw Error("PlanExerciseRow requires PlanExerciseAccordion");
@@ -61,6 +62,7 @@ export function PlanExerciseRow({
     );
   return (
     <div
+      ref={row}
       className="plan-exercise"
       data-guide-open={guideOpen}
       onKeyDown={(event) => {
@@ -83,12 +85,10 @@ export function PlanExerciseRow({
               alternatives:
                 previous.alternatives === panelId ? panelId : undefined,
             }));
-            if (!guideOpen) {
-              const title = event.currentTarget;
-              requestAnimationFrame(() =>
-                title.scrollIntoView({ block: "nearest" }),
-              );
-            }
+            const title = event.currentTarget;
+            requestAnimationFrame(() =>
+              title.scrollIntoView({ block: "nearest" }),
+            );
           }}
         >
           <span>{title}</span>
@@ -109,6 +109,16 @@ export function PlanExerciseRow({
               alternatives:
                 previous.alternatives === panelId ? undefined : panelId,
             }));
+            const exerciseRow = row.current;
+            if (
+              !open &&
+              exerciseRow &&
+              exerciseRow.getBoundingClientRect().top < 0
+            ) {
+              requestAnimationFrame(() =>
+                exerciseRow.scrollIntoView({ block: "start" }),
+              );
+            }
           }}
         >
           <ArrowLeftRight size={19} aria-hidden="true" />

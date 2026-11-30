@@ -11,6 +11,7 @@
   --muted: #b2beb3;
   --accent: #a3e635;
   --nav-height: 72px;
+  --exercise-sticky-top: env(safe-area-inset-top, 0px);
 }
 
 * {
@@ -687,6 +688,33 @@ textarea.field {
   background: var(--surface-raised);
 }
 
+.library-exercise > summary,
+.plan-exercise,
+.plan-exercise-name {
+  scroll-margin-block-start: var(--exercise-sticky-top);
+}
+
+.library-exercise[open] > summary,
+.plan-exercise[data-guide-open="true"] > .plan-exercise-head {
+  position: sticky;
+  inset-block-start: var(--exercise-sticky-top);
+  z-index: 1;
+  background: inherit;
+  border-radius: 9px 9px 0 0;
+}
+
+.library-exercise[open] > summary {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  background: var(--surface-raised);
+  box-shadow: 0 1px var(--line);
+}
+
+.library-exercise[open] > summary:focus-visible,
+.plan-exercise[data-guide-open="true"] > .plan-exercise-head :focus-visible {
+  outline-offset: -3px;
+}
+
 .technique-facts,
 .technique-corrections dl {
   display: grid;
@@ -871,6 +899,7 @@ textarea.field {
 }
 .plan-exercise[data-guide-open="true"] > .plan-exercise-head {
   border-bottom: 1px solid #68774d;
+  box-shadow: inset 3px 0 var(--accent);
 }
 .plan-exercise[data-guide-open="true"] > .plan-exercise-head .plan-exercise-name {
   font-weight: 670;
