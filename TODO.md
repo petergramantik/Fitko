@@ -16,6 +16,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 | Týdenní návrhy, zdravotní stav a technika | Návrhy A/B s výměnou a předvolbami, úprava kalendáře při nemoci, vratná místní revize osobních plánů a 30 nových karet. |
 | Nárazové tréninky | Mobilita celého těla a pětikolový HIIT s kettlebellem. Oba plány mají časovač a obnovitelný rozepsaný trénink. HIIT má nastavitelné pracovní úseky a pauzy. Uložené aktivity se promítají do historie, kalendáře a týdenního souhrnu. |
 | Editor nárazových plánů a ilustrace | Vytváření, přejmenování, kopírování, změna pořadí a nastavení úseků, archiv a obnova. Časovač a historie zachovávají kopii plánu při spuštění. Karty 12 cviků pro mobilitu a HIIT jsou dostupné v plánu, v časovači a offline v knihovně. |
+| Analýza tělesného složení | Místní import českého reportu z obrázku a podporovaných CSV/JSON. Kontrola údajů a duplicit, poslední hodnoty a trendy v Progresu. Strukturovaný přehled funguje se staršími měřeními. |
 
 ## Revize a odborné podklady
 
@@ -35,6 +36,12 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 1. **Původní varianty.** Fotky sestav potvrdily tlaky s jednoručkami nad hlavu, klouzání pat vleže a rumunský tah s jednoručkami v sestavě B. Návody pro odpovídající historické položky ukazují potvrzenou variantu. U rumunského tahu v sestavě A a původních rotátorů není konkrétní provedení doložené. Katalog nabízí výběr variant, historické identifikátory zůstávají zachované.
 2. **Kalendář.** U osobního nastavení zadat potvrzené datum prvního kola dvoutýdenního cyklu. Fotbal v zimním období se podle dosavadní konvence nevypisuje od prosince do února. Skutečnou délku zápasů a fotbalu zadává uživatel.
 
+## Analýza tělesného složení
+
+- Import PNG, JPG a WebP zobrazeného typu reportu používá místní Tesseract s českým slovníkem. CSV a JSON čte přímo. Náhled umožňuje doplnit nejasné nebo nezachycené položky. Eviduje se datum, čas, hodnoty, jednotky a formát. Záznamy patří do běžné místní zálohy.
+- Progres zobrazuje aktuální hodnoty, změnu a počet měření za čtyři nebo dvanáct týdnů či za celou historii. Podíl v procentech a hmotnost v kilogramech se drží jako samostatné metriky. Rozdíl procent se uvádí v procentních bodech. Funkce pro souhrn trendů je připravená pro budoucího AI trenéra.
+- Automatické testy ověřují import syntetického českého reportu offline, vynechání duplicit, odmítnutí nepřiměřených jednotek a zachování starších záznamů. Původní datový export konkrétního přístroje dosud nebyl k dispozici k ověření.
+
 ## Nárazové tréninky
 
 - Výchozí práce HIIT trvá 20 sekund a pauza 30 sekund. Délky jsou výchozí nastavení aplikace. Příprava trvá 5 minut, závěrečné zklidnění 3 minuty. [American Physiological Society](https://journals.physiology.org/doi/10.1152/advan.00315.2025)
@@ -49,7 +56,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 ## Budoucí vývoj
 
-- **AI trenér napříč zařízeními.** Zbývá vyhodnocení při zavřené aplikaci a externí model. Před propojením vyřešit souhlas, zabezpečený server, správu klíčů a rozsah dat. Zachovat historii změn a možnost návratu.
+- **AI trenér napříč zařízeními.** Zbývá vyhodnocení při zavřené aplikaci a externí model. Před propojením vyřešit souhlas, zabezpečený server, správu klíčů a rozsah dat. Pro tělesné složení předávat jen zvolené aktuální hodnoty a vypočtené trendy. Zachovat historii změn a možnost návratu.
 - **Prohlížeče.** Ověřit instalaci v Safari na iOS, VoiceOver a souběžné ukládání v prohlížečích bez Web Locks.
 - **Přímá záloha.** Podle rozhodnutí uživatele zůstává ruční export JSON. Případné připojení Google Drive potřebuje OAuth klienta a návrh konfliktů mezi zařízeními. [Google Drive API](https://developers.google.com/workspace/drive/api/quickstart/js)
 

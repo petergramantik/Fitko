@@ -1,4 +1,5 @@
 import { migrateSessionLogs } from "./sessionLogMigration.js";
+import { validMetric } from "./domain/bodyMetrics.ts";
 
 const collections = [
   "workouts",
@@ -408,6 +409,11 @@ export function validateData(value, initial) {
         object(entry) &&
         text(entry.id) &&
         validDate(entry.date) &&
+        optional(
+          entry.time,
+          (time) =>
+            text(time) && /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(time),
+        ) &&
         optional(entry.weight, positive) &&
         optional(entry.fat, percentage) &&
         optional(entry.water, percentage) &&
@@ -421,9 +427,25 @@ export function validateData(value, initial) {
             ? nonnegative(amount)
             : entry.muscleUnit === "percent" && percentage(amount),
         ) &&
-        ["weight", "fat", "muscle", "waist", "water"].some(
-          (field) => entry[field] !== undefined,
-        ),
+        optional(
+          entry.analysis,
+          (analysis) =>
+            object(analysis) &&
+            ["image", "csv", "json"].includes(analysis.format) &&
+            optional(
+              analysis.fingerprint,
+              (hash) => text(hash) && /^[a-f0-9]{64}$/.test(hash),
+            ) &&
+            object(analysis.values) &&
+            Object.keys(analysis.values).length > 0 &&
+            Object.entries(analysis.values).every(([key, amount]) =>
+              validMetric(key, amount),
+            ),
+        ) &&
+        (entry.analysis ||
+          ["weight", "fat", "muscle", "waist", "water"].some(
+            (field) => entry[field] !== undefined,
+          )),
     )
   )
     throw Error("Invalid body entries");

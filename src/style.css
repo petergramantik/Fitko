@@ -825,3 +825,35 @@ textarea.field {
 .timed-edit-step {
   margin-top: 0.75rem;
 }
+
+.body-report-import,
+.body-trend-options {
+  margin-top: 0.75rem;
+}
+.body-report-import code {
+  overflow-wrap: anywhere;
+}
+.form-grid .body-review-field {
+  padding-inline-start: 0.55rem;
+  border-inline-start: 2px solid #fed57d;
+}
+.body-review-field small {
+  color: #fed57d;
+}
+.body-latest {
+  display: grid;
+  gap: 0.65rem;
+}
+.body-latest > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.body-latest dd {
+  text-align: end;
+  margin-inline-start: 0;
+}
+.body-latest small {
+  display: block;
+  color: var(--muted);
+}

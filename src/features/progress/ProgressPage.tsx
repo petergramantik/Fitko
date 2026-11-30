@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
-import { BarChart3, Plus, Trash2 } from "lucide-react";
+import { BarChart3, Trash2 } from "lucide-react";
 import { fmtNumber, TrendChart } from "../../components/TrendChart";
-import { validDate } from "../../dataValidation.js";
 import { timedLabels } from "../../domain/calendar";
-import type { BodyEntry, Data } from "../../domain/data";
-import { fmt, uid } from "../../domain/date";
+import type { Data } from "../../domain/data";
+import { fmt } from "../../domain/date";
 import {
   collectExerciseLogs,
   exercisePoints,
@@ -12,273 +11,18 @@ import {
   type ExerciseMetric,
 } from "../../domain/progress";
 import { describeSet, loadLabels } from "../../domain/training";
+import { BodyProgress } from "./BodyProgress";
 
 type Props = {
   data: Data;
   date: string;
   write: (update: (data: Data) => Data) => Promise<boolean>;
 };
-const measurementFields = {
-  weight: "Hmotnost (kg)",
-  fat: "Tuk (%)",
-  muscle: "Svaly",
-  waist: "Pas (cm)",
-  water: "Voda (%)",
-};
-const bodyMetrics = {
-  weight: { name: "Hmotnost", unit: "kg" },
-  fat: { name: "Tuk", unit: "%" },
-  musclePercent: { name: "Svaly", unit: "%" },
-  muscleKg: { name: "Svaly", unit: "kg" },
-  waist: { name: "Pas", unit: "cm" },
-  water: { name: "Voda", unit: "%" },
-};
-type BodyMetric = keyof typeof bodyMetrics;
-type NumericField = keyof typeof measurementFields;
-const fields = Object.keys(measurementFields) as NumericField[];
-const empty = { weight: "", fat: "", muscle: "", waist: "", water: "" };
 const metricLabel = {
   weight: "Nejvyšší zátěž",
   reps: "Nejvíc opakování v sérii",
   volume: "Pracovní objem",
 };
-
-function BodyProgress({ data, date, write }: Props) {
-  const [values, setValues] = useState(empty);
-  const [day, setDay] = useState(date);
-  const [note, setNote] = useState("");
-  const [unit, setUnit] =
-    useState<NonNullable<BodyEntry["muscleUnit"]>>("percent");
-  const [metric, setMetric] = useState<BodyMetric>("weight");
-  const [status, setStatus] = useState("");
-  const [form, setForm] = useState(false);
-  const entries = [
-    ...data.measurements.map((record) => ({
-      ...record,
-      muscleUnit: "percent" as const,
-      legacy: true,
-    })),
-    ...(data.bodyEntries ?? []).map((record) => ({ ...record, legacy: false })),
-  ].sort((a, b) => b.date.localeCompare(a.date));
-  const points = entries.flatMap((entry) => {
-    const value =
-      metric === "muscleKg"
-        ? entry.muscleUnit === "kg"
-          ? entry.muscle
-          : undefined
-        : metric === "musclePercent"
-          ? entry.muscleUnit === "percent"
-            ? entry.muscle
-            : undefined
-          : metric === "water"
-            ? "water" in entry
-              ? entry.water
-              : undefined
-            : entry[metric];
-    return value === undefined
-      ? []
-      : [{ date: entry.date, label: fmt(entry.date), value }];
-  });
-  return (
-    <article className="panel">
-      <div className="panel-head">
-        <h2>Měření těla</h2>
-        <button
-          className="text-button"
-          aria-expanded={form}
-          onClick={() => {
-            setStatus("");
-            setForm(!form);
-          }}
-        >
-          <Plus size={16} /> {form ? "Skrýt formulář" : "Přidat měření"}
-        </button>
-      </div>
-      {form && (
-        <form
-          onSubmit={async (event) => {
-            event.preventDefault();
-            const numbers = Object.fromEntries(
-              fields.map((field) => [
-                field,
-                values[field] === "" ? undefined : Number(values[field]),
-              ]),
-            ) as Record<NumericField, number | undefined>;
-            const filled = fields.filter(
-              (field) => numbers[field] !== undefined,
-            );
-            if (
-              !validDate(day) ||
-              !filled.length ||
-              filled.some((field) => {
-                const value = numbers[field]!;
-                return (
-                  !Number.isFinite(value) ||
-                  value < 0 ||
-                  ((field === "weight" || field === "waist") && value === 0) ||
-                  ((field === "fat" ||
-                    field === "water" ||
-                    (field === "muscle" && unit === "percent")) &&
-                    value > 100)
-                );
-              })
-            ) {
-              setStatus("Zkontroluj datum a vyplněné hodnoty.");
-              return;
-            }
-            const entry: BodyEntry = {
-              ...numbers,
-              id: uid(),
-              date: day,
-              note,
-              ...(numbers.muscle !== undefined && { muscleUnit: unit }),
-            };
-            if (
-              await write((current) => ({
-                ...current,
-                bodyEntries: [...(current.bodyEntries ?? []), entry],
-              }))
-            ) {
-              setValues(empty);
-              setNote("");
-              setForm(false);
-              setStatus("Měření uloženo.");
-            }
-          }}
-        >
-          <div className="form-grid">
-            <label>
-              Datum měření
-              <input
-                type="date"
-                required
-                value={day}
-                onChange={(event) => setDay(event.target.value)}
-              />
-            </label>
-            {fields.map((field) => (
-              <label key={field}>
-                {measurementFields[field]}
-                <input
-                  type="number"
-                  min="0"
-                  step="any"
-                  value={values[field]}
-                  onChange={(event) =>
-                    setValues({ ...values, [field]: event.target.value })
-                  }
-                />
-              </label>
-            ))}
-            <label>
-              Jednotka svalů
-              <select
-                value={unit}
-                onChange={(event) => setUnit(event.target.value as typeof unit)}
-              >
-                <option value="percent">%</option>
-                <option value="kg">kg</option>
-              </select>
-            </label>
-          </div>
-          <label className="stack-label">
-            Poznámka k měření
-            <textarea
-              className="field"
-              value={note}
-              onChange={(event) => setNote(event.target.value)}
-            />
-          </label>
-          <button className="primary" type="submit">
-            Uložit měření
-          </button>
-        </form>
-      )}
-      {status && <p role="status">{status}</p>}
-      <label className="stack-label">
-        Metrika těla
-        <select
-          aria-label="Metrika těla"
-          value={metric}
-          onChange={(event) => setMetric(event.target.value as BodyMetric)}
-        >
-          {Object.entries(bodyMetrics).map(([key, definition]) => (
-            <option value={key} key={key}>
-              {definition.name} ({definition.unit})
-            </option>
-          ))}
-        </select>
-      </label>
-      <TrendChart
-        points={points}
-        label={bodyMetrics[metric].name}
-        unit={bodyMetrics[metric].unit}
-      />
-      {entries.length > 0 && (
-        <details className="exercise-guide">
-          <summary>
-            <span>Záznamy měření</span>
-          </summary>
-          {entries.map((entry) => (
-            <section
-              className="history-card"
-              key={String(entry.legacy) + entry.id}
-            >
-              <div>
-                <b>{fmt(entry.date)}</b>
-                {entry.weight !== undefined && (
-                  <small>Hmotnost {fmtNumber(entry.weight)} kg</small>
-                )}
-                {entry.fat !== undefined && (
-                  <small>Tuk {fmtNumber(entry.fat)} %</small>
-                )}
-                {entry.muscle !== undefined && (
-                  <small>
-                    Svaly {fmtNumber(entry.muscle)}{" "}
-                    {entry.muscleUnit === "kg" ? "kg" : "%"}
-                  </small>
-                )}
-                {entry.waist !== undefined && (
-                  <small>Pas {fmtNumber(entry.waist)} cm</small>
-                )}
-                {"water" in entry && entry.water !== undefined && (
-                  <small>Voda {fmtNumber(entry.water)} %</small>
-                )}
-                {entry.note && <p>{entry.note}</p>}
-              </div>
-              {entry.id !== "baseline" && (
-                <button
-                  className="icon-button"
-                  aria-label="Smazat měření"
-                  onClick={() => {
-                    if (!confirm("Smazat vybrané měření?")) return;
-                    void write((current) =>
-                      entry.legacy
-                        ? {
-                            ...current,
-                            measurements: current.measurements.filter(
-                              (record) => record.id !== entry.id,
-                            ),
-                          }
-                        : {
-                            ...current,
-                            bodyEntries: current.bodyEntries?.filter(
-                              (record) => record.id !== entry.id,
-                            ),
-                          },
-                    );
-                  }}
-                >
-                  <Trash2 size={17} />
-                </button>
-              )}
-            </section>
-          ))}
-        </details>
-      )}
-    </article>
-  );
-}
 
 export function ProgressPage({ data, date, write }: Props) {
   const groups = useMemo(

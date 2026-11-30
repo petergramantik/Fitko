@@ -419,3 +419,123 @@ test("offline exercise cards show verified phases and their sources in the libra
     mixedCard.getByRole("link", { name: /Swim England/ }),
   ).toBeVisible();
 });
+
+test("reads a Czech report image offline, reviews data and builds a deduplicated trend", async ({
+  app,
+  page,
+  context,
+}) => {
+  test.setTimeout(60000);
+  await page.clock.setFixedTime(new Date("2026-04-22T13:00:00+02:00"));
+  await openControlled(page, app.url);
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 812;
+    canvas.height = 1280;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, 812, 1280);
+    const line = (
+      text: string,
+      x: number,
+      y: number,
+      size = 16,
+      color = "#111",
+    ) => {
+      ctx.fillStyle = color;
+      ctx.font = `${size}px sans-serif`;
+      ctx.fillText(text, x, y);
+    };
+    ctx.fillStyle = "#b71b48";
+    ctx.fillRect(0, 0, 812, 88);
+    line("Zpráva o analýze tělesného složení", 20, 52, 34, "#fff");
+    line("synteticky@example.invalid", 20, 110);
+    line("2026/04/06 08:23", 612, 110);
+    line("Analýza složení těla", 17, 151, 21);
+    ctx.fillStyle = "#e0e0e0";
+    ctx.fillRect(16, 166, 455, 30);
+    line("Měření", 213, 187);
+    line("Normální rozmezí", 333, 187);
+    const rows = [
+      ["Hmotnost(kg)", "68.3", "55.9 – 75.7"],
+      ["Tuk(%)", "21.4", "10.0 – 20.0"],
+      ["Anorganické soli(%)", "4.1", "4.3 – 5.3"],
+      ["Bílkoviny(%)", "15.2", "14.0 – 18.3"],
+      ["Voda(%)", "55.7", "54.4 – 66.8"],
+      ["Svaly(%)", "72.8", "70.2 – 86.0"],
+      ["Kosterní svalstvo(%)", "38.4", "38.1 – 47.0"],
+    ];
+    rows.forEach(([label, value, norm], index) => {
+      const y = 212 + index * 22;
+      if (index % 2 === 0) {
+        ctx.fillStyle = "#eee";
+        ctx.fillRect(15, y - 16, 455, 21);
+      }
+      line(label, 21, y);
+      line(value, 222, y);
+      line("Standard", 270, y, 13);
+      line(norm, 363, y, 13);
+    });
+    line("Hodnocení obezity", 538, 475, 20);
+    line("Hmotnost tuku (kg)", 21, 456);
+    line("14.6", 249, 438);
+    line("BMI", 552, 515);
+    line("23.6", 722, 515);
+    line("Další ukazatele", 538, 755, 20);
+    line("Podkožní tuk(%)", 548, 792);
+    line("17.1", 726, 792);
+    line("BMR(kcal)", 548, 827);
+    line("1405", 722, 827);
+    line("Beztuková hmotnost(kg)", 548, 862, 14);
+    line("53.7", 728, 862);
+    line("SMI(kg/m²)", 548, 896);
+    line("7.4", 728, 896);
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole("button", { name: "Progres", exact: true }).click();
+  const importer = page.locator(".body-report-import");
+  const input = importer.getByLabel("Načíst report tělesného složení");
+  const imported = async () => {
+    await expect(
+      importer.getByRole("heading", { name: "Kontrola importu" }),
+    ).toBeVisible({ timeout: 25000 });
+  };
+  await input.setInputFiles({
+    name: "synteticky-report.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+  await imported();
+  await expect(importer.getByLabel("Datum měření")).toHaveValue("2026-04-06");
+  await expect(importer.getByLabel("Čas měření")).toHaveValue("08:23");
+  await expect(importer.getByLabel(/Hmotnost \(kg\)/i).first()).toHaveValue(
+    "68.3",
+  );
+  await expect(importer.getByLabel(/Tělesný tuk/)).toHaveValue("21.4");
+  await expect(importer.getByLabel(/Tuková hmota/)).toHaveValue("14.6");
+  await expect(importer.getByLabel(/Kosterní svalstvo/)).toHaveValue("38.4");
+  await importer.getByRole("button", { name: "Uložit import" }).click();
+  await expect(importer.getByRole("status")).toHaveText("Přidáno 1");
+  await input.setInputFiles({
+    name: "synth.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      "datum;cas;hmotnost_kg;tuk_pct\n2026-04-06;08:23;68,3;21,4\n2026-04-20;08:30;67,9;20,8",
+    ),
+  });
+  await imported();
+  await importer.getByRole("button", { name: "Uložit import" }).click();
+  await expect(importer.getByRole("status")).toHaveText(
+    "Přidáno 1 · Duplikáty přeskočeny 1",
+  );
+  await page.getByLabel("Metrika těla", { exact: true }).selectOption("fat");
+  await expect(page.getByText(/Změna -0,6 p\. b\..*2 měření/)).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Progres", exact: true }).click();
+  await expect(page.getByText(/Poslední měření 67,9 kg/)).toBeVisible();
+  const raw = await page.evaluate(() => localStorage.getItem("fitko-data-v1"));
+  expect(raw).not.toContain("example.invalid");
+  expect(raw).not.toContain("synteticky-report.png");
+});
