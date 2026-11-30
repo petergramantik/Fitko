@@ -859,20 +859,28 @@ textarea.field {
 }
 
 .plan-exercise {
+  margin-block: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 10px;
 }
-.plan-exercise + .plan-exercise {
-  box-shadow: 0 -1px var(--line);
-}
 .plan-exercise[data-guide-open="true"] {
-  background: var(--surface-raised);
+  background: #2e3828;
+  border-color: #788951;
+  box-shadow: inset 3px 0 var(--accent);
+}
+.plan-exercise[data-guide-open="true"] > .plan-exercise-head {
+  border-bottom: 1px solid #68774d;
+}
+.plan-exercise[data-guide-open="true"] > .plan-exercise-head .plan-exercise-name {
+  font-weight: 670;
 }
 .plan-exercise-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 44px;
   align-items: center;
   gap: 4px;
-  padding-inline-end: 2px;
+  padding-inline-end: 3px;
 }
 .plan-exercise-name {
   display: flex;
@@ -917,4 +925,14 @@ textarea.field {
   overflow: auto;
   padding-inline: 2px;
   padding-bottom: 3px;
+}
+
+.app-update-notice {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #68774d;
+  border-radius: 10px;
+  background: #2e3828;
+  color: var(--text);
+  font-size: 0.9rem;
 }

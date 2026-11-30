@@ -325,6 +325,9 @@ test("a new service worker waits for all open tabs and preserves a draft", async
     const registration = await navigator.serviceWorker.getRegistration();
     return registration?.waiting?.state === "installed";
   });
+  await expect(
+    page.getByText("Nová verze Fitka je připravená.", { exact: true }),
+  ).toBeVisible();
 
   await page.close();
   await other.reload();
@@ -346,6 +349,9 @@ test("a new service worker waits for all open tabs and preserves a draft", async
   await context.setOffline(true);
   await reopened.reload();
   await expect(reopened).toHaveTitle(updatedTitle);
+  await expect(
+    reopened.getByText("Nová verze Fitka je připravená.", { exact: true }),
+  ).toHaveCount(0);
   await expect(
     reopened.getByText("12.5 kg na ruku × 8", { exact: true }),
   ).toBeVisible();
@@ -619,6 +625,16 @@ test("a plan exercise highlights independently of its alternatives and keeps sna
       (element) => getComputedStyle(element).backgroundColor,
     ),
   );
+  expect(
+    await chosen.evaluate((element) => getComputedStyle(element).boxShadow),
+  ).not.toBe("none");
+  const previousGuide = prior.locator(".plan-exercise-name");
+  await previousGuide.click();
+  await expect(previousGuide).toHaveAttribute("aria-expanded", "true");
+  await expect(openGuide).toHaveAttribute("aria-expanded", "false");
+  await chosen.getByText("Bench press", { exact: true }).click();
+  await expect(openGuide).toHaveAttribute("aria-expanded", "true");
+  await expect(previousGuide).toHaveAttribute("aria-expanded", "false");
   const swap = chosen.getByRole("button", { name: "Vyměnit cvik Bench press" });
   await swap.focus();
   await swap.press("Enter");
@@ -698,4 +714,9 @@ test("timed exercise replacement leaves the guide and the draft intact", async (
       .steps[1].exerciseId,
   ).toBe("bodyweight-hip-hinge");
   expect(stored.timedDraft.steps[1].exerciseId).toBe("kb-swing");
+  const timedGuide = first.locator(".plan-exercise-name");
+  await timedGuide.click();
+  await expect(timedGuide).toHaveAttribute("aria-expanded", "true");
+  await page.locator(".plan-card .plan-exercise-name").first().click();
+  await expect(timedGuide).toHaveAttribute("aria-expanded", "false");
 });

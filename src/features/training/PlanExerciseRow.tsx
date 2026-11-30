@@ -1,4 +1,13 @@
-import { useId, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useId,
+  useRef,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import { ArrowLeftRight } from "lucide-react";
 import { ExerciseGuide } from "../../components/ExerciseGuide";
 import { getExercise } from "../../data/exercises";
@@ -12,6 +21,20 @@ type Props = {
   children?: ReactNode;
 };
 
+type Disclosure = { guide?: string; alternatives?: string };
+const PlanDisclosure = createContext<
+  [Disclosure, Dispatch<SetStateAction<Disclosure>>] | null
+>(null);
+
+export function PlanExerciseAccordion({ children }: { children: ReactNode }) {
+  const disclosure = useState<Disclosure>({});
+  return (
+    <PlanDisclosure.Provider value={disclosure}>
+      {children}
+    </PlanDisclosure.Provider>
+  );
+}
+
 export function PlanExerciseRow({
   title,
   detail,
@@ -23,14 +46,19 @@ export function PlanExerciseRow({
   const panelId = useId();
   const guidePanelId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
-  const [guideOpen, setGuideOpen] = useState(false);
+  const accordion = useContext(PlanDisclosure);
+  if (!accordion) throw Error("PlanExerciseRow requires PlanExerciseAccordion");
+  const [disclosure, setDisclosure] = accordion;
+  const open = disclosure.alternatives === panelId;
+  const guideOpen = disclosure.guide === guidePanelId;
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
-  const close = () => {
-    setOpen(false);
-    trigger.current?.focus();
-  };
+  const close = () =>
+    setDisclosure((previous) =>
+      previous.alternatives === panelId
+        ? { ...previous, alternatives: undefined }
+        : previous,
+    );
   return (
     <div
       className="plan-exercise"
@@ -39,6 +67,7 @@ export function PlanExerciseRow({
         if (event.key === "Escape" && open && !pending) {
           event.stopPropagation();
           close();
+          trigger.current?.focus();
         }
       }}
     >
@@ -48,7 +77,19 @@ export function PlanExerciseRow({
           className="plan-exercise-name"
           aria-expanded={guideOpen}
           aria-controls={guidePanelId}
-          onClick={() => setGuideOpen(!guideOpen)}
+          onClick={(event) => {
+            setDisclosure((previous) => ({
+              guide: previous.guide === guidePanelId ? undefined : guidePanelId,
+              alternatives:
+                previous.alternatives === panelId ? panelId : undefined,
+            }));
+            if (!guideOpen) {
+              const title = event.currentTarget;
+              requestAnimationFrame(() =>
+                title.scrollIntoView({ block: "nearest" }),
+              );
+            }
+          }}
         >
           <span>{title}</span>
           <small>{detail}</small>
@@ -63,7 +104,11 @@ export function PlanExerciseRow({
           disabled={pending}
           onClick={() => {
             setFailed(false);
-            setOpen(!open);
+            setDisclosure((previous) => ({
+              ...previous,
+              alternatives:
+                previous.alternatives === panelId ? undefined : panelId,
+            }));
           }}
         >
           <ArrowLeftRight size={19} aria-hidden="true" />
@@ -95,10 +140,11 @@ export function PlanExerciseRow({
                         setFailed(false);
                         try {
                           if (await onSelect(id)) {
-                            setOpen(false);
-                            requestAnimationFrame(() =>
-                              trigger.current?.focus(),
-                            );
+                            close();
+                            if (open)
+                              requestAnimationFrame(() =>
+                                trigger.current?.focus(),
+                              );
                           } else setFailed(true);
                         } catch {
                           setFailed(true);

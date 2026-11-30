@@ -17,7 +17,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 | Nárazové tréninky | Mobilita celého těla a pětikolový HIIT s kettlebellem. Oba plány mají časovač a obnovitelný rozepsaný trénink. HIIT má nastavitelné pracovní úseky a pauzy. Uložené aktivity se promítají do historie, kalendáře a týdenního souhrnu. |
 | Editor nárazových plánů a ilustrace | Vytváření, přejmenování, kopírování, změna pořadí a nastavení úseků, archiv a obnova. Časovač a historie zachovávají kopii plánu při spuštění. Karty 12 cviků pro mobilitu a HIIT jsou dostupné v plánu, v časovači a offline v knihovně. |
 | Analýza tělesného složení | Místní import českého reportu z obrázku a podporovaných CSV/JSON. Kontrola údajů a duplicit, poslední hodnoty a trendy v Progresu. Strukturovaný přehled funguje se staršími měřeními. |
-| Rozbalení a výměna cviku v plánu | Kliknutí na název rozbalí a zvýrazní techniku v pravidelných i nárazových plánech. Samostatná ikona ukáže náhrady pod názvem. Výběr se uloží do plánu a zachová historii i rozepsaný trénink. |
+| Rozbalení a výměna cviku v plánu | Kliknutí na název otevře techniku a zavře předchozí cvik na stránce. Otevřený cvik má kontrastní pozadí a vlastní okraj. Samostatná ikona se dvěma protisměrnými šipkami nabídne náhrady pod názvem. Výběr se uloží do plánu a zachová historii i rozepsaný trénink. |
 
 ## Revize a odborné podklady
 
@@ -69,6 +69,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 ## Kontroly před dalším nasazením
 
+- Fitko při čekající aktualizaci zobrazí upozornění k zavření všech otevřených karet i samostatných oken. Aktualizace se aktivuje po zavření poslední instance a zachová místní data.
 - Sada Playwright běží v Chromium a WebKit při kontrole PR i před nasazením. Pokrývá zachování rozepsaného tréninku při neúspěšném zápisu, neplatný import, obnovu předchozího stavu a čekání aktualizace PWA na zavření poslední karty.
 - Instalace a VoiceOver na skutečném iOS zařízení jsou nadále otevřené.
 
