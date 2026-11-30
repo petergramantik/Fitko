@@ -99,6 +99,9 @@ test("an offline HIIT draft keeps its intervals and saves exactly one non-streng
   await expect(page.getByRole("button", { name: "Pozastavit" })).toBeVisible();
   await page.clock.runFor(3000);
   await page.getByRole("button", { name: "Pozastavit" }).click();
+  await expect(
+    page.getByRole("button", { name: "Pokračovat", exact: true }),
+  ).toBeVisible();
   const remaining = await page.getByRole("timer").innerText();
   expect(remaining).toMatch(/^0:0[5-8]$/);
   await context.setOffline(true);
