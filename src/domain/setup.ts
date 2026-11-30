@@ -6,6 +6,7 @@ import { addDays, dayNumber } from "./date.ts";
 export type Setup = {
   id: string;
   sportCycle?: boolean;
+  revisePlans?: boolean;
   data: Pick<Data, "workouts" | "events" | "equipment" | "bodyEntries">;
 };
 
@@ -29,7 +30,12 @@ export function readSetup(raw: string): Setup {
       measurements: [],
     },
   );
-  return { id: input.id, data, sportCycle: input.sportCycle === true };
+  return {
+    id: input.id,
+    data,
+    sportCycle: input.sportCycle === true,
+    revisePlans: input.revisePlans === true,
+  };
 }
 
 export function setupSports(
@@ -103,7 +109,25 @@ export function mergeSetup(current: Data, setup: Setup): Data {
     const ids = new Set(existing.map((item) => item.id));
     return [...existing, ...additions.filter((item) => !ids.has(item.id))];
   };
-  const workouts = merge(current.workouts, setup.data.workouts);
+  const revisions = setup.revisePlans
+    ? setup.data.workouts.flatMap((next) => {
+        const previous = current.workouts.find((plan) => plan.id === next.id);
+        return previous &&
+          !previous.archived &&
+          next.slot &&
+          previous.slot === next.slot
+          ? [{ previous, next }]
+          : [];
+      })
+    : [];
+  const workouts = merge(
+    current.workouts.map(
+      (plan) =>
+        revisions.find((revision) => revision.previous.id === plan.id)?.next ??
+        plan,
+    ),
+    setup.data.workouts,
+  );
   const bodyEntries = merge(
     current.bodyEntries ?? [],
     (setup.data.bodyEntries ?? []).filter(
@@ -130,6 +154,7 @@ export function mergeSetup(current: Data, setup: Setup): Data {
   return {
     ...current,
     workouts,
+    planRevisions: [...(current.planRevisions ?? []), ...revisions].slice(-30),
     events: merge(current.events, eventAdditions),
     equipment: merge(current.equipment ?? [], setup.data.equipment ?? []),
     bodyEntries,

@@ -13,6 +13,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 | Progres, výživa a katalog | Grafy podle cviku a jednotky, týdenní aktivity, osobní rekordy, oddělené svaly v kg a procentech, neúplná měření, výživa se zdrojem a CSV exportem. Progrese vyžaduje dosažený cíl, stabilní techniku, RIR alespoň 2 a odpovídající jednotku pro výběr dostupné zátěže. Bench press má zvětšitelnou ilustraci jedné chyby. |
 | Osobní rozvrh, vybavení a trenér | Soukromé nastavení lze bezpečně přidat k existujícím datům. Import, vybavení, trénink z kalendáře, čas, předvyplnění sérií, místní týdenní hodnocení a vratná úprava cílové zátěže. Zpřesněno přiřazování starších názvů ke kartám a přidány čtyři nové karty techniky. |
 | Archiv modelových plánů a ilustrace techniky | Modelovou sestavu lze odebrat z nabídky a později obnovit. Historie, rozepsané tréninky a vazby v kalendáři jsou zachované. Všech 25 konkrétních karet má ilustrace tří fází s alternativními popisy. |
+| Týdenní návrhy, zdravotní stav a technika | Návrhy A/B s výměnou a předvolbami, úprava kalendáře při nemoci, vratná místní revize osobních plánů a 30 nových karet. |
 
 ## Revize a odborné podklady
 
@@ -31,6 +32,12 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 1. **Původní varianty.** Fotky sestav potvrdily tlaky s jednoručkami nad hlavu, klouzání pat vleže a rumunský tah s jednoručkami v sestavě B. Návody pro odpovídající historické položky ukazují potvrzenou variantu. U rumunského tahu v sestavě A a původních rotátorů není konkrétní provedení doložené. Katalog nabízí výběr variant, historické identifikátory zůstávají zachované.
 2. **Kalendář.** U osobního nastavení zadat potvrzené datum prvního kola dvoutýdenního cyklu. Fotbal v zimním období se podle dosavadní konvence nevypisuje od prosince do února. Skutečnou délku zápasů a fotbalu zadává uživatel.
+
+## Týdenní výběr cviků
+
+- Trenér nejprve upraví termíny a objem podle utkání, fotbalu, ponorů a dostupných údajů o regeneraci. V plné sestavě může automaticky obměnit až dva doplňky podle náčiní, pohybové role a použití v posledních čtyřech týdnech. Hlavní cviky drží jako srovnávací základ a umožní jejich ruční výměnu. Změna může platit pro jeden týden nebo se uložit jako předvolba. [DAN](https://dan.org/health-medicine/health-resources/diseases-conditions/juggling-physical-exercise-and-diving/) · [Kassiano a kol.](https://pubmed.ncbi.nlm.nih.gov/35438660/)
+- Kontrola dnešní bolesti a aktivních omezení vybírá kompatibilní pohybové varianty. Záznam nemoci pozastaví doporučení a zahájení silového tréninku. Lze přesunout nebo zrušit konkrétní výskyt, který nemá vazbu na rozepsaný nebo hotový trénink. [AAOS](https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-and-shoulder-conditioning-program/) · [IOC](https://bjsm.bmj.com/content/56/19/1066)
+- Výsun na glute ham rolleru se nabídne po potvrzení, že konkrétní model dovoluje oporu rukou. Při nepotvrzeném náčiní může Trenér nabídnout například Dead bug. Zátěž u landmine se eviduje v kg přidaných kotoučů. [Catalyst Athletics](https://catalystathletics.com/exercise/135/Ab-Rollout/) · [Power Lift](https://www.powerliftusa.com/store/equipment/glute-ham-ab-roller)
 
 ## Budoucí vývoj
 
@@ -52,7 +59,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 ## Karty techniky
 
-- Všech 18 položek výchozích plánů A a B má přímou kartu nebo výběr konkrétního provedení. Katalog obsahuje 25 konkrétních postupů se zdroji a ilustracemi. Údaje o již zaznamenaných variantách používají původní identifikátory.
+- Všech 18 položek výchozích plánů A a B má přímou kartu nebo výběr konkrétního provedení. Katalog obsahuje 55 konkrétních postupů se zdroji a ilustracemi. Údaje o již zaznamenaných variantách používají původní identifikátory.
 - Každá karta obsahuje nastavení, tři fáze, dýchání, kontrolní znak, chyby s opravami a bezpečnost. Vyhledávání přijímá české názvy bez diakritiky i běžné zkratky včetně RDL a OSA Row.
 - **Bench press** má tři fáze v boční projekci se zkontrolovanou oporou, úchopem a dráhou osy. Samostatná ilustrace zdvižených hýždí ukazuje chybu. [Miami Dade College](https://www.mdc.edu/wolfsonfitness/virtual-trainer/chest-muscle-group-part-2/) · [Noteboom a kol.](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/full)
 - **Rumunský tah s osou** má tři boční fáze se zkontrolovaným pohybem v kyčlích a vedením osy u nohou. [NSCA](https://dxpprod.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/)

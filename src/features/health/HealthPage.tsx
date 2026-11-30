@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { validDate } from "../../dataValidation.js";
-import type { Data, HealthStatus } from "../../domain/data";
+import type { BodyArea, Data, HealthStatus } from "../../domain/data";
 import { fmt, uid } from "../../domain/date";
 import type { useLocalData } from "../../storage/useLocalData";
 
@@ -21,6 +21,7 @@ export function HealthPage({
     kind: "illness" as HealthStatus["kind"],
     startDate: date,
     title: "",
+    area: "" as BodyArea | "",
     details: "",
   });
   return (
@@ -56,6 +57,26 @@ export function HealthPage({
             />
           </label>
         </div>
+        {hs.kind !== "illness" && (
+          <label className="stack-label">
+            Oblast omezení
+            <select
+              value={hs.area}
+              onChange={(event) =>
+                setHs((state) => ({
+                  ...state,
+                  area: event.target.value as BodyArea | "",
+                }))
+              }
+            >
+              <option value="">Celkové nebo neurčené</option>
+              <option value="shoulder">Rameno a horní končetina</option>
+              <option value="back">Záda</option>
+              <option value="lower">Nohy a kyčle</option>
+              <option value="other">Jiné</option>
+            </select>
+          </label>
+        )}
         <input
           className="field"
           aria-label="Název / popis"
@@ -79,7 +100,16 @@ export function HealthPage({
             }
             const saved = await storage.write((d) => ({
               ...d,
-              health: [...d.health, { ...hs, id: uid(), active: true }],
+              health: [
+                ...d.health,
+                {
+                  ...hs,
+                  area:
+                    hs.kind === "illness" ? undefined : hs.area || undefined,
+                  id: uid(),
+                  active: true,
+                },
+              ],
             }));
             setHs((v) => ({ ...v, title: "", details: "" }));
             if (!saved) return;

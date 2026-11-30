@@ -1,28 +1,29 @@
 import { useState } from "react";
-import type { CalendarEvent, Data } from "../../domain/data";
-import { fmt, uid } from "../../domain/date";
+import type { Data } from "../../domain/data";
+import { fmt } from "../../domain/date";
 import { loadLabels } from "../../domain/training";
 import {
   changeTrainingTarget,
-  strengthWeek,
   undoTrainingTarget,
   weeklyProgress,
 } from "../../engine/weekly";
 import { localModel, summarizeWeek } from "./localModel";
+import { WeekSchedule } from "./WeekSchedule";
 
 export function CoachPage({
   data,
   date,
   write,
+  start,
 }: {
   data: Data;
   date: string;
+  start: (id: string) => void;
   write: (update: (data: Data) => Data) => Promise<boolean>;
 }) {
   const [message, setMessage] = useState("");
   const [summary, setSummary] = useState<{ key: string; text: string }>();
   const [generating, setGenerating] = useState(false);
-  const week = strengthWeek(data, date);
   const review = weeklyProgress(data, date);
   const metrics = JSON.stringify({
     pocetSilovychTreninku: review.sessions.length,
@@ -38,115 +39,13 @@ export function CoachPage({
   return (
     <section className="page-section">
       <h1>Trenér</h1>
-      <div className="panel">
-        <h2>Silový plán na tento týden</h2>
-        {!week.length && (
-          <p className="muted">
-            Nejdřív načti osobní nastavení nebo označ v editoru dva plány jako A
-            a B.
-          </p>
-        )}
-        {week.map(
-          ({ workout, day, details, caution, assigned, alternative }) => (
-            <article className="personal-slot" key={workout.id}>
-              <h3>
-                {workout.name} · {fmt(day)}
-              </h3>
-              <p>{details}</p>
-              {caution && <p className="guide-focus">{caution}</p>}
-              {assigned ? (
-                <p className="muted">
-                  {assigned.status === "completed"
-                    ? "Trénink je zaznamenaný."
-                    : "Je v kalendáři."}
-                </p>
-              ) : (
-                day >= date && (
-                  <button
-                    className="text-button"
-                    onClick={() => {
-                      const event: CalendarEvent = {
-                        id: uid(),
-                        kind: "strength",
-                        title: workout.name,
-                        workoutId: workout.id,
-                        date: day,
-                        durationMin: 45,
-                        recurrence: "none",
-                        intensity: "moderate",
-                        note: details,
-                      };
-                      void write((current) =>
-                        strengthWeek(current, date).some(
-                          (known) =>
-                            known.workout.id === workout.id &&
-                            known.day === day &&
-                            !known.assigned,
-                        )
-                          ? { ...current, events: [...current.events, event] }
-                          : current,
-                      ).then((saved) =>
-                        setMessage(
-                          saved
-                            ? "Trénink je v kalendáři."
-                            : "Kalendář se mezitím změnil.",
-                        ),
-                      );
-                    }}
-                  >
-                    Přidat do kalendáře
-                  </button>
-                )
-              )}
-              {assigned?.event && alternative && (
-                <button
-                  className="text-button"
-                  onClick={() => {
-                    const eventId = assigned.event!.id;
-                    const original = assigned.originalDate;
-                    void write((current) => {
-                      if (
-                        !strengthWeek(current, date).some(
-                          (entry) =>
-                            entry.assigned?.id === assigned.id &&
-                            entry.alternative === alternative,
-                        )
-                      )
-                        return current;
-                      return {
-                        ...current,
-                        events: current.events.map((event) =>
-                          event.id === eventId
-                            ? {
-                                ...event,
-                                overrides: {
-                                  ...event.overrides,
-                                  [original]: {
-                                    ...event.overrides?.[original],
-                                    date: alternative,
-                                    status: "planned",
-                                  },
-                                },
-                              }
-                            : event,
-                        ),
-                      };
-                    }).then((saved) =>
-                      setMessage(
-                        saved
-                          ? "Trénink byl přesunut."
-                          : "Kalendář se mezitím změnil.",
-                      ),
-                    );
-                  }}
-                >
-                  Přesunout na {fmt(alternative)}
-                </button>
-              )}
-            </article>
-          ),
-        )}
-      </div>
+      <WeekSchedule
+        data={data}
+        date={date}
+        write={write}
+        message={setMessage}
+        start={start}
+      />
       <div className="panel">
         <h2>Posledních 7 dní</h2>
         <p>
@@ -155,8 +54,8 @@ export function CoachPage({
         </p>
         {review.caution && (
           <p className="guide-focus">
-            V posledním týdnu je zaznamenaná nemoc, zhoršená bolest nebo
-            omezení. Zvyšování zátěže odlož.
+            Dnes je zaznamenaná nemoc, bolest nebo omezení. Zvyšování zátěže
+            odlož.
           </p>
         )}
         {!review.caution && !review.suggestions.length && (

@@ -142,6 +142,12 @@ export function SettingsPage({
         {setupError && <p role="alert">{setupError}</p>}
         {setup && (
           <div>
+            {setup.revisePlans && (
+              <p className="guide-focus">
+                Nová verze aktualizuje osobní sestavy se stejným ID. Úpravu
+                můžeš vrátit v sekci Trenér.
+              </p>
+            )}
             <p>
               {setup.data.workouts.length} sestavy ·{" "}
               {setup.data.equipment?.length ?? 0} položek vybavení ·{" "}

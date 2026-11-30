@@ -791,3 +791,17 @@ textarea.field {
 .personal-slot h3 {
   margin-bottom: 6px;
 }
+
+.weekly-exercises li {
+  margin-block: 12px;
+}
+
+.weekly-exercises small {
+  display: block;
+  color: var(--muted);
+}
+
+.weekly-exercises label {
+  margin-top: 6px;
+  display: block;
+}

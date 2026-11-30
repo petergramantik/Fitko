@@ -128,6 +128,16 @@ export function PlanPage({ workouts, onStart, onSave, onArchive }: PlanProps) {
               <option value="B">Trénink B</option>
             </select>
           </label>
+          {draft.slot && (
+            <label className="check-label">
+              <input
+                type="checkbox"
+                checked={draft.varied ?? false}
+                onChange={(event) => update({ varied: event.target.checked })}
+              />
+              Střídat doplňky podle týdne
+            </label>
+          )}
           {draft.exercises.map((ex, index) => (
             <fieldset key={ex.id} className="plan-item">
               <legend>Cvik {index + 1}</legend>
@@ -206,6 +216,9 @@ export function PlanPage({ workouts, onStart, onSave, onArchive }: PlanProps) {
                   <option value="total">kg celkem</option>
                   <option value="per-hand">kg na ruku</option>
                   <option value="assistance">kg asistence</option>
+                  <option value="landmine-plates">
+                    kg kotoučů na konci osy
+                  </option>
                 </select>
               </label>
               <label className="stack-label">

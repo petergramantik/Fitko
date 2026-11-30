@@ -23,6 +23,7 @@ function workout(value) {
     !text(value.id) ||
     !text(value.name) ||
     (value.slot !== undefined && !["A", "B"].includes(value.slot)) ||
+    (value.varied !== undefined && typeof value.varied !== "boolean") ||
     (value.rampUp !== undefined && typeof value.rampUp !== "boolean") ||
     (value.archived !== undefined && typeof value.archived !== "boolean") ||
     !Array.isArray(value.exercises) ||
@@ -35,9 +36,13 @@ function workout(value) {
         optionalText(e.plannedName) &&
         (e.targetWeight === undefined || nonnegative(e.targetWeight)) &&
         (e.targetUnit === undefined ||
-          ["total", "per-hand", "assistance"].includes(e.targetUnit)) &&
+          ["total", "per-hand", "assistance", "landmine-plates"].includes(
+            e.targetUnit,
+          )) &&
         (e.availableLoadUnit === undefined ||
-          ["total", "per-hand", "assistance"].includes(e.availableLoadUnit)) &&
+          ["total", "per-hand", "assistance", "landmine-plates"].includes(
+            e.availableLoadUnit,
+          )) &&
         (e.availableLoads === undefined ||
           (Array.isArray(e.availableLoads) &&
             e.availableLoads.every(nonnegative))) &&
@@ -91,7 +96,10 @@ function validLogs(logs, number) {
                 "bodyweight",
                 "assistance",
                 "unmeasured",
-              ].includes(set.loadUnit)),
+                "landmine-plates",
+              ].includes(set.loadUnit)) &&
+            (set.repetitionUnit === undefined ||
+              ["seconds", "steps"].includes(set.repetitionUnit)),
         ),
     )
   );
@@ -291,6 +299,9 @@ export function validateData(value, initial) {
     !health.every(
       (v) =>
         object(v) &&
+        optional(v.area, (area) =>
+          ["shoulder", "back", "lower", "other"].includes(area),
+        ) &&
         text(v.id) &&
         text(v.title) &&
         validDate(v.startDate) &&
@@ -388,9 +399,19 @@ export function validateData(value, initial) {
         Number.isSafeInteger(item.count) &&
         item.count > 0 &&
         optional(item.kind, (kind) =>
-          ["dumbbell", "kettlebell", "bar", "plate"].includes(kind),
+          [
+            "dumbbell",
+            "kettlebell",
+            "bar",
+            "plate",
+            "landmine",
+            "glute-roller",
+            "ab-wheel",
+            "cable-handle",
+          ].includes(kind),
         ) &&
-        optional(item.kg, positive),
+        optional(item.kg, positive) &&
+        optional(item.handSupport, (flag) => typeof flag === "boolean"),
     ) ||
     new Set(equipment.map((item) => item.id)).size !== equipment.length
   )
@@ -412,6 +433,19 @@ export function validateData(value, initial) {
     !optional(value.lastAutoWeek, validDate)
   )
     throw Error("Invalid coach settings");
+  const variantPicks = value.variantPicks ?? [];
+  if (
+    !Array.isArray(variantPicks) ||
+    !variantPicks.every(
+      (pick) =>
+        object(pick) &&
+        text(pick.planId) &&
+        text(pick.position) &&
+        text(pick.key) &&
+        optional(pick.week, validDate),
+    )
+  )
+    throw Error("Invalid variant preferences");
   return {
     ...initial,
     ...value,
@@ -429,6 +463,7 @@ export function validateData(value, initial) {
     checkins,
     equipment,
     planRevisions: revisions,
+    variantPicks,
     setupIds,
     ...(value.draft !== undefined && {
       draft: value.draft === null ? null : normalizeDraft(value.draft),

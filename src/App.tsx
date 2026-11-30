@@ -22,12 +22,17 @@ import {
 } from "./domain/training";
 import { PlanPage } from "./features/training/PlanPage";
 import type { Data } from "./domain/data";
-import { today, uid } from "./domain/date";
+import { addDays, today, uid } from "./domain/date";
 import { useLocalData } from "./storage/useLocalData";
 import { Dumbbell } from "lucide-react";
 import { EquipmentPage } from "./features/equipment/EquipmentPage";
 import { CoachPage } from "./features/coach/CoachPage";
-import { automaticWeeklyProgress, prepareWorkout } from "./engine/weekly";
+import { currentHealth } from "./engine/currentHealth";
+import {
+  automaticWeeklyProgress,
+  nearDive,
+  prepareWorkout,
+} from "./engine/weekly";
 export default function App() {
   const storage = useLocalData();
   const { data } = storage;
@@ -58,6 +63,7 @@ export default function App() {
     [toast, setToast] = useState("");
   const tab = screen === "workout" && !draft ? "plan" : screen;
   const date = useToday();
+  const health = currentHealth(data, date);
   useEffect(() => {
     if (automaticWeeklyProgress(data, date) !== data)
       void storage.write((current) => automaticWeeklyProgress(current, date));
@@ -77,6 +83,10 @@ export default function App() {
       )
     : [];
   const start = async (id: string, entry?: Occurrence) => {
+    if (health.ill) {
+      setToast("Při zaznamenané nemoci je silový trénink pozastavený.");
+      return;
+    }
     if (draft) {
       if (
         entry &&
@@ -99,6 +109,13 @@ export default function App() {
       setToast("Plán nemá žádný cvik.");
       return;
     }
+    if (!prepareWorkout(plan, data, date).exercises.length) {
+      setToast(
+        "Pro aktuální omezení nebo dostupné vybavení chybí vhodné cviky.",
+      );
+      return;
+    }
+    let blocked = "";
     const saved = await storage.write((d) => {
       const latestPlan = d.workouts.find((w) => w.id === id);
       if (d.draft || latestPlan?.archived || !latestPlan?.exercises.length)
@@ -121,6 +138,25 @@ export default function App() {
           ? candidates[0]
           : undefined;
       if (entry && !linked) return d;
+      const upcoming = projectCalendar(
+        d.events,
+        d.sessions,
+        addDays(date, -3),
+        addDays(date, 2),
+      );
+      if (
+        latestPlan.slot &&
+        nearDive(upcoming, date, linked?.time, linked?.plannedDurationMin)
+      ) {
+        blocked = "Blízký ponor. Posilování přesuň mimo doporučený odstup.";
+        return d;
+      }
+      const snapshot = prepareWorkout(latestPlan, d, date);
+      if (!snapshot.exercises.length) {
+        blocked =
+          "Sestavu teď nelze zahájit. Zkontroluj zdravotní stav a vybavení.";
+        return d;
+      }
       return {
         ...d,
         draft: {
@@ -131,13 +167,14 @@ export default function App() {
             eventId: linked.event.id,
             originalDate: linked.originalDate,
           },
-          workout: structuredClone(prepareWorkout(latestPlan, d, date)),
+          workout: structuredClone(snapshot),
           logs: {},
           note: "",
         },
       };
     });
     if (saved) navigate("workout");
+    else if (blocked) setToast(blocked);
     else if (entry)
       setToast("Aktivita se mezitím změnila. Zkontroluj kalendář.");
   };
@@ -243,12 +280,28 @@ export default function App() {
             calendar={() => navigate("calendar")}
           />
         )}
-        {tab === "workout" && draft && (
+        {tab === "workout" && draft && health.ill && (
+          <section className="page-section">
+            <h1>Trénink je pozastavený</h1>
+            <p>
+              V dnešním stavu je zaznamenaná nemoc. Rozpracované série máš
+              uložené.
+            </p>
+            <button className="secondary" onClick={() => navigate("health")}>
+              Otevřít zdraví
+            </button>
+            <button className="text-button" onClick={finish}>
+              Uložit potvrzené série
+            </button>
+          </section>
+        )}
+        {tab === "workout" && draft && !health.ill && (
           <ActiveWorkout
             key={draft.id}
             draft={draft}
             sessions={data.sessions}
             equipment={data.equipment ?? []}
+            restrictedAreas={health.areas}
             strengthOptions={strengthOptions}
             onEdit={editDraft}
             onFinish={finish}
@@ -325,7 +378,12 @@ export default function App() {
           <EquipmentPage data={data} write={storage.write} />
         )}
         {tab === "coach" && (
-          <CoachPage data={data} date={date} write={storage.write} />
+          <CoachPage
+            data={data}
+            date={date}
+            write={storage.write}
+            start={start}
+          />
         )}
         {tab === "settings" && (
           <SettingsPage
