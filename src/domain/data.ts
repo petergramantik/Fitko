@@ -16,6 +16,7 @@ export type Workout = {
   exercises: Ex[];
   slot?: "A" | "B";
   rampUp?: boolean;
+  archived?: boolean;
 };
 export type Equipment = {
   id: string;

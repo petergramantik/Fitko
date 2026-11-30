@@ -12,6 +12,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 | [PR #15](https://github.com/petergramantik/Fitko/pull/15) · `afad69d` | Sdílená projekce kalendáře, změny série i jednoho výskytu, přesun, zrušení, skutečné minuty a intenzita. Propojení s uloženým silovým tréninkem brání dvojímu záznamu. Dashboard zobrazuje denní stav, vysvětlený návrh a plánovanou i skutečnou zátěž. |
 | Progres, výživa a katalog | Grafy podle cviku a jednotky, týdenní aktivity, osobní rekordy, oddělené svaly v kg a procentech, neúplná měření, výživa se zdrojem a CSV exportem. Progrese vyžaduje dosažený cíl, stabilní techniku, RIR alespoň 2 a odpovídající jednotku pro výběr dostupné zátěže. Bench press má zvětšitelnou ilustraci jedné chyby. |
 | Osobní rozvrh, vybavení a trenér | Soukromé nastavení lze bezpečně přidat k existujícím datům. Import, vybavení, trénink z kalendáře, čas, předvyplnění sérií, místní týdenní hodnocení a vratná úprava cílové zátěže. Zpřesněno přiřazování starších názvů ke kartám a přidány čtyři nové karty techniky. |
+| Archiv modelových plánů a ilustrace techniky | Modelovou sestavu lze odebrat z nabídky a později obnovit. Historie, rozepsané tréninky a vazby v kalendáři jsou zachované. Všech 25 konkrétních karet má ilustrace tří fází s alternativními popisy. |
 
 ## Revize a odborné podklady
 
@@ -28,12 +29,14 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 ## Otevřeno
 
-1. **Anatomické ilustrace.** Bench press, kolečko z kleku, rumunský tah s osou a dřep s osou mají tři vizuálně zkontrolované fáze. U dalších cviků jsou k dispozici úplné textové karty a odborné odkazy. Při doplňování ilustrací kontrolovat úchop, vybavení, oporu, dráhu zátěže a návaznost fází.
-2. **Původní varianty.** Tlaky s jednoručkami, Hamstring glide, rotátory a část RDL mají v dodaném plánu nejednoznačné označení. Katalog nabízí označené varianty pro ruční výběr. Původní série, cíle a zátěže zůstávají v historickém formátu.
-3. **Prohlížeče.** Zbývá skutečná instalace v Safari na iOS, VoiceOver a ověření souběhu v prohlížečích bez Web Locks. Základní ochrana tam porovnává poslední známou hodnotu úložiště.
-4. **Zálohy.** Podle rozhodnutí uživatele se používá ruční export JSON a případné ruční nahrání do soukromé složky. Pro budoucí přímou funkci je potřeba webový OAuth klient s povoleným původem GitHub Pages, souhlas uživatele a návrh konfliktů mezi zařízeními. [Google Drive API](https://developers.google.com/workspace/drive/api/quickstart/js)
-5. **AI trenér napříč zařízeními.** Volitelný souhrn aktuálně využívá místní model v podporovaném prohlížeči. Přehled a úpravy zátěže fungují podle ověřitelných pravidel při otevřené aplikaci. Zbývá infrastruktura pro automatické vyhodnocení při zavřené aplikaci a pro externí model na dalších zařízeních. Před propojením vyřešit souhlas, zabezpečený server, správu klíčů a rozsah dat. Historii změn plánu a možnost návratu zachovat.
-6. **Kalendář.** U osobního nastavení zadat potvrzené datum prvního kola dvoutýdenního cyklu. Fotbal v zimním období se podle dosavadní konvence nevypisuje od prosince do února. Skutečnou délku zápasů a fotbalu zadává uživatel.
+1. **Původní varianty.** Fotky sestav potvrdily tlaky s jednoručkami nad hlavu, klouzání pat vleže a rumunský tah s jednoručkami v sestavě B. Návody pro odpovídající historické položky ukazují potvrzenou variantu. U rumunského tahu v sestavě A a původních rotátorů není konkrétní provedení doložené. Katalog nabízí výběr variant, historické identifikátory zůstávají zachované.
+2. **Kalendář.** U osobního nastavení zadat potvrzené datum prvního kola dvoutýdenního cyklu. Fotbal v zimním období se podle dosavadní konvence nevypisuje od prosince do února. Skutečnou délku zápasů a fotbalu zadává uživatel.
+
+## Budoucí vývoj
+
+- **AI trenér napříč zařízeními.** Zbývá vyhodnocení při zavřené aplikaci a externí model. Před propojením vyřešit souhlas, zabezpečený server, správu klíčů a rozsah dat. Zachovat historii změn a možnost návratu.
+- **Prohlížeče.** Ověřit instalaci v Safari na iOS, VoiceOver a souběžné ukládání v prohlížečích bez Web Locks.
+- **Přímá záloha.** Podle rozhodnutí uživatele zůstává ruční export JSON. Případné připojení Google Drive potřebuje OAuth klienta a návrh konfliktů mezi zařízeními. [Google Drive API](https://developers.google.com/workspace/drive/api/quickstart/js)
 
 ## Produkční kontrola
 
@@ -49,7 +52,7 @@ Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://pete
 
 ## Karty techniky
 
-- Všech 18 položek výchozích plánů A a B má přímou kartu nebo výběr konkrétního provedení. Katalog obsahuje 21 konkrétních postupů se zdroji. Údaje o již zaznamenaných variantách používají původní identifikátory.
+- Všech 18 položek výchozích plánů A a B má přímou kartu nebo výběr konkrétního provedení. Katalog obsahuje 25 konkrétních postupů se zdroji a ilustracemi. Údaje o již zaznamenaných variantách používají původní identifikátory.
 - Každá karta obsahuje nastavení, tři fáze, dýchání, kontrolní znak, chyby s opravami a bezpečnost. Vyhledávání přijímá české názvy bez diakritiky i běžné zkratky včetně RDL a OSA Row.
 - **Bench press** má tři fáze v boční projekci se zkontrolovanou oporou, úchopem a dráhou osy. Samostatná ilustrace zdvižených hýždí ukazuje chybu. [Miami Dade College](https://www.mdc.edu/wolfsonfitness/virtual-trainer/chest-muscle-group-part-2/) · [Noteboom a kol.](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/full)
 - **Rumunský tah s osou** má tři boční fáze se zkontrolovaným pohybem v kyčlích a vedením osy u nohou. [NSCA](https://dxpprod.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/)

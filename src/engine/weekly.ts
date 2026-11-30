@@ -72,7 +72,7 @@ export function strengthWeek(data: Data, date: string) {
 
   return (["A", "B"] as const).flatMap((slot) => {
     const workout = data.workouts.find(
-      (plan) => plan.slot === slot && plan.exercises.length,
+      (plan) => !plan.archived && plan.slot === slot && plan.exercises.length,
     );
     if (!workout) return [];
     const preferred =
@@ -188,7 +188,7 @@ export function prepareWorkout(
 export function weeklyProgress(data: Data, date: string) {
   const start = addDays(date, -6);
   // Keep legacy plans available while using explicitly selected personal plans for coaching.
-  const plans = data.workouts.filter((plan) => plan.slot);
+  const plans = data.workouts.filter((plan) => !plan.archived && plan.slot);
   const sessions = data.sessions.filter(
     (session) => session.date >= start && session.date <= date,
   );

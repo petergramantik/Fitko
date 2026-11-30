@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
+import { Archive, Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
 import { ExerciseGuide } from "../../components/ExerciseGuide";
 import {
   catalogId,
@@ -9,15 +9,16 @@ import {
 } from "../../data/exercises";
 import type { Ex, Workout } from "../../domain/data";
 import { uid } from "../../domain/date";
-import { loadLabels } from "../../domain/training";
+import { isModelPlan, loadLabels } from "../../domain/training";
 
 type PlanProps = {
   workouts: Workout[];
   onStart: (id: string) => void;
   onSave: (plan: Workout, original?: Workout) => Promise<boolean>;
+  onArchive: (id: string, archived: boolean) => void;
 };
 
-export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
+export function PlanPage({ workouts, onStart, onSave, onArchive }: PlanProps) {
   const [editor, setEditor] = useState<{
     draft: Workout;
     original?: Workout;
@@ -283,10 +284,12 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
       </section>
     );
   }
+  const archived = workouts.filter((workout) => workout.archived);
+  const activeWorkouts = workouts.filter((workout) => !workout.archived);
   return (
     <section className="page-section">
       <h1>Trénink</h1>
-      {workouts.map((workout) => (
+      {activeWorkouts.map((workout) => (
         <article className="panel plan-card" key={workout.id}>
           <div className="panel-head">
             <h2>{workout.name}</h2>
@@ -302,6 +305,14 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
             <button className="text-button" onClick={() => open(workout)}>
               <Pencil size={16} /> Upravit plán
             </button>
+            {isModelPlan(workout) && (
+              <button
+                className="text-button"
+                onClick={() => onArchive(workout.id, true)}
+              >
+                <Archive size={16} /> Přesunout do archivu
+              </button>
+            )}
           </div>
           {workout.exercises.map((ex) => (
             <details key={ex.id} className="exercise-guide">
@@ -362,6 +373,24 @@ export function PlanPage({ workouts, onStart, onSave }: PlanProps) {
           )}
         </article>
       ))}
+      {archived.length > 0 && (
+        <details className="panel workout-plans">
+          <summary>Archiv modelových plánů</summary>
+          {archived.map((workout) => (
+            <article className="personal-slot" key={workout.id}>
+              <p>{workout.name}</p>
+              {isModelPlan(workout) && (
+                <button
+                  className="text-button"
+                  onClick={() => onArchive(workout.id, false)}
+                >
+                  Obnovit plán
+                </button>
+              )}
+            </article>
+          ))}
+        </details>
+      )}
       <button type="button" className="secondary" onClick={() => open()}>
         <Plus size={17} /> Nový plán
       </button>

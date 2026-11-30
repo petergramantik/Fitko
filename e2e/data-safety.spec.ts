@@ -181,11 +181,17 @@ test("a new service worker waits for all open tabs and preserves a draft", async
   await expect(other).toHaveTitle("Fitko");
   await other.close();
 
+  // Observing activation from outside the worker scope avoids giving the old
+  // worker a new controlled client before it has released its cache.
+  const observer = await context.newPage();
+  await observer.goto(new URL("/activation-probe", app.url).href);
+  await expect
+    .poll(() => observer.evaluate(() => caches.keys()))
+    .toEqual(["fitko-shell-regression-update"]);
+  await observer.close();
+
   const reopened = await context.newPage();
   await openControlled(reopened, app.url);
-  await expect
-    .poll(() => reopened.evaluate(() => caches.keys()))
-    .toEqual(["fitko-shell-regression-update"]);
 
   await context.setOffline(true);
   await reopened.reload();

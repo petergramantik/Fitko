@@ -184,6 +184,7 @@ export function Dashboard({
   const today = entries.filter(
     (entry) => entry.date === date && entry.status !== "cancelled",
   );
+  const activeWorkouts = data.workouts.filter((workout) => !workout.archived);
   const next = entries
     .filter(
       (entry) =>
@@ -286,7 +287,7 @@ export function Dashboard({
             <h2>Vybrat silový plán</h2>
             <Dumbbell size={20} aria-hidden="true" />
           </div>
-          {data.workouts.map((workout) => (
+          {activeWorkouts.map((workout) => (
             <button
               key={workout.id}
               className="choice"
@@ -300,7 +301,7 @@ export function Dashboard({
               <ArrowRight size={18} aria-hidden="true" />
             </button>
           ))}
-          {!data.workouts.length && (
+          {!activeWorkouts.length && (
             <p className="muted">Nový plán vytvoříš na kartě Trénink.</p>
           )}
         </article>

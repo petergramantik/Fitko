@@ -1,18 +1,13 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { getExercise } from "../data/exercises";
-import benchHips from "../assets/exercises/bench-hips.webp";
-import benchPhases from "../assets/exercises/bench-phases.webp";
-import rollerPhases from "../assets/exercises/roller-phases.webp";
-import rdlPhases from "../assets/exercises/rdl-barbell-phases.webp";
-import squatPhases from "../assets/exercises/squat-phases.webp";
 
-const images = {
-  "bench-hips": benchHips,
-  "bench-phases": benchPhases,
-  "roller-phases": rollerPhases,
-  "rdl-barbell-phases": rdlPhases,
-  "squat-phases": squatPhases,
-};
+const images = import.meta.glob<string>("../assets/exercises/*.webp", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+
+const imageUrl = (asset: string) => images[`../assets/exercises/${asset}.webp`];
 
 export function ExerciseGuide({ exerciseId }: { exerciseId?: string }) {
   const exercise = getExercise(exerciseId);
@@ -66,7 +61,7 @@ export function ExerciseGuide({ exerciseId }: { exerciseId?: string }) {
               {diagram && picture && crop && (
                 <a
                   className="technique-frame"
-                  href={images[diagram.asset]}
+                  href={imageUrl(diagram.asset)}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={"Zvětšit fázi · " + phase}
@@ -76,7 +71,7 @@ export function ExerciseGuide({ exerciseId }: { exerciseId?: string }) {
                   }}
                 >
                   <img
-                    src={images[diagram.asset]}
+                    src={imageUrl(diagram.asset)}
                     alt={picture.alt}
                     loading="lazy"
                     width={diagram.width}
@@ -124,13 +119,13 @@ export function ExerciseGuide({ exerciseId }: { exerciseId?: string }) {
             <b>{illustration.label}</b>
           </figcaption>
           <a
-            href={images[illustration.asset]}
+            href={imageUrl(illustration.asset)}
             target="_blank"
             rel="noreferrer"
             aria-label={"Zvětšit ilustraci · " + illustration.label}
           >
             <img
-              src={images[illustration.asset]}
+              src={imageUrl(illustration.asset)}
               alt={illustration.alt}
               loading="lazy"
               width="1448"

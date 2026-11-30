@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { exerciseGuideId } from "../src/data/exercises.ts";
+import { catalogId, exerciseGuideId } from "../src/data/exercises.ts";
+import { initial } from "../src/data/initial.ts";
 import { validateData } from "../src/dataValidation.js";
 import { projectCalendar } from "../src/domain/calendar.ts";
 import { withEquipment } from "../src/domain/equipment.ts";
 import { mergeSetup, readSetup, setupSports } from "../src/domain/setup.ts";
-import { draftElapsed, lastExerciseSets } from "../src/domain/training.ts";
+import {
+  archiveModelPlan,
+  draftElapsed,
+  lastExerciseSets,
+} from "../src/domain/training.ts";
+import { recommend } from "../src/engine/recommendation.ts";
 import {
   automaticWeeklyProgress,
   nearDive,
@@ -41,6 +47,75 @@ const entry = (id, exerciseId, props = {}) => ({
   sets: 3,
   reps: "8–12",
   ...props,
+});
+
+test("archiving a model plan preserves its draft, calendar links and legacy history", () => {
+  const plan = initial.workouts[0];
+  const today = "2026-04-02";
+  const data = validateData(
+    {
+      workouts: [plan, { ...plan, id: "personal" }],
+      events: [
+        practice("linked", "strength", "2026-04-01", { workoutId: plan.id }),
+      ],
+      sessions: [
+        {
+          id: "done",
+          workoutId: plan.id,
+          date: "2026-04-01",
+          note: "",
+          logs: {},
+          calendarOccurrence: { eventId: "linked", originalDate: "2026-04-01" },
+        },
+      ],
+      draft: { id: "draft", date: today, workout: plan, note: "", logs: {} },
+    },
+    initial,
+  );
+  const archived = archiveModelPlan(data, plan.id, true);
+  assert.equal(archived.workouts[0].archived, true);
+  assert.equal(archived.events, data.events);
+  assert.equal(archived.sessions, data.sessions);
+  assert.equal(archived.draft, data.draft);
+  assert.equal(archiveModelPlan(archived, "personal", true), archived);
+  const reloaded = validateData(JSON.parse(JSON.stringify(archived)), initial);
+  assert.equal(reloaded.workouts[0].archived, true);
+  assert.equal(reloaded.sessions[0].workoutSnapshot.id, plan.id);
+  assert.equal(
+    projectCalendar(reloaded.events, reloaded.sessions, "2026-04-01", today)[0]
+      .status,
+    "completed",
+  );
+  assert.equal(
+    recommend(reloaded, [], today, {
+      date: today,
+      fatigue: 1,
+      sleepHours: 8,
+      pain: "none",
+      illness: false,
+    }).planId,
+    "personal",
+  );
+  assert.equal(
+    archiveModelPlan(reloaded, plan.id, false).workouts[0].archived,
+    undefined,
+  );
+});
+
+test("only documented model entries receive a specific guide and preserve their catalog identity", () => {
+  const plans = initial.workouts.flatMap((workout) => workout.exercises);
+  const guide = (id) => plans.find((exercise) => exercise.id === id);
+  assert.equal(exerciseGuideId(guide("A-5")), "db-overhead-press");
+  assert.equal(exerciseGuideId(guide("B-2")), "db-overhead-press");
+  assert.equal(exerciseGuideId(guide("A-6")), "sliding-leg-curl");
+  assert.equal(exerciseGuideId(guide("B-9")), "rdl-db");
+  assert.equal(catalogId(guide("B-9")), "rdl");
+  assert.equal(exerciseGuideId(guide("A-4")), "rdl");
+  assert.equal(exerciseGuideId(guide("B-7")), "rotator");
+  assert.equal(
+    exerciseGuideId({ ...guide("B-9"), exerciseId: "rdl-barbell" }),
+    "rdl-barbell",
+  );
 });
 
 test("setup import adds only new local records and keeps history and drafts", () => {

@@ -84,9 +84,10 @@ test("an explicit exercise choice wins without regrouping historical B-10 record
 });
 
 test("reviewed phase diagrams cover every phase within the bounds of a local asset", () => {
-  for (const exercise of Object.values(exerciseDatabase)) {
+  for (const [id, exercise] of Object.entries(exerciseDatabase)) {
+    if (!exercise.technique) continue;
     const diagram = exercise.phaseIllustrations;
-    if (!diagram) continue;
+    assert.ok(diagram, id);
     assert.equal(diagram.status, "reviewed");
     assert.ok(
       existsSync(

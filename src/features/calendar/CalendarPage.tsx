@@ -227,11 +227,17 @@ export function CalendarPage({
                   }
                 >
                   <option value="">Neurčena</option>
-                  {data.workouts.map((workout) => (
-                    <option key={workout.id} value={workout.id}>
-                      {workout.name}
-                    </option>
-                  ))}
+                  {data.workouts
+                    .filter(
+                      (workout) =>
+                        !workout.archived || workout.id === series.workoutId,
+                    )
+                    .map((workout) => (
+                      <option key={workout.id} value={workout.id}>
+                        {workout.name}
+                        {workout.archived && " · v archivu"}
+                      </option>
+                    ))}
                 </select>
               </label>
             )}
@@ -635,6 +641,9 @@ export function CalendarPage({
       )}
       {entries.map((entry) => {
         const load = sessionLoad(entry);
+        const workout = data.workouts.find(
+          (plan) => plan.id === entry.event?.workoutId,
+        );
         return (
           <article className="history-card" key={entry.id}>
             <div>
@@ -670,6 +679,11 @@ export function CalendarPage({
               )}
               {entry.event?.note && <p>{entry.event.note}</p>}
               {entry.session && <small>Silový trénink z deníku</small>}
+              {workout?.archived &&
+                (entry.status === "planned" ||
+                  entry.status === "confirmed") && (
+                  <small>Silová sestava je v archivu</small>
+                )}
             </div>
             {entry.event && (
               <div className="calendar-actions">
@@ -677,17 +691,12 @@ export function CalendarPage({
                   entry.date === date &&
                   (entry.status === "planned" ||
                     entry.status === "confirmed") &&
-                  entry.event.workoutId &&
-                  data.workouts.some(
-                    (workout) =>
-                      workout.id === entry.event?.workoutId &&
-                      workout.exercises.length > 0,
-                  ) && (
+                  workout &&
+                  !workout.archived &&
+                  workout.exercises.length > 0 && (
                     <button
                       className="text-button"
-                      onClick={() =>
-                        startWorkout(entry.event!.workoutId!, entry)
-                      }
+                      onClick={() => startWorkout(workout.id, entry)}
                     >
                       Zahájit trénink
                     </button>

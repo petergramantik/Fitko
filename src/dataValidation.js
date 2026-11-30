@@ -24,6 +24,7 @@ function workout(value) {
     !text(value.name) ||
     (value.slot !== undefined && !["A", "B"].includes(value.slot)) ||
     (value.rampUp !== undefined && typeof value.rampUp !== "boolean") ||
+    (value.archived !== undefined && typeof value.archived !== "boolean") ||
     !Array.isArray(value.exercises) ||
     !value.exercises.every(
       (e) =>
