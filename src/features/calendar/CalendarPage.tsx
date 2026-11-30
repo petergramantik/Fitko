@@ -4,6 +4,7 @@ import { validDate } from "../../dataValidation.js";
 import { addDays, fmt, uid } from "../../domain/date";
 import {
   activityKinds,
+  activityLabel,
   intensities,
   occurrenceStatuses,
   projectCalendar,
@@ -650,7 +651,7 @@ export function CalendarPage({
               <b>{entry.title}</b>
               <small>
                 {fmt(entry.date)}
-                {entry.time && " · " + entry.time} · {activityKinds[entry.kind]}{" "}
+                {entry.time && " · " + entry.time} · {activityLabel(entry.kind)}{" "}
                 · {occurrenceStatuses[entry.status]}
               </small>
               {entry.date !== entry.originalDate && (
@@ -678,7 +679,7 @@ export function CalendarPage({
                 </small>
               )}
               {entry.event?.note && <p>{entry.event.note}</p>}
-              {entry.session && <small>Silový trénink z deníku</small>}
+              {entry.session && <small>Záznam z tréninkového deníku</small>}
               {workout?.archived &&
                 (entry.status === "planned" ||
                   entry.status === "confirmed") && (

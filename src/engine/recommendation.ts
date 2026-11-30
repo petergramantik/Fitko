@@ -157,7 +157,7 @@ export function recommend(
     };
   }
   const prior = data.sessions
-    .filter((s) => s.date < now)
+    .filter((s) => !s.timedActivity && s.date < now)
     .sort((a, b) => b.date.localeCompare(a.date));
   const preferred =
     prior.find((s) => s.workoutId === "A" || s.workoutId === "B")?.workoutId ===

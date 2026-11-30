@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { BarChart3, Plus, Trash2 } from "lucide-react";
 import { fmtNumber, TrendChart } from "../../components/TrendChart";
 import { validDate } from "../../dataValidation.js";
+import { timedLabels } from "../../domain/calendar";
 import type { BodyEntry, Data } from "../../domain/data";
 import { fmt, uid } from "../../domain/date";
 import {
@@ -440,19 +441,32 @@ export function ProgressPage({ data, date, write }: Props) {
       </article>
       <BodyProgress data={data} date={date} write={write} />
       <article className="panel">
-        <h2>Historie silového tréninku</h2>
+        <h2>Historie tréninků</h2>
         {!data.sessions.length && <p className="muted">Zatím bez záznamů.</p>}
         {[...data.sessions]
           .sort((a, b) => b.date.localeCompare(a.date))
           .map((session) => (
             <section className="history-card" key={session.id}>
               <div>
-                <b>{session.workoutSnapshot?.name ?? session.workoutId}</b>
+                <b>
+                  {session.timedActivity
+                    ? timedLabels[session.timedActivity.kind]
+                    : (session.workoutSnapshot?.name ?? session.workoutId)}
+                </b>
                 <small>
                   {fmt(session.date)}
                   {session.snapshotInferred &&
                     " · názvy podle plánu při migraci"}
                 </small>
+                {session.timedActivity && (
+                  <small>
+                    {fmtNumber(session.durationMin ?? 0)} min
+                    {" · "}
+                    {session.timedActivity.completedIntervals}/
+                    {session.timedActivity.totalIntervals} celých úseků
+                    {session.rpe !== undefined && ` · RPE ${session.rpe}`}
+                  </small>
+                )}
                 {session.note && <p>{session.note}</p>}
                 {Object.entries(session.logs).map(([id, sets]) => {
                   const ex = session.workoutSnapshot?.exercises.find(

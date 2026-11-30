@@ -107,6 +107,15 @@ function validLogs(logs, number) {
 
 const validRpe = (value) =>
   Number.isInteger(value) && value >= 0 && value <= 10;
+const validTimedKind = (kind) => kind === "mobility" || kind === "hiit";
+const count = (value) => Number.isSafeInteger(value) && value >= 0;
+const validTimedResult = (value) =>
+  object(value) &&
+  validTimedKind(value.kind) &&
+  count(value.completedIntervals) &&
+  count(value.totalIntervals) &&
+  value.totalIntervals > 0 &&
+  value.completedIntervals <= value.totalIntervals;
 const positive = (value) => Number.isFinite(value) && value > 0;
 const activityIntensity = (value) =>
   ["low", "moderate", "high"].includes(value);
@@ -157,6 +166,51 @@ function normalizeDraft(value) {
   const plan = workout(value.workout);
   if (!plan.exercises.length) throw Error("Empty draft workout");
   return { ...value, workout: plan };
+}
+
+function validTimedDraft(value) {
+  if (
+    !object(value) ||
+    !text(value.id) ||
+    !validDate(value.date) ||
+    !validTimedKind(value.kind) ||
+    !Array.isArray(value.steps) ||
+    value.steps.length === 0 ||
+    value.steps.length > 40 ||
+    !value.steps.every(
+      (step) =>
+        object(step) &&
+        text(step.title) &&
+        text(step.instruction) &&
+        Number.isSafeInteger(step.seconds) &&
+        step.seconds >= 1 &&
+        step.seconds <= 600 &&
+        ["warmup", "work", "rest", "cooldown"].includes(step.phase) &&
+        optional(
+          step.round,
+          (round) => count(round) && round >= 1 && round <= 5,
+        ),
+    ) ||
+    !value.steps.some((step) => step.phase === "work") ||
+    !count(value.stepIndex) ||
+    value.stepIndex > value.steps.length ||
+    !nonnegative(value.elapsedMs) ||
+    !optional(value.activeSince, positive) ||
+    !nonnegative(value.remainingMs)
+  )
+    return false;
+  const step = value.steps[value.stepIndex];
+  const completed = value.steps.slice(0, value.stepIndex);
+  return (
+    count(value.completedIntervals) &&
+    value.completedIntervals <=
+      completed.filter((step) => step.phase === "work").length &&
+    value.elapsedMs <=
+      1000 * value.steps.reduce((total, step) => total + step.seconds, 0) &&
+    (step
+      ? value.remainingMs <= step.seconds * 1000
+      : value.remainingMs === 0 && value.activeSince === undefined)
+  );
 }
 
 export function migrateLegacyDraft(value, workouts, date) {
@@ -216,13 +270,22 @@ export function validateData(value, initial) {
         text(v.workoutId) &&
         validDate(v.date) &&
         validLogs(v.logs, nonnegative) &&
-        validActivityMetrics(v),
+        validActivityMetrics(v) &&
+        optional(
+          v.timedActivity,
+          (result) =>
+            validTimedResult(result) &&
+            !v.calendarOccurrence &&
+            !Object.keys(v.logs).length &&
+            positive(v.durationMin),
+        ),
     )
   )
     throw Error("Invalid sessions");
   const sessions = rawSessions.map((v) => {
-    const snapshot =
-      v.workoutSnapshot === undefined
+    const snapshot = v.timedActivity
+      ? undefined
+      : v.workoutSnapshot === undefined
         ? workouts.find((w) => w.id === v.workoutId)
         : workout(v.workoutSnapshot);
     if (snapshot && snapshot.id !== v.workoutId)
@@ -433,6 +496,12 @@ export function validateData(value, initial) {
     !optional(value.lastAutoWeek, validDate)
   )
     throw Error("Invalid coach settings");
+  if (
+    value.timedDraft !== undefined &&
+    value.timedDraft !== null &&
+    !validTimedDraft(value.timedDraft)
+  )
+    throw Error("Invalid timed draft");
   const variantPicks = value.variantPicks ?? [];
   if (
     !Array.isArray(variantPicks) ||

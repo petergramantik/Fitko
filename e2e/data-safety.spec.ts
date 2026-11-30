@@ -80,6 +80,63 @@ async function openSettings(page: Page) {
   await page.getByRole("button", { name: "Nastavení a zálohy" }).click();
 }
 
+test("an offline HIIT draft keeps its intervals and saves exactly one non-strength activity", async ({
+  app,
+  page,
+  context,
+}) => {
+  await page.clock.install({ time: new Date("2026-04-06T13:00:00+02:00") });
+  await openControlled(page, app.url);
+  await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await page.getByText("HIIT s kettlebellem", { exact: true }).click();
+  await page.getByLabel("Práce (s)", { exact: true }).fill("10");
+  await page.getByLabel("Pauza (s)", { exact: true }).fill("12");
+  await page.getByRole("button", { name: "Zahájit HIIT", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Rozcvičení" })).toBeVisible();
+  await page.getByRole("button", { name: "Další krok", exact: true }).click();
+  await expect(page.getByRole("timer")).toHaveText("0:10");
+  await page.getByRole("button", { name: "Spustit časovač" }).click();
+  await expect(page.getByRole("button", { name: "Pozastavit" })).toBeVisible();
+  await page.clock.runFor(3000);
+  await page.getByRole("button", { name: "Pozastavit" }).click();
+  await expect(
+    page.getByRole("button", { name: "Pokračovat", exact: true }),
+  ).toBeVisible();
+  const remaining = await page.getByRole("timer").innerText();
+  expect(remaining).toMatch(/^0:0[5-8]$/);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole("timer")).toHaveText(remaining);
+  await page.getByRole("button", { name: "Pokračovat", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Pozastavit" })).toBeVisible();
+  await page.clock.runFor(8000);
+  await expect(
+    page.getByRole("heading", { name: "Pauza", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Přeskočit pauzu" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Jumping jacks" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Ukončit a zobrazit souhrn" }).click();
+  await expect(page.getByText(/1 z 10 celých úseků/)).toBeVisible();
+  await page.getByLabel(/Náročnost RPE/).fill("6");
+  await page
+    .getByRole("button", { name: "Uložit aktivitu", exact: true })
+    .click();
+  const history = page
+    .locator(".history-card")
+    .filter({ hasText: "HIIT s kettlebellem" });
+  await expect(history).toHaveCount(1);
+  await expect(history).toContainText("1/10 celých úseků · RPE 6");
+  await expect(
+    page.getByText(/1 uložených aktivit · z toho 0 silových/),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Kalendář", exact: true }).click();
+  await expect(
+    page.locator(".history-card").filter({ hasText: "HIIT s kettlebellem" }),
+  ).toHaveCount(1);
+});
+
 test("offline draft survives a failed save and can then be saved once", async ({
   app,
   page,

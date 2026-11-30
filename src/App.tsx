@@ -21,13 +21,18 @@ import {
   draftMinutes,
 } from "./domain/training";
 import { PlanPage } from "./features/training/PlanPage";
-import type { Data } from "./domain/data";
+import { TimedPlans } from "./features/training/TimedPlans";
+import { TimedWorkout } from "./features/training/TimedWorkout";
+import { routineSteps } from "./data/timedRoutines";
+import type { Data, TimedDraft, TimedKind } from "./domain/data";
 import { addDays, today, uid } from "./domain/date";
+import { pauseTimedDraft, recordedTimedSession } from "./domain/timed";
 import { useLocalData } from "./storage/useLocalData";
 import { Dumbbell } from "lucide-react";
 import { EquipmentPage } from "./features/equipment/EquipmentPage";
 import { CoachPage } from "./features/coach/CoachPage";
 import { currentHealth } from "./engine/currentHealth";
+import { timedReadiness } from "./engine/timedReadiness";
 import {
   automaticWeeklyProgress,
   nearDive,
@@ -49,6 +54,7 @@ export default function App() {
     }
   }, [setupCode]);
   const draft = data.draft;
+  const timedDraft = data.timedDraft;
   const editDraft = (
     update: (current: NonNullable<Data["draft"]>) => NonNullable<Data["draft"]>,
   ) =>
@@ -58,12 +64,35 @@ export default function App() {
       return next === d.draft ? d : { ...d, draft: next };
     });
   const [screen, setTab] = useState<Tab>(
-      setupCode ? "settings" : draft ? "workout" : "today",
+      setupCode
+        ? "settings"
+        : draft
+          ? "workout"
+          : timedDraft
+            ? "timed"
+            : "today",
     ),
     [toast, setToast] = useState("");
-  const tab = screen === "workout" && !draft ? "plan" : screen;
+  const tab =
+    (screen === "workout" && !draft) || (screen === "timed" && !timedDraft)
+      ? "plan"
+      : screen;
   const date = useToday();
   const health = currentHealth(data, date);
+  const time = new Date().toTimeString().slice(0, 5);
+  const timed = timedReadiness(data, date, time);
+  const remainingMoves = timedDraft?.steps.slice(timedDraft.stepIndex);
+  const blockedTimed =
+    timedDraft &&
+    (timed.blocked[timedDraft.kind] ||
+      (timedDraft.kind === "mobility" &&
+      remainingMoves?.some(
+        (step) =>
+          step.phase === "work" &&
+          !timed.mobility.some((allowed) => allowed.title === step.title),
+      )
+        ? "Aktuální omezení se změnilo. Ukonči trénink a otevři upravenou mobilitu."
+        : undefined));
   useEffect(() => {
     if (automaticWeeklyProgress(data, date) !== data)
       void storage.write((current) => automaticWeeklyProgress(current, date));
@@ -85,6 +114,11 @@ export default function App() {
   const start = async (id: string, entry?: Occurrence) => {
     if (health.ill) {
       setToast("Při zaznamenané nemoci je silový trénink pozastavený.");
+      return;
+    }
+    if (timedDraft) {
+      setToast("Máš rozpracovaný nárazový trénink.");
+      navigate("timed");
       return;
     }
     if (draft) {
@@ -118,7 +152,12 @@ export default function App() {
     let blocked = "";
     const saved = await storage.write((d) => {
       const latestPlan = d.workouts.find((w) => w.id === id);
-      if (d.draft || latestPlan?.archived || !latestPlan?.exercises.length)
+      if (
+        d.draft ||
+        d.timedDraft ||
+        latestPlan?.archived ||
+        !latestPlan?.exercises.length
+      )
         return d;
       const date = today();
       const candidates = projectCalendar(
@@ -246,7 +285,104 @@ export default function App() {
         "Trénink se nepodařilo uložit. Zkontroluj aktuální data a spojení s kalendářem.",
       );
   };
+  const editTimed = (update: (draft: TimedDraft) => TimedDraft) =>
+    storage.write((current) => {
+      if (!current.timedDraft || current.timedDraft.id !== timedDraft?.id)
+        return current;
+      const next = update(current.timedDraft);
+      return next === current.timedDraft
+        ? current
+        : { ...current, timedDraft: next };
+    });
+  const startTimed = async (kind: TimedKind, work: number, rest: number) => {
+    if (data.draft) {
+      setToast("Nejprve dokonči rozpracovaný silový trénink.");
+      navigate("workout");
+      return;
+    }
+    if (timedDraft) {
+      navigate("timed");
+      return;
+    }
+    if (
+      kind === "hiit" &&
+      (!Number.isInteger(work) ||
+        work < 10 ||
+        work > 60 ||
+        !Number.isInteger(rest) ||
+        rest < 10 ||
+        rest > 120)
+    ) {
+      setToast("Zkontroluj délku práce a pauzy.");
+      return;
+    }
+    let message = "Trénink se nepodařilo připravit.";
+    const saved = await storage.write((current) => {
+      if (current.draft || current.timedDraft) return current;
+      const day = today();
+      const clock = new Date().toTimeString().slice(0, 5);
+      const areas = currentHealth(current, day).areas;
+      const steps = routineSteps(kind, work, rest, areas);
+      const minutes =
+        steps.reduce((total, step) => total + step.seconds, 0) / 60;
+      const readiness = timedReadiness(current, day, clock, minutes);
+      if (readiness.blocked[kind] || !steps.length) {
+        message = readiness.blocked[kind] ?? message;
+        return current;
+      }
+      return {
+        ...current,
+        timedDraft: {
+          id: uid(),
+          date: day,
+          kind,
+          steps,
+          stepIndex: 0,
+          remainingMs: steps[0].seconds * 1000,
+          elapsedMs: 0,
+          completedIntervals: 0,
+        },
+      };
+    });
+    if (saved) navigate("timed");
+    else setToast(message);
+  };
+
+  const finishTimed = async (rpe?: number) => {
+    if (
+      !timedDraft ||
+      (rpe !== undefined && (!Number.isInteger(rpe) || rpe < 0 || rpe > 10))
+    )
+      return;
+    const saved = await storage.write((current) => {
+      const active = current.timedDraft;
+      if (
+        !active ||
+        active.id !== timedDraft.id ||
+        active.stepIndex !== active.steps.length ||
+        current.sessions.some((session) => session.id === active.id)
+      )
+        return current;
+      const session = recordedTimedSession(active, rpe);
+      return session
+        ? {
+            ...current,
+            timedDraft: null,
+            sessions: [...current.sessions, session],
+          }
+        : current;
+    });
+    if (saved) {
+      navigate("history");
+      setToast("Aktivita uložena.");
+    } else
+      setToast(
+        "Aktivitu se nepodařilo uložit. Rozpracovaný trénink je dostupný v Tréninku.",
+      );
+  };
   const navigate = (tab: Tab) => {
+    if (screen === "timed" && tab !== "timed")
+      void editTimed((current) => pauseTimedDraft(current, Date.now()));
     setTab(tab);
     window.scrollTo(0, 0);
   };
@@ -276,7 +412,7 @@ export default function App() {
             data={data}
             write={storage.write}
             start={start}
-            resume={() => navigate("workout")}
+            resume={() => navigate(draft ? "workout" : "timed")}
             calendar={() => navigate("calendar")}
           />
         )}
@@ -320,6 +456,14 @@ export default function App() {
           <PlanPage
             workouts={data.workouts}
             onStart={start}
+            timedPlans={
+              <TimedPlans
+                readiness={timed}
+                draft={timedDraft}
+                onStart={startTimed}
+                onResume={() => navigate("timed")}
+              />
+            }
             onArchive={async (id, archived) => {
               const saved = await storage.write((current) =>
                 archiveModelPlan(current, id, archived),
@@ -352,6 +496,30 @@ export default function App() {
                   "Plán se nepodařilo uložit. Zkontroluj aktuální data.",
                 );
               return saved;
+            }}
+          />
+        )}
+        {tab === "timed" && timedDraft && (
+          <TimedWorkout
+            key={timedDraft.id}
+            draft={timedDraft}
+            blocked={blockedTimed || undefined}
+            onEdit={editTimed}
+            onSave={finishTimed}
+            onDiscard={async () => {
+              if (
+                timedDraft.elapsedMs &&
+                !confirm("Zavřít trénink bez uložení?")
+              )
+                return;
+              if (
+                await storage.write((current) =>
+                  current.timedDraft?.id === timedDraft.id
+                    ? { ...current, timedDraft: null }
+                    : current,
+                )
+              )
+                navigate("plan");
             }}
           />
         )}

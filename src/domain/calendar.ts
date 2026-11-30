@@ -1,4 +1,9 @@
-import type { CalendarEvent, OccurrenceStatus, Session } from "./data.ts";
+import type {
+  CalendarEvent,
+  OccurrenceStatus,
+  Session,
+  TimedKind,
+} from "./data.ts";
 import { dateFromDay, dayNumber } from "./date.ts";
 
 export const activityKinds: Record<CalendarEvent["kind"], string> = {
@@ -9,6 +14,14 @@ export const activityKinds: Record<CalendarEvent["kind"], string> = {
   strength: "Posilování",
   other: "Jiná aktivita",
 };
+export const timedLabels: Record<TimedKind, string> = {
+  mobility: "Mobilita celého těla",
+  hiit: "HIIT s kettlebellem",
+};
+export const activityLabel = (kind: Occurrence["kind"]) =>
+  kind === "mobility" || kind === "hiit"
+    ? timedLabels[kind]
+    : activityKinds[kind];
 export const intensities: Record<CalendarEvent["intensity"], string> = {
   low: "nízká",
   moderate: "střední",
@@ -27,7 +40,7 @@ export type Occurrence = {
   date: string;
   time?: string;
   title: string;
-  kind: CalendarEvent["kind"];
+  kind: CalendarEvent["kind"] | TimedKind;
   status: OccurrenceStatus;
   event?: CalendarEvent;
   session?: Session;
@@ -148,8 +161,10 @@ export function projectCalendar(
         id: "session:" + session.id,
         originalDate: session.date,
         date: session.date,
-        title: session.workoutSnapshot?.name ?? "Silový trénink",
-        kind: "strength",
+        title: session.timedActivity
+          ? timedLabels[session.timedActivity.kind]
+          : (session.workoutSnapshot?.name ?? "Silový trénink"),
+        kind: session.timedActivity?.kind ?? "strength",
         status: "completed",
         session,
         actualDurationMin: session.durationMin,
