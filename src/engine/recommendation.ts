@@ -178,7 +178,9 @@ export function recommend(
       planId: today.workout.id,
       source: sources.resistance,
     };
-  const choices = data.workouts.filter((w) => w.exercises.length);
+  const choices = data.workouts.filter(
+    (w) => !w.archived && w.exercises.length,
+  );
   const plan = choices.find((w) => w.id === preferred) ?? choices[0];
   if (!plan)
     return {

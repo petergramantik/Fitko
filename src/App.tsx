@@ -14,7 +14,12 @@ import {
 import { useToday } from "./domain/useToday";
 import { More, Navigation, type Tab } from "./components/Navigation";
 import { ActiveWorkout } from "./features/training/ActiveWorkout";
-import { confirmed, entered, draftMinutes } from "./domain/training";
+import {
+  archiveModelPlan,
+  confirmed,
+  entered,
+  draftMinutes,
+} from "./domain/training";
 import { PlanPage } from "./features/training/PlanPage";
 import type { Data } from "./domain/data";
 import { today, uid } from "./domain/date";
@@ -86,13 +91,18 @@ export default function App() {
       return;
     }
     const plan = data.workouts.find((w) => w.id === id);
+    if (plan?.archived) {
+      setToast("Modelový plán je v archivu.");
+      return;
+    }
     if (!plan?.exercises.length) {
       setToast("Plán nemá žádný cvik.");
       return;
     }
     const saved = await storage.write((d) => {
       const latestPlan = d.workouts.find((w) => w.id === id);
-      if (d.draft || !latestPlan?.exercises.length) return d;
+      if (d.draft || latestPlan?.archived || !latestPlan?.exercises.length)
+        return d;
       const date = today();
       const candidates = projectCalendar(
         d.events,
@@ -257,6 +267,17 @@ export default function App() {
           <PlanPage
             workouts={data.workouts}
             onStart={start}
+            onArchive={async (id, archived) => {
+              const saved = await storage.write((current) =>
+                archiveModelPlan(current, id, archived),
+              );
+              if (saved)
+                setToast(
+                  archived
+                    ? "Modelový plán je v archivu."
+                    : "Modelový plán je zpět v Tréninku.",
+                );
+            }}
             onSave={async (plan, original) => {
               const saved = await storage.write((d) => {
                 if (!original) return { ...d, workouts: [...d.workouts, plan] };
