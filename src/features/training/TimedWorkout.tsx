@@ -1,3 +1,4 @@
+import { isReset } from "../../data/ttReset";
 import { useEffect, useRef, useState } from "react";
 import { ExerciseGuide } from "../../components/ExerciseGuide";
 import { timedStepExerciseId } from "../../data/timedRoutines";
@@ -14,7 +15,7 @@ type Props = {
   draft: TimedDraft;
   blocked?: string;
   onEdit: (update: (draft: TimedDraft) => TimedDraft) => Promise<boolean>;
-  onSave: (rpe?: number) => Promise<void>;
+  onSave: (rpe?: number, note?: string) => Promise<void>;
   onDiscard: () => Promise<void>;
 };
 const clock = (ms: number) => {
@@ -31,6 +32,12 @@ export function TimedWorkout({
 }: Props) {
   const [now, setNow] = useState(Date.now);
   const [rpe, setRpe] = useState("");
+  const reset = isReset(draft.planId);
+  const foot = draft.planId?.includes("-foot");
+  const [ratings, setRatings] = useState([3,3,7,7]);
+  const [stiffnessTime, setStiffnessTime] = useState("");
+  const [cue, setCue] = useState("");
+  const [voice, setVoice] = useState(true);
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
   const { activeSince, stepIndex } = draft;
@@ -40,6 +47,31 @@ export function TimedWorkout({
   const next = draft.steps[stepIndex + 1];
   const lastRound = Math.max(0, ...draft.steps.map((step) => step.round ?? 0));
   const total = draft.steps.filter((step) => step.phase === "work").length;
+
+  useEffect(() => {
+    if (!reset || activeSince === undefined || blocked || !step) return;
+    let timer: number | undefined;
+    let cancelled = false;
+    const say = (message: string) => {
+      if (voice && "speechSynthesis" in window) {
+        const utterance = new SpeechSynthesisUtterance(message);
+        utterance.lang = "cs-CZ"; window.speechSynthesis.cancel(); window.speechSynthesis.speak(utterance);
+      }
+    };
+    say(step.title);
+    if (step.title === "Reakce na povel") {
+      const level = Number(/Úroveň (\d)/.exec(step.instruction)?.[1] ?? 1);
+      const schedule = () => {
+        timer = window.setTimeout(() => {
+          if (cancelled || document.hidden) return;
+          const direction = ["Vlevo","Střed","Vpravo"][Math.floor(Math.random()*3)];
+          setCue(direction); say(direction); schedule();
+        },  Math.max(1500, 3000 - (level-1)*500) + Math.random()*1000);
+      };
+      schedule();
+    }
+    return () => { cancelled = true; window.clearTimeout(timer); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
+  }, [reset, activeSince, stepIndex, blocked, voice, step]);
 
   useEffect(() => {
     if (activeSince === undefined) return;
@@ -126,6 +158,8 @@ export function TimedWorkout({
               </p>
             )}
             <h2>{step.title}</h2>
+            {reset && <label><input type="checkbox" checked={voice} onChange={e=>setVoice(e.target.checked)}/> Hlasové povely</label>}
+            {step.title === "Reakce na povel" && activeSince !== undefined && <h2 aria-live="polite">{cue || "Připrav se"}</h2>}
             <strong
               role="timer"
               aria-label="Zbývající čas"
@@ -233,7 +267,7 @@ export function TimedWorkout({
               onSubmit={(event) => {
                 event.preventDefault();
                 void perform(() =>
-                  onSave(rpe === "" ? undefined : Number(rpe)),
+                  onSave(rpe === "" ? undefined : Number(rpe), reset ? "Reset: "+(ratings[0]<=3 && ratings[1]<=4 && ratings[2]>=7 && (!foot || ratings[3]>=7) ? "dobrý" : "opakovat")+" | "+(foot ? "Ztuhlost, únava, rychlost, koordinace" : "Napětí, únava, uvolnění") +": "+ratings.slice(0,foot?4:3).join("/10, ")+"/10"+(!foot && stiffnessTime ? " | Tuhnutí po "+stiffnessTime+" s" : "") : undefined),
                 );
               }}
             >
@@ -248,6 +282,10 @@ export function TimedWorkout({
                   onChange={(event) => setRpe(event.target.value)}
                 />
               </label>
+              {reset && <div>
+                {(foot ? ["Ztuhlost nohou","Únava nohou","Rychlost","Koordinace"] : ["Napětí úchopu","Únava předloktí","Uvolnění mezi údery"]).map((label,i)=><label className="stack-label" key={label}>{label}: {ratings[i]}/10<input type="range" min="0" max="10" value={ratings[i]} onChange={e=>setRatings(old=>old.map((n,j)=>j===i?Number(e.target.value):n))}/></label>)}
+                {!foot && <label className="stack-label">Nástup tuhnutí (s, volitelné)<input type="number" min="0" max="900" value={stiffnessTime} onChange={e=>setStiffnessTime(e.target.value)}/></label>}
+              </div>}
               {!!draft.elapsedMs && (
                 <button className="primary" type="submit" disabled={busy}>
                   Uložit aktivitu

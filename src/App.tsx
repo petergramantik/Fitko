@@ -1,3 +1,4 @@
+import { isReset, resetPlans, resetLightDay } from "./data/ttReset";
 import { HealthPage } from "./features/health/HealthPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
 import { ExerciseLibrary } from "./features/library/ExerciseLibrary";
@@ -319,12 +320,15 @@ export default function App() {
       const day = today();
       const clock = new Date().toTimeString().slice(0, 5);
       const areas = currentHealth(current, day).areas;
-      const plan = timedPlans(current).find(
+      const plan = [...timedPlans(current), ...resetPlans(current)].find(
         (item) => item.id === planId && !item.archived,
       );
       if (!plan) return current;
       const { kind } = plan;
-      const steps = prepareTimedPlan(plan, areas);
+      const steps = isReset(planId) ? (areas.size ? [] : plan.steps) : prepareTimedPlan(plan, areas);
+      if (isReset(planId) && !planId.endsWith("-light") && resetLightDay(current, day)) {
+        message = "Dnes zvol lehkou pětiminutovou variantu kvůli regeneraci."; return current;
+      }
       const minutes =
         steps.reduce((total, step) => total + step.seconds, 0) / 60;
       const readiness = timedReadiness(current, day, clock, minutes);
@@ -357,7 +361,7 @@ export default function App() {
     else setToast(message);
   };
 
-  const finishTimed = async (rpe?: number) => {
+  const finishTimed = async (rpe?: number, note?: string) => {
     if (
       !timedDraft ||
       (rpe !== undefined && (!Number.isInteger(rpe) || rpe < 0 || rpe > 10))
@@ -377,7 +381,7 @@ export default function App() {
         ? {
             ...current,
             timedDraft: null,
-            sessions: [...current.sessions, session],
+            sessions: [...current.sessions, { ...session, note: note ?? session.note }],
           }
         : current;
     });
@@ -424,6 +428,7 @@ export default function App() {
             start={start}
             resume={() => navigate(draft ? "workout" : "timed")}
             calendar={() => navigate("calendar")}
+            startTimed={startTimed}
           />
         )}
         {tab === "workout" && draft && health.ill && (

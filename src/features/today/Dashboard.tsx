@@ -1,3 +1,5 @@
+import { resetPlans, resetLightDay } from "../../data/ttReset";
+import { currentHealth } from "../../engine/currentHealth";
 import { useState } from "react";
 import {
   Activity,
@@ -22,6 +24,7 @@ type Props = {
   start: (id: string) => void;
   resume: () => void;
   calendar: () => void;
+  startTimed: (id: string) => Promise<void>;
 };
 
 function Checkin({
@@ -172,6 +175,7 @@ export function Dashboard({
   start,
   resume,
   calendar,
+  startTimed,
 }: Props) {
   const entries = projectCalendar(
     data.events,
@@ -238,6 +242,20 @@ export function Dashboard({
             </button>
           )
         )}
+      </article>
+      <article className="panel">
+        <h2>Stolní tenis – individuální příprava</h2>
+        <p>Technika BH, uvolnění úchopu a dynamika nohou bez stolu.</p>
+        {resetLightDay(data,date) && <p className="guide-focus">Dnes pouze lehká varianta kvůli sportu nebo únavě.</p>}
+        {resetPlans(data).map(plan => {
+          const done = data.sessions.some(s => s.date === date && s.workoutId === plan.id && s.timedActivity && s.timedActivity.completedIntervals === s.timedActivity.totalIntervals);
+          const health = currentHealth(data,date);
+          const light = plan.id.endsWith("-light");
+          const foot = plan.id.includes("-foot");
+          const fullFoot = [1,4,6].includes(new Date(date+"T12:00:00").getDay());
+          return <button key={plan.id} className="choice" disabled={done || !!data.draft || !!data.timedDraft || health.ill || health.areas.size > 0 || (!light && (resetLightDay(data,date) || (foot && !fullFoot)))} onClick={() => void startTimed(plan.id)}>
+            <span><b>{plan.name}</b><small>{done ? "Splněno" : light ? "Lehká varianta" : "Technický trénink"}</small></span><ArrowRight size={18}/></button>;
+        })}
       </article>
       <Checkin key={date} date={date} existing={checkin} write={write} />
       <article className="panel">
