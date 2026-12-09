@@ -28,7 +28,6 @@ import { TimedPlans } from "./features/training/TimedPlans";
 import { TimedWorkout } from "./features/training/TimedWorkout";
 import {
   allowsMobility,
-  prepareTimedPlan,
   timedPlans,
 } from "./data/timedRoutines";
 import type { Data, TimedDraft } from "./domain/data";
@@ -92,7 +91,7 @@ export default function App() {
   const blockedTimed =
     timedDraft &&
     (timed.ill
-      ? timed.illness
+      ? "Při nemoci se doporučuje odpočinek; při horečce, bolesti na hrudi nebo dušnosti necvič."
       : timedDraft.kind === "hiit"
         ? timed.hiitBlock(
             (remainingMoves ?? []).reduce(
@@ -101,7 +100,7 @@ export default function App() {
             ) / 60,
           )
         : remainingMoves?.some((step) => !allowsMobility(step, timed.areas))
-          ? "Aktuální omezení se změnilo. Ukonči trénink a otevři upravenou mobilitu."
+          ? "Aktuální zdravotní omezení: zvaž vynechání zatěžujících pohybů."
           : undefined);
   useEffect(() => {
     if (automaticWeeklyProgress(data, date) !== data)
@@ -122,10 +121,7 @@ export default function App() {
       )
     : [];
   const start = async (id: string, entry?: Occurrence) => {
-    if (health.ill) {
-      setToast("Při zaznamenané nemoci je silový trénink pozastavený.");
-      return;
-    }
+    if (health.ill && !confirm("Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič. Přesto otevřít plán?")) return;
     if (timedDraft) {
       setToast("Máš rozpracovaný nárazový trénink.");
       navigate("timed");
@@ -153,13 +149,9 @@ export default function App() {
       setToast("Plán nemá žádný cvik.");
       return;
     }
-    if (!prepareWorkout(plan, data, date).exercises.length) {
-      setToast(
-        "Pro aktuální omezení nebo dostupné vybavení chybí vhodné cviky.",
-      );
-      return;
-    }
-    let blocked = "";
+    const upcoming = projectCalendar(data.events, data.sessions, addDays(date, -3), addDays(date, 2));
+    if (nearDive(upcoming, date, entry?.time, entry?.plannedDurationMin) && !confirm("Blízký ponor: intenzivní trénink se nedoporučuje. Přesto otevřít plán?")) return;
+    if (health.areas.size && !confirm("Aktivní zdravotní omezení: zvaž úpravu nebo vynechání zatěžujících cviků. Přesto otevřít plán?")) return;
     const saved = await storage.write((d) => {
       const latestPlan = d.workouts.find((w) => w.id === id);
       if (
@@ -187,25 +179,8 @@ export default function App() {
           ? candidates[0]
           : undefined;
       if (entry && !linked) return d;
-      const upcoming = projectCalendar(
-        d.events,
-        d.sessions,
-        addDays(date, -3),
-        addDays(date, 2),
-      );
-      if (
-        latestPlan.slot &&
-        nearDive(upcoming, date, linked?.time, linked?.plannedDurationMin)
-      ) {
-        blocked = "Blízký ponor. Posilování přesuň mimo doporučený odstup.";
-        return d;
-      }
-      const snapshot = prepareWorkout(latestPlan, d, date);
-      if (!snapshot.exercises.length) {
-        blocked =
-          "Sestavu teď nelze zahájit. Zkontroluj zdravotní stav a vybavení.";
-        return d;
-      }
+      const prepared = prepareWorkout(latestPlan, d, date);
+      const snapshot = prepared.exercises.length ? prepared : latestPlan;
       return {
         ...d,
         draft: {
@@ -223,7 +198,6 @@ export default function App() {
       };
     });
     if (saved) navigate("workout");
-    else if (blocked) setToast(blocked);
     else if (entry)
       setToast("Aktivita se mezitím změnila. Zkontroluj kalendář.");
   };
@@ -314,31 +288,22 @@ export default function App() {
       navigate("timed");
       return;
     }
+    const selected = [...timedPlans(data), ...resetPlans(data)].find(p => p.id === planId);
+    const caution = health.ill ? "Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič." : health.areas.size ? "Aktivní zdravotní omezení: vynech bolestivé pohyby." : selected?.kind === "hiit" ? timed.hiitBlock(selected.steps.reduce((n,s)=>n+s.seconds,0)/60) : undefined;
+    const resetCaution = isReset(planId) && !planId.endsWith("-light") && (resetLightDay(data,date) || (planId.includes("-foot") && ![1,4,6].includes(new Date(date+"T12:00:00").getDay()))) ? "Dnes se doporučuje lehká varianta kvůli regeneraci." : undefined;
+    if ((caution || resetCaution) && !confirm([caution,resetCaution,"Přesto otevřít trénink?"].filter(Boolean).join("\n"))) return;
     let message = "Trénink se nepodařilo připravit.";
     const saved = await storage.write((current) => {
       if (current.draft || current.timedDraft) return current;
       const day = today();
-      const clock = new Date().toTimeString().slice(0, 5);
-      const areas = currentHealth(current, day).areas;
       const plan = [...timedPlans(current), ...resetPlans(current)].find(
         (item) => item.id === planId && !item.archived,
       );
       if (!plan) return current;
       const { kind } = plan;
-      const steps = isReset(planId) ? (areas.size ? [] : plan.steps) : prepareTimedPlan(plan, areas);
-      if (isReset(planId) && !planId.endsWith("-light") && resetLightDay(current, day)) {
-        message = "Dnes zvol lehkou pětiminutovou variantu kvůli regeneraci."; return current;
-      }
-      const minutes =
-        steps.reduce((total, step) => total + step.seconds, 0) / 60;
-      const readiness = timedReadiness(current, day, clock, minutes);
-      const blocked = readiness.ill
-        ? readiness.illness
-        : kind === "hiit"
-          ? readiness.blocked.hiit
-          : undefined;
-      if (blocked || !steps.some((step) => step.phase === "work")) {
-        message = blocked ?? "Pro aktuální omezení chybí vhodné cviky.";
+      const steps = plan.steps;
+      if (!steps.some((step) => step.phase === "work")) {
+        message = "Plán nemá žádný pracovní úsek.";
         return current;
       }
       return {
@@ -431,22 +396,8 @@ export default function App() {
             startTimed={startTimed}
           />
         )}
-        {tab === "workout" && draft && health.ill && (
-          <section className="page-section">
-            <h1>Trénink je pozastavený</h1>
-            <p>
-              V dnešním stavu je zaznamenaná nemoc. Rozpracované série máš
-              uložené.
-            </p>
-            <button className="secondary" onClick={() => navigate("health")}>
-              Otevřít zdraví
-            </button>
-            <button className="text-button" onClick={finish}>
-              Uložit potvrzené série
-            </button>
-          </section>
-        )}
-        {tab === "workout" && draft && !health.ill && (
+        {tab === "workout" && draft && health.ill && <p className="panel guide-focus" role="status">Při nemoci se doporučuje odpočinek. Při horečce, bolesti na hrudi nebo dušnosti necvič.</p>}
+        {tab === "workout" && draft && (
           <ActiveWorkout
             key={draft.id}
             draft={draft}

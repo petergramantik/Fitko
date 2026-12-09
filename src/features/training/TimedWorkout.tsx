@@ -49,7 +49,7 @@ export function TimedWorkout({
   const total = draft.steps.filter((step) => step.phase === "work").length;
 
   useEffect(() => {
-    if (!reset || activeSince === undefined || blocked || !step) return;
+    if (!reset || activeSince === undefined || !step) return;
     let timer: number | undefined;
     let cancelled = false;
     const say = (message: string) => {
@@ -87,20 +87,19 @@ export function TimedWorkout({
       if (
         attempted ||
         pending.current ||
-        (!blocked && !hidden && phaseRemaining(draft, time) > 0)
+        (!hidden && phaseRemaining(draft, time) > 0)
       )
         return;
       attempted = true;
       void onEdit((current) => {
         if (!matches(current)) return current;
-        if (blocked || hidden) return pauseTimedDraft(current, time);
+        if (hidden) return pauseTimedDraft(current, time);
         const elapsedSinceEnd = time - activeSince - current.remainingMs;
         return nextTimedStep(current, time, elapsedSinceEnd < 2000);
       });
     };
     tick();
     if (
-      !blocked &&
       navigator.wakeLock &&
       document.visibilityState === "visible"
     ) {
@@ -185,7 +184,7 @@ export function TimedWorkout({
               {activeSince === undefined ? (
                 <button
                   className="primary"
-                  disabled={busy || !!blocked}
+                  disabled={busy}
                   onClick={() =>
                     void perform(() =>
                       onEdit((current) => {
@@ -215,7 +214,7 @@ export function TimedWorkout({
               )}
               <button
                 className="text-button"
-                disabled={busy || !!blocked}
+                disabled={busy}
                 onClick={() =>
                   void perform(() =>
                     onEdit((current) =>
