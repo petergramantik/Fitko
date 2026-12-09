@@ -1,0 +1,2 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { resetPlans } from "../src/data/ttReset.ts";
+test("reset presets have exact lengths and valid work intervals",()=>{const plans=resetPlans({sessions:[]}); assert.deepEqual(plans.map(p=>p.steps.reduce((s,x)=>s+x.seconds,0)),[900,300,1200,300]); assert.ok(plans.every(p=>p.steps.length<=40&&p.steps.some(s=>s.phase==="work")));});
