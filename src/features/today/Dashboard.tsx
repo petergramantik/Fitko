@@ -246,15 +246,20 @@ export function Dashboard({
       <article className="panel">
         <h2>Stolní tenis – individuální příprava</h2>
         <p>Technika BH, uvolnění úchopu a dynamika nohou bez stolu.</p>
-        {resetLightDay(data,date) && <p className="guide-focus">Dnes pouze lehká varianta kvůli sportu nebo únavě.</p>}
+        {resetLightDay(data,date) && <p className="guide-focus">Dnes se doporučuje lehká varianta kvůli sportu nebo únavě.</p>}
         {resetPlans(data).map(plan => {
           const done = data.sessions.some(s => s.date === date && s.workoutId === plan.id && s.timedActivity && s.timedActivity.completedIntervals === s.timedActivity.totalIntervals);
           const health = currentHealth(data,date);
           const light = plan.id.endsWith("-light");
           const foot = plan.id.includes("-foot");
           const fullFoot = [1,4,6].includes(new Date(date+"T12:00:00").getDay());
-          return <button key={plan.id} className="choice" disabled={done || !!data.draft || !!data.timedDraft || health.ill || health.areas.size > 0 || (!light && (resetLightDay(data,date) || (foot && !fullFoot)))} onClick={() => void startTimed(plan.id)}>
-            <span><b>{plan.name}</b><small>{done ? "Splněno" : light ? "Lehká varianta" : "Technický trénink"}</small></span><ArrowRight size={18}/></button>;
+          const reason = health.ill ? "Nemoc – doporučen odpočinek" : health.areas.size ? "Aktivní zdravotní omezení" : !light && (resetLightDay(data,date) || (foot && !fullFoot)) ? "Doporučena lehká varianta" : undefined;
+          return <details key={plan.id} className="exercise-guide" style={reason ? {opacity:0.72} : undefined}>
+            <summary><span>{plan.name}</span><small>{done ? "Splněno · lze opakovat" : reason ?? (light ? "Lehká varianta" : "Technický trénink")}</small></summary>
+            {reason && <p className="guide-focus">{reason}. Trénink lze otevřít i přes doporučení.</p>}
+            <ol className="timed-moves">{plan.steps.map((step,i)=><li key={i}><b>{step.title} · {step.seconds} s</b><p>{step.instruction}</p></li>)}</ol>
+            <button className="primary small" onClick={()=>void startTimed(plan.id)}>{data.draft || data.timedDraft ? "Otevřít rozpracovaný trénink" : reason ? "Přesto zahájit" : "Zahájit trénink"}</button>
+          </details>;
         })}
       </article>
       <Checkin key={date} date={date} existing={checkin} write={write} />

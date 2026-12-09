@@ -7,7 +7,6 @@ import {
   planAlternatives,
 } from "./planAlternatives";
 import {
-  prepareTimedPlan,
   timedPlans,
   timedStepExerciseId,
 } from "../../data/timedRoutines";
@@ -102,7 +101,7 @@ export function TimedPlans({
           {plans
             .filter((plan) => !plan.archived)
             .map((plan) => {
-              const steps = prepareTimedPlan(plan, readiness.areas);
+              const steps = plan.steps;
               const hasWork = steps.some((step) => step.phase === "work");
               const minutes =
                 steps.reduce((sum, step) => sum + step.seconds, 0) / 60;
@@ -110,8 +109,8 @@ export function TimedPlans({
                 ? readiness.illness
                 : plan.kind === "hiit"
                   ? readiness.hiitBlock(minutes)
-                  : !hasWork
-                    ? "Pro aktuální omezení chybí vhodné cviky."
+                  : readiness.areas.size
+                    ? "Aktivní zdravotní omezení – zvaž úpravu cviků."
                     : undefined;
               return (
                 <details className="exercise-guide timed-plan" key={plan.id}>
@@ -125,7 +124,7 @@ export function TimedPlans({
                       </small>
                     )}
                   </summary>
-                  {reason && <p className="guide-focus">{reason}</p>}
+                  {reason && <p className="guide-focus">{reason} Spuštění je možné i přes doporučení.</p>}
                   {readiness.advice && plan.kind === "hiit" && !reason && (
                     <p className="guide-focus">{readiness.advice}</p>
                   )}
@@ -146,7 +145,7 @@ export function TimedPlans({
                     {!draft && (
                       <button
                         className="primary small"
-                        disabled={starting || !!reason}
+                        disabled={starting || !hasWork}
                         onClick={() => void start(plan.id)}
                       >
                         {plan.kind === "hiit"
