@@ -965,3 +965,6 @@ textarea.field {
   color: var(--text);
   font-size: 0.9rem;
 }
+
+/* Compact training launcher and daily overview */
+.training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.training-tile{min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;background:var(--surface-raised);color:var(--text);border:1px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center;overflow-wrap:anywhere}.training-tile svg,.daily-activity-head svg{color:var(--accent)}.training-tile b{font-size:13px}.training-muted{opacity:.68}.training-management>summary,.daily-status>summary{font-weight:700;cursor:pointer}.training-management[open]>summary{margin-bottom:14px}.daily-status{padding:12px 15px;border-width:2px}.daily-status.status-ok{border-color:#83c94d}.daily-status.status-caution{border-color:#e4a247}.daily-activity-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}.daily-activity-head h2{margin:0 0 4px;font-size:17px}.daily-activity details>summary{padding:8px 0;color:var(--accent);font-weight:650}.dashboard>.primary{margin:12px 0}.training-variants{margin:8px 0}.training-management .panel{margin-top:12px}
