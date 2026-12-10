@@ -64,7 +64,8 @@ async function openControlled(page: Page, url: string) {
 }
 
 async function recordSet(page: Page) {
-  await page.getByRole("button", { name: /Trénink A/ }).click();
+  await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await page.locator(".training-tile").filter({hasText: /Trénink A/}).click();
   await page.getByLabel("Váha, série 1", { exact: true }).fill("12.5");
   await page.getByLabel("Opakování, série 1", { exact: true }).fill("8");
   await page
@@ -155,9 +156,9 @@ test("an offline HIIT draft keeps its intervals and saves exactly one non-streng
     page.getByText(/1 uložených aktivit · z toho 0 silových/),
   ).toBeVisible();
   await page.getByRole("button", { name: "Kalendář", exact: true }).click();
-  await expect(
-    page.locator(".history-card").filter({ hasText: "HIIT s kettlebellem" }),
-  ).toHaveCount(1);
+  await expect(page.locator(".history-card").filter({ hasText: "HIIT s kettlebellem" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Progres", exact: true }).click();
+  await expect(page.locator(".history-card").filter({ hasText: "HIIT s kettlebellem" })).toHaveCount(1);
 });
 
 test("a timed plan can be copied, rearranged, renamed and archived without changing an active draft", async ({
@@ -502,7 +503,7 @@ test("expanded exercise titles stay reachable while scrolling through a guide", 
   await expect(strengthTitle).toBeInViewport();
 
   const timedPlan = page.locator(".timed-plan").filter({
-    has: page.locator(".timed-plans").getByText("HIIT s kettlebellem", { exact: true }),
+    has: page.getByText("HIIT s kettlebellem", { exact: true }),
   });
   await timedPlan.locator(":scope > summary").click();
   const timedRow = timedPlan.locator(".plan-exercise").first();
@@ -774,7 +775,7 @@ test("timed exercise replacement can restore the original after reopening Fitko"
   await page.getByText("Správa tréninkových plánů", {exact:true}).click();
   const plan = page
     .locator(".timed-plan")
-    .filter({ has: page.locator(".timed-plans").getByText("HIIT s kettlebellem", { exact: true }) });
+    .filter({ has: page.getByText("HIIT s kettlebellem", { exact: true }) });
   await plan.locator(":scope > summary").click();
   await plan.getByRole("button", { name: "Zahájit HIIT" }).click();
   await expect(page.getByRole("heading", { name: "Rozcvičení" })).toBeVisible();
@@ -838,3 +839,14 @@ test("timed exercise replacement can restore the original after reopening Fitko"
   expect(restoredStep.instruction).toBe(stored.timedDraft.steps[1].instruction);
   expect(restored.timedDraft).toEqual(stored.timedDraft);
 });
+
+ test("compact launcher exposes both reset variants and starts a single plan", async ({app,page})=>{
+ await openControlled(page,app.url);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"BH Reset",exact:true}).click();
+ await expect(page.getByRole("button",{name:/BH Reset · 15 min/})).toBeVisible();
+ await expect(page.getByRole("button",{name:/BH Reset · 5 min/})).toBeVisible();
+ page.on("dialog",dialog=>dialog.accept());
+ await page.getByRole("button",{name:/BH Reset · 5 min/}).click();
+ await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
+ });
