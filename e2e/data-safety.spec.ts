@@ -88,7 +88,8 @@ test("an offline HIIT draft keeps its intervals and saves exactly one non-streng
   await page.clock.install({ time: new Date("2026-04-06T13:00:00+02:00") });
   await openControlled(page, app.url);
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.getByText("HIIT s kettlebellem", { exact: true }).click();
+  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
+  await page.locator(".timed-plans").getByText("HIIT s kettlebellem", { exact: true }).click();
   await page
     .locator(".timed-plans")
     .getByRole("button", { name: "Upravit plán", exact: true })
@@ -100,7 +101,7 @@ test("an offline HIIT draft keeps its intervals and saves exactly one non-streng
   await expect(page.locator(".timed-plans").getByRole("status")).toHaveText(
     "Plán uložen.",
   );
-  await page.getByText("HIIT s kettlebellem", { exact: true }).click();
+  await page.locator(".timed-plans").getByText("HIIT s kettlebellem", { exact: true }).click();
   await page.getByRole("button", { name: "Zahájit HIIT", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Rozcvičení" })).toBeVisible();
   await page.getByRole("button", { name: "Další krok", exact: true }).click();
@@ -165,8 +166,10 @@ test("a timed plan can be copied, rearranged, renamed and archived without chang
 }) => {
   await page.clock.install({ time: new Date("2026-04-06T13:00:00+02:00") });
   await openControlled(page, app.url);
-  const openPlans = () =>
-    page.getByRole("button", { name: "Trénink", exact: true }).click();
+  const openPlans = async () => {
+    await page.getByRole("button", { name: "Trénink", exact: true }).click();
+    await page.getByText("Správa tréninkových plánů", {exact:true}).click();
+  };
   const timed = page.locator(".timed-plans");
   await openPlans();
   await timed.getByText("Mobilita celého těla", { exact: true }).click();
@@ -410,6 +413,7 @@ test("offline exercise cards show verified phases and their sources in the libra
   );
 
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
   const mixedCard = page.locator(".plan-exercise").filter({
     has: page
       .locator(".plan-exercise-name")
@@ -470,6 +474,7 @@ test("expanded exercise titles stay reachable while scrolling through a guide", 
   await expect(libraryTitle).toBeInViewport();
 
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
   const strengthPlan = page.locator(".plan-card").filter({
     has: page.getByRole("heading", { name: /^Trénink A/ }),
   });
@@ -497,7 +502,7 @@ test("expanded exercise titles stay reachable while scrolling through a guide", 
   await expect(strengthTitle).toBeInViewport();
 
   const timedPlan = page.locator(".timed-plan").filter({
-    has: page.getByText("HIIT s kettlebellem", { exact: true }),
+    has: page.locator(".timed-plans").getByText("HIIT s kettlebellem", { exact: true }),
   });
   await timedPlan.locator(":scope > summary").click();
   const timedRow = timedPlan.locator(".plan-exercise").first();
@@ -692,6 +697,7 @@ test("a plan exercise highlights independently of its alternatives and keeps sna
     has: page.getByRole("heading", { name: workout.name, exact: true }),
   });
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
   const chosen = plan.locator(".plan-exercise").last();
   const prior = plan.locator(".plan-exercise").first();
   const openGuide = chosen.locator(".plan-exercise-name");
@@ -742,6 +748,7 @@ test("a plan exercise highlights independently of its alternatives and keeps sna
   );
   await page.reload();
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
   await expect(
     chosen.getByRole("button", {
       name: /Vyměnit cvik Tlaky jednoruček vleže na zemi/,
@@ -764,13 +771,15 @@ test("timed exercise replacement can restore the original after reopening Fitko"
 }) => {
   await openControlled(page, app.url);
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
   const plan = page
     .locator(".timed-plan")
-    .filter({ has: page.getByText("HIIT s kettlebellem", { exact: true }) });
+    .filter({ has: page.locator(".timed-plans").getByText("HIIT s kettlebellem", { exact: true }) });
   await plan.locator(":scope > summary").click();
   await plan.getByRole("button", { name: "Zahájit HIIT" }).click();
   await expect(page.getByRole("heading", { name: "Rozcvičení" })).toBeVisible();
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
   await plan.locator(":scope > summary").click();
   const first = plan.locator(".plan-exercise").first();
   await first
@@ -803,6 +812,7 @@ test("timed exercise replacement can restore the original after reopening Fitko"
 
   await page.reload();
   await page.getByRole("button", { name: "Trénink", exact: true }).click();
+  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
   await plan.locator(":scope > summary").click();
   await first
     .getByRole("button", { name: "Vyměnit cvik Pomalý předklon v kyčlích" })

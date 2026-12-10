@@ -24,6 +24,8 @@ type Props = {
   date: string;
   write: (update: (data: Data) => Data) => Promise<boolean>;
   start: (planId: string, entry: Occurrence) => void;
+  initialOccurrence?:Occurrence;
+  onBack?:()=>void;
 };
 type SeriesForm = {
   original?: CalendarEvent;
@@ -52,6 +54,7 @@ type OccurrenceForm = {
   actualRpe: string;
   actualIntensity: CalendarEvent["intensity"] | "";
 };
+function occurrenceForm(entry:Occurrence, complete=false):OccurrenceForm { return {original:entry,date:entry.date,time:entry.time??"",title:entry.title,status:complete?"completed":entry.status,durationMin:String(entry.plannedDurationMin??""),intensity:entry.plannedIntensity??"moderate",actualDurationMin:String(entry.actualDurationMin??""),actualRpe:String(entry.actualRpe??""),actualIntensity:entry.actualIntensity??""}; }
 const optionalNumber = (value: string) =>
   value === "" ? undefined : Number(value);
 const duration = (value: number | undefined) =>
@@ -68,15 +71,15 @@ export function CalendarPage({
   data,
   date,
   write,
-  start: startWorkout,
+  start: startWorkout, initialOccurrence, onBack,
 }: Props) {
   const [range, setRange] = useState<string>();
   const [series, setSeries] = useState<SeriesForm>();
-  const [single, setSingle] = useState<OccurrenceForm>();
+  const [single, setSingle] = useState<OccurrenceForm|undefined>(()=>initialOccurrence?occurrenceForm(initialOccurrence,true):undefined);
   const [error, setError] = useState("");
-  const start = range || addDays(date, -14);
+  const start = range && range>date ? range : date;
   const end = addDays(start, 83);
-  const entries = projectCalendar(data.events, data.sessions, start, end);
+  const entries = projectCalendar(data.events, data.sessions, start, end).filter(e=>e.status==="planned"||e.status==="confirmed");
   const openSeries = (event?: CalendarEvent) => {
     setError("");
     setSeries(
@@ -457,7 +460,7 @@ export function CalendarPage({
                 ),
               };
             });
-            if (saved) setSingle(undefined);
+            if (saved) {setSingle(undefined);onBack?.();}
             else
               setError(
                 "Výskyt se nepodařilo uložit. Zkontroluj aktuální data.",
@@ -604,9 +607,9 @@ export function CalendarPage({
           <button
             type="button"
             className="secondary"
-            onClick={() => setSingle(undefined)}
+            onClick={() => {setSingle(undefined);onBack?.();}}
           >
-            Zpět do kalendáře
+            Zpět
           </button>
         </form>
       </section>
@@ -632,7 +635,7 @@ export function CalendarPage({
             />
           </label>
           <button className="text-button" onClick={() => setRange(undefined)}>
-            <CalendarDays size={17} /> Období kolem dneška
+            <CalendarDays size={17} /> Od dneška
           </button>
         </div>
         <p className="muted">Do {fmt(end)}</p>

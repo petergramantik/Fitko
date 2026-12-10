@@ -69,6 +69,7 @@ export default function App() {
       const next = update(d.draft);
       return next === d.draft ? d : { ...d, draft: next };
     });
+  const [activity,setActivity]=useState<Occurrence>();
   const [screen, setTab] = useState<Tab>(
       setupCode
         ? "settings"
@@ -394,6 +395,7 @@ export default function App() {
             resume={() => navigate(draft ? "workout" : "timed")}
             calendar={() => navigate("calendar")}
             startTimed={startTimed}
+            openActivity={entry=>{setActivity(entry);navigate("activity");}}
           />
         )}
         {tab === "workout" && draft && health.ill && <p className="panel guide-focus" role="status">Při nemoci se doporučuje odpočinek. Při horečce, bolesti na hrudi nebo dušnosti necvič.</p>}
@@ -420,6 +422,7 @@ export default function App() {
         )}
         {tab === "plan" && (
           <PlanPage
+            data={data} date={date} onStartTimed={startTimed} onResume={()=>navigate(draft?"workout":"timed")}
             workouts={data.workouts}
             equipment={data.equipment ?? []}
             areas={health.areas}
@@ -508,8 +511,9 @@ export default function App() {
           />
         )}
         {tab === "history" && (
-          <ProgressPage data={data} date={date} write={storage.write} />
+          <ProgressPage data={data} date={date} write={storage.write} onActivity={entry=>{setActivity(entry);navigate("activity");}} />
         )}
+        {tab === "activity" && activity && <CalendarPage key={activity.id} data={data} date={date} write={storage.write} start={start} initialOccurrence={activity} onBack={()=>navigate(activity.date<date?"history":"today")}/>}
         {tab === "calendar" && (
           <CalendarPage
             data={data}

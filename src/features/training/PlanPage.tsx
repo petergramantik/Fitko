@@ -1,4 +1,8 @@
 import { useState, type ReactNode } from "react";
+import { TrainingIcon } from "../../components/TrainingIcon";
+import { ResetChoices } from "./ResetChoices";
+import type { Data } from "../../domain/data";
+import { timedPlans as availableTimedPlans } from "../../data/timedRoutines";
 import { Archive, Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
 import { PlanExerciseAccordion, PlanExerciseRow } from "./PlanExerciseRow";
 import { planAlternatives, replacePlannedExercise } from "./planAlternatives";
@@ -20,6 +24,10 @@ type PlanProps = {
   onSave: (plan: Workout, original?: Workout) => Promise<boolean>;
   onArchive: (id: string, archived: boolean) => void;
   timedPlans: ReactNode;
+  data: Data;
+  date: string;
+  onStartTimed: (id:string)=>void;
+  onResume: ()=>void;
 };
 
 export function PlanPage({
@@ -29,7 +37,7 @@ export function PlanPage({
   onStart,
   onSave,
   onArchive,
-  timedPlans,
+  timedPlans, data, date, onStartTimed, onResume,
 }: PlanProps) {
   const [editor, setEditor] = useState<{
     draft: Workout;
@@ -314,7 +322,16 @@ export function PlanPage({
   return (
     <PlanExerciseAccordion>
       <section className="page-section">
-        <h1>Trénink</h1>
+        {(data.draft || data.timedDraft) && <button className="primary" onClick={onResume}>Pokračovat v tréninku</button>}
+        <article className="panel"><h2>Pravidelné</h2>
+          <div className="training-grid">{activeWorkouts.filter(w=>w.slot).map(w=><button key={w.id} className="training-tile" onClick={()=>onStart(w.id)}><TrainingIcon kind="strength"/><b>{w.name}</b></button>)}</div>
+          <ResetChoices data={data} date={date} start={onStartTimed}/>
+        </article>
+        <article className="panel"><h2>Nárazové</h2><div className="training-grid">
+          {activeWorkouts.filter(w=>!w.slot).map(w=><button key={w.id} className="training-tile" onClick={()=>onStart(w.id)}><TrainingIcon kind="strength"/><b>{w.name}</b></button>)}
+          {availableTimedPlans(data).filter(t=>!t.archived).map(t=><button key={t.id} className="training-tile" onClick={()=>onStartTimed(t.id)}><TrainingIcon kind={t.kind}/><b>{t.name}</b></button>)}
+        </div></article>
+        <details className="panel training-management"><summary>Správa tréninkových plánů</summary>
         {timedPlans}
         {activeWorkouts.map((workout) => (
           <article className="panel plan-card" key={workout.id}>
@@ -405,6 +422,7 @@ export function PlanPage({
         <button type="button" className="secondary" onClick={() => open()}>
           <Plus size={17} /> Nový plán
         </button>
+        </details>
       </section>
     </PlanExerciseAccordion>
   );

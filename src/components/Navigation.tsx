@@ -33,7 +33,8 @@ const secondary = [
 export type Tab =
   | (typeof primary | typeof secondary)[number]["id"]
   | "workout"
-  | "timed";
+  | "timed"
+  | "activity";
 type NavigationProps = { tab: Tab; navigate: (tab: Tab) => void };
 
 export function Navigation({ tab, navigate }: NavigationProps) {
@@ -41,7 +42,7 @@ export function Navigation({ tab, navigate }: NavigationProps) {
     ? "more"
     : tab === "workout" || tab === "timed"
       ? "plan"
-      : tab;
+      : tab === "activity" ? "today" : tab;
   return (
     <nav className="bottom-nav" aria-label="Hlavní navigace">
       {primary.map(({ id, label, Icon }) => (
