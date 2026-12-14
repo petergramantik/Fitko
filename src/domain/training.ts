@@ -19,7 +19,7 @@ export function archiveModelPlan(
   archived: boolean,
 ): Data {
   const plan = data.workouts.find((workout) => workout.id === id);
-  if (!plan || !isModelPlan(plan) || Boolean(plan.archived) === archived)
+  if (!plan || Boolean(plan.archived) === archived)
     return data;
   return {
     ...data,

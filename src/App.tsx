@@ -1,7 +1,7 @@
 import {activeRun,beginRun,getPackage,listRuns} from "./domain/fitkoV2Store";
 import {portableOccurrences,projectWithPortable} from "./domain/fitkoActivity";
 import type {Manifest} from "./domain/fitkoV2";
-import { isReset, resetPlans, resetLightDay } from "./data/ttReset";
+import { isReset, resetLightDay } from "./data/ttReset";
 import { HealthPage } from "./features/health/HealthPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
 import { ExerciseLibrary } from "./features/library/ExerciseLibrary";
@@ -304,7 +304,7 @@ export default function App() {
       navigate("timed");
       return;
     }
-    const selected = [...timedPlans(data), ...resetPlans(data)].find(p => p.id === planId);
+    const selected = timedPlans(data).find(p => p.id === planId);
     const caution = health.ill ? "Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič." : health.areas.size ? "Aktivní zdravotní omezení: vynech bolestivé pohyby." : selected?.kind === "hiit" ? timed.hiitBlock(selected.steps.reduce((n,s)=>n+s.seconds,0)/60) : undefined;
     const resetCaution = isReset(planId) && !planId.endsWith("-light") && (resetLightDay(data,date) || (planId.includes("-foot") && ![1,4,6].includes(new Date(date+"T12:00:00").getDay()))) ? "Dnes se doporučuje lehká varianta kvůli regeneraci." : undefined;
     if ((caution || resetCaution) && !confirm([caution,resetCaution,"Přesto otevřít trénink?"].filter(Boolean).join("\n"))) return;
@@ -312,7 +312,7 @@ export default function App() {
     const saved = await storage.write((current) => {
       if (current.draft || current.timedDraft) return current;
       const day = today();
-      const plan = [...timedPlans(current), ...resetPlans(current)].find(
+      const plan = timedPlans(current).find(
         (item) => item.id === planId && !item.archived,
       );
       if (!plan) return current;
@@ -330,6 +330,9 @@ export default function App() {
           kind,
           planId,
           name: plan.name,
+          category:plan.category,
+          group:plan.group,
+          regular:plan.regular,
           steps: structuredClone(steps),
           stepIndex: 0,
           remainingMs: steps[0].seconds * 1000,
@@ -438,7 +441,7 @@ export default function App() {
         )}
         {tab === "plan" && (
           <PlanPage
-            data={data} date={date} portableLaunch={portableLaunch} consumePortableLaunch={()=>setPortableLaunch(0)} onStartTimed={startTimed} onResume={()=>navigate(draft?"workout":"timed")}
+            write={storage.write} data={data} date={date} portableLaunch={portableLaunch} consumePortableLaunch={()=>setPortableLaunch(0)} onStartTimed={startTimed} onResume={()=>navigate(draft?"workout":"timed")}
             workouts={data.workouts}
             equipment={data.equipment ?? []}
             areas={health.areas}

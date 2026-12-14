@@ -77,7 +77,11 @@ test("archiving a model plan preserves its draft, calendar links and legacy hist
   assert.equal(archived.events, data.events);
   assert.equal(archived.sessions, data.sessions);
   assert.equal(archived.draft, data.draft);
-  assert.equal(archiveModelPlan(archived, "personal", true), archived);
+  const personalArchived=archiveModelPlan(archived,"personal",true);
+  assert.equal(personalArchived.workouts.find(w=>w.id==="personal").archived,true);
+  assert.equal(personalArchived.draft,archived.draft);
+  assert.equal(personalArchived.sessions,archived.sessions);
+  assert.equal(personalArchived.events,archived.events);
   const reloaded = validateData(JSON.parse(JSON.stringify(archived)), initial);
   assert.equal(reloaded.workouts[0].archived, true);
   assert.equal(reloaded.sessions[0].workoutSnapshot.id, plan.id);

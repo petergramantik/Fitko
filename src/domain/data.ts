@@ -12,7 +12,8 @@ export type Ex = {
   targetWeight?: number;
   targetUnit?: MeasuredLoadUnit;
 };
-export type Workout = {
+export type PlanMetadata = { regular?: boolean; group?: string; category?: "strength" | "mobility" | "hiit" | "table-tennis" | "footwork" };
+export type Workout = PlanMetadata & {
   id: string;
   name: string;
   exercises: Ex[];
@@ -90,14 +91,14 @@ export type TimedStep = {
   exerciseId?: string;
   originalExercise?: TimedExerciseReference | null;
 };
-export type TimedPlan = {
+export type TimedPlan = PlanMetadata & {
   id: string;
   name: string;
   kind: TimedKind;
   steps: TimedStep[];
   archived?: boolean;
 };
-export type TimedDraft = {
+export type TimedDraft = PlanMetadata & {
   id: string;
   date: string;
   kind: TimedKind;
