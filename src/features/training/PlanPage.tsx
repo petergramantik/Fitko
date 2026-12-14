@@ -328,6 +328,7 @@ export function PlanPage({
   }
   const archived = workouts.filter((workout) => workout.archived);
   const activeWorkouts = workouts.filter((workout) => !workout.archived);
+  if(data.planFormat===2)return <PortablePlans unified launch={portableLaunch} consumeLaunch={consumePortableLaunch} busy={false} layout={({regular,oneOff,management,resume})=><section className="page-section">{resume}<article className="panel"><h2>Pravidelné</h2><div className="training-grid">{regular}</div></article><article className="panel"><h2>Nárazové</h2><div className="training-grid">{oneOff}</div></article><details className="panel training-management"><summary>Správa tréninkových plánů</summary>{management}</details></section>}/>;
   return <PortablePlans launch={portableLaunch} consumeLaunch={consumePortableLaunch} busy={!!(data.draft||data.timedDraft)} legacy={[...workouts,...availableTimedPlans(data)]} layout={({regular,oneOff,management,resume})=>(
     <PlanExerciseAccordion>
       <section className="page-section">
