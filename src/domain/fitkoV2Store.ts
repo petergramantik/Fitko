@@ -10,13 +10,13 @@ export const removePackage=(id:string)=>run("readwrite",s=>s.delete(id));
 export async function updatePackage(id:string,manifest:Manifest,media?:Map<string,Uint8Array>){const old=await getPackage(id);if(!old)throw Error("Plán nenalezen");if(manifest.revision!==old.manifest.revision)throw Error("Plán byl mezitím změněn; otevři editor znovu.");const entries=media??(await decodeFitkoV2(new Uint8Array(await old.archive.arrayBuffer()))).entries;const next={...manifest,packageId:old.manifest.packageId,revision:old.manifest.revision+1};const bytes=await encodeFitkoV2(next,entries);const item={...old,manifest:next,archive:new Blob([bytes],{type:"application/zip"})};await run("readwrite",s=>s.put(item));return item;}
 export async function exportPackage(id:string){const p=await getPackage(id);if(!p)throw Error("Plán nenalezen");return new File([p.archive],p.manifest.plan.name.replace(/[^\p{L}\p{N} -]/gu,"_")+".fitko",{type:"application/zip"});}
 
-export type PortableRun={id:string;packageId:string;variantId:string;manifest:Manifest;archive:Blob;createdAt:number;index:number;remaining:number;deadline?:number;results:Record<string,unknown>;reps:string;weight:string;feedback:Record<string,string|number|boolean>;finishedAt?:number;durationMin?:number};
+export type PortableRun={id:string;packageId:string;variantId:string;manifest:Manifest;archive:Blob;createdAt:number;index:number;remaining:number;deadline?:number;results:Record<string,unknown>;reps:string;weight:string;feedback:Record<string,string|number|boolean>;finishedAt?:number;durationMin?:number;calendarOccurrence?:{eventId:string;originalDate:string}};
 export const listRuns=()=>run<PortableRun[]>("readonly",s=>s.getAll(),"runs");
 export const saveRun=(item:PortableRun)=>run("readwrite",s=>s.put(item),"runs");
 function notify(){if(typeof window!=="undefined")window.dispatchEvent(new Event("fitko-portable-changed"));}
 export const deleteRun=async(id:string)=>{await run("readwrite",s=>s.delete(id),"runs");notify();};
-export async function beginRun(p:StoredPackage,variantId:string):Promise<PortableRun>{
- const item:PortableRun={id:"active",packageId:p.id,variantId,manifest:structuredClone(p.manifest),archive:p.archive,createdAt:Date.now(),index:-1,remaining:0,results:{},reps:"",weight:"",feedback:{}};
+export async function beginRun(p:StoredPackage,variantId:string,calendarOccurrence?:PortableRun["calendarOccurrence"]):Promise<PortableRun>{
+ const item:PortableRun={id:"active",packageId:p.id,variantId,manifest:structuredClone(p.manifest),archive:p.archive,createdAt:Date.now(),calendarOccurrence,index:-1,remaining:0,results:{},reps:"",weight:"",feedback:{}};
  await run("readwrite",s=>s.add(item),"runs");notify();return item;
 }
 export async function activeRun(){return run<PortableRun|undefined>("readonly",s=>s.get("active"),"runs");}

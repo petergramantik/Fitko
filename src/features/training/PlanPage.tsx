@@ -30,6 +30,8 @@ type PlanProps = {
   date: string;
   onStartTimed: (id:string)=>void;
   onResume: ()=>void;
+  portableLaunch?:number;
+  consumePortableLaunch?:()=>void;
 };
 
 export function PlanPage({
@@ -39,7 +41,7 @@ export function PlanPage({
   onStart,
   onSave,
   onArchive,
-  timedPlans, data, date, onStartTimed, onResume,
+  timedPlans, data, date, onStartTimed, onResume,portableLaunch,consumePortableLaunch,
 }: PlanProps) {
   const [editor, setEditor] = useState<{
     draft: Workout;
@@ -321,7 +323,7 @@ export function PlanPage({
   }
   const archived = workouts.filter((workout) => workout.archived);
   const activeWorkouts = workouts.filter((workout) => !workout.archived);
-  return <PortablePlans busy={!!(data.draft||data.timedDraft)} legacy={[...workouts,...availableTimedPlans(data),...resetPlans(data).filter(p=>!availableTimedPlans(data).some(t=>t.id===p.id))]} layout={({regular,oneOff,management,resume})=>(
+  return <PortablePlans launch={portableLaunch} consumeLaunch={consumePortableLaunch} busy={!!(data.draft||data.timedDraft)} legacy={[...workouts,...availableTimedPlans(data),...resetPlans(data).filter(p=>!availableTimedPlans(data).some(t=>t.id===p.id))]} layout={({regular,oneOff,management,resume})=>(
     <PlanExerciseAccordion>
       <section className="page-section">
         {(data.draft || data.timedDraft) && <button className="primary" onClick={onResume}>Pokračovat v tréninku</button>}{resume}

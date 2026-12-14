@@ -3,7 +3,8 @@ import {usePortableActivity} from "../../domain/usePortableActivity";
 import { PortableHistory } from "./PortableHistory";
 import { BarChart3, Trash2 } from "lucide-react";
 import { fmtNumber, TrendChart } from "../../components/TrendChart";
-import { timedLabels, projectCalendar, type Occurrence, occurrenceStatuses } from "../../domain/calendar";
+import {projectWithPortable} from "../../domain/fitkoActivity";
+import { timedLabels, type Occurrence, occurrenceStatuses } from "../../domain/calendar";
 import { TrainingIcon } from "../../components/TrainingIcon";
 import type { Data } from "../../domain/data";
 import { fmt } from "../../domain/date";
@@ -88,7 +89,7 @@ export function ProgressPage({ data, date, write, onActivity }: Props) {
   const portable=usePortableActivity();
   const weeks = recentWeeks(data, date,portable.occurrences);
   const firstDate=data.events.reduce((min,event)=>[event.date,...Object.values(event.overrides??{}).map(o=>o.date??event.date)].reduce((a,b)=>a<b?a:b,min),date);
-  const activityHistory=projectCalendar(data.events,data.sessions,firstDate,date).filter(e=>e.event&&!e.session&&(e.date<date||e.status==="completed"||e.status==="cancelled")).reverse();
+  const activityHistory=projectWithPortable(data,portable.occurrences,firstDate,date).filter(e=>e.event&&!e.session&&(e.date<date||e.status==="completed"||e.status==="cancelled")).reverse();
 
   return (
     <section className="page-section progress-page">
