@@ -16,6 +16,7 @@ function check(v:unknown,r:Rule,path:string,depth=0):void{
  if(r.enum&&!r.enum.includes(v))fail(path+" neplatná hodnota");
  if(r.type==="object"&&!object(v))fail(path+" není objekt");
  if(r.type==="array"&&!Array.isArray(v))fail(path+" není pole");
+ if(r.type==="boolean"&&typeof v!=="boolean")fail(path+" není boolean");
  if(r.type==="string"&&typeof v!=="string")fail(path+" není text");
  if((r.type==="number"||r.type==="integer")&&(typeof v!=="number"||!Number.isFinite(v)||(r.type==="integer"&&!Number.isSafeInteger(v))))fail(path+" není číslo");
  if(typeof v==="number"&&((r.minimum!==undefined&&v<r.minimum)||(r.maximum!==undefined&&v>r.maximum)))fail(path+" mimo rozsah");
@@ -27,7 +28,7 @@ function check(v:unknown,r:Rule,path:string,depth=0):void{
 function unique(items:Manifest[],label:string){const ids=new Set<string>();for(const i of items){if(ids.has(i.id))fail("Duplicitní "+label+": "+i.id);ids.add(i.id);}return ids;}
 export function validateManifest(value:unknown):Manifest{
  // Bound structural depth before evaluating recursive schema branches.
- const pending:[unknown,number][]=[[value,0]];let nodes=0;while(pending.length){const [x,d]=pending.pop()!;if(d>40||++nodes>150000)fail("Příliš složitý manifest");if(x!==null&&typeof x==="object")for(const child of Object.values(x))pending.push([child,d+1]);}
+ const pending:[unknown,number][]=[[value,0]];let nodes=0;while(pending.length){const [x,d]=pending.pop()!;if(d>40||++nodes>150000)fail("Příliš složitý manifest");if(x!==null&&typeof x==="object")for(const [key,child] of Object.entries(x)){if(["__proto__","constructor","prototype"].includes(key))fail("Nepovolený klíč manifestu");pending.push([child,d+1]);}}
  check(value,root,"manifest");const m=value as Manifest;
  const supported=new Set(["sets","timed","distance","manual","repeat"]);for(const f of m.requiredFeatures)if(!supported.has(f))fail("Nepodporovaná povinná funkce: "+f);
  const assets=unique(m.assets,"asset"), exercises=unique(m.exercises,"cvik"), equipment=unique(m.plan.equipment,"vybavení");unique(m.plan.variants,"varianta");unique(m.plan.feedback??[],"hodnocení");
@@ -36,7 +37,11 @@ export function validateManifest(value:unknown):Manifest{
  for(const e of m.exercises){for(const id of e.equipment)if(!equipment.has(id))fail("Neznámé vybavení");for(const t of e.technique)if(!assets.has(t.assetId)||m.assets.find((a:Manifest)=>a.id===t.assetId)?.role!=="technique")fail("Chybí grafika techniky nebo má nesprávnou roli");}
  for(const f of m.plan.feedback??[])if(f.type==="number"&&f.min>f.max)fail("Neplatný rozsah hodnocení");
  for(const v of m.plan.variants){const ids=new Set();function visit(bs:Manifest[],depth:number):number{if(depth>5)fail("Příliš hluboké opakování");let count=0;for(const b of bs){if(ids.has(b.id))fail("Duplicitní blok");ids.add(b.id);if(b.exerciseId&&!exercises.has(b.exerciseId))fail("Neznámý cvik");if(b.type==="sets"&&b.repsMin>b.repsMax)fail("Neplatný rozsah opakování");count+=b.type==="repeat"?b.repeatCount*visit(b.blocks,depth+1):b.type==="sets"?b.sets+(b.restSec?b.sets-1:0):1;if(count>2000)fail("Příliš mnoho rozvinutých bloků");}return count;}visit(v.blocks,0);}
- visualItems(m);
+ const visuals=visualItems(m);
+ const legacy=m.extensions?.["cz.fitko.legacy"]?.unpairedErrors;
+ if(legacy!==undefined){if(!Array.isArray(legacy)||legacy.length>499)fail("Neplatné původní chybové ilustrace");
+ const safe=new Set([...m.exercises.flatMap((e:Manifest)=>e.technique.map((t:Manifest)=>t.assetId)),...visuals.filter(x=>x.correctness!=="incorrect").map(x=>x.assetId)]);
+ for(const x of legacy){if(!object(x)||!exercises.has(x.exerciseId as string)||typeof x.caption!=="string"||!x.caption.trim()||x.caption.length>1000||!m.assets.some((a:Manifest)=>a.id===x.assetId&&a.role==="technique")||safe.has(x.assetId))fail("Neplatná nebo zavádějící původní chybová ilustrace");}}
  return m;
 }
 const decoder=new TextDecoder("utf-8",{fatal:true});
@@ -51,26 +56,30 @@ export async function readZip(bytes:Uint8Array):Promise<Map<string,Uint8Array>>{
  let end=bytes.length-22;while(end>=Math.max(0,bytes.length-65557)&&(u32(end)!==0x06054b50||end+22+u16(end+20)!==bytes.length))end--;
  if(end<0||end<bytes.length-65557||u32(end)!==0x06054b50)fail("Chybí ZIP adresář");
  const n=u16(end+10),size=u32(end+12),start=u32(end+16);if(u16(end+4)||u16(end+6)||u16(end+8)!==n||!n||n>500||start+size!==end)fail("Nepodporovaný ZIP");
+ function extra(from:number,end:number){while(from<end){if(from+4>end)fail("Poškozené ZIP extra pole");const kind=u16(from),n=u16(from+2);from+=4;if(kind===1||from+n>end)fail("Nepodporované ZIP extra pole");from+=n;}}
  let pos=start,total=0;const names=new Set<string>(),out=new Map<string,Uint8Array>(),ranges:[number,number][]=[];
  for(let i=0;i<n;i++){if(pos+46>end||u32(pos)!==0x02014b50)fail("Poškozený adresář");const flags=u16(pos+8),method=u16(pos+10),crc=u32(pos+16),compressed=u32(pos+20),length=u32(pos+24),nl=u16(pos+28),xl=u16(pos+30),cl=u16(pos+32),offset=u32(pos+42);
  if(pos+46+nl+xl+cl>end||flags&~0x080e||![0,8].includes(method)||u16(pos+34)||((u32(pos+38)>>>16)&0xf000)===0xa000)fail("Nepodporovaná položka ZIP");
+ extra(pos+46+nl,pos+46+nl+xl);
  const name=decoder.decode(bytes.subarray(pos+46,pos+46+nl));pos+=46+nl+xl+cl;
  if(!allowedPath(name)||names.has(name.toLowerCase()))fail("Neplatná nebo duplicitní cesta");names.add(name.toLowerCase());
  const max=name==="manifest.json"?limits.manifest:/\.(mp4|webm)$/.test(name)?limits.video:limits.image;
  total+=length;if(length>max||total>limits.total||!length)fail("Překročen limit rozbalení");
  if(offset+30>start||u32(offset)!==0x04034b50||u16(offset+6)!==flags||u16(offset+8)!==method)fail("Neplatná lokální hlavička");
  const ln=u16(offset+26),lx=u16(offset+28),from=offset+30+ln+lx,to=from+compressed;
- if(from>start||to>start||decoder.decode(bytes.subarray(offset+30,offset+30+ln))!==name||ranges.some(([a,b])=>offset<b&&to>a))fail("Kolize ZIP položek");ranges.push([offset,to]);
+ if(from>start||to>start||decoder.decode(bytes.subarray(offset+30,offset+30+ln))!==name)fail("Kolize ZIP položek");extra(offset+30+ln,from);
+ let recordEnd=to;if(flags&8){const matches=(p:number)=>p+12<=start&&u32(p)===crc&&u32(p+4)===compressed&&u32(p+8)===length;if(to+16<=start&&u32(to)===0x08074b50&&matches(to+4))recordEnd=to+16;else if(matches(to))recordEnd=to+12;else fail("Neplatný ZIP datový deskriptor");}
+ if(ranges.some(([a,b])=>offset<b&&recordEnd>a))fail("Kolize ZIP položek");ranges.push([offset,recordEnd]);
  if(!(flags&8)&&(u32(offset+14)!==crc||u32(offset+18)!==compressed||u32(offset+22)!==length))fail("Neshoda ZIP hlaviček");
  let content:Uint8Array;if(method===0){if(compressed!==length)fail("Neplatná délka");content=bytes.slice(from,to);}else{
  const reader=new Blob([bytes.slice(from,to)]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();const result=new Uint8Array(length);let written=0;
  try{while(true){const {done,value}=await reader.read();if(done)break;if(written+value.length>length){await reader.cancel();fail("Nadměrná dekomprese");}result.set(value,written);written+=value.length;}}finally{reader.releaseLock();}if(written!==length)fail("Neshoda délky");content=result;}
  if(crc32(content)!==crc)fail("Poškozený CRC");out.set(name,content);}
- if(pos!==end)fail("Neplatná délka adresáře");return out;
+ if(pos!==end)fail("Neplatná délka adresáře");ranges.sort((a,b)=>a[0]-b[0]);let cursor=0;for(const [a,b] of ranges){if(a!==cursor)fail("Nedeklarovaná ZIP data");cursor=b;}if(cursor!==start)fail("Nedeklarovaná ZIP data");return out;
 }
 function imageSize(b:Uint8Array,mime:string):[number,number]{
  const d=new DataView(b.buffer,b.byteOffset,b.byteLength),str=(p:number,n:number)=>String.fromCharCode(...b.subarray(p,p+n));
- if(mime==="image/png"&&b.length>=24&&b[0]===137&&str(1,3)==="PNG"&&str(12,4)==="IHDR")return [d.getUint32(16),d.getUint32(20)];
+ if(mime==="image/png"&&b.length>=24&&b[0]===137&&str(1,3)==="PNG"&&b[4]===13&&b[5]===10&&b[6]===26&&b[7]===10&&d.getUint32(8)===13&&str(12,4)==="IHDR")return [d.getUint32(16),d.getUint32(20)];
  if(mime==="image/gif"&&b.length>=10&&["GIF87a","GIF89a"].includes(str(0,6)))return [d.getUint16(6,true),d.getUint16(8,true)];
  if(mime==="image/webp"&&b.length>=30&&str(0,4)==="RIFF"&&str(8,4)==="WEBP"){if(str(12,4)==="VP8X")return [1+b[24]+(b[25]<<8)+(b[26]<<16),1+b[27]+(b[28]<<8)+(b[29]<<16)];if(str(12,4)==="VP8L"&&b[20]===47){const x=d.getUint32(21,true);return [1+(x&16383),1+((x>>>14)&16383)];}if(str(12,4)==="VP8 "&&b[23]===157&&b[24]===1&&b[25]===42)return [d.getUint16(26,true)&16383,d.getUint16(28,true)&16383];}
  if(mime==="image/jpeg"&&b[0]===255&&b[1]===216){let p=2;while(p+4<b.length&&b[p]===255){while(b[p]===255)p++;const marker=b[p++];if(marker===218||marker===217)break;if(marker===1||marker>=208&&marker<=215)continue;if(p+2>b.length)break;const l=d.getUint16(p);if(l<2||p+l>b.length)break;if([192,193,194,195,197,198,199,201,202,203,205,206,207].includes(marker)&&l>=7)return [d.getUint16(p+5),d.getUint16(p+3)];p+=l;}}
