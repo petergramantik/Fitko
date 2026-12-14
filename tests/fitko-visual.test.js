@@ -3,3 +3,5 @@ function example(){return {exercises:[{id:"squat",technique:[{assetId:"ok"}]}],a
 test("optional visual extension and matched pairs",()=>{assert.deepEqual(visualItems({}),[]);assert.equal(visualItems(example()).length,2);});
 test("reject errors used as correct technique",()=>{const m=example();m.exercises[0].technique.push({assetId:"bad"});assert.throws(()=>visualItems(m));});
 test("reject unpaired or mismatched errors",()=>{const m=example();m.extensions["cz.fitko.visual"].items[1].view="side";assert.throws(()=>visualItems(m));});
+
+test("expert consultation is optional and non-blocking",()=>{const m=example();m.extensions["cz.fitko.visual"].items[0].expertConsultationRecommended=true;assert.equal(visualItems(m)[0].expertConsultationRecommended,true);m.extensions["cz.fitko.visual"].items[0].expertConsultationRecommended="yes";assert.throws(()=>visualItems(m));});

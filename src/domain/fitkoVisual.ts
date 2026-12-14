@@ -1,5 +1,5 @@
 import type {Manifest} from "./fitkoV2.ts";
-export type VisualItem={exerciseId:string;module:"phase"|"error"|"muscles"|"detail";assetId:string;order:number;view:string;side?:string;caption:string;pairId?:string;correctness?:"correct"|"incorrect";correction?:string;muscleRoles?:{name:string;role:"primary"|"secondary"|"stabilizer"|"stretch"}[];sourceReferences?:string[]};
+export type VisualItem={exerciseId:string;module:"phase"|"error"|"muscles"|"detail";assetId:string;order:number;view:string;side?:string;caption:string;pairId?:string;correctness?:"correct"|"incorrect";correction?:string;muscleRoles?:{name:string;role:"primary"|"secondary"|"stabilizer"|"stretch"}[];expertConsultationRecommended?:boolean;sourceReferences?:string[]};
 const plain=(x:unknown):x is Record<string,unknown>=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 const text=(x:unknown,max=1000):x is string=>typeof x==="string"&&x.trim().length>0&&x.length<=max;
 const invalid=(why:string):never=>{throw Error("FITKO Visual: "+why);};
@@ -13,6 +13,7 @@ export function visualItems(m:Manifest):VisualItem[]{
  const pairs=new Map<string,VisualItem[]>(),seen=new Set<string>(),wrong=new Set<string>(),safe=new Set<string>(),items:VisualItem[]=[];
  for(const raw of ext.items){if(!plain(raw))return invalid("Neplatná položka");const x=raw as unknown as VisualItem;
  if(!exercises.has(x.exerciseId)||!assets.has(x.assetId)||assets.get(x.assetId)?.role!=="technique"||!["phase","error","muscles","detail"].includes(x.module)||!Number.isSafeInteger(x.order)||x.order<0||x.order>499||!text(x.view,100)||!text(x.caption))return invalid("Neplatné metadata ilustrace");
+ if(x.expertConsultationRecommended!==undefined&&typeof x.expertConsultationRecommended!=="boolean")return invalid("Neplatné doporučení odborné konzultace");
  if(x.side!==undefined&&!text(x.side,80))return invalid("Neplatná strana");
  const k=JSON.stringify([x.exerciseId,x.module,x.order]);if(seen.has(k))return invalid("Duplicitní pořadí");seen.add(k);
  if(x.sourceReferences!==undefined&&(!Array.isArray(x.sourceReferences)||x.sourceReferences.length>30||!x.sourceReferences.every(y=>text(y))))return invalid("Neplatné zdroje");
