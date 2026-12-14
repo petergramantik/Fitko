@@ -861,7 +861,7 @@ async function portableFixture(){
 }
 async function importPortable(page:Page,management:Locator){
  await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
- try{await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1,{timeout:15000});}catch(e){const details=await management.innerText().catch(()=>"");throw new Error("Import FITKO 2.0 neproběhl: "+details+"\n"+String(e));}
+ try{await management.getByRole("button",{name:"Potvrdit import",exact:true}).click({timeout:15000});await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1,{timeout:15000});}catch(e){const details=await management.innerText().catch(()=>"");throw new Error("Import FITKO 2.0 neproběhl: "+details+"\n"+String(e));}
 }
 async function openPortableManagement(page:Page){
  await page.getByRole("button",{name:"Trénink",exact:true}).click();
