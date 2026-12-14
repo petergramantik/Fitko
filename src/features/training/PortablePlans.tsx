@@ -1,0 +1,37 @@
+import {useEffect,useState} from "react";
+import {decodeFitkoV2,type Manifest} from "../../domain/fitkoV2";
+import {listPackages,importPackage,exportPackage,removePackage,updatePackage,type StoredPackage} from "../../domain/fitkoV2Store";
+import {expandProgram} from "../../domain/fitkoV2Program";
+type Run={manifest:Manifest;variant:Manifest;entries:Map<string,Uint8Array>};
+function Asset({asset,bytes}:{asset:Manifest;bytes?:Uint8Array}){
+ const [url,setUrl]=useState("");
+ useEffect(()=>{if(!bytes)return;const u=URL.createObjectURL(new Blob([Uint8Array.from(bytes)],{type:asset.mime}));setUrl(u);return()=>URL.revokeObjectURL(u);},[bytes,asset.mime]);
+ if(!url)return null;
+ return asset.mime.startsWith("image/")?<img src={url} alt={asset.alt} style={{maxWidth:"100%",maxHeight:320,objectFit:"contain"}}/>:<video src={url} controls preload="metadata" style={{maxWidth:"100%"}}/>;
+}
+function Player({run,close}:{run:Run;close:()=>void}){
+ const [steps]=useState(()=>expandProgram(run.variant.blocks));const [index,setIndex]=useState(-1),[deadline,setDeadline]=useState<number>(),[remaining,setRemaining]=useState(0);
+ const [reps,setReps]=useState(""),[weight,setWeight]=useState(""),[results,setResults]=useState<Record<string,unknown>>({});
+ const step=steps[index],block=step?.block,exercise=run.manifest.exercises.find((e:Manifest)=>e.id===block?.exerciseId);
+ useEffect(()=>{if(deadline===undefined)return;const tick=()=>{const r=Math.max(0,Math.ceil((deadline-Date.now())/1000));setRemaining(r);if(!r)setDeadline(undefined);};tick();const id=setInterval(tick,250);return()=>clearInterval(id);},[deadline]);
+ function next(skipped=false){if(step)setResults(old=>({...old,[step.key]:skipped?{skipped:true}:{reps:reps||undefined,weight:weight||undefined}}));setDeadline(undefined);setReps("");setWeight("");setIndex(index+1);setRemaining(steps[index+1]?.block.durationSec??0);}
+ return <section className="panel"><h2>{run.manifest.plan.name} · {run.variant.name}</h2><details open={index===-1}><summary>Přehled tréninku</summary><ol>{steps.map(s=><li key={s.key}>{s.block.title}{s.set?" · "+s.set+"/"+s.sets:""}{s.block.durationSec?" · "+s.block.durationSec+" s":""}</li>)}</ol></details><button className="text-button" onClick={()=>{if(confirm("Zrušit trénink bez uložení?"))close();}}>Zrušit trénink</button>
+ {index===-1?<><p>{run.manifest.plan.description}</p>{run.manifest.plan.safetyNotes.map((n:string,i:number)=><p key={i}>{n}</p>)}<button className="primary" onClick={()=>next()}>Zahájit trénink</button></>:!step?<><h3>Souhrn tréninku</h3><p>Zaznamenáno {Object.keys(results).length} z {steps.length} kroků. Historie dosud není propojena.</p><button className="secondary" onClick={close}>Zavřít souhrn</button></>:<><p>{index+1} / {steps.length}</p><h3>{block.title}</h3><p>{block.instruction}</p>{exercise&&<details><summary>Technika provedení</summary><p>{exercise.instruction}</p>{exercise.safetyNotes.map((n:string,i:number)=><p key={i}>{n}</p>)}{exercise.technique.map((t:Manifest,i:number)=>{const a=run.manifest.assets.find((a:Manifest)=>a.id===t.assetId);return a&&<figure key={i}><Asset asset={a} bytes={run.entries.get(a.path)}/><figcaption>{t.caption}</figcaption></figure>;})}</details>}
+ {block.type==="timed"&&<><strong role="timer" className="timed-clock">{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</strong><button className="primary" onClick={()=>deadline===undefined?setDeadline(Date.now()+remaining*1000):setDeadline(undefined)} disabled={!remaining}>{deadline===undefined?"Spustit časovač":"Pozastavit"}</button></>}
+ {block.type==="sets"&&<><p>Série {step.set}/{step.sets} · {block.repsMin}–{block.repsMax} opakování</p><label>Opakování<input type="number" min="0" value={reps} onChange={e=>setReps(e.target.value)}/></label><label>Zátěž {block.load?.unit??"(kg)"}<input type="number" min="0" step="any" value={weight} onChange={e=>setWeight(e.target.value)}/></label></>}
+ {block.type==="distance"&&<p>{block.distanceM} m · ruční potvrzení</p>}<button className="primary" onClick={()=>next()}>Potvrdit a pokračovat</button><button className="text-button" onClick={()=>next(true)}>Přeskočit</button></>}
+ </section>;
+}
+export function PortablePlans({busy}:{busy:boolean}){
+ const [items,setItems]=useState<StoredPackage[]>([]),[message,setMessage]=useState(""),[working,setWorking]=useState(false),[run,setRun]=useState<Run>(),[selected,setSelected]=useState<StoredPackage>(),[name,setName]=useState("");
+ const refresh=async()=>setItems(await listPackages());
+ useEffect(()=>{void refresh().catch(()=>setMessage("Lokální úložiště není dostupné."));},[]);
+ async function perform(fn:()=>Promise<void>){setWorking(true);setMessage("");try{await fn();}catch(e){setMessage(e instanceof Error?e.message:"Operace selhala");}finally{setWorking(false);}}
+ async function start(p:StoredPackage,v:Manifest){if(busy){setMessage("Nejprve ukonči rozpracovaný trénink.");return;}await perform(async()=>{expandProgram(v.blocks);const decoded=await decodeFitkoV2(new Uint8Array(await p.archive.arrayBuffer()));setRun({manifest:decoded.manifest,variant:v,entries:decoded.entries});});}
+ async function send(p:StoredPackage,share:boolean){await perform(async()=>{const file=await exportPackage(p.id);if(share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:p.manifest.plan.name});return;}const url=URL.createObjectURL(file);const a=document.createElement("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});}
+ if(run)return <Player run={run} close={()=>setRun(undefined)}/>;
+ return <section className="panel"><h2>Přenosné plány FITKO 2.0</h2><label>Importovat balíček (.fitko)<input type="file" accept=".fitko,.zip,application/zip" disabled={working} onChange={e=>{const f=e.target.files?.[0];e.target.value="";if(f)void perform(async()=>{const decoded=await decodeFitkoV2(new Uint8Array(await f.arrayBuffer()));if(confirm("Importovat jako nový plán: "+decoded.manifest.plan.name+"?")){await importPackage(f);await refresh();}});}}/></label>
+ {items.map(p=><details key={p.id}><summary>{p.manifest.plan.name} · {p.manifest.plan.scheduleMode==="regular"?"pravidelný":"nárazový"}</summary><p>{p.manifest.plan.description}</p>{p.manifest.plan.variants.map((v:Manifest)=><button key={v.id} className="primary" disabled={working} onClick={()=>void start(p,v)}>{v.name} – zahájit</button>)}<div className="workout-actions"><button disabled={working} onClick={()=>void send(p,true)}>Sdílet plán</button><button disabled={working} onClick={()=>void send(p,false)}>Exportovat plán</button><button disabled={working} onClick={()=>{setSelected(p);setName(p.manifest.plan.name);}}>Upravit název</button><button disabled={working} onClick={()=>{if(confirm("Odstranit místní kopii plánu?"))void perform(async()=>{await removePackage(p.id);await refresh();});}}>Odstranit</button></div></details>)}
+ {selected&&<form onSubmit={e=>{e.preventDefault();void perform(async()=>{await updatePackage(selected.id,{...selected.manifest,plan:{...selected.manifest.plan,name:name.trim()}});setSelected(undefined);await refresh();});}}><label>Název<input value={name} onChange={e=>setName(e.target.value)} required maxLength={150}/></label><button disabled={working}>Uložit</button><button type="button" onClick={()=>setSelected(undefined)}>Zpět</button></form>}
+ {message&&<p role="status">{message}</p>}</section>;
+}

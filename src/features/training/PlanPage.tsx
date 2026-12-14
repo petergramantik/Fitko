@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { PortablePlans } from "./PortablePlans";
 import { TrainingIcon } from "../../components/TrainingIcon";
 import { ResetChoices } from "./ResetChoices";
 import type { Data } from "../../domain/data";
@@ -331,6 +332,7 @@ export function PlanPage({
           {activeWorkouts.filter(w=>!w.slot).map(w=><button key={w.id} className="training-tile" onClick={()=>onStart(w.id)}><TrainingIcon kind="strength"/><b>{w.name}</b></button>)}
           {availableTimedPlans(data).filter(t=>!t.archived).map(t=><button key={t.id} className="training-tile" onClick={()=>onStartTimed(t.id)}><TrainingIcon kind={t.kind}/><b>{t.name}</b></button>)}
         </div></article>
+        <PortablePlans busy={!!(data.draft||data.timedDraft)}/>
         <details className="panel training-management"><summary>Správa tréninkových plánů</summary>
         {timedPlans}
         {activeWorkouts.map((workout) => (
