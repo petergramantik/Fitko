@@ -9,7 +9,7 @@ const images=import.meta.glob<string>("../../assets/exercises/*.webp",{eager:tru
 const id=()=>crypto.randomUUID();
 function canvas(w:number,h:number){const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d");if(!ctx)throw Error("Grafické rozhraní není dostupné");return {c,ctx};}
 async function bytes(c:HTMLCanvasElement,mime:string){const blob=await new Promise<Blob>((resolve,reject)=>c.toBlob(b=>b&&b.type===mime?resolve(b):reject(Error("Nelze vytvořit "+mime)),mime,0.9));return new Uint8Array(await blob.arrayBuffer());}
-async function icon(kind:string){const {c,ctx}=canvas(512,512);ctx.fillStyle="#F7F5F0";ctx.beginPath();ctx.roundRect(16,16,480,480,92);ctx.fill();ctx.strokeStyle="#71964B";ctx.fillStyle="#71964B";ctx.lineWidth=28;ctx.lineCap="round";ctx.lineJoin="round";
+export async function icon(kind:string){const {c,ctx}=canvas(512,512);ctx.fillStyle="#F7F5F0";ctx.beginPath();ctx.roundRect(16,16,480,480,92);ctx.fill();ctx.strokeStyle="#71964B";ctx.fillStyle="#71964B";ctx.lineWidth=28;ctx.lineCap="round";ctx.lineJoin="round";
  if(kind==="strength"){ctx.beginPath();ctx.moveTo(106,256);ctx.lineTo(406,256);ctx.stroke();for(const x of [126,186,326,386]){ctx.beginPath();ctx.roundRect(x-18,166,36,180,16);ctx.fill();}}
  else if(kind==="table-tennis"){ctx.save();ctx.translate(245,221);ctx.rotate(-0.65);ctx.beginPath();ctx.ellipse(0,0,105,126,0,0,Math.PI*2);ctx.fill();ctx.fillRect(-21,102,42,115);ctx.restore();ctx.beginPath();ctx.arc(387,145,27,0,Math.PI*2);ctx.fill();}
  else if(kind==="hiit"){ctx.beginPath();ctx.moveTo(280,76);ctx.lineTo(133,280);ctx.lineTo(241,280);ctx.lineTo(211,436);ctx.lineTo(379,218);ctx.lineTo(263,218);ctx.closePath();ctx.fill();}

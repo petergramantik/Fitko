@@ -1022,3 +1022,19 @@ test("interrupted restore is detected after restart and recovery is available fr
  expect(decoded.manifest.assets.some((a:{role:string})=>a.role==="technique")).toBe(true);
  expect(decoded.manifest.plan.variants[0].blocks.length).toBeGreaterThan(0);
  });
+
+test("create a new portable plan without importing and cancel an unsaved draft",async({app,page})=>{
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await management.getByRole("button",{name:"Nový plán FITKO 2.0",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Nový přenosný plán",exact:true})).toBeVisible();
+ await page.getByLabel("Název",{exact:true}).fill("Vlastní plán E2E");
+ await page.getByRole("button",{name:"Uložit plán",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"Vlastní plán E2E"})).toHaveCount(1);
+ const management2=await openPortableManagement(page);
+ await management2.getByRole("button",{name:"Nový plán FITKO 2.0",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Nový přenosný plán",exact:true})).toBeVisible();
+ page.once("dialog",d=>d.accept());
+ await page.getByRole("button",{name:"Zrušit",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"Nový trénink"})).toHaveCount(0);
+});
