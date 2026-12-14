@@ -1,3 +1,4 @@
+import { encodeFitkoV2, decodeFitkoV2, sha256 } from "../src/domain/fitkoV2.ts";
 import { readFile } from "node:fs/promises";
 import { expect, test as base, type Locator, type Page } from "@playwright/test";
 import { preview } from "vite";
@@ -510,6 +511,9 @@ test("expanded exercise titles stay reachable while scrolling through a guide", 
   const timedTitle = timedRow.locator(".plan-exercise-name");
   await timedTitle.click();
   await scrollIntoGuide(timedRow, timedRow.locator(".plan-exercise-head"));
+  await expect(timedTitle).toHaveAttribute("aria-expanded", "true");
+  await timedTitle.focus();
+  await expect(timedTitle).toBeFocused();
   await timedTitle.press("Enter");
   await expect(timedTitle).toHaveAttribute("aria-expanded", "false");
   await expect(timedTitle).toBeInViewport();
@@ -850,3 +854,284 @@ test("timed exercise replacement can restore the original after reopening Fitko"
  await page.getByRole("button",{name:/BH Reset · 5 min/}).click();
  await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
  });
+
+
+async function portableFixture(){
+ const icon=Uint8Array.from(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=","base64"));
+ const hash=await sha256(icon);
+ const manifest={format:"fitko-package",version:"2.0.0",packageId:"12345678-1234-4234-8234-123456789abc",revision:1,locale:"cs-CZ",requiredFeatures:["timed","manual"],optionalFeatures:[],plan:{id:"test",name:"E2E přenosný plán",sport:"general",category:"general",scheduleMode:"one-off",iconAssetId:"icon",description:"Test přenositelnosti",goals:[],equipment:[],safetyNotes:[],variants:[{id:"v",name:"Krátká varianta",blocks:[{id:"b",type:"timed",title:"Testovací interval",phase:"work",durationSec:10,exerciseId:"ex"},{id:"m",type:"manual",title:"Testovací úkol",phase:"cooldown",instruction:"Potvrď úkol"}]}]},exercises:[{id:"ex",name:"Testovací cvik",instruction:"Testovací popis",equipment:[],technique:[{assetId:"tech",caption:"Testovací snímek",alt:"Ukázka cviku"}],safetyNotes:[]}],assets:[{id:"icon",path:"assets/icon.png",mime:"image/png",bytes:icon.length,sha256:hash,role:"icon",alt:"Ikona",width:1,height:1},{id:"tech",path:"assets/tech.png",mime:"image/png",bytes:icon.length,sha256:hash,role:"technique",alt:"Ukázka cviku",width:1,height:1}]};
+ return Buffer.from(await encodeFitkoV2(manifest,new Map([["assets/icon.png",icon],["assets/tech.png",icon]])));
+}
+async function importPortable(page:Page,management:Locator){
+ await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ try{await management.getByRole("button",{name:"Potvrdit import",exact:true}).click({timeout:15000});await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1,{timeout:15000});}catch(e){const details=await management.innerText().catch(()=>"");throw new Error("Import FITKO 2.0 neproběhl: "+details+"\n"+String(e));}
+}
+async function openPortableManagement(page:Page){
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ const management=page.locator("details.training-management");
+ if(!(await management.evaluate((e:HTMLDetailsElement)=>e.open)))await management.locator(":scope > summary").click();
+ return page.locator("section.panel").filter({has:page.getByRole("heading",{name:"Přenosné plány FITKO 2.0",exact:true})}).filter({has:page.getByLabel("Importovat balíček (.fitko)",{exact:true})}).last();
+}
+test("portable plan import, revision, export, offline resume, completion and full backup round trip",async({app,page,context})=>{
+ test.setTimeout(120000);
+ page.on("dialog",d=>d.accept());
+ await openControlled(page,app.url);
+ let management=await openPortableManagement(page);
+ await importPortable(page,management);
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ await management.getByText("E2E přenosný plán · nárazový",{exact:true}).click();
+ await management.getByRole("button",{name:"Upravit plán",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Upravit přenosný plán"})).toBeVisible();
+ await page.getByLabel("Název",{exact:true}).fill("E2E upravený plán");
+ await page.getByLabel("Zařazení",{exact:true}).selectOption("regular");
+ await page.getByRole("button",{name:"Uložit plán",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E upravený plán"})).toHaveCount(1);
+ management=await openPortableManagement(page);
+ await management.getByText("E2E upravený plán · pravidelný",{exact:true}).click();
+ const exported=page.waitForEvent("download");
+ await management.getByRole("button",{name:"Exportovat plán",exact:true}).click();
+ const download=await exported;
+ const decoded=await decodeFitkoV2(new Uint8Array(await readFile((await download.path())!)));
+ expect(decoded.manifest.revision).toBe(2);
+ expect(decoded.manifest.plan.name).toBe("E2E upravený plán");
+ expect(decoded.entries.has("assets/tech.png")).toBe(true);
+ await page.locator(".training-tile").filter({hasText:"E2E upravený plán"}).click();
+ await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+ await expect(page.getByRole("timer")).toHaveText("0:10");
+ await page.getByText("Technika provedení",{exact:true}).click();
+ await expect(page.getByAltText("Ukázka cviku")).toBeVisible();
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Testovací úkol",exact:true})).toBeVisible();
+ await context.setOffline(true);
+ await page.reload();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Pokračovat v přenosném tréninku",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Testovací úkol",exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await page.getByLabel("Skutečná délka tréninku (min)",{exact:true}).fill("15");
+ await expect(page.getByLabel("Skutečná délka tréninku (min)",{exact:true})).toBeEnabled();
+ await page.getByLabel("RPE",{exact:true}).fill("6");
+ await page.getByRole("button",{name:"Uložit trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E upravený plán"})).toBeVisible();
+ await page.getByRole("button",{name:"Progres",exact:true}).click();
+ await page.getByText(/E2E upravený plán · /).click();
+ await expect(page.getByText(/15 min · RPE 6 · Zátěž 90/)).toBeVisible();
+ await openSettings(page);
+ const backupEvent=page.waitForEvent("download");
+ await page.getByRole("button",{name:"Exportovat úplnou zálohu",exact:true}).click();
+ const backup=await backupEvent;
+ const raw=await readFile((await backup.path())!);
+ const json=JSON.parse(raw.toString());
+ expect(json.packages).toHaveLength(1);
+ expect(json.runs).toHaveLength(1);
+ expect(Object.keys(json.archives)).toHaveLength(1);
+ management=await openPortableManagement(page);
+ await management.getByText("E2E upravený plán · pravidelný",{exact:true}).click();
+ await management.getByRole("button",{name:"Odstranit",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E upravený plán"})).toHaveCount(0);
+ await openSettings(page);
+ await page.getByLabel("Importovat úplnou zálohu",{exact:true}).setInputFiles({name:"backup.json",mimeType:"application/json",buffer:raw});
+ await expect(page.getByText("Úplná záloha obnovena. Rozpracované časovače jsou pozastavené ve stavu zálohy.",{exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E upravený plán"})).toHaveCount(1);
+ await page.getByRole("button",{name:"Progres",exact:true}).click();
+ await expect(page.getByText(/E2E upravený plán · /)).toHaveCount(1);
+});
+test("portable stale draft cannot overwrite newer progress from another browser tab",async({app,page,context})=>{
+ test.setTimeout(90000);
+ page.on("dialog",d=>d.accept());
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await importPortable(page,management);
+ await page.locator(".training-tile").filter({hasText:"E2E přenosný plán"}).click();
+ await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+ await expect(page.getByRole("timer")).toHaveText("0:10");
+ const second=await context.newPage();
+ second.on("dialog",d=>d.accept());
+ await openControlled(second,app.url);
+ await second.getByRole("button",{name:"Trénink",exact:true}).click();
+ await second.getByRole("button",{name:"Pokračovat v přenosném tréninku",exact:true}).click();
+ await expect(second.getByRole("timer")).toHaveText("0:10");
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Testovací úkol",exact:true})).toBeVisible();
+ await second.getByRole("button",{name:"Zrušit trénink",exact:true}).click();
+ await expect(second.getByText("Trénink byl změněn v jiné kartě. Otevři jej znovu.",{exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await page.getByRole("button",{name:"Uložit trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toBeVisible();
+ await second.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await expect(second.getByText("Trénink byl změněn v jiné kartě. Otevři jej znovu.",{exact:true})).toBeVisible();
+ await second.close();
+});
+
+
+test("failed full restore rolls back portable records and preserves previous complete recovery",async({app,page})=>{
+ test.setTimeout(90000);
+ page.on("dialog",d=>d.accept());
+ await openControlled(page,app.url);
+ await openSettings(page);
+ const backupEvent=page.waitForEvent("download");
+ await page.getByRole("button",{name:"Exportovat úplnou zálohu",exact:true}).click();
+ const raw=await readFile((await (await backupEvent).path())!);
+ const management=await openPortableManagement(page);
+ await importPortable(page,management);
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ await openSettings(page);
+ await page.evaluate(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==="fitko-data-v1")throw new DOMException("Simulated storage error","QuotaExceededError");return original.call(this,key,value);};});
+ await page.getByLabel("Importovat úplnou zálohu",{exact:true}).setInputFiles({name:"backup.json",mimeType:"application/json",buffer:raw});
+ await expect(page.getByText("Původní úložiště nepřijalo obnovu",{exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Stáhnout předchozí úplný stav",exact:true})).toBeVisible();
+ await page.reload();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ await expect(page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true})).toHaveCount(0);
+});
+
+test("interrupted restore is detected after restart and recovery is available from Today",async({app,page})=>{
+ test.setTimeout(90000);
+ page.on("dialog",d=>d.accept());
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await importPortable(page,management);
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ // Model the durable boundary after the portable transaction, before legacy storage is replaced.
+ await page.evaluate(async()=>{const r=indexedDB.open("fitko-portable-packages",3);const db=await new Promise<IDBDatabase>((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(["packages","runs","recovery"],"readwrite"),p=tx.objectStore("packages"),q=p.getAll();q.onsuccess=()=>{tx.objectStore("recovery").put({packages:q.result,runs:[],data:{workouts:[],sessions:[],measurements:[],events:[],health:[],nutrition:[]},createdAt:Date.now()},"previous");tx.objectStore("recovery").put(true,"pending");p.clear();};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);});}finally{db.close();}});
+ await page.reload();
+ await page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true}).click();
+ await expect(page.getByText(/Předchozí obnova mohla být přerušena/)).toBeVisible();
+ const pendingManagement=await openPortableManagement(page);
+ await pendingManagement.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"during-restore.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ await pendingManagement.getByRole("button",{name:"Potvrdit import",exact:true}).click();
+ await expect(pendingManagement.getByText("Nejprve dokonči nebo vyřeš přerušenou obnovu zálohy v Nastavení.",{exact:true})).toBeVisible();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(0);
+ await openSettings(page);
+ await page.getByRole("button",{name:"Obnovit předchozí úplný stav",exact:true}).click();
+ await expect(page.getByText("Předchozí úplný stav obnoven.",{exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ await expect(page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true})).toHaveCount(0);
+});
+
+ test("built-in strength plan can be converted into a portable archive with actual technique media",async({app,page})=>{
+ test.setTimeout(90000);
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await management.getByText("Převést původní plán do FITKO 2.0",{exact:true}).click();
+ await management.getByRole("button",{name:/^Trénink A.*vytvořit kopii$/}).first().click();
+ await expect(management.getByText(/^Převedeno: Trénink A/)).toBeVisible({timeout:45000});
+ const copied=management.locator(".portable-plan-entry").filter({hasText:/^Trénink A/});
+ await expect(copied.locator(":scope > summary")).toContainText("· pravidelný");
+ await copied.locator(":scope > summary").click();
+ const event=page.waitForEvent("download");
+ await copied.getByRole("button",{name:"Exportovat plán",exact:true}).click();
+ const decoded=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));
+ expect(decoded.manifest.plan.scheduleMode).toBe("regular");
+ expect(decoded.manifest.exercises.length).toBeGreaterThan(0);
+ expect(decoded.manifest.assets.some((a:{role:string})=>a.role==="technique")).toBe(true);
+ expect(decoded.manifest.plan.variants[0].blocks.length).toBeGreaterThan(0);
+ });
+
+test("create a new portable plan without importing and cancel an unsaved draft",async({app,page})=>{
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await management.getByRole("button",{name:"Nový plán FITKO 2.0",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Nový přenosný plán",exact:true})).toBeVisible();
+ await page.getByLabel("Název",{exact:true}).fill("Vlastní plán E2E");
+ await page.getByRole("button",{name:"Uložit plán",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"Vlastní plán E2E"})).toHaveCount(1);
+ const management2=await openPortableManagement(page);
+ await management2.getByRole("button",{name:"Nový plán FITKO 2.0",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Nový přenosný plán",exact:true})).toBeVisible();
+ page.once("dialog",d=>d.accept());
+ await page.getByRole("button",{name:"Zrušit",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"Nový trénink"})).toHaveCount(0);
+});
+
+test("legacy strength export uses the universal archive and old JSON import uses the same management control",async({app,page})=>{
+ test.setTimeout(90000);
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ const legacy=page.locator(".plan-card").filter({has:page.getByRole("heading",{name:/^Trénink A/})});
+ const event=page.waitForEvent("download");
+ await legacy.getByRole("button",{name:"Exportovat plán",exact:true}).click();
+ const decoded=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));
+ expect(decoded.manifest.plan.scheduleMode).toBe("regular");
+ expect(decoded.manifest.assets.some((a:{role:string})=>a.role==="technique")).toBe(true);
+ const old={format:"fitko-plan",version:1,type:"timed",plan:{id:"old-test",name:"Starší plán E2E",kind:"mobility",steps:[{title:"Zklidnění",instruction:"Klidně dýchej",seconds:30,phase:"work"}]}};
+ await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"old.fitko",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(old))});
+ await management.getByRole("button",{name:"Potvrdit import",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"Starší plán E2E"})).toHaveCount(1);
+});
+
+test("recurring portable workout starts from calendar and completes exactly one occurrence",async({app,page})=>{
+ test.setTimeout(90000);
+ await page.clock.setFixedTime(new Date("2026-04-06T12:00:00+02:00"));
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await importPortable(page,management);
+ await page.getByRole("button",{name:"Kalendář",exact:true}).click();
+ await page.getByRole("button",{name:"Nová aktivita",exact:true}).click();
+ const choice=page.getByLabel("Přenosný trénink FITKO 2.0",{exact:true});
+ await choice.selectOption({label:"E2E přenosný plán · Krátká varianta"});
+ await page.getByLabel("Opakování",{exact:true}).selectOption("weekly");
+ await page.getByLabel("Plánované minuty",{exact:true}).fill("15");
+ await page.getByRole("button",{name:"Uložit plán aktivity",exact:true}).click();
+ const entries=page.locator(".history-card").filter({hasText:"E2E přenosný plán · Krátká varianta"});
+ await expect(entries).toHaveCount(12);
+ await entries.first().getByRole("button",{name:"Zahájit přenosný trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await page.getByLabel("Skutečná délka tréninku (min)",{exact:true}).fill("15");
+ await page.getByLabel("RPE",{exact:true}).fill("6");
+ await page.getByRole("button",{name:"Uložit trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Kalendář",exact:true}).click();
+ await expect(entries).toHaveCount(11);
+ await expect(entries.getByRole("button",{name:"Zahájit přenosný trénink",exact:true})).toHaveCount(0);
+ await page.getByRole("button",{name:"Progres",exact:true}).click();
+ const history=page.locator("article.panel").filter({has:page.getByRole("heading",{name:"Historie přenosných tréninků",exact:true})});
+ await expect(history.getByText(/^E2E přenosný plán · /)).toHaveCount(1);
+ await expect(page.locator("article.panel").filter({has:page.getByRole("heading",{name:"Historie sportovních aktivit",exact:true})}).getByText("E2E přenosný plán · Krátká varianta",{exact:true})).toHaveCount(0);
+});
+
+test("restoring an unchanged backup invalidates an editor opened in a different tab",async({app,page,context})=>{
+ test.setTimeout(90000);
+ page.on("dialog",d=>d.accept());
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await importPortable(page,management);
+ await openSettings(page);
+ const event=page.waitForEvent("download");
+ await page.getByRole("button",{name:"Exportovat úplnou zálohu",exact:true}).click();
+ const raw=await readFile((await (await event).path())!);
+ const other=await context.newPage();
+ try{
+ await openControlled(other,app.url);
+ const otherManagement=await openPortableManagement(other);
+ await otherManagement.getByText("E2E přenosný plán · nárazový",{exact:true}).click();
+ await otherManagement.getByRole("button",{name:"Upravit plán",exact:true}).click();
+ await other.getByLabel("Název",{exact:true}).fill("Stará otevřená revize");
+ await page.getByLabel("Importovat úplnou zálohu",{exact:true}).setInputFiles({name:"backup.json",mimeType:"application/json",buffer:raw});
+ await expect(page.getByText("Úplná záloha obnovena. Rozpracované časovače jsou pozastavené ve stavu zálohy.",{exact:true})).toBeVisible();
+ await other.getByRole("button",{name:"Uložit plán",exact:true}).click();
+ await expect(other.getByRole("alert").filter({hasText:"Plán byl mezitím změněn; otevři editor znovu."})).toBeVisible();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ await expect(page.locator(".training-tile").filter({hasText:"Stará otevřená revize"})).toHaveCount(0);
+ }finally{await other.close();}
+});
+
+test("audited exercise guide keeps instructions and shows nonblocking consultation advice",async({app,page})=>{
+ await openControlled(page,app.url);
+ await page.getByRole("button",{name:"Více",exact:true}).click();
+ await page.getByRole("button",{name:"Knihovna cviků"}).click();
+ const title=page.locator(".library-exercise > summary").filter({hasText:/Vnitřní rotace ramene s gumou/});
+ await title.click();
+ const card=title.locator("..");
+ await expect(card.getByText(/Ilustrace se dočasně nezobrazuje/)).toBeVisible();
+ await expect(card.getByText("Správnost provedení tohoto cviku je vhodné konzultovat s odborníkem.",{exact:true})).toBeVisible();
+ await expect(card.getByRole("list",{name:"Fáze pohybu",exact:true})).toBeVisible();
+ await expect(card.locator(".technique-frame")).toHaveCount(0);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:/Trénink A/})).toBeEnabled();
+});

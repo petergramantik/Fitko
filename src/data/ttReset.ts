@@ -7,7 +7,7 @@ const step = (title: string, seconds: number, instruction: string, phase: TimedS
 const repeat = (count: number, title: string, seconds: number, instruction: string): TimedStep[] =>
   Array.from({length: count}, () => [step(title, seconds, instruction), step("Pauza", 60-seconds, "Povol prsty, uvolni končetiny a klidně dýchej.", "rest")]).flat();
 
-export function resetPlans(data: Pick<Data, "sessions">): TimedPlan[] {
+export function defaultResetPlans(data: Pick<Data, "sessions">): TimedPlan[] {
   const level = (id: string) => {
     const records = data.sessions.filter(s => s.workoutId === id && s.timedActivity && s.timedActivity.completedIntervals === s.timedActivity.totalIntervals).sort((a,b) => b.date.localeCompare(a.date)).slice(0, 7);
     return Math.min(4, 1 + Math.floor(records.filter(s => s.note.includes("Reset: dobrý")).length / 2));
@@ -19,11 +19,16 @@ export function resetPlans(data: Pick<Data, "sessions">): TimedPlan[] {
   const mobility = [step("Kotníky u stěny",60,"30 s na každou stranu, pata na zemi."),step("Kyčle 90/90",60,"Plynule překlápěj kolena v pohodlném rozsahu."),step("Přenášení váhy",60,"Široký postoj, měkká kolena, střídavě zatěžuj nohy."),step("Výpony",60,"Pružné kontrolované výpony, bez maximálního úsilí.")];
   const footSteps = [...mobility,...repeat(2,"Pogo / pružné kroky",20,"Nízké tiché poskoky nebo výpony bez skoku. Při těžkých nohách jen chůze."),...repeat(2,"Fast feet",40,"Rychlé drobné kroky v herním postoji, uvolněná ramena."),...repeat(2,"Boční přísuny",45,"Přísunné kroky mezi značkami, nekřiž nohy. Rozsah podle prostoru."),...repeat(2,"BH – FH – BH",45,"Přesun, stabilní pozice, stínový úder a návrat."),...repeat(2,"Falkenberg",45,"BH z BH, FH z BH, FH z FH a návrat. Malý rozsah."),...repeat(4,"Reakce na povel",40,"Reaguj na náhodný směr, krátký přesun, stínový úder a návrat. Úroveň "+foot+". Bez prudkých změn na kluzké podlaze."),step("Zklidnění",120,"Volná chůze, protřepání nohou a jemná mobilita.","cooldown")];
   return [
-    {id:"tt-reset-bh",name:"BH Reset · 15 min",kind:"mobility",steps:bhSteps},
-    {id:"tt-reset-bh-light",name:"BH Reset · 5 min",kind:"mobility",steps:[...warm,...grip]},
-    {id:"tt-reset-foot",name:"Footwork Reset · 20 min",kind:"mobility",steps:footSteps},
-    {id:"tt-reset-foot-light",name:"Footwork Reset · 5 min",kind:"mobility",steps:[...mobility,step("Lehká chůze",60,"Plynulá chůze a uvolnění.","cooldown")]},
+    {id:"tt-reset-bh",name:"BH Reset · 15 min",kind:"mobility",regular:true,group:"BH Reset",category:"table-tennis",steps:bhSteps},
+    {id:"tt-reset-bh-light",name:"BH Reset · 5 min",kind:"mobility",regular:true,group:"BH Reset",category:"table-tennis",steps:[...warm,...grip]},
+    {id:"tt-reset-foot",name:"Footwork Reset · 20 min",kind:"mobility",regular:true,group:"Footwork Reset",category:"footwork",steps:footSteps},
+    {id:"tt-reset-foot-light",name:"Footwork Reset · 5 min",kind:"mobility",regular:true,group:"Footwork Reset",category:"footwork",steps:[...mobility,step("Lehká chůze",60,"Plynulá chůze a uvolnění.","cooldown")]},
   ];
+}
+
+export function resetPlans(data: Pick<Data, "sessions" | "timedPlans">): TimedPlan[] {
+  const defaults=defaultResetPlans(data);
+  return defaults.map(plan=>data.timedPlans?.find(p=>p.id===plan.id)??plan).filter(p=>!p.archived);
 }
 
 export function resetLightDay(data: Data, date: string) {

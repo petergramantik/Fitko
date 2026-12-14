@@ -63,6 +63,13 @@ export function PlanExerciseRow({
         ? { ...previous, alternatives: undefined }
         : previous,
     );
+  const toggleGuide = (title: HTMLButtonElement) => {
+    setDisclosure(previous => ({
+      guide: previous.guide === guidePanelId ? undefined : guidePanelId,
+      alternatives: previous.alternatives === panelId ? panelId : undefined,
+    }));
+    requestAnimationFrame(() => { if (title.isConnected) title.scrollIntoView({ block: "nearest" }); });
+  };
   return (
     <div
       ref={row}
@@ -82,16 +89,13 @@ export function PlanExerciseRow({
           className="plan-exercise-name"
           aria-expanded={guideOpen}
           aria-controls={guidePanelId}
-          onClick={(event) => {
-            setDisclosure((previous) => ({
-              guide: previous.guide === guidePanelId ? undefined : guidePanelId,
-              alternatives:
-                previous.alternatives === panelId ? panelId : undefined,
-            }));
-            const title = event.currentTarget;
-            requestAnimationFrame(() =>
-              title.scrollIntoView({ block: "nearest" }),
-            );
+          onClick={(event) => toggleGuide(event.currentTarget)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              event.stopPropagation();
+              if (!event.repeat) toggleGuide(event.currentTarget);
+            }
           }}
         >
           <span>{title}</span>

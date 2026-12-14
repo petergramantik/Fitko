@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { getExercise } from "../data/exercises";
+import {pendingGraphicReason,expertConsultationRecommended,expertConsultationNote} from "../domain/fitkoImagePolicy";
 
 const images = import.meta.glob<string>("../assets/exercises/*.webp", {
   eager: true,
@@ -32,7 +33,9 @@ export function ExerciseGuide({ exerciseId }: { exerciseId?: string }) {
       </div>
     );
 
-  const diagram = exercise.phaseIllustrations;
+  const originalDiagram = exercise.phaseIllustrations;
+  const pending = originalDiagram && pendingGraphicReason(originalDiagram.asset);
+  const diagram = pending ? undefined : originalDiagram;
   return (
     <div className="guide-body">
       <dl className="technique-facts">
@@ -50,6 +53,8 @@ export function ExerciseGuide({ exerciseId }: { exerciseId?: string }) {
         {technique.setup}
       </p>
       {diagram && <p className="technique-diagram-note">{diagram.note}</p>}
+      {pending && <p className="technique-diagram-note">Ilustrace se dočasně nezobrazuje: {pending} Textový návod je zachován.</p>}
+      {expertConsultationRecommended(exerciseId) && <p className="guide-focus">{expertConsultationNote}</p>}
       <ol className="technique-phases" aria-label="Fáze pohybu">
         {technique.phases.map(([phase, instruction], index) => {
           const picture = diagram?.frames[index];

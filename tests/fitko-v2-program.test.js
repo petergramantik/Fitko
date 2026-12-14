@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {expandProgram} from "../src/domain/fitkoV2Program.ts";
+test("mixed repeat, sets and rest expand in order",()=>{const b={id:"s",type:"sets",sets:2,restSec:30};const steps=expandProgram([{id:"r",type:"repeat",repeatCount:2,blocks:[b,{id:"d",type:"distance",distanceM:200}]}]);assert.deepEqual(steps.map(s=>s.block.type),["sets","timed","sets","distance","sets","timed","sets","distance"]);assert.equal(new Set(steps.map(s=>s.key)).size,8);});
+test("expanded step limit is enforced",()=>assert.throws(()=>expandProgram([{id:"r",type:"repeat",repeatCount:1000,blocks:[{id:"s",type:"sets",sets:100}]}])));

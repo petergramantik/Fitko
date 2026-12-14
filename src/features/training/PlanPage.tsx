@@ -1,8 +1,10 @@
+import {isRegularPlan} from "../../domain/planSchedule";
 import { useState, type ReactNode } from "react";
-import { TrainingIcon } from "../../components/TrainingIcon";
-import { ResetChoices } from "./ResetChoices";
+import {PortablePlans} from "./PortablePlans";
+import {timedPlans as availableTimedPlans} from "../../data/timedRoutines";
+import { PlanLauncher } from "./PlanLauncher";
+import { PlanTransfer, type PlanWrite } from "./PlanTransfer";
 import type { Data } from "../../domain/data";
-import { timedPlans as availableTimedPlans } from "../../data/timedRoutines";
 import { Archive, Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
 import { PlanExerciseAccordion, PlanExerciseRow } from "./PlanExerciseRow";
 import { planAlternatives, replacePlannedExercise } from "./planAlternatives";
@@ -14,7 +16,7 @@ import {
 } from "../../data/exercises";
 import type { BodyArea, Equipment, Ex, Workout } from "../../domain/data";
 import { uid } from "../../domain/date";
-import { isModelPlan, loadLabels } from "../../domain/training";
+import { loadLabels } from "../../domain/training";
 
 type PlanProps = {
   workouts: Workout[];
@@ -25,9 +27,12 @@ type PlanProps = {
   onArchive: (id: string, archived: boolean) => void;
   timedPlans: ReactNode;
   data: Data;
+  write: PlanWrite;
   date: string;
   onStartTimed: (id:string)=>void;
   onResume: ()=>void;
+  portableLaunch?:number;
+  consumePortableLaunch?:()=>void;
 };
 
 export function PlanPage({
@@ -37,7 +42,7 @@ export function PlanPage({
   onStart,
   onSave,
   onArchive,
-  timedPlans, data, date, onStartTimed, onResume,
+  timedPlans, data, date, onStartTimed, onResume, write,portableLaunch,consumePortableLaunch,
 }: PlanProps) {
   const [editor, setEditor] = useState<{
     draft: Workout;
@@ -133,6 +138,8 @@ export function PlanPage({
               onChange={(event) => update({ name: event.target.value })}
             />
           </label>
+          <label className="check-label"><input type="checkbox" checked={isRegularPlan(draft)} onChange={e=>update({regular:e.target.checked})}/> Pravidelný trénink</label>
+          <label className="stack-label">Skupina variant<input value={draft.group??""} onChange={e=>update({group:e.target.value||undefined})}/></label>
           <label className="stack-label">
             Místo v týdenním rozvrhu
             <select
@@ -319,19 +326,14 @@ export function PlanPage({
   }
   const archived = workouts.filter((workout) => workout.archived);
   const activeWorkouts = workouts.filter((workout) => !workout.archived);
-  return (
+  return <PortablePlans launch={portableLaunch} consumeLaunch={consumePortableLaunch} busy={!!(data.draft||data.timedDraft)} legacy={[...workouts,...availableTimedPlans(data)]} layout={({regular,oneOff,management,resume})=>(
     <PlanExerciseAccordion>
       <section className="page-section">
-        {(data.draft || data.timedDraft) && <button className="primary" onClick={onResume}>Pokračovat v tréninku</button>}
-        <article className="panel"><h2>Pravidelné</h2>
-          <div className="training-grid">{activeWorkouts.filter(w=>w.slot).map(w=><button key={w.id} className="training-tile" onClick={()=>onStart(w.id)}><TrainingIcon kind="strength"/><b>{w.name}</b></button>)}</div>
-          <ResetChoices data={data} date={date} start={onStartTimed}/>
-        </article>
-        <article className="panel"><h2>Nárazové</h2><div className="training-grid">
-          {activeWorkouts.filter(w=>!w.slot).map(w=><button key={w.id} className="training-tile" onClick={()=>onStart(w.id)}><TrainingIcon kind="strength"/><b>{w.name}</b></button>)}
-          {availableTimedPlans(data).filter(t=>!t.archived).map(t=><button key={t.id} className="training-tile" onClick={()=>onStartTimed(t.id)}><TrainingIcon kind={t.kind}/><b>{t.name}</b></button>)}
-        </div></article>
+        {(data.draft || data.timedDraft) && <button className="primary" onClick={onResume}>Pokračovat v tréninku</button>}{resume}
+        <article className="panel"><h2>Pravidelné</h2><PlanLauncher data={data} date={date} regular={true} start={onStart} startTimed={onStartTimed} extra={regular}/></article>
+        <article className="panel"><h2>Nárazové</h2><PlanLauncher data={data} date={date} regular={false} start={onStart} startTimed={onStartTimed} extra={oneOff}/></article>
         <details className="panel training-management"><summary>Správa tréninkových plánů</summary>
+        {management}
         {timedPlans}
         {activeWorkouts.map((workout) => (
           <article className="panel plan-card" key={workout.id}>
@@ -349,7 +351,7 @@ export function PlanPage({
               <button className="text-button" onClick={() => open(workout)}>
                 <Pencil size={16} /> Upravit plán
               </button>
-              {isModelPlan(workout) && (
+              {(!!workout.id) && (
                 <button
                   className="text-button"
                   onClick={() => onArchive(workout.id, true)}
@@ -358,6 +360,7 @@ export function PlanPage({
                 </button>
               )}
             </div>
+            <PlanTransfer entry={{type:"strength",plan:workout}} write={write}/>
             {workout.exercises.map((ex) => {
               const guideId = exerciseGuideId(ex);
               return (
@@ -407,7 +410,7 @@ export function PlanPage({
             {archived.map((workout) => (
               <article className="personal-slot" key={workout.id}>
                 <p>{workout.name}</p>
-                {isModelPlan(workout) && (
+                {(!!workout.id) && (
                   <button
                     className="text-button"
                     onClick={() => onArchive(workout.id, false)}
@@ -425,5 +428,5 @@ export function PlanPage({
         </details>
       </section>
     </PlanExerciseAccordion>
-  );
+  )}/>;
 }

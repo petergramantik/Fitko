@@ -18,11 +18,13 @@ const nonnegative = (v) => Number.isFinite(v) && v >= 0;
 const percentage = (v) => nonnegative(v) && v <= 100;
 const optionalText = (v) => v === undefined || text(v);
 
+const validPlanMetadata = value => optional(value.regular,v=>typeof v==="boolean") && optionalText(value.group) && optional(value.category,v=>["strength","mobility","hiit","table-tennis","footwork"].includes(v));
 function workout(value) {
   if (
     !object(value) ||
     !text(value.id) ||
     !text(value.name) ||
+    !validPlanMetadata(value) ||
     (value.slot !== undefined && !["A", "B"].includes(value.slot)) ||
     (value.varied !== undefined && typeof value.varied !== "boolean") ||
     (value.rampUp !== undefined && typeof value.rampUp !== "boolean") ||
@@ -349,6 +351,7 @@ export function validateData(value, initial) {
         validDate(v.date) &&
         optional(v.time, validTime) &&
         optionalText(v.workoutId) &&
+        optional(v.portablePlan, p => object(p) && text(p.packageId) && text(p.variantId) && !v.workoutId) &&
         optional(v.skipMatchDays, (value) => typeof value === "boolean") &&
         Number.isFinite(v.durationMin) &&
         v.durationMin > 0 &&
@@ -553,6 +556,7 @@ export function validateData(value, initial) {
           nonempty(plan.id) &&
           nonempty(plan.name) &&
           validTimedKind(plan.kind) &&
+          validPlanMetadata(plan) &&
           validTimedSteps(plan.steps) &&
           optional(plan.archived, (archived) => typeof archived === "boolean"),
       ) ||
@@ -596,6 +600,15 @@ export function validateData(value, initial) {
       draft: value.draft === null ? null : normalizeDraft(value.draft),
     }),
   };
+}
+
+export function validateSharedPlan(value) {
+  if (!object(value)||value.format!=="fitko-plan"||value.version!==1||!object(value.plan)) throw Error("Neplatný formát plánu");
+  const p=value.plan;
+  if(!nonempty(p.name)||!nonempty(p.id)||!validPlanMetadata(p))throw Error("Neplatný plán");
+  if(value.type==="strength"){const w=workout(p);if(!w.exercises.length||w.exercises.length>100||w.exercises.some(e=>!nonempty(e.name)||!nonempty(e.reps)||e.sets>30))throw Error("Neplatné cviky");return {type:"strength",plan:w};}
+  if(value.type==="timed"&&validTimedKind(p.kind)&&validTimedSteps(p.steps))return {type:"timed",plan:p};
+  throw Error("Neplatný typ plánu");
 }
 
 export function validDate(v) {
