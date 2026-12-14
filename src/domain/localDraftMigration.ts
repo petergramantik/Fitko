@@ -25,12 +25,12 @@ export function projectStrengthDraft(draft:Draft,manifest:Manifest,archive:Blob,
   const n=positions.get(id)??0;positions.set(id,n+1);
   const set=draft.logs[id]?.[n];
   if(set&&confirmed(set)){
-   run.results[step.key]={reps:set.reps,weight:set.weight,...(loadUnit(set.loadUnit)?{loadUnit:loadUnit(set.loadUnit)}:{})};
+   run.results[step.key]={reps:set.reps,weight:set.weight,rir:set.rir,techniqueStable:set.techniqueStable,...(loadUnit(set.loadUnit)?{loadUnit:loadUnit(set.loadUnit)}:{})};
   }else if(draft.skipped?.includes(id)&&!set){
    run.results[step.key]={skipped:true};
   }else if(index===-1){
    index=i;
-   if(set&&entered(set)){run.reps=set.reps>0?String(set.reps):"";run.weight=set.weightEntered||set.weight>0?String(set.weight):"";}
+   if(set&&entered(set)){run.reps=set.reps>0?String(set.reps):"";run.weight=set.weightEntered||set.weight>0?String(set.weight):"";run.rir=set.rir;run.techniqueStable=set.techniqueStable;}
   }
  }
  for(const [id,sets] of Object.entries(draft.logs))if(sets.some((s,n)=>entered(s)&&n>=(positions.get(id)??0)))throw Error("Některé zapsané série nejsou ve snímku tréninku.");

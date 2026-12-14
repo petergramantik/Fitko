@@ -1,4 +1,5 @@
 import { useState } from "react";
+import {LocalCoach} from "./LocalCoach";
 import type { Data } from "../../domain/data";
 import { fmt } from "../../domain/date";
 import { loadLabels } from "../../domain/training";
@@ -21,6 +22,9 @@ export function CoachPage({
   start: (id: string) => void;
   write: (update: (data: Data) => Data) => Promise<boolean>;
 }) {
+  return data.planFormat===2?<LocalCoach data={data} date={date}/>:<PreviousCoach data={data} date={date} write={write} start={start}/>;
+}
+function PreviousCoach({data,date,write,start}:{data:Data;date:string;write:(update:(data:Data)=>Data)=>Promise<boolean>;start:(id:string)=>void}){
   const [message, setMessage] = useState("");
   const [summary, setSummary] = useState<{ key: string; text: string }>();
   const [generating, setGenerating] = useState(false);
