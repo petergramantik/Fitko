@@ -1,3 +1,4 @@
+import { defaultResetPlans } from "./ttReset.ts";
 import type {
   BodyArea,
   Data,
@@ -214,8 +215,9 @@ const defaultPlans: TimedPlan[] = [
   },
 ];
 
-export function timedPlans(data: Pick<Data, "timedPlans">) {
-  return data.timedPlans ?? defaultPlans;
+export function timedPlans(data: Pick<Data, "timedPlans"> & Partial<Pick<Data,"sessions">>) {
+  const stored=data.timedPlans ?? defaultPlans;
+  return [...stored,...defaultResetPlans({sessions:data.sessions??[]}).filter(p=>!stored.some(s=>s.id===p.id))];
 }
 
 const legacyExercises = new Map(
