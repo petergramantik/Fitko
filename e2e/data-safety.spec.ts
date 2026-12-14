@@ -511,6 +511,9 @@ test("expanded exercise titles stay reachable while scrolling through a guide", 
   const timedTitle = timedRow.locator(".plan-exercise-name");
   await timedTitle.click();
   await scrollIntoGuide(timedRow, timedRow.locator(".plan-exercise-head"));
+  await expect(timedTitle).toHaveAttribute("aria-expanded", "true");
+  await timedTitle.focus();
+  await expect(timedTitle).toBeFocused();
   await timedTitle.press("Enter");
   await expect(timedTitle).toHaveAttribute("aria-expanded", "false");
   await expect(timedTitle).toBeInViewport();
@@ -1002,3 +1005,20 @@ test("interrupted restore is detected after restart and recovery is available fr
  await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
  await expect(page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true})).toHaveCount(0);
 });
+
+ test("built-in strength plan can be converted into a portable archive with actual technique media",async({app,page})=>{
+ test.setTimeout(90000);
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await management.getByText("Převést původní plán do FITKO 2.0",{exact:true}).click();
+ await management.getByRole("button",{name:/^Trénink A.*vytvořit kopii$/}).first().click();
+ await expect(management.getByText(/^Převedeno: Trénink A/)).toBeVisible({timeout:45000});
+ const copied=management.locator("details").filter({has:page.locator("summary").filter({hasText:/^Trénink A.* · pravidelný$/})}).last();
+ await copied.locator(":scope > summary").click();
+ const event=page.waitForEvent("download");
+ await copied.getByRole("button",{name:"Exportovat plán",exact:true}).click();
+ const decoded=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));
+ expect(decoded.manifest.exercises.length).toBeGreaterThan(0);
+ expect(decoded.manifest.assets.some((a:{role:string})=>a.role==="technique")).toBe(true);
+ expect(decoded.manifest.plan.variants[0].blocks.length).toBeGreaterThan(0);
+ });

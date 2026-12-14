@@ -15,6 +15,12 @@ async function icon(kind:string){const {c,ctx}=canvas(512,512);ctx.fillStyle="#F
  else if(kind==="hiit"){ctx.beginPath();ctx.moveTo(280,76);ctx.lineTo(133,280);ctx.lineTo(241,280);ctx.lineTo(211,436);ctx.lineTo(379,218);ctx.lineTo(263,218);ctx.closePath();ctx.fill();}
  else{ctx.beginPath();ctx.arc(256,126,30,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(256,182);ctx.lineTo(256,298);ctx.moveTo(256,206);ctx.lineTo(132,156);ctx.moveTo(256,206);ctx.lineTo(380,156);ctx.moveTo(256,298);ctx.lineTo(145,410);ctx.moveTo(256,298);ctx.lineTo(367,410);ctx.stroke();}
  return bytes(c,"image/png");}
+async function techniqueBytes(c:HTMLCanvasElement){
+ // Canvas WebP export is not available in all WebKit versions; PNG is a supported lossless fallback.
+ const blob=await new Promise<Blob>((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Nelze vytvořit obrázek")),"image/webp",0.9));
+ if(blob.type!=="image/webp"&&blob.type!=="image/png")throw Error("Nepodporovaný formát grafiky");
+ return {bytes:new Uint8Array(await blob.arrayBuffer()),mime:blob.type};
+}
 async function getBitmap(asset:string){const url=images["../../assets/exercises/"+asset+".webp"];if(!url)throw Error("Chybí původní obrázek "+asset);const r=await fetch(url);if(!r.ok)throw Error("Nelze načíst "+asset);return createImageBitmap(await r.blob());}
 const advisory=new Set(["askling-glider","band-external-rotation","band-internal-rotation","side-lying-external-rotation","kb-snatch","kb-swing","kb-squat-press","forearm-wall-slide","half-kneeling-hip-flexor"]);
 export async function migrateLegacyPlan(p:Workout|TimedPlan){
@@ -31,11 +37,11 @@ export async function migrateLegacyPlan(p:Workout|TimedPlan){
  if(key&&advisory.has(key))e.safetyNotes.push("Správnost provedení tohoto cviku je vhodné konzultovat s odborníkem.");
  const d=cat?.phaseIllustrations;
  const pending=d?pendingGraphicReason(d.asset):undefined;
- if(d&&!pending){const bm=await getBitmap(d.asset);try{if(bm.width!==d.width||bm.height!==d.height)throw Error("Rozměry původní grafiky nesouhlasí: "+d.asset);for(const [i,f] of d.frames.entries()){const [x,y,w,h]=f.crop;if(x<0||y<0||w<1||h<1||x+w>bm.width||y+h>bm.height)throw Error("Neplatný výřez: "+d.asset);const {c,ctx}=canvas(w,h);ctx.drawImage(bm,x,y,w,h,0,0,w,h);const aid=await add(await bytes(c,"image/webp"),"image/webp","technique",f.alt);e.technique.push({assetId:aid,caption:t?.phases[i]?.[0]?t.phases[i][0]+": "+f.alt:f.alt,alt:f.alt});}}finally{bm.close();}}
+ if(d&&!pending){const bm=await getBitmap(d.asset);try{if(bm.width!==d.width||bm.height!==d.height)throw Error("Rozměry původní grafiky nesouhlasí: "+d.asset);for(const [i,f] of d.frames.entries()){const [x,y,w,h]=f.crop;if(x<0||y<0||w<1||h<1||x+w>bm.width||y+h>bm.height)throw Error("Neplatný výřez: "+d.asset);const {c,ctx}=canvas(w,h);ctx.drawImage(bm,x,y,w,h,0,0,w,h);const frame=await techniqueBytes(c);const aid=await add(frame.bytes,frame.mime,"technique",f.alt);e.technique.push({assetId:aid,caption:t?.phases[i]?.[0]?t.phases[i][0]+": "+f.alt:f.alt,alt:f.alt});}}finally{bm.close();}}
  if(!e.technique.length)e.mediaOmissionReason=pending?"Ilustrace čeká na technickou opravu: "+pending:"Původní plán neobsahuje samostatnou ilustraci této konkrétní techniky.";
  if(pending)e.safetyNotes.push("Původní ilustrace byla dočasně vynechána. Řiď se textovým návodem; správnost provedení je vhodné konzultovat s odborníkem.");
  // Preserve legacy error images as separately labelled assets, never in the correct-technique sequence.
- for(const bad of cat?.illustrations??[]){const bm=await getBitmap(bad.asset);try{const {c,ctx}=canvas(bm.width,bm.height);ctx.drawImage(bm,0,0);const aid=await add(await bytes(c,"image/webp"),"image/webp","technique",bad.alt);m.extensions["cz.fitko.legacy"].unpairedErrors??=[];m.extensions["cz.fitko.legacy"].unpairedErrors.push({exerciseId:eid,assetId:aid,caption:bad.label});}finally{bm.close();}}
+ for(const bad of cat?.illustrations??[]){const bm=await getBitmap(bad.asset);try{const {c,ctx}=canvas(bm.width,bm.height);ctx.drawImage(bm,0,0);const frame=await techniqueBytes(c);const aid=await add(frame.bytes,frame.mime,"technique",bad.alt);m.extensions["cz.fitko.legacy"].unpairedErrors??=[];m.extensions["cz.fitko.legacy"].unpairedErrors.push({exerciseId:eid,assetId:aid,caption:bad.label});}finally{bm.close();}}
  m.exercises.push(e);return eid;}
  let blocks:Manifest[]=[];
  if(isStrength){for(const ex of p.exercises){const key=exerciseGuideId(ex),cat=getExercise(key),eid=await exercise(key,ex.name,"Původní cíl: "+ex.reps+". "+(cat?.variantPrompt??""));blocks.push(...legacyStrengthBlocks(ex,eid,cat?.repetitionUnit,cat?.defaultLoad,cat?.perSide));}}
