@@ -33,3 +33,17 @@ Oba výsledky jsou kompozitní plakáty místo požadovaných samostatných tech
 Generovat pouze jeden cvik a jeden modul najednou v čistém kontextu, bez předchozích plakátů, nápisů, značek schválení, textových instrukcí a svalové mapy v technickém snímku. Pro detail cable pull-through nejprve zvolit jeden šikmý pohled v úrovni pánve: obě ruce skutečně drží konce dvojitého lana, obě větve se fyzicky spojují s jedinou karabinou, kabel směřuje mezi stehny k nízké kladce za cvičencem. Viditelné kontakty jsou podmínkou vizuálního QA. Následující moduly generovat samostatně až po vyhovujícím výsledku. Pokud opakovaně vzniká plakát, další pokusy o tutéž kompozici nezapočítávat jako dokončenou grafiku.
 
 Stav celkem: 4 vygenerované návrhy, 1 pracovní a 3 vyřazené; 0/8 hotových náhrad. Žádné nové obrazové soubory v repozitáři ani v aplikaci. Hashy originálů byly ověřeny z místních souborů.
+
+## Další kontrola pracovních podkladů – 14.12.2026
+
+Pokus o Bird dog opět vrátil nesouvisející tmavý plakát cable pull-through (SHA-256 144142638fde8251364612a5c9583efb75bd7749703c0eb3789bb475bb8ffec1). Výsledek vyřazen; nezapočítávat jako Bird dog ani jako náhradu. Opakování generování v tomto kontextu nepřináší požadovanou změnu cviku.
+
+První světlá sekvence byla z originálu 2172 × 724 px rozdělena na tři samostatné WebP snímky 724 × 724 px (bez geometrické deformace, kvalita 92). Kontrola zvětšeného výřezu střední fáze potvrzuje, že skutečný úchop obou konců lana není viditelný. Ponechat needs-fix. Rozdělení samo neodstraňuje technickou vadu.
+
+| Pracovní soubor | SHA-256 | Bajty |
+|---|---|---:|
+| 01-vychozi-poloha.webp | 391a10d4026d1aa5b5b2fc0af76f77b1e7a6d945242bb97252e5cbe2414d6543 | 40226 |
+| 02-predklon.webp | b5e9ea63de377a8bde4e595e0b6c4b087e028cc7bdabad95e9a89ed07fb454c4 | 42046 |
+| 03-navrat.webp | 380c717be7d4e6afbaa2d3c8a38ab5d38c6984882a88f78b70599d4d73eb8c36 | 41504 |
+
+Pracovní lokální archiv obsahuje tři snímky, zvětšený QA výřez a JSON s rozměry, velikostmi a ověřenými hashi. Není součástí produkčního katalogu; obrázky samotné nejsou nahrané na GitHub. Celkem pět vygenerovaných návrhů, z toho jeden pracovní a čtyři vyřazené. Hotové náhrady 0/8. Další krok je generovat nový cvik v samostatném čistém obrazovém kontextu.
