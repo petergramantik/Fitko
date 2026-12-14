@@ -5,3 +5,5 @@ test("linked portable workout completes only one recurring occurrence without do
 test("deleted calendar event leaves independent completed history intact",()=>{const entries=projectWithPortable({events:[],sessions:[]},portableOccurrences([run]),"2026-12-14","2026-12-14");assert.equal(entries.length,1);assert.equal(entries[0].status,"completed");});
 
 test("completion on a different day projects correctly across query boundaries",()=>{const p=portableOccurrences([{...run,finishedAt:new Date(2026,11,15,12).getTime()}]);assert.equal(projectWithPortable({events:[event],sessions:[]},p,"2026-12-14","2026-12-14").length,0);const [e]=projectWithPortable({events:[event],sessions:[]},p,"2026-12-15","2026-12-15");assert.equal(e.id,"e:2026-12-14");assert.equal(e.status,"completed");assert.equal(e.event,event);});
+
+test("linked completion exposes its portable history identity",()=>{const entries=projectWithPortable({events:[event],sessions:[]},portableOccurrences([run]),"2026-12-14","2026-12-14");assert.equal(entries[0].portableRunId,"r");assert.deepEqual(entries[0].portableRef,run.calendarOccurrence);});

@@ -89,7 +89,7 @@ export function ProgressPage({ data, date, write, onActivity }: Props) {
   const portable=usePortableActivity();
   const weeks = recentWeeks(data, date,portable.occurrences);
   const firstDate=data.events.reduce((min,event)=>[event.date,...Object.values(event.overrides??{}).map(o=>o.date??event.date)].reduce((a,b)=>a<b?a:b,min),date);
-  const activityHistory=projectWithPortable(data,portable.occurrences,firstDate,date).filter(e=>e.event&&!e.session&&(e.date<date||e.status==="completed"||e.status==="cancelled")).reverse();
+  const activityHistory=projectWithPortable(data,portable.occurrences,firstDate,date).filter(e=>e.event&&!e.session&&!e.portableRunId&&(e.date<date||e.status==="completed"||e.status==="cancelled")).reverse();
 
   return (
     <section className="page-section progress-page">
