@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { PortableHistory } from "./PortableHistory";
 import { BarChart3, Trash2 } from "lucide-react";
 import { fmtNumber, TrendChart } from "../../components/TrendChart";
 import { timedLabels, projectCalendar, type Occurrence, occurrenceStatuses } from "../../domain/calendar";
@@ -89,7 +90,7 @@ export function ProgressPage({ data, date, write, onActivity }: Props) {
 
   return (
     <section className="page-section progress-page">
-      <h1>Progres</h1>
+      <h1>Progres</h1><PortableHistory/>
       <article className="panel"><h2>Historie sportovních aktivit</h2>{!activityHistory.length&&<p className="muted">Zatím bez záznamů.</p>}{activityHistory.map(entry=><div className="history-card" key={entry.id}><TrainingIcon kind={entry.kind}/><div><b>{entry.title}</b><small>{fmt(entry.date)} · {entry.status==="planned"||entry.status==="confirmed"?"Čeká na doplnění":occurrenceStatuses[entry.status]}</small>{entry.actualDurationMin!==undefined&&<small>{entry.actualDurationMin} min · RPE {entry.actualRpe??"–"}</small>}</div><button className="text-button" onClick={()=>onActivity(entry)}>{entry.status==="planned"||entry.status==="confirmed"?"Doplnit":"Upravit"}</button></div>)}</article>
       <article className="panel">
         <div className="panel-head">
