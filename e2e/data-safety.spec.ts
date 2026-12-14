@@ -1087,3 +1087,30 @@ test("recurring portable workout starts from calendar and completes exactly one 
  await expect(history.getByText(/^E2E přenosný plán · /)).toHaveCount(1);
  await expect(page.locator("article.panel").filter({has:page.getByRole("heading",{name:"Historie sportovních aktivit",exact:true})}).getByText("E2E přenosný plán · Krátká varianta",{exact:true})).toHaveCount(0);
 });
+
+test("restoring an unchanged backup invalidates an editor opened in a different tab",async({app,page,context})=>{
+ test.setTimeout(90000);
+ page.on("dialog",d=>d.accept());
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await importPortable(page,management);
+ await openSettings(page);
+ const event=page.waitForEvent("download");
+ await page.getByRole("button",{name:"Exportovat úplnou zálohu",exact:true}).click();
+ const raw=await readFile((await (await event).path())!);
+ const other=await context.newPage();
+ try{
+ await openControlled(other,app.url);
+ const otherManagement=await openPortableManagement(other);
+ await otherManagement.getByText("E2E přenosný plán · nárazový",{exact:true}).click();
+ await otherManagement.getByRole("button",{name:"Upravit plán",exact:true}).click();
+ await other.getByLabel("Název",{exact:true}).fill("Stará otevřená revize");
+ await page.getByLabel("Importovat úplnou zálohu",{exact:true}).setInputFiles({name:"backup.json",mimeType:"application/json",buffer:raw});
+ await expect(page.getByText("Úplná záloha obnovena. Rozpracované časovače jsou pozastavené ve stavu zálohy.",{exact:true})).toBeVisible();
+ await other.getByRole("button",{name:"Uložit plán",exact:true}).click();
+ await expect(other.getByRole("alert").filter({hasText:"Plán byl mezitím změněn; otevři editor znovu."})).toBeVisible();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ await expect(page.locator(".training-tile").filter({hasText:"Stará otevřená revize"})).toHaveCount(0);
+ }finally{await other.close();}
+});
