@@ -14,3 +14,5 @@ Create a scientifically grounded instructional exercise illustration following F
 - Chyby: konkrétní nesprávná poloha, oprava, stejná fáze a kamera, oddělené soubory.
 - Bezpečnostní omezení, přirozená individuální variabilita, popisky a alt text v češtině.
 - Po generování vizuálně zkontrolovat každý snímek, vadné snímky znovu vytvořit. Nikdy automaticky nenastavovat reviewed/approved.
+
+- Pokud je vhodná odborná konzultace (např. rehabilitace nebo složitý rizikový pohyb), nastav expertConsultationRecommended: true u dotčené ilustrace; nevyžaduj odborné schválení jako podmínku používání cviku. Nezaměňuj upozornění za opravu zjevné technické vady.
