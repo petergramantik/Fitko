@@ -1,3 +1,5 @@
+import {projectWithPortable} from "../../domain/fitkoActivity";
+import {usePortableActivity} from "../../domain/usePortableActivity";
 import { ResetChoices } from "../training/ResetChoices";
 import { TrainingIcon } from "../../components/TrainingIcon";
 import { resetLightDay } from "../../data/ttReset";
@@ -10,7 +12,6 @@ import {
 import {
   activityLabel,
   occurrenceStatuses,
-  projectCalendar,
   type Occurrence,
 } from "../../domain/calendar";
 import type { DailyCheckin, Data } from "../../domain/data";
@@ -26,6 +27,8 @@ type Props = {
   resume: () => void;
   calendar: () => void;
   startTimed: (id: string) => Promise<void>;
+  openPlans:()=>void;
+  startPortable:(entry:Occurrence)=>void;
 };
 
 function Checkin({
@@ -169,8 +172,9 @@ function Checkin({
   );
 }
 
-export function Dashboard({date,data,write,start,resume,startTimed,openActivity}:Props) {
-  const entries=projectCalendar(data.events,data.sessions,addDays(date,-7),addDays(date,14));
+export function Dashboard({date,data,write,start,resume,startTimed,openActivity,openPlans,startPortable}:Props) {
+  const portable=usePortableActivity();
+  const entries=projectWithPortable(data,portable.occurrences,addDays(date,-7),addDays(date,14));
   const checkin=data.checkins?.find(e=>e.date===date);
   const recommendation=recommend(data,entries,date,checkin);
   const health=currentHealth(data,date);
@@ -185,12 +189,13 @@ export function Dashboard({date,data,write,start,resume,startTimed,openActivity}
       {recommendation.source&&<p><a href={recommendation.source} target="_blank" rel="noreferrer">Zdroj doporučení</a></p>}
       <Checkin key={date} date={date} existing={checkin} write={write}/>
     </details>
+    {portable.error&&<p role="status">Přenosnou historii nelze načíst; doporučení ji nezohledňuje.</p>}{portable.active&&<button className="primary" onClick={openPlans}>Pokračovat v přenosném tréninku</button>}
     {(data.draft||data.timedDraft)&&<button className="primary" onClick={resume}><Dumbbell size={17}/> Pokračovat v tréninku</button>}
     {pending.map(entry=>{
       const workout=data.workouts.find(w=>w.id===entry.event?.workoutId&&!w.archived);
       return <article className="panel daily-activity" key={entry.id}>
         <div className="daily-activity-head"><TrainingIcon kind={entry.kind}/><div><h2>{entry.title}</h2><small>{[entry.time,entry.plannedDurationMin===undefined?undefined:entry.plannedDurationMin+" min",occurrenceStatuses[entry.status]].filter(Boolean).join(" · ")}</small></div></div>
-        <button className="primary" onClick={()=>workout?.exercises.length?start(workout.id,entry):openActivity(entry)}> {workout?.exercises.length?"Zahájit trénink":"Otevřít aktivitu"}</button>
+        <button className="primary" onClick={()=>entry.event?.portablePlan?startPortable(entry):workout?.exercises.length?start(workout.id,entry):openActivity(entry)}> {entry.event?.portablePlan||workout?.exercises.length?"Zahájit trénink":"Otevřít aktivitu"}</button>
       </article>;
     })}
     {recommendation.planId&&!pending.some(e=>e.event?.workoutId===recommendation.planId)&&!completed.some(e=>e.kind==="strength")&&<article className="panel daily-activity"><div className="daily-activity-head"><TrainingIcon kind="strength"/><div><h2>{data.workouts.find(w=>w.id===recommendation.planId)?.name??"Silový trénink"}</h2><small>Doporučený trénink</small></div></div><button className="primary" onClick={()=>start(recommendation.planId!)}>Zahájit trénink</button></article>}

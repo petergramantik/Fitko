@@ -126,6 +126,7 @@ export type CalendarEvent = {
   date: string;
   time?: string;
   workoutId?: string;
+  portablePlan?: {packageId:string;variantId:string};
   skipMatchDays?: boolean;
   durationMin: number;
   intensity: "low" | "moderate" | "high";

@@ -1,7 +1,10 @@
 import { useMemo, useState } from "react";
+import {usePortableActivity} from "../../domain/usePortableActivity";
+import { PortableHistory } from "./PortableHistory";
 import { BarChart3, Trash2 } from "lucide-react";
 import { fmtNumber, TrendChart } from "../../components/TrendChart";
-import { timedLabels, projectCalendar, type Occurrence, occurrenceStatuses } from "../../domain/calendar";
+import {projectWithPortable} from "../../domain/fitkoActivity";
+import { timedLabels, type Occurrence, occurrenceStatuses } from "../../domain/calendar";
 import { TrainingIcon } from "../../components/TrainingIcon";
 import type { Data } from "../../domain/data";
 import { fmt } from "../../domain/date";
@@ -83,13 +86,14 @@ export function ProgressPage({ data, date, write, onActivity }: Props) {
       ? Math.min(...points.map((point) => point.value))
       : Math.max(...points.map((point) => point.value))
     : undefined;
-  const weeks = recentWeeks(data, date);
+  const portable=usePortableActivity();
+  const weeks = recentWeeks(data, date,portable.occurrences);
   const firstDate=data.events.reduce((min,event)=>[event.date,...Object.values(event.overrides??{}).map(o=>o.date??event.date)].reduce((a,b)=>a<b?a:b,min),date);
-  const activityHistory=projectCalendar(data.events,data.sessions,firstDate,date).filter(e=>e.event&&!e.session&&(e.date<date||e.status==="completed"||e.status==="cancelled")).reverse();
+  const activityHistory=projectWithPortable(data,portable.occurrences,firstDate,date).filter(e=>e.event&&!e.session&&(e.date<date||e.status==="completed"||e.status==="cancelled")).reverse();
 
   return (
     <section className="page-section progress-page">
-      <h1>Progres</h1>
+      <h1>Progres</h1>{portable.error&&<p role="status">Přenosnou historii nelze načíst.</p>}<PortableHistory/>
       <article className="panel"><h2>Historie sportovních aktivit</h2>{!activityHistory.length&&<p className="muted">Zatím bez záznamů.</p>}{activityHistory.map(entry=><div className="history-card" key={entry.id}><TrainingIcon kind={entry.kind}/><div><b>{entry.title}</b><small>{fmt(entry.date)} · {entry.status==="planned"||entry.status==="confirmed"?"Čeká na doplnění":occurrenceStatuses[entry.status]}</small>{entry.actualDurationMin!==undefined&&<small>{entry.actualDurationMin} min · RPE {entry.actualRpe??"–"}</small>}</div><button className="text-button" onClick={()=>onActivity(entry)}>{entry.status==="planned"||entry.status==="confirmed"?"Doplnit":"Upravit"}</button></div>)}</article>
       <article className="panel">
         <div className="panel-head">

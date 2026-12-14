@@ -349,6 +349,7 @@ export function validateData(value, initial) {
         validDate(v.date) &&
         optional(v.time, validTime) &&
         optionalText(v.workoutId) &&
+        optional(v.portablePlan, p => object(p) && text(p.packageId) && text(p.variantId) && !v.workoutId) &&
         optional(v.skipMatchDays, (value) => typeof value === "boolean") &&
         Number.isFinite(v.durationMin) &&
         v.durationMin > 0 &&

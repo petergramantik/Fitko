@@ -1,3 +1,6 @@
+import {activeRun,beginRun,getPackage,listRuns} from "./domain/fitkoV2Store";
+import {portableOccurrences,projectWithPortable} from "./domain/fitkoActivity";
+import type {Manifest} from "./domain/fitkoV2";
 import { isReset, resetPlans, resetLightDay } from "./data/ttReset";
 import { HealthPage } from "./features/health/HealthPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
@@ -70,6 +73,7 @@ export default function App() {
       return next === d.draft ? d : { ...d, draft: next };
     });
   const [activity,setActivity]=useState<Occurrence>();
+  const [portableLaunch,setPortableLaunch]=useState(0);
   const [screen, setTab] = useState<Tab>(
       setupCode
         ? "settings"
@@ -121,7 +125,17 @@ export default function App() {
           entry.status !== "cancelled",
       )
     : [];
+  const startPortable=async(entry:Occurrence)=>{try{
+    if(draft||timedDraft){setToast("Nejprve dokonči rozpracovaný trénink.");navigate(draft?"workout":"timed");return;}
+    if(await activeRun()){setPortableLaunch(n=>n+1);navigate("plan");return;}
+    const entries=projectWithPortable(data,portableOccurrences(await listRuns()),date,date);const latest=entries.find(e=>e.id===entry.id&&["planned","confirmed"].includes(e.status));
+    const ref=latest?.event?.portablePlan;if(!ref||!latest?.event)throw Error("Naplánovaný trénink již není dostupný.");
+    const p=await getPackage(ref.packageId);if(!p||!p.manifest.plan.variants.some((v:Manifest)=>v.id===ref.variantId))throw Error("Přenosný plán nebo jeho varianta byly odstraněny.");
+    if(health.ill||health.areas.size){if(!confirm("Aktivní zdravotní omezení: zvaž úpravu nebo odpočinek. Přesto otevřít plán?"))return;}
+    await beginRun(p,ref.variantId,{eventId:latest.event.id,originalDate:latest.originalDate});setPortableLaunch(n=>n+1);navigate("plan");
+  }catch(e){setToast(e instanceof Error?e.message:"Přenosný plán nelze otevřít.");}};
   const start = async (id: string, entry?: Occurrence) => {
+    try{if(await activeRun()){setToast("Máš rozpracovaný přenosný trénink.");setPortableLaunch(n=>n+1);navigate("plan");return;}}catch{setToast("Přenosné úložiště nelze ověřit.");}
     if (health.ill && !confirm("Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič. Přesto otevřít plán?")) return;
     if (timedDraft) {
       setToast("Máš rozpracovaný nárazový trénink.");
@@ -280,6 +294,7 @@ export default function App() {
         : { ...current, timedDraft: next };
     });
   const startTimed = async (planId: string) => {
+    try{if(await activeRun()){setToast("Máš rozpracovaný přenosný trénink.");setPortableLaunch(n=>n+1);navigate("plan");return;}}catch{setToast("Přenosné úložiště nelze ověřit.");}
     if (data.draft) {
       setToast("Nejprve dokonči rozpracovaný silový trénink.");
       navigate("workout");
@@ -394,6 +409,7 @@ export default function App() {
             start={start}
             resume={() => navigate(draft ? "workout" : "timed")}
             calendar={() => navigate("calendar")}
+            openPlans={()=>{setPortableLaunch(n=>n+1);navigate("plan");}} startPortable={startPortable}
             startTimed={startTimed}
             openActivity={entry=>{setActivity(entry);navigate("activity");}}
           />
@@ -422,7 +438,7 @@ export default function App() {
         )}
         {tab === "plan" && (
           <PlanPage
-            data={data} date={date} onStartTimed={startTimed} onResume={()=>navigate(draft?"workout":"timed")}
+            data={data} date={date} portableLaunch={portableLaunch} consumePortableLaunch={()=>setPortableLaunch(0)} onStartTimed={startTimed} onResume={()=>navigate(draft?"workout":"timed")}
             workouts={data.workouts}
             equipment={data.equipment ?? []}
             areas={health.areas}
@@ -513,13 +529,13 @@ export default function App() {
         {tab === "history" && (
           <ProgressPage data={data} date={date} write={storage.write} onActivity={entry=>{setActivity(entry);navigate("activity");}} />
         )}
-        {tab === "activity" && activity && <CalendarPage key={activity.id} data={data} date={date} write={storage.write} start={start} initialOccurrence={activity} onBack={()=>navigate(activity.date<date?"history":"today")}/>}
+        {tab === "activity" && activity && <CalendarPage key={activity.id} data={data} date={date} write={storage.write} start={start} startPortable={startPortable} initialOccurrence={activity} onBack={()=>navigate(activity.date<date?"history":"today")}/>}
         {tab === "calendar" && (
           <CalendarPage
             data={data}
             date={date}
             write={storage.write}
-            start={start}
+            start={start} startPortable={startPortable}
           />
         )}
         {tab === "health" && (

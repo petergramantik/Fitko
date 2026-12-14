@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FullBackup } from "./FullBackup";
 import { Download, Upload } from "lucide-react";
 import { initial } from "../../data/initial";
 import { validDate, validateData } from "../../dataValidation.js";
@@ -107,10 +108,11 @@ export function SettingsPage({
           {storage.issue ? "Vyžaduje pozornost" : "Aktivní"}
         </span>
       </div>
+      <FullBackup storage={storage} date={date}/>
       <div className="panel backup">
-        <h2>Záloha dat</h2>
+        <h2>Záloha původních dat (JSON)</h2>
         <p className="muted">
-          Exportuj JSON a ulož kopii mimo zařízení. Import nahradí aktuální data
+          Exportuj původní JSON bez přenosných plánů a jejich médií. Import nahradí původní data
           a ponechá jednu místní kopii předchozího stavu.
         </p>
         <button
@@ -255,7 +257,7 @@ export function SettingsPage({
       <button
         className="secondary"
         onClick={() => {
-          if (confirm("Obnovit výchozí plány a smazat uložené záznamy?")) {
+          if (confirm("Obnovit výchozí původní plány a smazat jejich uložené záznamy? Přenosné plány FITKO 2.0 zůstanou zachovány.")) {
             void storage
               .write(() => initial, true)
               .then((saved) => {
