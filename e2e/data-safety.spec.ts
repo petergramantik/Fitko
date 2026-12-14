@@ -870,7 +870,7 @@ async function openPortableManagement(page:Page){
  await page.getByRole("button",{name:"Trénink",exact:true}).click();
  const management=page.locator("details.training-management");
  if(!(await management.evaluate((e:HTMLDetailsElement)=>e.open)))await management.locator(":scope > summary").click();
- return page.locator("section.panel").filter({has:page.getByRole("heading",{name:"Přenosné plány FITKO 2.0",exact:true})}).filter({has:page.getByLabel("Importovat balíček (.fitko)",{exact:true})}).last();
+ return page.locator("section.panel").filter({has:page.getByRole("heading",{name:"Tréninkové plány",exact:true})}).filter({has:page.getByLabel("Importovat balíček (.fitko)",{exact:true})}).last();
 }
 test("portable plan import, revision, export, offline resume, completion and full backup round trip",async({app,page,context})=>{
  test.setTimeout(120000);
@@ -1201,4 +1201,40 @@ test("browser back pauses a portable timer before returning to the launcher",asy
  await expect(page.getByRole("heading",{name:"Testovací interval",exact:true})).toBeVisible();
  await expect(page.getByRole("button",{name:"Spustit časovač",exact:true})).toBeEnabled();
  await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toHaveCount(0);
+});
+
+test("fresh installation contains no seeded plans and persists the new format marker",async({app,page})=>{
+ await openControlled(page,app.url);
+ await expect(page.getByRole("button",{name:"Dnes",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"BH Reset",exact:true})).toHaveCount(0);
+ await expect(page.getByRole("heading",{name:"Footwork Reset",exact:true})).toHaveCount(0);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.getByText("Zatím nemáš žádný tréninkový plán.",{exact:false})).toBeVisible();
+ await expect(page.locator(".training-tile")).toHaveCount(0);
+ const data=await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!));
+ expect(data.planFormat).toBe(2);expect(data.workouts).toEqual([]);expect(data.timedPlans).toEqual([]);
+ await page.reload();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile")).toHaveCount(0);
+});
+test("existing local installation converts personal plans and calendar links exactly once",async({app,page})=>{
+ test.setTimeout(180000);
+ await page.addInitScript(()=>{if(localStorage.getItem("fitko-data-v1")!==null)return;localStorage.setItem("fitko-data-v1",JSON.stringify({
+  schemaVersion:1,workouts:[{id:"personal",name:"Můj místní plán",regular:true,exercises:[{id:"custom",name:"Vlastní cvik",sets:2,reps:"10"}]}],
+  timedPlans:[{id:"personal-interval",name:"Můj interval",kind:"mobility",steps:[{title:"Cvik",seconds:20,phase:"work",instruction:"Pohyb"}]}],
+  sessions:[],measurements:[],health:[],nutrition:[],events:[{id:"ev",title:"Můj plán v kalendáři",date:"2026-12-15",kind:"strength",workoutId:"personal",durationMin:20,intensity:"moderate",recurrence:"none",note:""}],
+  draft:null,timedDraft:null
+ }));});
+ await openControlled(page,app.url);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click({timeout:150000});
+ await expect(page.locator(".training-tile").filter({hasText:"Můj místní plán"})).toHaveCount(1);
+ await expect(page.locator(".training-tile").filter({hasText:"Můj interval"})).toHaveCount(1);
+ await expect(page.locator(".training-tile").filter({hasText:"BH Reset"})).toHaveCount(1);
+ await expect(page.locator(".training-tile").filter({hasText:"Footwork Reset"})).toHaveCount(1);
+ const first=await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!));
+ expect(first.planFormat).toBe(2);expect(first.workouts).toEqual([]);expect(first.timedPlans).toEqual([]);expect(first.events[0].id).toBe("ev");expect(first.events[0].workoutId).toBeUndefined();expect(first.events[0].portablePlan).toBeTruthy();
+ const n=await page.locator(".training-tile").count();
+ await page.reload();await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile")).toHaveCount(n);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!).events[0].portablePlan)).toEqual(first.events[0].portablePlan);
 });

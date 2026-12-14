@@ -18,7 +18,17 @@ function read():InstallationSource|undefined{
 }
 export function bootstrapLocalPlans(){
  const work=async()=>{
-  if(await pendingFullRestore())throw Error("Nejprve je nutné vyřešit přerušenou obnovu dat.");
+  const source=read();
+  // Already-converted installations can enter Settings and recover interrupted restores.
+  if(await pendingFullRestore()){
+   if(source?.data.planFormat===2||!source)return "already-current" as const;
+   throw Error("Nejprve je nutné vyřešit přerušenou obnovu dat. Původní data nebyla změněna.");
+  }
+  if(!source){
+   // Establish the format marker before rendering, without ever materializing the old seed.
+   localStorage.setItem(KEY,JSON.stringify({...emptyInstallation,schemaVersion:1}));
+   return "fresh" as const;
+  }
   return migrateInstallation({read,journal:localPlanMigrationJournal,stage:stageLocalPlanMigration,getPackage,active:activeRun,convert:migrateLegacyPlan,
    commit:(source,next)=>{
     if(localStorage.getItem(KEY)!==source.raw||localStorage.getItem(DRAFT_KEY)!==source.draftRaw)throw Error("Místní data se změnila v jiné kartě.");

@@ -582,6 +582,7 @@ export function validateData(value, initial) {
   return {
     ...initial,
     ...value,
+    planFormat:value.planFormat,
     schemaVersion: 1,
     workouts,
     ...(value.planFormat===2?{timedPlans:[],draft:null,timedDraft:null,planRevisions:[],variantPicks:[]}:{}),
