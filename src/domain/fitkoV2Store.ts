@@ -1,5 +1,5 @@
 import {decodeFitkoV2,encodeFitkoV2,type Manifest} from "./fitkoV2.ts";
-export type StoredPackage={id:string;manifest:Manifest;archive:Blob;importedAt:number;versionToken?:string};
+export type StoredPackage={id:string;manifest:Manifest;archive:Blob;importedAt:number;versionToken?:string;archived?:boolean};
 // Store archive bytes, not Blob/File objects: some WebKit IndexedDB environments reject Blob serialization.
 type Disk<T extends {archive:Blob}>=Omit<T,"archive">&{archive:Blob|Uint8Array};
 async function pack<T extends {archive:Blob}>(item:T):Promise<Disk<T>>{return {...item,archive:new Uint8Array(await item.archive.arrayBuffer())};}
@@ -59,3 +59,29 @@ export const fullRecovery=async():Promise<import("./fitkoBackup.ts").FullSnapsho
 
 export const pendingFullRestore=async()=>!!await run<boolean|undefined>("readonly",s=>s.get("pending"),"recovery");
 export const acknowledgeFullRestore=async()=>{await run("readwrite",s=>s.delete("pending"),"recovery");notify();};
+
+/** A successful batch is durable before any legacy plan can be removed.
+ * The journal contains only identity mappings, never personal training results.
+ * Interrupted localStorage cleanup can retry without re-inserting packages.
+ */
+export type LocalPlanMigrationJournal={sourceHash:string;bindings:Record<string,{packageId:string;variantId:string}>;packageIds:string[]};
+export const localPlanMigrationJournal=()=>run<LocalPlanMigrationJournal|undefined>("readonly",s=>s.get("local-plan-migration-v2"),"recovery");
+export async function stageLocalPlanMigration(items:StoredPackage[],journal:LocalPlanMigrationJournal){
+ if(!/^[a-f0-9]{64}$/.test(journal.sourceHash)||items.length!==journal.packageIds.length||new Set(journal.packageIds).size!==items.length||items.some(p=>!journal.packageIds.includes(p.id)))throw Error("Neplatný migrační záznam");
+ const disk=await Promise.all(items.map(pack));const db=await open();
+ try{await new Promise<void>((resolve,reject)=>{
+  const tx=db.transaction([STORE,"recovery"],"readwrite"),p=tx.objectStore(STORE),r=tx.objectStore("recovery");let failure:unknown;
+  beforeMutation(tx,()=>{const q=r.get("local-plan-migration-v2");q.onsuccess=()=>{try{
+   const previous=q.result as LocalPlanMigrationJournal|undefined;
+   if(previous){if(previous.sourceHash!==journal.sourceHash)throw Error("Zdrojové plány se během převodu změnily. Původní data zůstala zachována.");return;}
+   for(const item of disk)p.add({...item,versionToken:crypto.randomUUID()});
+   r.add(journal,"local-plan-migration-v2");
+  }catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
+  tx.oncomplete=()=>{notify();resolve();};tx.onabort=()=>reject(failure??tx.error??Error("Převod plánů selhal"));tx.onerror=()=>reject(failure??tx.error);
+ });}finally{db.close();}
+ return (await localPlanMigrationJournal())!;
+}
+export async function setPackageArchived(expected:StoredPackage,archived:boolean){
+ await guardedUpdate<Disk<StoredPackage>>(STORE,expected.id,current=>{if(!samePackageVersion(current,expected))throw Error("Plán byl mezitím změněn.");return {...current!,archived,versionToken:crypto.randomUUID()};});
+ notify();
+}
