@@ -999,6 +999,12 @@ test("interrupted restore is detected after restart and recovery is available fr
  await page.reload();
  await page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true}).click();
  await expect(page.getByText(/Předchozí obnova mohla být přerušena/)).toBeVisible();
+ const pendingManagement=await openPortableManagement(page);
+ await pendingManagement.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"during-restore.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ await pendingManagement.getByRole("button",{name:"Potvrdit import",exact:true}).click();
+ await expect(pendingManagement.getByText("Nejprve dokonči nebo vyřeš přerušenou obnovu zálohy v Nastavení.",{exact:true})).toBeVisible();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(0);
+ await openSettings(page);
  await page.getByRole("button",{name:"Obnovit předchozí úplný stav",exact:true}).click();
  await expect(page.getByText("Předchozí úplný stav obnoven.",{exact:true})).toBeVisible();
  await page.getByRole("button",{name:"Trénink",exact:true}).click();
