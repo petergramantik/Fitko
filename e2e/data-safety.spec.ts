@@ -1187,3 +1187,18 @@ test("browser back pauses a running timed workout and preserves it for resume",a
  await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
  await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toHaveCount(0);
 });
+
+test("browser back pauses a portable timer before returning to the launcher",async({app,page})=>{
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await importPortable(page,management);
+ await page.locator(".training-tile").filter({hasText:"E2E přenosný plán"}).click();
+ await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Spustit časovač",exact:true}).click();
+ await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toBeVisible();
+ await page.evaluate(()=>history.back());
+ await page.getByRole("button",{name:"Pokračovat v přenosném tréninku",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Testovací interval",exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Spustit časovač",exact:true})).toBeEnabled();
+ await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toHaveCount(0);
+});
