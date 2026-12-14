@@ -1144,9 +1144,12 @@ test("selecting Footwork Reset never silently resumes BH Reset; cancellation pre
  await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
  await page.getByRole("button",{name:"Trénink",exact:true}).click();
  await page.getByRole("button",{name:"Footwork Reset",exact:true}).click();
- page.once("dialog",d=>d.dismiss());
+ let dialogMessage="";
+ page.once("dialog",d=>{dialogMessage=d.message();return d.dismiss();});
  await page.getByRole("button",{name:/Footwork Reset · 5 min/}).click();
- await expect(page.getByText("Rozpracovaný trénink zůstává uložený. Pokračovat můžeš z Tréninku.",{exact:true})).toBeVisible();
+ await expect(page.locator(".toast")).toContainText("Rozpracovaný trénink zůstává uložený. Pokračovat můžeš z Tréninku.");
+ expect(dialogMessage).toContain("BH Reset · 5 min");
+ expect(dialogMessage).toContain("Footwork Reset · 5 min");
  await page.getByRole("button",{name:/Pokračovat v tréninku/}).first().click();
  await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
  await page.getByRole("button",{name:"Trénink",exact:true}).click();
