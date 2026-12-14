@@ -19,3 +19,17 @@ Podklady skutečně otevřené a přečtené 14.12.2026: https://fysiofitaal.nl/
 Generátor namísto požadovaného detailu úchopu vytvořil plakát s nesouvisejícími cviky a nepravdivým tvrzením o 8/8 ověřených ilustracích. Výstup je nepoužitelný a nesmí se publikovat. Nepředstavuje stav práce ani odborné ověření.
 
 Stav náhrady: 1 pracovní sekvence, 1 vyřazený výstup, 0/8 kompletně dokončených náhrad. Obrazová data zatím nejsou uložena do repozitáře; zaznamenány jsou pouze kontrolní údaje.
+
+## Další dva pokusy – 14.12.2026
+
+| Návrh | SHA-256 originálu PNG | Výsledek |
+|---|---|---|
+| Cable pull-through, tmavý plakát 1 | 84eef6739075338f48ffe23a541ec8e6d20ab5926ad46813b145df86d0eba5af | rejected |
+| Cable pull-through, tmavý plakát 2 | df3458a32dbb2fa346635f05d197b9bbc85de4b32be38a3ec88a9da3c9a02c66 | rejected |
+
+Oba výsledky jsou kompozitní plakáty místo požadovaných samostatných technických snímků. Porušují světlé grafitové provedení, barevnou paletu a oddělení textu od grafiky. Barevné svalové mapy neodpovídají definovaným rolím; chybové obrázky nejsou skutečné dvojice ve shodném úhlu a fázi. Detail spojení lana s rukama a jeho dráhy mezi stehny zůstává nejednoznačný. Druhý pokus navíc nezobrazil požadovaný nový cvik Bird dog. Nepoužít ani automaticky neořezávat tyto plakáty jako náhrady.
+
+### Upravený postup pro další generování
+Generovat pouze jeden cvik a jeden modul najednou v čistém kontextu, bez předchozích plakátů, nápisů, značek schválení, textových instrukcí a svalové mapy v technickém snímku. Pro detail cable pull-through nejprve zvolit jeden šikmý pohled v úrovni pánve: obě ruce skutečně drží konce dvojitého lana, obě větve se fyzicky spojují s jedinou karabinou, kabel směřuje mezi stehny k nízké kladce za cvičencem. Viditelné kontakty jsou podmínkou vizuálního QA. Následující moduly generovat samostatně až po vyhovujícím výsledku. Pokud opakovaně vzniká plakát, další pokusy o tutéž kompozici nezapočítávat jako dokončenou grafiku.
+
+Stav celkem: 4 vygenerované návrhy, 1 pracovní a 3 vyřazené; 0/8 hotových náhrad. Žádné nové obrazové soubory v repozitáři ani v aplikaci. Hashy originálů byly ověřeny z místních souborů.
