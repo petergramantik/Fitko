@@ -1,3 +1,4 @@
+import {visualItems} from "./fitkoVisual.ts";
 import {schema} from "./fitkoV2Schema.ts";
 type Rule={ [key:string]: any };
 export type Manifest=Record<string,any>;
@@ -35,6 +36,7 @@ export function validateManifest(value:unknown):Manifest{
  for(const e of m.exercises){for(const id of e.equipment)if(!equipment.has(id))fail("Neznámé vybavení");for(const t of e.technique)if(!assets.has(t.assetId))fail("Chybí grafika techniky");}
  for(const f of m.plan.feedback??[])if(f.type==="number"&&f.min>f.max)fail("Neplatný rozsah hodnocení");
  for(const v of m.plan.variants){const ids=new Set();function visit(bs:Manifest[],depth:number):number{if(depth>5)fail("Příliš hluboké opakování");let count=0;for(const b of bs){if(ids.has(b.id))fail("Duplicitní blok");ids.add(b.id);if(b.exerciseId&&!exercises.has(b.exerciseId))fail("Neznámý cvik");if(b.type==="sets"&&b.repsMin>b.repsMax)fail("Neplatný rozsah opakování");count+=b.type==="repeat"?b.repeatCount*visit(b.blocks,depth+1):1;if(count>2000)fail("Příliš mnoho rozvinutých bloků");}return count;}visit(v.blocks,0);}
+ visualItems(m);
  return m;
 }
 const decoder=new TextDecoder("utf-8",{fatal:true});

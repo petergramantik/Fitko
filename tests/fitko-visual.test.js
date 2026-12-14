@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {visualItems} from "../src/domain/fitkoVisual.ts";
+function example(){return {exercises:[{id:"squat",technique:[{assetId:"ok"}]}],assets:[{id:"ok",role:"technique"},{id:"bad",role:"technique"}],extensions:{"cz.fitko.visual":{version:"1.0.0",items:[{exerciseId:"squat",module:"error",assetId:"ok",order:0,view:"front",caption:"Správně",pairId:"knees",correctness:"correct"},{exerciseId:"squat",module:"error",assetId:"bad",order:1,view:"front",caption:"Chyba",pairId:"knees",correctness:"incorrect",correction:"Oprav polohu"}]}}};}
+test("optional visual extension and matched pairs",()=>{assert.deepEqual(visualItems({}),[]);assert.equal(visualItems(example()).length,2);});
+test("reject errors used as correct technique",()=>{const m=example();m.exercises[0].technique.push({assetId:"bad"});assert.throws(()=>visualItems(m));});
+test("reject unpaired or mismatched errors",()=>{const m=example();m.extensions["cz.fitko.visual"].items[1].view="side";assert.throws(()=>visualItems(m));});
