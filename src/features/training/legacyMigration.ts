@@ -2,6 +2,7 @@ import type {Workout,TimedPlan} from "../../domain/data";
 import {getExercise,exerciseGuideId} from "../../data/exercises";
 import {timedStepExerciseId} from "../../data/timedRoutines";
 import {legacyStrengthBlocks,legacyTimedBlocks,legacyKind} from "../../domain/fitkoLegacy";
+import {pendingGraphicReason} from "../../domain/fitkoImagePolicy";
 import {makeMediaAsset} from "../../domain/fitkoMedia";
 import {encodeFitkoV2,type Manifest} from "../../domain/fitkoV2";
 const images=import.meta.glob<string>("../../assets/exercises/*.webp",{eager:true,import:"default",query:"?url"});
@@ -29,8 +30,10 @@ export async function migrateLegacyPlan(p:Workout|TimedPlan){
  if(cat?.muscles)e.instruction+="\nZapojené svaly: "+cat.muscles;
  if(key&&advisory.has(key))e.safetyNotes.push("Správnost provedení tohoto cviku je vhodné konzultovat s odborníkem.");
  const d=cat?.phaseIllustrations;
- if(d){const bm=await getBitmap(d.asset);try{if(bm.width!==d.width||bm.height!==d.height)throw Error("Rozměry původní grafiky nesouhlasí: "+d.asset);for(const [i,f] of d.frames.entries()){const [x,y,w,h]=f.crop;if(x<0||y<0||w<1||h<1||x+w>bm.width||y+h>bm.height)throw Error("Neplatný výřez: "+d.asset);const {c,ctx}=canvas(w,h);ctx.drawImage(bm,x,y,w,h,0,0,w,h);const aid=await add(await bytes(c,"image/webp"),"image/webp","technique",f.alt);e.technique.push({assetId:aid,caption:t?.phases[i]?.[0]?t.phases[i][0]+": "+f.alt:f.alt,alt:f.alt});}}finally{bm.close();}}
- if(!e.technique.length)e.mediaOmissionReason="Původní plán neobsahuje samostatnou ilustraci této konkrétní techniky.";
+ const pending=d?pendingGraphicReason(d.asset):undefined;
+ if(d&&!pending){const bm=await getBitmap(d.asset);try{if(bm.width!==d.width||bm.height!==d.height)throw Error("Rozměry původní grafiky nesouhlasí: "+d.asset);for(const [i,f] of d.frames.entries()){const [x,y,w,h]=f.crop;if(x<0||y<0||w<1||h<1||x+w>bm.width||y+h>bm.height)throw Error("Neplatný výřez: "+d.asset);const {c,ctx}=canvas(w,h);ctx.drawImage(bm,x,y,w,h,0,0,w,h);const aid=await add(await bytes(c,"image/webp"),"image/webp","technique",f.alt);e.technique.push({assetId:aid,caption:t?.phases[i]?.[0]?t.phases[i][0]+": "+f.alt:f.alt,alt:f.alt});}}finally{bm.close();}}
+ if(!e.technique.length)e.mediaOmissionReason=pending?"Ilustrace čeká na technickou opravu: "+pending:"Původní plán neobsahuje samostatnou ilustraci této konkrétní techniky.";
+ if(pending)e.safetyNotes.push("Původní ilustrace byla dočasně vynechána. Řiď se textovým návodem; správnost provedení je vhodné konzultovat s odborníkem.");
  // Preserve legacy error images as separately labelled assets, never in the correct-technique sequence.
  for(const bad of cat?.illustrations??[]){const bm=await getBitmap(bad.asset);try{const {c,ctx}=canvas(bm.width,bm.height);ctx.drawImage(bm,0,0);const aid=await add(await bytes(c,"image/webp"),"image/webp","technique",bad.alt);m.extensions["cz.fitko.legacy"].unpairedErrors??=[];m.extensions["cz.fitko.legacy"].unpairedErrors.push({exerciseId:eid,assetId:aid,caption:bad.label});}finally{bm.close();}}
  m.exercises.push(e);return eid;}
