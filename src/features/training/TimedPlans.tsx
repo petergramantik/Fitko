@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PlanTransfer } from "./PlanTransfer";
 import { Archive, Copy, Pencil, Plus } from "lucide-react";
 import { PlanExerciseRow } from "./PlanExerciseRow";
 import {
@@ -81,7 +82,7 @@ export function TimedPlans({
   };
   return (
     <section className="panel timed-plans">
-      <h2>Nárazové tréninky</h2>
+      <h2>Časované tréninky</h2>
       {editor ? (
         <TimedPlanEditor
           plan={editor.plan}
@@ -180,6 +181,7 @@ export function TimedPlans({
                       <Archive size={16} aria-hidden="true" /> Archivovat
                     </button>
                   </div>
+                  <PlanTransfer entry={{type:"timed",plan}} write={write}/>
                   <ol className="timed-moves">
                     {steps.map((step) => {
                       const index = plan.steps.indexOf(step);

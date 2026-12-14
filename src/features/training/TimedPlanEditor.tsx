@@ -76,8 +76,8 @@ export function TimedPlanEditor({ plan, editing, onSave, onCancel }: Props) {
                 (!Number.isInteger(step.round) ||
                   step.round < 1 ||
                   step.round > 40)) ||
-              (step.phase === "work" &&
-                !choices.some(([id]) => id === timedStepExerciseId(step))),
+              (step.phase === "work" && !!step.exerciseId &&
+                !guidedExercises.some(([id]) => id === step.exerciseId)),
           )
         ) {
           setError(
@@ -127,6 +127,9 @@ export function TimedPlanEditor({ plan, editing, onSave, onCancel }: Props) {
           <option value="hiit">HIIT</option>
         </select>
       </label>
+      <label className="check-label"><input type="checkbox" checked={draft.regular??false} onChange={e=>setDraft({...draft,regular:e.target.checked})}/> Pravidelný trénink</label>
+      <label className="stack-label">Skupina variant<input value={draft.group??""} onChange={e=>setDraft({...draft,group:e.target.value||undefined})}/></label>
+      <label className="stack-label">Kategorie / ikona<select value={draft.category??draft.kind} onChange={e=>setDraft({...draft,category:e.target.value as TimedPlan["category"]})}><option value="mobility">Mobilita</option><option value="hiit">HIIT</option><option value="table-tennis">Stolní tenis</option><option value="footwork">Práce nohou</option></select></label>
       {draft.steps.map((step, index) => (
         <fieldset className="plan-item timed-edit-step" key={index}>
           <legend>
@@ -136,7 +139,6 @@ export function TimedPlanEditor({ plan, editing, onSave, onCancel }: Props) {
             <label className="stack-label">
               Cvik z knihovny
               <select
-                required
                 value={timedStepExerciseId(step) ?? ""}
                 onChange={(event) => {
                   const exerciseId = event.target.value;
@@ -156,7 +158,7 @@ export function TimedPlanEditor({ plan, editing, onSave, onCancel }: Props) {
                   );
                 }}
               >
-                <option value="">Vyber cvik</option>
+                <option value="">Vlastní cvik / pokyn</option>
                 {choices.map(([id, exercise]) => (
                   <option key={id} value={id}>
                     {exercise.name}
