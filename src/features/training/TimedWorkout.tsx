@@ -138,7 +138,7 @@ export function TimedWorkout({
     <section className="page-section">
       <h1>{draft.name ?? timedLabels[draft.kind]}</h1>
       <details className="panel"><summary>Přehled tréninku</summary><p>{Math.round(draft.steps.reduce((n,s)=>n+s.seconds,0)/60)} min · {draft.steps.length} úseků</p><ol className="timed-moves">{draft.steps.map((s,i)=><li key={i}><b>{s.title} · {s.seconds} s</b><p>{s.instruction}</p>{i>=stepIndex&&activeSince===undefined&&<label>Délka (s)<input type="number" min="1" max="600" value={s.seconds} onChange={e=>{const n=Number(e.target.value);if(Number.isInteger(n)&&n>=1&&n<=600)void onEdit(current=>{if(current.activeSince!==undefined||i<current.stepIndex||(i===current.stepIndex&&current.remainingMs!==current.steps[i].seconds*1000))return current;return {...current,steps:current.steps.map((s,j)=>j===i?{...s,seconds:n}:s),remainingMs:i===current.stepIndex?n*1000:current.remainingMs};});}}/></label>}</li>)}</ol></details>
-      <button className="text-button" disabled={busy} onClick={()=>{if(confirm("Zrušit rozpracovaný trénink bez uložení?"))void perform(onDiscard);}}>Zrušit trénink</button>
+      <button className="text-button" disabled={busy} onClick={()=>void perform(onDiscard)}>Zrušit trénink</button>
       <article className="panel timed-player">
         {step ? (
           <>

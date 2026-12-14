@@ -13,7 +13,7 @@ import {
 } from "../../data/exercises";
 import type { BodyArea, Equipment, Ex, Workout } from "../../domain/data";
 import { uid } from "../../domain/date";
-import { isModelPlan, loadLabels } from "../../domain/training";
+import { loadLabels } from "../../domain/training";
 
 type PlanProps = {
   workouts: Workout[];
@@ -346,7 +346,7 @@ export function PlanPage({
               <button className="text-button" onClick={() => open(workout)}>
                 <Pencil size={16} /> Upravit plán
               </button>
-              {(isModelPlan(workout) || !!workout.id) && (
+              {(!!workout.id) && (
                 <button
                   className="text-button"
                   onClick={() => onArchive(workout.id, true)}
@@ -405,7 +405,7 @@ export function PlanPage({
             {archived.map((workout) => (
               <article className="personal-slot" key={workout.id}>
                 <p>{workout.name}</p>
-                {(isModelPlan(workout) || !!workout.id) && (
+                {(!!workout.id) && (
                   <button
                     className="text-button"
                     onClick={() => onArchive(workout.id, false)}
