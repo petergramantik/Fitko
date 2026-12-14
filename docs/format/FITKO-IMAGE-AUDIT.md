@@ -1,5 +1,5 @@
 # Audit existujících ilustrací – 14.12.2026
-Výchozí revize main df565950b6a53a48585c7c05cece5ad4810cea73. 68 WebP souborů, 4 196 244 bajtů. Kontrola architektury všech, vizuální orientační kontrola 28. Nejde o odborné schválení biomechaniky; zbývajících 40 není vizuálně prohlédnuto. Bez přegenerování nebo přepsání stávajících souborů.
+Výchozí revize main df565950b6a53a48585c7c05cece5ad4810cea73. 68 WebP souborů, 4 196 244 bajtů. Kontrola architektury všech, vizuální orientační kontrola 38. Nejde o odborné schválení biomechaniky; zbývajících 30 není vizuálně prohlédnuto. Bez přegenerování nebo přepsání stávajících souborů.
 
 | Soubor (bez .webp) | Pozorování / další krok |
 |---|---|
@@ -31,5 +31,16 @@ Výchozí revize main df565950b6a53a48585c7c05cece5ad4810cea73. 68 WebP souborů
 | split-squat-phases | Srozumitelný postoj, doplnit čelní kontrolu kolena a chodidla. |
 | side-lying-external-rotation-phases | Chybí mapa hlubších rotátorů, ověřit stabilitu lokte a skutečný směr gravitace. |
 | askling-glider-phases | Ověřit podle odborného zdroje zejména zatížení stojné nohy, rozsah kyčle a návrat s pomocí rukou; prioritní lidská revize. |
+
+| band-pallof-phases | Frontalní pohled skrývá míru předpažení; doplnit šikmý pohled na paže, směr tahu a kontrolu rotace. |
+| bench-hip-thrust-phases | Ověřit kontakt horní části zad s lavicí, podložení osy, postavení krku; doplnit dvojici s nadměrným záklonem. |
+| bird-dog-phases | Poslední snímek má obě dlaně na zemi a stále zvednutou nohu; ověřit, zda odpovídá popsané fázi, doplnit jednoznačně protilehlé končetiny a návrat. |
+| bodyweight-hip-hinge-phases | Čitelný profil a návrat, doplnit srovnání pohybu v kyčlích a ohýbání páteře; rozlišit stabilizaci. |
+| bodyweight-reverse-lunge-phases | Zřetelné výchozí a spodní postavení; doplnit čelní kontrolu kolen, opory a směru kroku. |
+| cable-pull-through-phases | Vedení obou konců lana podél vnějších stran stehen je nejednoznačné; přednostně opravit podle konkrétní varianty s lanem mezi nohama, ověřit připojení ke spodní kladce. |
+| cable-rope-curl-phases | Úchop a spodní kladka viditelné; ověřit fyzickou návaznost kabelu a pohyb závaží, doplnit detail neutrálního úchopu. |
+| cable-row-standing-phases | Ověřit výšku kladky dle varianty, stabilitu trupu a pozici zadní nohy, doplnit pohled na rotaci. |
+| cable-single-pushdown-phases | Dobře viditelný loket a horní kladka; ověřit návaznost lana a hmotnostního bloku, doplnit chybu pohybu nadloktí. |
+| calf-raise-single-phases | Zadní pohled vhodný pro svalovou mapu, ale málo názorný pro výšku paty a oporu přední části chodidla; doplnit boční pohled. |
 
 Priorita: rehabilitační/rychlé cviky a nejasné úchopy; potom staré tmavé ilustrace a chybové dvojice; poté zbytek knihovny. Všechny položky zůstávají bez nového stavu approved. Další revize musí použít konkrétní technické zdroje a kontrolní protokol.
