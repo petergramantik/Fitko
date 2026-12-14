@@ -1,7 +1,7 @@
 # Závěrečný audit FITKO 2.0 – 14. 12. 2026
 
 ## Ověřená výchozí revize
-Commit 2cf044e64e5377cbb9cd947c273ec97f4311efc4: workflow 49403288493, 93 jednotkových testů, 40 E2E (Chromium/WebKit), produkční build – vše úspěšné. Novější ochrana proti zápisům během přerušené obnovy vyžaduje novou validaci.
+Commit 5ea94eebeacacb3d26b2f91b756b1d58fb5a319e: [workflow 49404715630](https://github.com/petergramantik/Fitko/actions/runs/49404715630), 93 jednotkových testů, 42 E2E (Chromium/WebKit), produkční build – vše úspěšné. Zahrnuje ochranu proti přerušené obnově a test upozornění v původní knihovně. Následující změny grafických zadání jsou dokumentační; před nasazením zkontrolovat skutečný poslední commit.
 
 ## Pokrytí
 - Univerzální přenosný ZIP, kontrola manifestu, integrity a limitů médií; lokální tvorba a editace, původní JSON import a převod, sdílení.
