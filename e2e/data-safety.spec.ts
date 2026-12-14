@@ -1056,3 +1056,34 @@ test("legacy strength export uses the universal archive and old JSON import uses
  await management.getByRole("button",{name:"Potvrdit import",exact:true}).click();
  await expect(page.locator(".training-tile").filter({hasText:"Starší plán E2E"})).toHaveCount(1);
 });
+
+test("recurring portable workout starts from calendar and completes exactly one occurrence",async({app,page})=>{
+ test.setTimeout(90000);
+ await page.clock.setFixedTime(new Date("2026-04-06T12:00:00+02:00"));
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await importPortable(page,management);
+ await page.getByRole("button",{name:"Kalendář",exact:true}).click();
+ await page.getByRole("button",{name:"Nová aktivita",exact:true}).click();
+ const choice=page.getByLabel("Přenosný trénink FITKO 2.0",{exact:true});
+ await choice.selectOption({label:"E2E přenosný plán · Krátká varianta"});
+ await page.getByLabel("Opakování",{exact:true}).selectOption("weekly");
+ await page.getByLabel("Plánované minuty",{exact:true}).fill("15");
+ await page.getByRole("button",{name:"Uložit plán aktivity",exact:true}).click();
+ const entries=page.locator(".history-card").filter({hasText:"E2E přenosný plán · Krátká varianta"});
+ await expect(entries).toHaveCount(12);
+ await entries.first().getByRole("button",{name:"Zahájit přenosný trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await page.getByLabel("Skutečná délka tréninku (min)",{exact:true}).fill("15");
+ await page.getByLabel("RPE",{exact:true}).fill("6");
+ await page.getByRole("button",{name:"Uložit trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Kalendář",exact:true}).click();
+ await expect(entries).toHaveCount(11);
+ await expect(entries.getByRole("button",{name:"Zahájit přenosný trénink",exact:true})).toHaveCount(0);
+ await page.getByRole("button",{name:"Progres",exact:true}).click();
+ const history=page.locator("article.panel").filter({has:page.getByRole("heading",{name:"Historie přenosných tréninků",exact:true})});
+ await expect(history.getByText(/^E2E přenosný plán · /)).toHaveCount(1);
+ await expect(page.locator("article.panel").filter({has:page.getByRole("heading",{name:"Historie sportovních aktivit",exact:true})}).getByText("E2E přenosný plán · Krátká varianta",{exact:true})).toHaveCount(0);
+});
