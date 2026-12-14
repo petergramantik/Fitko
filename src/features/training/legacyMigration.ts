@@ -3,7 +3,7 @@ import type {Workout,TimedPlan} from "../../domain/data";
 import {getExercise,exerciseGuideId} from "../../data/exercises";
 import {timedStepExerciseId} from "../../data/timedRoutines";
 import {legacyStrengthBlocks,legacyTimedBlocks,legacyKind} from "../../domain/fitkoLegacy";
-import {pendingGraphicReason} from "../../domain/fitkoImagePolicy";
+import {pendingGraphicReason,expertConsultationRecommended,expertConsultationNote} from "../../domain/fitkoImagePolicy";
 import {makeMediaAsset} from "../../domain/fitkoMedia";
 import {encodeFitkoV2,type Manifest} from "../../domain/fitkoV2";
 const images=import.meta.glob<string>("../../assets/exercises/*.webp",{eager:true,import:"default",query:"?url"});
@@ -23,7 +23,6 @@ async function techniqueBytes(c:HTMLCanvasElement){
  return {bytes:new Uint8Array(await blob.arrayBuffer()),mime:blob.type};
 }
 async function getBitmap(asset:string){const url=images["../../assets/exercises/"+asset+".webp"];if(!url)throw Error("Chybí původní obrázek "+asset);const r=await fetch(url);if(!r.ok)throw Error("Nelze načíst "+asset);return createImageBitmap(await r.blob());}
-const advisory=new Set(["askling-glider","band-external-rotation","band-internal-rotation","side-lying-external-rotation","kb-snatch","kb-swing","kb-squat-press","forearm-wall-slide","half-kneeling-hip-flexor"]);
 export async function migrateLegacyPlan(p:Workout|TimedPlan){
  const kind=legacyKind(p),isStrength="exercises" in p,metadata=p as (Workout|TimedPlan)&{regular?:boolean;group?:string;category?:string};
  let m:Manifest={format:"fitko-package",version:"2.0.0",packageId:id(),revision:1,locale:"cs-CZ",requiredFeatures:[],optionalFeatures:[],plan:{id:id(),name:p.name,sport:kind==="table-tennis"?"table-tennis":"general",category:kind,scheduleMode:isRegularPlan(p)?"regular":"one-off",iconAssetId:"",description:"Převedená kopie původního plánu Fitko.",goals:[],equipment:[],safetyNotes:[],variants:[]},exercises:[],assets:[],extensions:{"cz.fitko.legacy":{originalPlanId:p.id,kind,...(isStrength?{slot:p.slot,rampUp:p.rampUp,varied:p.varied}:{group:metadata.group})}}};
@@ -35,7 +34,7 @@ export async function migrateLegacyPlan(p:Workout|TimedPlan){
  const eq:string[]=[];if(cat?.equipment){let e=equipment.get(cat.equipment);if(!e){e=id();equipment.set(cat.equipment,e);m.plan.equipment.push({id:e,name:cat.equipment.slice(0,150)});}eq.push(e);}
  const e:Manifest={id:eid,name:cat?.name??name,instruction:t?setup:fallback||setup||"Vlastní cvik – doplň techniku.",equipment:eq,technique:[],safetyNotes:t?[t.safety]:[],...(key&&cat?{libraryId:key}:{})};
  if(cat?.muscles)e.instruction+="\nZapojené svaly: "+cat.muscles;
- if(key&&advisory.has(key))e.safetyNotes.push("Správnost provedení tohoto cviku je vhodné konzultovat s odborníkem.");
+ if(expertConsultationRecommended(key))e.safetyNotes.push(expertConsultationNote);
  const d=cat?.phaseIllustrations;
  const pending=d?pendingGraphicReason(d.asset):undefined;
  if(d&&!pending){const bm=await getBitmap(d.asset);try{if(bm.width!==d.width||bm.height!==d.height)throw Error("Rozměry původní grafiky nesouhlasí: "+d.asset);for(const [i,f] of d.frames.entries()){const [x,y,w,h]=f.crop;if(x<0||y<0||w<1||h<1||x+w>bm.width||y+h>bm.height)throw Error("Neplatný výřez: "+d.asset);const {c,ctx}=canvas(w,h);ctx.drawImage(bm,x,y,w,h,0,0,w,h);const frame=await techniqueBytes(c);const aid=await add(frame.bytes,frame.mime,"technique",f.alt);e.technique.push({assetId:aid,caption:t?.phases[i]?.[0]?t.phases[i][0]+": "+f.alt:f.alt,alt:f.alt});}}finally{bm.close();}}

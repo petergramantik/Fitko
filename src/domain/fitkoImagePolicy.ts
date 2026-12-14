@@ -10,3 +10,7 @@ export const graphicsPendingCorrection:Readonly<Record<string,string>>=Object.fr
  "reverse-lunge-phases":"Není jednoznačně znázorněn směr zadního kroku."
 });
 export function pendingGraphicReason(asset:string):string|undefined{return Object.hasOwn(graphicsPendingCorrection,asset)?graphicsPendingCorrection[asset]:undefined;}
+
+const advisoryExercises=new Set(["askling-glider","band-external-rotation","band-internal-rotation","side-lying-external-rotation","kb-snatch","kb-swing","kb-squat-press","forearm-wall-slide","half-kneeling-hip-flexor"]);
+export function expertConsultationRecommended(exerciseId?:string):boolean{return !!exerciseId&&advisoryExercises.has(exerciseId);}
+export const expertConsultationNote="Správnost provedení tohoto cviku je vhodné konzultovat s odborníkem.";
