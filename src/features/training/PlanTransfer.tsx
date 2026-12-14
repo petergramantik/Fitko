@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Share2, Download, Copy } from "lucide-react";
-import { addSharedPlan, decodePlan, encodePlan, type SharedPlan } from "../../domain/sharedPlan";
+import { addSharedPlan, type SharedPlan } from "../../domain/sharedPlan";
 import type { Data } from "../../domain/data";
+import { migrateLegacyPlan } from "./legacyMigration";
 export type PlanWrite=(update:(d:Data)=>Data)=>Promise<boolean>;
 export function PlanTransfer({entry,write}:{entry:SharedPlan;write:PlanWrite}){
- const [message,setMessage]=useState("");
- const file=()=>new File([encodePlan(entry)],entry.plan.name.replace(/[^\p{L}\p{N} -]/gu,"_")+".fitko",{type:"application/json"});
- const download=()=>{const f=file();const url=URL.createObjectURL(f);const a=document.createElement("a");a.href=url;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
- const share=async()=>{try{const f=file();if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:entry.plan.name});else download();}catch(e){if(!(e instanceof DOMException&&e.name==="AbortError"))setMessage("Sdílení se nezdařilo. Použij Export.");}};
- return <><div className="workout-actions"><button type="button" className="text-button" onClick={()=>void share()}><Share2 size={16}/> Sdílet plán</button><button type="button" className="text-button" onClick={download}><Download size={16}/> Exportovat plán</button><button type="button" className="text-button" onClick={async()=>{const copy={...entry,plan:{...entry.plan,name:entry.plan.name+" – kopie"}} as SharedPlan;setMessage(await write(d=>addSharedPlan(d,copy))?"Kopie vytvořena.":"Kopii se nepodařilo uložit.");}}><Copy size={16}/> Vytvořit kopii</button></div>{message&&<p role="status">{message}</p>}</>;
-}
-export function ImportPlan({write}:{write:PlanWrite}){
- const [message,setMessage]=useState("");
- return <div><label className="stack-label">Importovat tréninkový plán (.fitko)<input type="file" accept=".fitko,.json,application/json" onChange={async e=>{const input=e.currentTarget;const f=input.files?.[0];if(!f)return;try{if(f.size>1000000)throw Error("Soubor je příliš velký");const entry=decodePlan(await f.text());if(confirm("Importovat jako nový plán: "+entry.plan.name+"?"))setMessage(await write(d=>addSharedPlan(d,entry))?"Plán importován.":"Import se nepodařilo uložit.");}catch{setMessage("Neplatný nebo nepodporovaný soubor plánu.");}finally{input.value="";}}}/></label>{message&&<p role="status">{message}</p>}</div>;
+ const [message,setMessage]=useState(""),[busy,setBusy]=useState(false),[prepared,setPrepared]=useState<{key:string;file:File}>();
+ const key=JSON.stringify(entry);
+ const ready=prepared?.key===key?prepared.file:undefined;
+ async function file(){return new File([await migrateLegacyPlan(entry.plan)],entry.plan.name.replace(/[^\p{L}\p{N} -]/gu,"_")+".fitko",{type:"application/zip"});}
+ function download(f:File){const url=URL.createObjectURL(f);const a=document.createElement("a");a.href=url;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ async function prepare(exportOnly:boolean){setBusy(true);setMessage("");try{const f=await file();if(exportOnly){download(f);setMessage("Balíček FITKO 2.0 připraven ke stažení.");}else{setPrepared({key,file:f});setMessage("Balíček připraven. Nyní jej můžeš sdílet.");}}catch(e){setMessage(e instanceof Error?e.message:"Balíček nelze vytvořit.");}finally{setBusy(false);}}
+ async function share(){if(!ready){await prepare(false);return;}try{if(navigator.canShare?.({files:[ready]}))await navigator.share({files:[ready],title:entry.plan.name});else download(ready);}catch(e){if(!(e instanceof DOMException&&e.name==="AbortError"))setMessage("Sdílení se nezdařilo. Použij Export.");}}
+ return <><div className="workout-actions"><button type="button" className="text-button" disabled={busy} onClick={()=>void share()}><Share2 size={16}/> {ready?"Odeslat balíček":"Sdílet plán"}</button><button type="button" className="text-button" disabled={busy} onClick={()=>void prepare(true)}><Download size={16}/> Exportovat plán</button><button type="button" className="text-button" disabled={busy} onClick={async()=>{const copy={...entry,plan:{...entry.plan,name:entry.plan.name+" – kopie"}} as SharedPlan;setMessage(await write(d=>addSharedPlan(d,copy))?"Kopie vytvořena.":"Kopii se nepodařilo uložit.");}}><Copy size={16}/> Vytvořit kopii</button></div><p className="muted">Sdílení a export vytvářejí samostatný balíček FITKO 2.0 včetně dostupné techniky a ikony. Adaptivní sestava se přenáší jako aktuální snímek.</p>{busy&&<p role="status">Připravuji balíček…</p>}{message&&<p role="status">{message}</p>}</>;
 }

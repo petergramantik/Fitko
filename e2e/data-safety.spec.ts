@@ -1040,3 +1040,19 @@ test("create a new portable plan without importing and cancel an unsaved draft",
  await page.getByRole("button",{name:"Zrušit",exact:true}).click();
  await expect(page.locator(".training-tile").filter({hasText:"Nový trénink"})).toHaveCount(0);
 });
+
+test("legacy strength export uses the universal archive and old JSON import uses the same management control",async({app,page})=>{
+ test.setTimeout(90000);
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ const legacy=page.locator(".plan-card").filter({has:page.getByRole("heading",{name:/^Trénink A/})});
+ const event=page.waitForEvent("download");
+ await legacy.getByRole("button",{name:"Exportovat plán",exact:true}).click();
+ const decoded=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));
+ expect(decoded.manifest.plan.scheduleMode).toBe("regular");
+ expect(decoded.manifest.assets.some((a:{role:string})=>a.role==="technique")).toBe(true);
+ const old={format:"fitko-plan",version:1,type:"timed",plan:{id:"old-test",name:"Starší plán E2E",kind:"mobility",steps:[{title:"Zklidnění",instruction:"Klidně dýchej",seconds:30,phase:"work"}]}};
+ await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"old.fitko",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(old))});
+ await management.getByRole("button",{name:"Potvrdit import",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"Starší plán E2E"})).toHaveCount(1);
+});

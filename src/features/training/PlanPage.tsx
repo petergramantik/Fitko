@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import {PortablePlans} from "./PortablePlans";
 import {timedPlans as availableTimedPlans} from "../../data/timedRoutines";
 import { PlanLauncher } from "./PlanLauncher";
-import { PlanTransfer, ImportPlan, type PlanWrite } from "./PlanTransfer";
+import { PlanTransfer, type PlanWrite } from "./PlanTransfer";
 import type { Data } from "../../domain/data";
 import { Archive, Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
 import { PlanExerciseAccordion, PlanExerciseRow } from "./PlanExerciseRow";
@@ -333,7 +333,7 @@ export function PlanPage({
         <article className="panel"><h2>Pravidelné</h2><PlanLauncher data={data} date={date} regular={true} start={onStart} startTimed={onStartTimed} extra={regular}/></article>
         <article className="panel"><h2>Nárazové</h2><PlanLauncher data={data} date={date} regular={false} start={onStart} startTimed={onStartTimed} extra={oneOff}/></article>
         <details className="panel training-management"><summary>Správa tréninkových plánů</summary>
-        {management}<ImportPlan write={write}/>
+        {management}
         {timedPlans}
         {activeWorkouts.map((workout) => (
           <article className="panel plan-card" key={workout.id}>
