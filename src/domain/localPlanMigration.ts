@@ -57,3 +57,5 @@ export function bindMigratedCalendar(data:Data,journal:LocalPlanMigrationJournal
   return {...rest,portablePlan:journal.bindings[workoutId]};
  })};
 }
+
+export async function sourceDraftHash(data:Pick<Data,"draft"|"timedDraft">){return sha256(new TextEncoder().encode(JSON.stringify([data.draft??null,data.timedDraft??null])));}

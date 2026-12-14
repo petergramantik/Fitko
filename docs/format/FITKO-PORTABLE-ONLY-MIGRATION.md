@@ -12,3 +12,6 @@ Cíl: čerstvá instalace bez tréninkových plánů, osobní plány výhradně 
 
 ## Stav této revize
 Implementováno: příprava skupin/variant, rozlišení footwork, vazby původních ID na nové varianty, kontrola integrity ZIP, archivní metadata v lokálním úložišti a úplné záloze, transakční dávkový zápis a žurnál, nedestruktivní přesměrování kalendáře. Zatím nezapojeno do automatického startu. Nečistit ani neměnit produkční data před dokončením kroků 3–5 a E2E validací. Nová instalace stále používá předchozí produkční chování; není cílovým stavem.
+
+## Druhá revize
+Přidán převod snímku aktivního silového/časovaného tréninku do PortableRun. U silového jsou potvrzené série přiřazeny k rozvinutým krokům včetně jednotek; první nedokončená série zachovává rozepsané hodnoty, pozdější potvrzené kroky se při pokračování přeskočí. Kompletní původní průběh včetně RIR a dalších údajů zůstává soukromým záznamem běhu, nikoli součástí sdíleného balíčku. U časovaného tréninku se zachovává pozice a pozastavený zbývající čas; starší souhrn intervalů nedovoluje odvodit individuální výsledky, proto se nevymýšlejí. Přidán atomický zápis aktivního běhu v téže IDB transakci a kontrola hashů zdrojového draftu. Převod zatím není spuštěn automaticky. Zbývá plná integrace, obsluha více rozepsaných sérií v novém přehrávači, úplné zálohy/recovery a regresní testy celého přechodu.

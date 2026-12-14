@@ -29,7 +29,8 @@ export function samePackageVersion(current:Disk<StoredPackage>|undefined,expecte
 export async function updatePackage(expected:StoredPackage,manifest:Manifest,media?:Map<string,Uint8Array>){const id=expected.id;const old=await getPackage(id);if(!old)throw Error("Plán nenalezen");if(!samePackageVersion(old,expected)||manifest.revision!==old.manifest.revision)throw Error("Plán byl mezitím změněn; otevři editor znovu.");const entries=media??(await decodeFitkoV2(new Uint8Array(await old.archive.arrayBuffer()))).entries;const next={...manifest,packageId:old.manifest.packageId,revision:old.manifest.revision+1};const bytes=await encodeFitkoV2(next,entries);const item={...old,versionToken:crypto.randomUUID(),manifest:next,archive:new Blob([bytes],{type:"application/zip"})};await guardedUpdate<Disk<StoredPackage>>(STORE,id,current=>{if(!samePackageVersion(current,expected))throw Error("Plán byl mezitím změněn; otevři editor znovu.");return {...item,archive:bytes};});return item;}
 export async function exportPackage(id:string){const p=await getPackage(id);if(!p)throw Error("Plán nenalezen");return new File([p.archive],p.manifest.plan.name.replace(/[^\p{L}\p{N} -]/gu,"_")+".fitko",{type:"application/zip"});}
 
-export type PortableRun={id:string;versionToken?:string;packageId:string;variantId:string;manifest:Manifest;archive:Blob;createdAt:number;index:number;remaining:number;deadline?:number;results:Record<string,unknown>;reps:string;weight:string;feedback:Record<string,string|number|boolean>;finishedAt?:number;durationMin?:number;calendarOccurrence?:{eventId:string;originalDate:string}};
+export type MigrationProgress={strength:import("./data.ts").Draft}|{timed:import("./data.ts").TimedDraft};
+export type PortableRun={migrationProgress?:MigrationProgress;id:string;versionToken?:string;packageId:string;variantId:string;manifest:Manifest;archive:Blob;createdAt:number;index:number;remaining:number;deadline?:number;results:Record<string,unknown>;reps:string;weight:string;feedback:Record<string,string|number|boolean>;finishedAt?:number;durationMin?:number;calendarOccurrence?:{eventId:string;originalDate:string}};
 export const listRuns=async()=>(await run<Disk<PortableRun>[]>("readonly",s=>s.getAll(),"runs")).map(x=>unpack<PortableRun>(x));
 async function guardedUpdate<T>(store:string,id:string,update:(current:T|undefined)=>T|undefined):Promise<T|undefined>{const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction([store,"recovery"],"readwrite"),s=tx.objectStore(store);let result:T|undefined;let failure:unknown;beforeMutation(tx,()=>{const q=s.get(id);q.onsuccess=()=>{try{result=update(q.result);if(result===undefined)s.delete(id);else s.put(result);}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failure??tx.error??Error("Změnu nelze uložit"));tx.onerror=()=>reject(failure??tx.error);});}finally{db.close();}}
 export function sameRunVersion(current:Disk<PortableRun>|undefined,expected:PortableRun){return !!current&&current.id==="active"&&expected.id==="active"&&current.createdAt===expected.createdAt&&current.packageId===expected.packageId&&current.variantId===expected.variantId&&current.versionToken===expected.versionToken;}
@@ -64,17 +65,19 @@ export const acknowledgeFullRestore=async()=>{await run("readwrite",s=>s.delete(
  * The journal contains only identity mappings, never personal training results.
  * Interrupted localStorage cleanup can retry without re-inserting packages.
  */
-export type LocalPlanMigrationJournal={sourceHash:string;bindings:Record<string,{packageId:string;variantId:string}>;packageIds:string[]};
+export type LocalPlanMigrationJournal={sourceHash:string;draftHash?:string;bindings:Record<string,{packageId:string;variantId:string}>;packageIds:string[]};
 export const localPlanMigrationJournal=()=>run<LocalPlanMigrationJournal|undefined>("readonly",s=>s.get("local-plan-migration-v2"),"recovery");
-export async function stageLocalPlanMigration(items:StoredPackage[],journal:LocalPlanMigrationJournal){
+export async function stageLocalPlanMigration(items:StoredPackage[],journal:LocalPlanMigrationJournal,active?:PortableRun){
  if(!/^[a-f0-9]{64}$/.test(journal.sourceHash)||items.length!==journal.packageIds.length||new Set(journal.packageIds).size!==items.length||items.some(p=>!journal.packageIds.includes(p.id)))throw Error("Neplatný migrační záznam");
- const disk=await Promise.all(items.map(pack));const db=await open();
+ if(active&&active.id!=="active")throw Error("Neplatný rozpracovaný trénink");
+ const disk=await Promise.all(items.map(pack)),activeDisk=active?await pack(active):undefined;const db=await open();
  try{await new Promise<void>((resolve,reject)=>{
-  const tx=db.transaction([STORE,"recovery"],"readwrite"),p=tx.objectStore(STORE),r=tx.objectStore("recovery");let failure:unknown;
+  const tx=db.transaction([STORE,"runs","recovery"],"readwrite"),p=tx.objectStore(STORE),r=tx.objectStore("recovery");let failure:unknown;
   beforeMutation(tx,()=>{const q=r.get("local-plan-migration-v2");q.onsuccess=()=>{try{
    const previous=q.result as LocalPlanMigrationJournal|undefined;
-   if(previous){if(previous.sourceHash!==journal.sourceHash)throw Error("Zdrojové plány se během převodu změnily. Původní data zůstala zachována.");return;}
+   if(previous){if(previous.sourceHash!==journal.sourceHash||previous.draftHash!==journal.draftHash)throw Error("Zdrojové plány se během převodu změnily. Původní data zůstala zachována.");return;}
    for(const item of disk)p.add({...item,versionToken:crypto.randomUUID()});
+   if(activeDisk)tx.objectStore("runs").add({...activeDisk,versionToken:crypto.randomUUID()});
    r.add(journal,"local-plan-migration-v2");
   }catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
   tx.oncomplete=()=>{notify();resolve();};tx.onabort=()=>reject(failure??tx.error??Error("Převod plánů selhal"));tx.onerror=()=>reject(failure??tx.error);
