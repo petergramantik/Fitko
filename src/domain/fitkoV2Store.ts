@@ -67,7 +67,7 @@ export const acknowledgeFullRestore=async()=>{await run("readwrite",s=>s.delete(
  */
 export type LocalPlanMigrationJournal={sourceHash:string;draftHash?:string;bindings:Record<string,{packageId:string;variantId:string}>;packageIds:string[]};
 export const localPlanMigrationJournal=()=>run<LocalPlanMigrationJournal|undefined>("readonly",s=>s.get("local-plan-migration-v2"),"recovery");
-export async function stageLocalPlanMigration(items:StoredPackage[],journal:LocalPlanMigrationJournal,active?:PortableRun){
+export async function stageLocalPlanMigration(items:StoredPackage[],journal:LocalPlanMigrationJournal,active?:PortableRun,source?:{raw:string|null;draftRaw:string|null}){
  if(!/^[a-f0-9]{64}$/.test(journal.sourceHash)||items.length!==journal.packageIds.length||new Set(journal.packageIds).size!==items.length||items.some(p=>!journal.packageIds.includes(p.id)))throw Error("Neplatný migrační záznam");
  if(active&&active.id!=="active")throw Error("Neplatný rozpracovaný trénink");
  const disk=await Promise.all(items.map(pack)),activeDisk=active?await pack(active):undefined;const db=await open();
@@ -79,6 +79,7 @@ export async function stageLocalPlanMigration(items:StoredPackage[],journal:Loca
    for(const item of disk)p.add({...item,versionToken:crypto.randomUUID()});
    if(activeDisk)tx.objectStore("runs").add({...activeDisk,versionToken:crypto.randomUUID()});
    r.add(journal,"local-plan-migration-v2");
+   if(source)r.put(source,"local-plan-migration-source");
   }catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
   tx.oncomplete=()=>{notify();resolve();};tx.onabort=()=>reject(failure??tx.error??Error("Převod plánů selhal"));tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}
@@ -88,3 +89,15 @@ export async function setPackageArchived(expected:StoredPackage,archived:boolean
  await guardedUpdate<Disk<StoredPackage>>(STORE,expected.id,current=>{if(!samePackageVersion(current,expected))throw Error("Plán byl mezitím změněn.");return {...current!,archived,versionToken:crypto.randomUUID()};});
  notify();
 }
+
+/** Retire the staging journal only after the new localStorage document is durable.
+ * The private source snapshot remains available for emergency recovery, not plan sharing.
+ */
+export async function completeLocalPlanMigration(sourceHash:string,draftHash:string|undefined){
+ const db=await open();try{await new Promise<void>((resolve,reject)=>{
+  const tx=db.transaction("recovery","readwrite"),s=tx.objectStore("recovery");const q=s.get("local-plan-migration-v2");
+  q.onsuccess=()=>{const j=q.result as LocalPlanMigrationJournal|undefined;if(j?.sourceHash===sourceHash&&j.draftHash===draftHash)s.delete("local-plan-migration-v2");};
+  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error??Error("Migrační potvrzení selhalo"));tx.onerror=()=>reject(tx.error);
+ });}finally{db.close();}
+}
+export const localPlanMigrationSource=()=>run<{raw:string|null;draftRaw:string|null}|undefined>("readonly",s=>s.get("local-plan-migration-source"),"recovery");

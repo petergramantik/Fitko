@@ -276,6 +276,8 @@ export function validateData(value, initial) {
     throw Error("Invalid data");
   if (value.schemaVersion !== undefined && value.schemaVersion !== 1)
     throw Error("Unsupported schema");
+  if(value.planFormat!==undefined&&value.planFormat!==2)throw Error("Unsupported plan format");
+  if(value.planFormat===2&&(value.workouts?.length||value.timedPlans?.length||value.draft||value.timedDraft||value.events?.some(e=>e?.workoutId)))throw Error("Mixed plan formats");
   for (const key of collections) {
     if (value[key] !== undefined && !Array.isArray(value[key]))
       throw Error("Invalid " + key);
