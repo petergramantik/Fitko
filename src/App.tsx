@@ -5,7 +5,8 @@ import { isReset, resetLightDay } from "./data/ttReset";
 import { HealthPage } from "./features/health/HealthPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
 import { ExerciseLibrary } from "./features/library/ExerciseLibrary";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { consumeLocalBack } from "./domain/useBackStep";
 import { Dashboard } from "./features/today/Dashboard";
 import { ProgressPage } from "./features/progress/ProgressPage";
 import { NutritionPage } from "./features/nutrition/NutritionPage";
@@ -302,17 +303,24 @@ export default function App() {
       navigate("workout");
       return;
     }
-    if (timedDraft) {
+    if (timedDraft?.planId === planId) {
       navigate("timed");
       return;
     }
-    const selected = timedPlans(data).find(p => p.id === planId);
+    const selected = timedPlans(data).find(p => p.id === planId && !p.archived);
+    if (!selected) {setToast("Vybraný trénink nebyl nalezen.");return;}
+    // Never open a different saved draft as if it were the selected plan.
+    // Replace only after explicit consent, and only in the same successful write.
+    if (timedDraft && !confirm("Máš rozpracovaný trénink „"+(timedDraft.name??"časovaný trénink")+"“. Chceš jej zrušit bez uložení a otevřít „"+selected.name+"“?")) {
+      setToast("Rozpracovaný trénink zůstává uložený. Pokračovat můžeš z Tréninku.");
+      return;
+    }
     const caution = health.ill ? "Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič." : health.areas.size ? "Aktivní zdravotní omezení: vynech bolestivé pohyby." : selected?.kind === "hiit" ? timed.hiitBlock(selected.steps.reduce((n,s)=>n+s.seconds,0)/60) : undefined;
     const resetCaution = isReset(planId) && !planId.endsWith("-light") && (resetLightDay(data,date) || (planId.includes("-foot") && ![1,4,6].includes(new Date(date+"T12:00:00").getDay()))) ? "Dnes se doporučuje lehká varianta kvůli regeneraci." : undefined;
     if ((caution || resetCaution) && !confirm([caution,resetCaution,"Přesto otevřít trénink?"].filter(Boolean).join("\n"))) return;
     let message = "Trénink se nepodařilo připravit.";
     const saved = await storage.write((current) => {
-      if (current.draft || current.timedDraft) return current;
+      if (current.draft || JSON.stringify(current.timedDraft??null)!==JSON.stringify(timedDraft??null)) return current;
       const day = today();
       const plan = timedPlans(current).find(
         (item) => item.id === planId && !item.archived,
@@ -379,12 +387,48 @@ export default function App() {
         "Aktivitu se nepodařilo uložit. Rozpracovaný trénink je dostupný v Tréninku.",
       );
   };
-  const navigate = (tab: Tab) => {
-    if (screen === "timed" && tab !== "timed")
-      void editTimed((current) => pauseTimedDraft(current, Date.now()));
-    setTab(tab);
-    window.scrollTo(0, 0);
+  const screenRef=useRef(screen);
+  screenRef.current=screen;
+  const activityRef=useRef(activity);
+  activityRef.current=activity;
+  const navKey=useRef(crypto.randomUUID());
+  const applyScreen=(next:Tab,entry?:Occurrence)=>{
+    if(screenRef.current==="timed"&&next!=="timed")void editTimed(current=>pauseTimedDraft(current,Date.now()));
+    screenRef.current=next;
+    if(next==="activity"&&entry){activityRef.current=entry;setActivity(entry);}
+    setTab(next);window.scrollTo(0,0);
   };
+  const navState=(next:Tab,entry?:Occurrence)=>({fitkoNav:navKey.current,screen:next,...(next==="activity"&&entry?{activity:entry}:{})});
+  const navigate = (next: Tab,entry?:Occurrence) => {
+    const target=entry??activityRef.current;
+    if(screenRef.current!==next || next==="activity"&&entry?.id!==activityRef.current?.id)
+      history.pushState(navState(next,target),"");
+    applyScreen(next,target);
+  };
+  const onBackRef=useRef<(event:PopStateEvent)=>void>(()=>{});
+  onBackRef.current=(event)=>{
+    // A subview can consume Back without losing the underlying navigation entry.
+    if(consumeLocalBack()){history.pushState(navState(screenRef.current,activityRef.current),"");return;}
+    const state=event.state;
+    if(state?.fitkoNav===navKey.current&&state.screen&& !state.anchor){
+      const next:Tab=state.screen;
+      applyScreen(next,state.activity);
+    }else{
+      // Keep one in-app entry above the launch boundary. Back at the root stays on Dnes.
+      const next:Tab=screenRef.current==="timed"||screenRef.current==="workout"?"plan":"today";
+      history.pushState(navState(next),"");applyScreen(next);
+    }
+  };
+  useEffect(()=>{
+    // StrictMode effect replay must not add another launch boundary.
+    if(history.state?.fitkoNav!==navKey.current){
+      history.replaceState({fitkoNav:navKey.current,anchor:true},"");
+      history.pushState(navState(screenRef.current,activityRef.current),"");
+    }
+    const listener=(e:PopStateEvent)=>onBackRef.current(e);
+    window.addEventListener("popstate",listener);
+    return()=>window.removeEventListener("popstate",listener);
+  },[]);
   return (
     <div className="app-shell">
       <a href="#main" className="skip-link">
@@ -417,7 +461,7 @@ export default function App() {
             calendar={() => navigate("calendar")}
             openPlans={()=>{setPortableLaunch(n=>n+1);navigate("plan");}} startPortable={startPortable}
             startTimed={startTimed}
-            openActivity={entry=>{setActivity(entry);navigate("activity");}}
+            openActivity={entry=>navigate("activity",entry)}
           />
         )}
         {tab === "workout" && draft && health.ill && <p className="panel guide-focus" role="status">Při nemoci se doporučuje odpočinek. Při horečce, bolesti na hrudi nebo dušnosti necvič.</p>}
@@ -533,7 +577,7 @@ export default function App() {
           />
         )}
         {tab === "history" && (
-          <ProgressPage data={data} date={date} write={storage.write} onActivity={entry=>{setActivity(entry);navigate("activity");}} />
+          <ProgressPage data={data} date={date} write={storage.write} onActivity={entry=>navigate("activity",entry)} />
         )}
         {tab === "activity" && activity && <CalendarPage key={activity.id} data={data} date={date} write={storage.write} start={start} startPortable={startPortable} initialOccurrence={activity} onBack={()=>navigate(activity.date<date?"history":"today")}/>}
         {tab === "calendar" && (

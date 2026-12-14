@@ -1135,3 +1135,52 @@ test("audited exercise guide keeps instructions and shows nonblocking consultati
  await page.getByRole("button",{name:"Trénink",exact:true}).click();
  await expect(page.locator(".training-tile").filter({hasText:/Trénink A/})).toBeEnabled();
 });
+
+test("selecting Footwork Reset never silently resumes BH Reset; cancellation preserves the draft",async({app,page})=>{
+ await openControlled(page,app.url);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"BH Reset",exact:true}).click();
+ await page.getByRole("button",{name:/BH Reset · 5 min/}).click();
+ await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Footwork Reset",exact:true}).click();
+ page.once("dialog",d=>d.dismiss());
+ await page.getByRole("button",{name:/Footwork Reset · 5 min/}).click();
+ await expect(page.getByText("Rozpracovaný trénink zůstává uložený. Pokračovat můžeš z Tréninku.",{exact:true})).toBeVisible();
+ await page.getByRole("button",{name:/Pokračovat v tréninku/}).first().click();
+ await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Footwork Reset",exact:true}).click();
+ page.on("dialog",d=>d.accept());
+ await page.getByRole("button",{name:/Footwork Reset · 5 min/}).click();
+ await expect(page.getByRole("heading",{name:"Footwork Reset · 5 min",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toHaveCount(0);
+ await page.reload();
+ await expect(page.getByRole("heading",{name:"Footwork Reset · 5 min",exact:true})).toBeVisible();
+});
+test("browser back closes a variant picker then returns to Today without leaving Fitko",async({app,page})=>{
+ await openControlled(page,app.url);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Footwork Reset",exact:true}).click();
+ await expect(page.getByRole("button",{name:/Footwork Reset · 5 min/})).toBeVisible();
+ await page.evaluate(()=>history.back());
+ await expect(page.getByRole("button",{name:/Footwork Reset · 5 min/})).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Trénink",exact:true})).toHaveAttribute("aria-current","page");
+ await page.evaluate(()=>history.back());
+ await expect(page.getByRole("button",{name:"Dnes",exact:true})).toHaveAttribute("aria-current","page");
+ await page.evaluate(()=>history.back());
+ await expect(page.getByRole("button",{name:"Dnes",exact:true})).toHaveAttribute("aria-current","page");
+});
+test("browser back pauses a running timed workout and preserves it for resume",async({app,page})=>{
+ await openControlled(page,app.url);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"BH Reset",exact:true}).click();
+ await page.getByRole("button",{name:/BH Reset · 5 min/}).click();
+ await page.getByRole("button",{name:"Spustit časovač",exact:true}).click();
+ await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toBeVisible();
+ await page.evaluate(()=>history.back());
+ await expect(page.getByRole("button",{name:"Trénink",exact:true})).toHaveAttribute("aria-current","page");
+ await page.getByRole("button",{name:/Pokračovat v tréninku/}).first().click();
+ await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toHaveCount(0);
+});

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import {useBackStep} from "../../domain/useBackStep";
 import { PlanTransfer } from "./PlanTransfer";
 import { Archive, Copy, Pencil, Plus } from "lucide-react";
 import { PlanExerciseRow } from "./PlanExerciseRow";
@@ -37,6 +38,7 @@ export function TimedPlans({
     plan: TimedPlan;
     original?: TimedPlan;
   }>();
+  useBackStep(!!editor,()=>{if(confirm("Zahodit neuložené změny plánu?"))setEditor(undefined);});
   const [status, setStatus] = useState("");
   const [starting, setStarting] = useState(false);
   const plans = timedPlans(data);

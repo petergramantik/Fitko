@@ -1,3 +1,4 @@
+import {useBackStep} from "../../domain/useBackStep";
 import {useEffect,useState,useRef,type ReactNode} from "react";
 import {decodeFitkoV2,encodeFitkoV2,type Manifest} from "../../domain/fitkoV2";
 import {listPackages,importPackage,removePackage,updatePackage,activeRun,beginRun,saveRun,cancelRun,finishRun,type PortableRun,type StoredPackage} from "../../domain/fitkoV2Store";
@@ -27,6 +28,7 @@ function VisualGuide({run,exercise}:{run:Run;exercise:Manifest}){
 function PortableIcon({item}:{item:StoredPackage}){const [url,setUrl]=useState("");useEffect(()=>{let alive=true,u="";void item.archive.arrayBuffer().then(b=>decodeFitkoV2(new Uint8Array(b))).then(r=>{if(!alive)return;const a=r.manifest.assets.find((a:Manifest)=>a.id===r.manifest.plan.iconAssetId);const bytes=a&&r.entries.get(a.path);if(bytes){u=URL.createObjectURL(new Blob([Uint8Array.from(bytes)],{type:a.mime}));setUrl(u);}}).catch(()=>{});return()=>{alive=false;if(u)URL.revokeObjectURL(u);};},[item.archive]);return url?<img src={url} alt="" width={42} height={42} style={{objectFit:"contain"}}/>:<TrainingIcon kind={portableKind(item.manifest)}/>;}
 function Player({run,close}:{run:Run;close:()=>void}){
  const [steps]=useState(()=>expandProgram(run.variant.blocks));const [state,setState]=useState(run.record);const ref=useRef(state);const pending=useRef(false);const queue=useRef<((s:PortableRun)=>PortableRun)[]>([]);const [error,setError]=useState("");const [working,setWorking]=useState(false);
+ useBackStep(true,()=>{if(!pending.current)close();});
  const {index,deadline,remaining,reps,weight,results,feedback}=state;
  const step=steps[index],block=step?.block,exercise=run.manifest.exercises.find((e:Manifest)=>e.id===block?.exerciseId);
  const [now,setNow]=useState(Date.now);
@@ -63,6 +65,7 @@ async function newPackageDraft():Promise<StoredPackage>{
 }
 export function PortablePlans({busy,legacy=[],layout,launch,consumeLaunch}:{busy:boolean;launch?:number;consumeLaunch?:()=>void;legacy?:(Workout|TimedPlan)[];layout:(parts:{regular:ReactNode;oneOff:ReactNode;management:ReactNode;resume:ReactNode})=>ReactNode}){
  const [items,setItems]=useState<StoredPackage[]>([]),[message,setMessage]=useState(""),[working,setWorking]=useState(false),[run,setRun]=useState<Run>(),[selected,setSelected]=useState<StoredPackage>(),[draft,setDraft]=useState<PortableRun>(),[pendingImport,setPendingImport]=useState<{archive:Blob;manifest:Manifest}>();
+ useBackStep(!!pendingImport&&!selected&&!run,()=>{if(!working)setPendingImport(undefined);});
  const refresh=async()=>{setItems(await listPackages());setDraft(await activeRun());};
  useEffect(()=>{void refresh().catch(()=>setMessage("Lokální úložiště není dostupné."));},[]);
  const consumed=useRef(false);
