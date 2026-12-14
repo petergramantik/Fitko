@@ -1,0 +1,74 @@
+{
+  "format": "fitko-package",
+  "version": "2.0.0",
+  "packageId": "6af6902d-7546-4bc5-80b8-4886f1178638",
+  "revision": 1,
+  "locale": "cs-CZ",
+  "requiredFeatures": [
+    "timed",
+    "manual"
+  ],
+  "optionalFeatures": [],
+  "plan": {
+    "id": "demo",
+    "name": "Test formátu – nikoli tréninkový návod",
+    "sport": "general",
+    "category": "demo",
+    "scheduleMode": "one-off",
+    "iconAssetId": "icon",
+    "description": "Syntetická ukázka struktury. Nejde o doporučenou tréninkovou sestavu.",
+    "goals": [
+      "Ověřit formát a offline ikonu."
+    ],
+    "equipment": [],
+    "safetyNotes": [
+      "Pouze testovací data."
+    ],
+    "variants": [
+      {
+        "id": "short",
+        "name": "Krátká ukázka",
+        "blocks": [
+          {
+            "id": "b1",
+            "type": "timed",
+            "title": "Test časovače",
+            "phase": "work",
+            "durationSec": 10
+          },
+          {
+            "id": "b2",
+            "type": "manual",
+            "title": "Test potvrzení",
+            "phase": "cooldown",
+            "instruction": "Potvrď testovací úsek."
+          }
+        ]
+      }
+    ],
+    "feedback": [
+      {
+        "id": "rpe",
+        "label": "RPE",
+        "type": "number",
+        "min": 0,
+        "max": 10
+      }
+    ]
+  },
+  "exercises": [],
+  "assets": [
+    {
+      "id": "icon",
+      "path": "assets/icon.png",
+      "mime": "image/png",
+      "bytes": 1506,
+      "sha256": "e1a712112c0167bf1bf52e784e7f0f7f3624183aa70a9c2226c693a6b23eda35",
+      "role": "icon",
+      "alt": "Syntetická testovací ikona činky",
+      "width": 256,
+      "height": 256,
+      "credit": "Fitko format fixture"
+    }
+  ]
+}
