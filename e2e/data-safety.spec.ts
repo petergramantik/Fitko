@@ -859,6 +859,10 @@ async function portableFixture(){
  const manifest={format:"fitko-package",version:"2.0.0",packageId:"12345678-1234-4234-8234-123456789abc",revision:1,locale:"cs-CZ",requiredFeatures:["timed","manual"],optionalFeatures:[],plan:{id:"test",name:"E2E přenosný plán",sport:"general",category:"general",scheduleMode:"one-off",iconAssetId:"icon",description:"Test přenositelnosti",goals:[],equipment:[],safetyNotes:[],variants:[{id:"v",name:"Krátká varianta",blocks:[{id:"b",type:"timed",title:"Testovací interval",phase:"work",durationSec:10,exerciseId:"ex"},{id:"m",type:"manual",title:"Testovací úkol",phase:"cooldown",instruction:"Potvrď úkol"}]}]},exercises:[{id:"ex",name:"Testovací cvik",instruction:"Testovací popis",equipment:[],technique:[{assetId:"tech",caption:"Testovací snímek",alt:"Ukázka cviku"}],safetyNotes:[]}],assets:[{id:"icon",path:"assets/icon.png",mime:"image/png",bytes:icon.length,sha256:hash,role:"icon",alt:"Ikona",width:1,height:1},{id:"tech",path:"assets/tech.png",mime:"image/png",bytes:icon.length,sha256:hash,role:"technique",alt:"Ukázka cviku",width:1,height:1}]};
  return Buffer.from(await encodeFitkoV2(manifest,new Map([["assets/icon.png",icon],["assets/tech.png",icon]])));
 }
+async function importPortable(page:Page,management:Locator){
+ await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ try{await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1,{timeout:15000});}catch(e){const details=await management.innerText().catch(()=>"");throw new Error("Import FITKO 2.0 neproběhl: "+details+"\n"+String(e));}
+}
 async function openPortableManagement(page:Page){
  await page.getByRole("button",{name:"Trénink",exact:true}).click();
  const management=page.locator("details.training-management");
@@ -870,7 +874,7 @@ test("portable plan import, revision, export, offline resume, completion and ful
  page.on("dialog",d=>d.accept());
  await openControlled(page,app.url);
  let management=await openPortableManagement(page);
- await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ await importPortable(page,management);
  await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
  await management.getByText("E2E přenosný plán · nárazový",{exact:true}).click();
  await management.getByRole("button",{name:"Upravit plán",exact:true}).click();
@@ -935,7 +939,7 @@ test("portable stale draft cannot overwrite newer progress from another browser 
  page.on("dialog",d=>d.accept());
  await openControlled(page,app.url);
  const management=await openPortableManagement(page);
- await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ await importPortable(page,management);
  await page.locator(".training-tile").filter({hasText:"E2E přenosný plán"}).click();
  await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
  await expect(page.getByRole("timer")).toHaveText("0:10");
@@ -967,7 +971,7 @@ test("failed full restore rolls back portable records and preserves previous com
  await page.getByRole("button",{name:"Exportovat úplnou zálohu",exact:true}).click();
  const raw=await readFile((await (await backupEvent).path())!);
  const management=await openPortableManagement(page);
- await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ await importPortable(page,management);
  await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
  await openSettings(page);
  await page.evaluate(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==="fitko-data-v1")throw new DOMException("Simulated storage error","QuotaExceededError");return original.call(this,key,value);};});
@@ -985,7 +989,7 @@ test("interrupted restore is detected after restart and recovery is available fr
  page.on("dialog",d=>d.accept());
  await openControlled(page,app.url);
  const management=await openPortableManagement(page);
- await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ await importPortable(page,management);
  await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
  // Model the durable boundary after the portable transaction, before legacy storage is replaced.
  await page.evaluate(async()=>{const r=indexedDB.open("fitko-portable-packages",3);const db=await new Promise<IDBDatabase>((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(["packages","runs","recovery"],"readwrite"),p=tx.objectStore("packages"),q=p.getAll();q.onsuccess=()=>{tx.objectStore("recovery").put({packages:q.result,runs:[],data:{workouts:[],sessions:[],measurements:[],events:[],health:[],nutrition:[]},createdAt:Date.now()},"previous");tx.objectStore("recovery").put(true,"pending");p.clear();};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);});}finally{db.close();}});
