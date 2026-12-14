@@ -1,3 +1,4 @@
+import {isRegularPlan} from "../../domain/planSchedule";
 import { useState, type ReactNode } from "react";
 import {PortablePlans} from "./PortablePlans";
 import {timedPlans as availableTimedPlans} from "../../data/timedRoutines";
@@ -137,7 +138,7 @@ export function PlanPage({
               onChange={(event) => update({ name: event.target.value })}
             />
           </label>
-          <label className="check-label"><input type="checkbox" checked={draft.regular??!!draft.slot} onChange={e=>update({regular:e.target.checked})}/> Pravidelný trénink</label>
+          <label className="check-label"><input type="checkbox" checked={isRegularPlan(draft)} onChange={e=>update({regular:e.target.checked})}/> Pravidelný trénink</label>
           <label className="stack-label">Skupina variant<input value={draft.group??""} onChange={e=>update({group:e.target.value||undefined})}/></label>
           <label className="stack-label">
             Místo v týdenním rozvrhu

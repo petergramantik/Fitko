@@ -1,3 +1,4 @@
+import {isRegularPlan} from "../../domain/planSchedule";
 import { useState,type ReactNode } from "react";
 import type { Data } from "../../domain/data";
 import { timedPlans } from "../../data/timedRoutines";
@@ -7,7 +8,7 @@ import { currentHealth } from "../../engine/currentHealth";
 export function PlanLauncher({data,date,regular,start,startTimed,extra}:{data:Data;extra?:ReactNode;date:string;regular:boolean;start:(id:string)=>void;startTimed:(id:string)=>void}){
  const [selected,setSelected]=useState<string>();
  const health=currentHealth(data,date);
- const plans=[...data.workouts.filter(p=>!p.archived).map(p=>({id:p.id,name:p.name,group:p.group,regular:p.regular??!!p.slot,kind:"strength" as const,run:()=>start(p.id)})),...timedPlans(data).filter(p=>!p.archived).map(p=>({id:p.id,name:p.name,group:p.group,regular:p.regular??false,kind:p.category==="table-tennis"?"table-tennis" as const:p.category==="footwork"?"footwork" as const:p.kind,run:()=>startTimed(p.id)}))].filter(p=>p.regular===regular);
+ const plans=[...data.workouts.filter(p=>!p.archived).map(p=>({id:p.id,name:p.name,group:p.group,regular:isRegularPlan(p),kind:"strength" as const,run:()=>start(p.id)})),...timedPlans(data).filter(p=>!p.archived).map(p=>({id:p.id,name:p.name,group:p.group,regular:isRegularPlan(p),kind:p.category==="table-tennis"?"table-tennis" as const:p.category==="footwork"?"footwork" as const:p.kind,run:()=>startTimed(p.id)}))].filter(p=>p.regular===regular);
  const groups=new Map<string,typeof plans>();
  for(const p of plans){const key=p.group?.trim()?"group:"+p.group.trim():"plan:"+p.id;groups.set(key,[...(groups.get(key)??[]),p]);}
  const muted=(p:typeof plans[number])=>health.ill||health.areas.size>0||(p.id.startsWith("tt-reset-")&&!p.id.endsWith("-light")&&resetLightDay(data,date));

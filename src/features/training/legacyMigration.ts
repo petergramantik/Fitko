@@ -1,3 +1,4 @@
+import {isRegularPlan} from "../../domain/planSchedule";
 import type {Workout,TimedPlan} from "../../domain/data";
 import {getExercise,exerciseGuideId} from "../../data/exercises";
 import {timedStepExerciseId} from "../../data/timedRoutines";
@@ -25,7 +26,7 @@ async function getBitmap(asset:string){const url=images["../../assets/exercises/
 const advisory=new Set(["askling-glider","band-external-rotation","band-internal-rotation","side-lying-external-rotation","kb-snatch","kb-swing","kb-squat-press","forearm-wall-slide","half-kneeling-hip-flexor"]);
 export async function migrateLegacyPlan(p:Workout|TimedPlan){
  const kind=legacyKind(p),isStrength="exercises" in p,metadata=p as (Workout|TimedPlan)&{regular?:boolean;group?:string;category?:string};
- let m:Manifest={format:"fitko-package",version:"2.0.0",packageId:id(),revision:1,locale:"cs-CZ",requiredFeatures:[],optionalFeatures:[],plan:{id:id(),name:p.name,sport:kind==="table-tennis"?"table-tennis":"general",category:kind,scheduleMode:metadata.regular??(isStrength?!!p.slot:kind==="table-tennis")?"regular":"one-off",iconAssetId:"",description:"Převedená kopie původního plánu Fitko.",goals:[],equipment:[],safetyNotes:[],variants:[]},exercises:[],assets:[],extensions:{"cz.fitko.legacy":{originalPlanId:p.id,kind,...(isStrength?{slot:p.slot,rampUp:p.rampUp,varied:p.varied}:{group:metadata.group})}}};
+ let m:Manifest={format:"fitko-package",version:"2.0.0",packageId:id(),revision:1,locale:"cs-CZ",requiredFeatures:[],optionalFeatures:[],plan:{id:id(),name:p.name,sport:kind==="table-tennis"?"table-tennis":"general",category:kind,scheduleMode:isRegularPlan(p)?"regular":"one-off",iconAssetId:"",description:"Převedená kopie původního plánu Fitko.",goals:[],equipment:[],safetyNotes:[],variants:[]},exercises:[],assets:[],extensions:{"cz.fitko.legacy":{originalPlanId:p.id,kind,...(isStrength?{slot:p.slot,rampUp:p.rampUp,varied:p.varied}:{group:metadata.group})}}};
  const entries=new Map<string,Uint8Array>(),cached=new Map<string,string>(),equipment=new Map<string,string>();let total=0;
  async function add(b:Uint8Array,mime:string,role:"icon"|"technique",alt:string){total+=b.length;if(total>48*1024**2)throw Error("Převod překračuje velikost balíčku");const a=await makeMediaAsset(b,mime,role,alt);m.assets.push(a);entries.set(a.path,b);return a.id as string;}
  m.plan.iconAssetId=await add(await icon(kind),"image/png","icon",p.name);

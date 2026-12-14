@@ -1013,11 +1013,13 @@ test("interrupted restore is detected after restart and recovery is available fr
  await management.getByText("Převést původní plán do FITKO 2.0",{exact:true}).click();
  await management.getByRole("button",{name:/^Trénink A.*vytvořit kopii$/}).first().click();
  await expect(management.getByText(/^Převedeno: Trénink A/)).toBeVisible({timeout:45000});
- const copied=management.locator("details").filter({has:page.locator("summary").filter({hasText:/^Trénink A.* · pravidelný$/})}).last();
+ const copied=management.locator(".portable-plan-entry").filter({hasText:/^Trénink A/});
+ await expect(copied.locator(":scope > summary")).toContainText("· pravidelný");
  await copied.locator(":scope > summary").click();
  const event=page.waitForEvent("download");
  await copied.getByRole("button",{name:"Exportovat plán",exact:true}).click();
  const decoded=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));
+ expect(decoded.manifest.plan.scheduleMode).toBe("regular");
  expect(decoded.manifest.exercises.length).toBeGreaterThan(0);
  expect(decoded.manifest.assets.some((a:{role:string})=>a.role==="technique")).toBe(true);
  expect(decoded.manifest.plan.variants[0].blocks.length).toBeGreaterThan(0);
