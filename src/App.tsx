@@ -133,10 +133,17 @@ export default function App() {
     if(await activeRun()){setPortableLaunch(n=>n+1);navigate("plan");return;}
     const entries=projectWithPortable(data,portableOccurrences(await listRuns()),date,date);const latest=entries.find(e=>e.id===entry.id&&["planned","confirmed"].includes(e.status));
     const ref=latest?.event?.portablePlan;if(!ref||!latest?.event)throw Error("Naplánovaný trénink již není dostupný.");
-    const p=await getPackage(ref.packageId);if(!p||!p.manifest.plan.variants.some((v:Manifest)=>v.id===ref.variantId))throw Error("Přenosný plán nebo jeho varianta byly odstraněny.");
+    const p=await getPackage(ref.packageId);if(!p||p.archived||!p.manifest.plan.variants.some((v:Manifest)=>v.id===ref.variantId))throw Error("Přenosný plán nebo jeho varianta byly odstraněny.");
     if(health.ill||health.areas.size){if(!confirm("Aktivní zdravotní omezení: zvaž úpravu nebo odpočinek. Přesto otevřít plán?"))return;}
     await beginRun(p,ref.variantId,{eventId:latest.event.id,originalDate:latest.originalDate});setPortableLaunch(n=>n+1);navigate("plan");
   }catch(e){setToast(e instanceof Error?e.message:"Přenosný plán nelze otevřít.");}};
+  const startLocal=async(packageId:string,variantId:string)=>{try{
+    if(await activeRun()){setToast("Máš rozpracovaný trénink. Pokračuj v něm nebo jej výslovně zruš.");setPortableLaunch(n=>n+1);navigate("plan");return;}
+    const p=await getPackage(packageId);if(!p||p.archived||!p.manifest.plan.variants.some((v:Manifest)=>v.id===variantId))throw Error("Vybraný plán nebo varianta není dostupná.");
+    const warning=health.ill?"Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič.":health.areas.size?"Aktivní zdravotní omezení: vynech bolestivé pohyby.":nearDive(projectCalendar(data.events,data.sessions,addDays(date,-1),addDays(date,1)),date)?"Blízký ponor: intenzivní trénink se nedoporučuje.":undefined;
+    if(warning&&!confirm(warning+" Přesto otevřít plán?"))return;
+    await beginRun(p,variantId);setPortableLaunch(n=>n+1);navigate("plan");
+  }catch(e){setToast(e instanceof Error?e.message:"Plán nelze otevřít.");}};
   const start = async (id: string, entry?: Occurrence) => {
     try{if(await activeRun()){setToast("Máš rozpracovaný přenosný trénink.");setPortableLaunch(n=>n+1);navigate("plan");return;}}catch{setToast("Přenosné úložiště nelze ověřit.");}
     if (health.ill && !confirm("Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič. Přesto otevřít plán?")) return;
@@ -459,7 +466,7 @@ export default function App() {
             start={start}
             resume={() => navigate(draft ? "workout" : "timed")}
             calendar={() => navigate("calendar")}
-            openPlans={()=>{setPortableLaunch(n=>n+1);navigate("plan");}} startPortable={startPortable}
+            openPlans={()=>{setPortableLaunch(n=>n+1);navigate("plan");}} startPortable={startPortable} startLocal={startLocal}
             startTimed={startTimed}
             openActivity={entry=>navigate("activity",entry)}
           />

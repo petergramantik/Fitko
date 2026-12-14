@@ -1,4 +1,6 @@
 import {projectWithPortable} from "../../domain/fitkoActivity";
+import {useLocalPlans} from "../../domain/useLocalPlans";
+import {localPlanChoices} from "../../domain/localPlanRecommendations";
 import {usePortableActivity} from "../../domain/usePortableActivity";
 import { ResetChoices } from "../training/ResetChoices";
 import { TrainingIcon } from "../../components/TrainingIcon";
@@ -29,6 +31,7 @@ type Props = {
   startTimed: (id: string) => Promise<void>;
   openPlans:()=>void;
   startPortable:(entry:Occurrence)=>void;
+  startLocal?:(packageId:string,variantId:string)=>void;
 };
 
 function Checkin({
@@ -172,13 +175,15 @@ function Checkin({
   );
 }
 
-export function Dashboard({date,data,write,start,resume,startTimed,openActivity,openPlans,startPortable}:Props) {
+export function Dashboard({date,data,write,start,resume,startTimed,openActivity,openPlans,startPortable,startLocal}:Props) {
   const portable=usePortableActivity();
+  const local=useLocalPlans();const unified=data.planFormat===2;
   const entries=projectWithPortable(data,portable.occurrences,addDays(date,-7),addDays(date,14));
   const checkin=data.checkins?.find(e=>e.date===date);
   const recommendation=recommend(data,entries,date,checkin);
   const health=currentHealth(data,date);
-  const caution=!!recommendation.caution || resetLightDay(data,date) || /Ponech rezervu|Zvaž lehčí|Doplň denní stav/.test(recommendation.title);
+  const caution=!!recommendation.caution || (!unified&&resetLightDay(data,date)) || /Ponech rezervu|Zvaž lehčí|Doplň denní stav/.test(recommendation.title);
+  const choices=unified?localPlanChoices(local.plans,portable.runs,entries,date,caution):[];
   const todayEntries=entries.filter(e=>e.date===date&&e.status!=="cancelled");
   const pending=todayEntries.filter(e=>e.status==="planned"||e.status==="confirmed");
   const completed=todayEntries.filter(e=>e.status==="completed");
@@ -198,8 +203,10 @@ export function Dashboard({date,data,write,start,resume,startTimed,openActivity,
         <button className="primary" onClick={()=>entry.event?.portablePlan?startPortable(entry):workout?.exercises.length?start(workout.id,entry):openActivity(entry)}> {entry.event?.portablePlan||workout?.exercises.length?"Zahájit trénink":"Otevřít aktivitu"}</button>
       </article>;
     })}
-    {recommendation.planId&&!pending.some(e=>e.event?.workoutId===recommendation.planId)&&!completed.some(e=>e.kind==="strength")&&<article className="panel daily-activity"><div className="daily-activity-head"><TrainingIcon kind="strength"/><div><h2>{data.workouts.find(w=>w.id===recommendation.planId)?.name??"Silový trénink"}</h2><small>Doporučený trénink</small></div></div><button className="primary" onClick={()=>start(recommendation.planId!)}>Zahájit trénink</button></article>}
-    {(["bh","foot"] as const).map(group=><article key={group} className="panel daily-activity"><div className="daily-activity-head"><TrainingIcon kind={group==="bh"?"table-tennis":"footwork"}/><div><h2>{group==="bh"?"BH Reset":"Footwork Reset"}</h2><small>Individuální příprava · {resetLightDay(data,date)?"doporučena lehká varianta":"pravidelný trénink"}</small></div></div><details><summary>Vybrat variantu</summary><ResetChoices data={data} date={date} start={startTimed} group={group}/></details></article>)}
+    {!unified&&recommendation.planId&&!pending.some(e=>e.event?.workoutId===recommendation.planId)&&!completed.some(e=>e.kind==="strength")&&<article className="panel daily-activity"><div className="daily-activity-head"><TrainingIcon kind="strength"/><div><h2>{data.workouts.find(w=>w.id===recommendation.planId)?.name??"Silový trénink"}</h2><small>Doporučený trénink</small></div></div><button className="primary" onClick={()=>start(recommendation.planId!)}>Zahájit trénink</button></article>}
+    {!unified&&(["bh","foot"] as const).map(group=><article key={group} className="panel daily-activity"><div className="daily-activity-head"><TrainingIcon kind={group==="bh"?"table-tennis":"footwork"}/><div><h2>{group==="bh"?"BH Reset":"Footwork Reset"}</h2><small>Individuální příprava · {resetLightDay(data,date)?"doporučena lehká varianta":"pravidelný trénink"}</small></div></div><details><summary>Vybrat variantu</summary><ResetChoices data={data} date={date} start={startTimed} group={group}/></details></article>)}
+    {unified&&local.error&&<p role="status">Místní plány nelze načíst.</p>}
+    {unified&&choices.map(({plan,kind,variants})=><article key={plan.id} className="panel daily-activity"><div className="daily-activity-head"><TrainingIcon kind={kind}/><div><h2>{plan.manifest.plan.name}</h2><small>{caution?"Zvaž úpravu náročnosti":"Pravidelný místní plán"}</small></div></div>{variants.length===1?<button className="primary" onClick={()=>startLocal?.(plan.id,variants[0].id)}>Zahájit trénink</button>:<details><summary>Vybrat variantu</summary>{variants.map(v=><button key={v.id} className="secondary" onClick={()=>startLocal?.(plan.id,v.id)}>{v.name}</button>)}</details>}</article>)}
     {completed.length>0&&<details className="panel"><summary>Absolvováno ({completed.length})</summary>{completed.map(e=><p key={e.id}>{e.title} · {activityLabel(e.kind)}</p>)}</details>}
   </section>;
 }

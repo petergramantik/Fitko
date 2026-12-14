@@ -156,6 +156,7 @@ export function recommend(
       source: sources.resistance,
     };
   }
+  if(data.planFormat===2)return {title:plannedStrength?"Naplánovaný silový trénink":"Denní stav bez zjištěného omezení",details:plannedStrength?"Zohledni skutečnou náročnost naplánované aktivity.":"Vyber ze svých místních plánů nebo naplánuj další aktivitu.",source:sources.resistance};
   const prior = data.sessions
     .filter((s) => !s.timedActivity && s.date < now)
     .sort((a, b) => b.date.localeCompare(a.date));
