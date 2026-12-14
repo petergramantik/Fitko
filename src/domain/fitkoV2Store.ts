@@ -23,7 +23,12 @@ export const listRuns=async()=>(await run<Disk<PortableRun>[]>("readonly",s=>s.g
 async function guardedUpdate<T>(store:string,id:string,update:(current:T|undefined)=>T|undefined):Promise<T|undefined>{const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(store,"readwrite"),s=tx.objectStore(store),q=s.get(id);let result:T|undefined;let failure:unknown;q.onsuccess=()=>{try{result=update(q.result);if(result===undefined)s.delete(id);else s.put(result);}catch(e){failure=e;tx.abort();}};tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failure??tx.error??Error("Změnu nelze uložit"));tx.onerror=()=>reject(failure??tx.error);});}finally{db.close();}}
 export function sameRunVersion(current:Disk<PortableRun>|undefined,expected:PortableRun){return !!current&&current.id==="active"&&expected.id==="active"&&current.createdAt===expected.createdAt&&current.packageId===expected.packageId&&current.variantId===expected.variantId&&current.versionToken===expected.versionToken;}
 function assertRun(current:Disk<PortableRun>|undefined,expected:PortableRun){if(!sameRunVersion(current,expected))throw Error("Trénink byl změněn v jiné kartě. Otevři jej znovu.");}
-export async function saveRun(item:PortableRun){const next={...item,versionToken:crypto.randomUUID()};const disk=await pack(next);await guardedUpdate<Disk<PortableRun>>("runs","active",current=>{assertRun(current,item);return {...disk,archive:current?.archive instanceof Uint8Array?current.archive:disk.archive};});return next;}
+export async function saveRun(item:PortableRun){
+ const next={...item,versionToken:crypto.randomUUID()},legacyArchive=Error("Legacy archive conversion");
+ try{await guardedUpdate<Disk<PortableRun>>("runs","active",current=>{assertRun(current,item);if(!(current?.archive instanceof Uint8Array))throw legacyArchive;return {...next,archive:current.archive};});}
+ catch(e){if(e!==legacyArchive)throw e;const disk=await pack(next);await guardedUpdate<Disk<PortableRun>>("runs","active",current=>{assertRun(current,item);return {...disk,archive:current?.archive instanceof Uint8Array?current.archive:disk.archive};});}
+ return next;
+}
 export async function cancelRun(item:PortableRun){await guardedUpdate<Disk<PortableRun>>("runs","active",current=>{assertRun(current,item);return undefined;});notify();}
 
 function notify(){if(typeof window!=="undefined")window.dispatchEvent(new Event("fitko-portable-changed"));}
