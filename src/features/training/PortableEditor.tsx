@@ -1,3 +1,4 @@
+import {useBackStep} from "../../domain/useBackStep";
 import {useState,useEffect,useRef} from "react";
 import {decodeFitkoV2,validateManifest,type Manifest} from "../../domain/fitkoV2";
 import {expandProgram} from "../../domain/fitkoV2Program";
@@ -29,6 +30,7 @@ function BlockList({blocks,exercises,change,depth=0}:{blocks:Manifest[];exercise
 }
 export function PortableEditor({item,save,cancel,working,creating=false}:{item:StoredPackage;creating?:boolean;save:(m:Manifest,media:Map<string,Uint8Array>)=>Promise<void>;cancel:()=>void;working:boolean}){
  const [m,setM]=useState<Manifest>(()=>structuredClone(item.manifest));const [error,setError]=useState("");const [entries,setEntries]=useState<Map<string,Uint8Array>>();const [mediaBusy,setMediaBusy]=useState(false);const uploadLock=useRef(false);
+ useBackStep(true,()=>{if(!working&&!mediaBusy&&confirm("Zahodit změny editoru?"))cancel();});
  useEffect(()=>{let alive=true;void item.archive.arrayBuffer().then(b=>decodeFitkoV2(new Uint8Array(b))).then(r=>{if(alive)setEntries(r.entries);}).catch(e=>{if(alive)setError(e.message);});return()=>{alive=false;};},[item.archive]);
  async function upload(f:File,role:"icon"|"technique"){if(!entries||uploadLock.current)return;uploadLock.current=true;setMediaBusy(true);try{if(f.size>(f.type.startsWith("image/")?8:30)*1024**2)throw Error("Překročen limit média");if(m.assets.length>=499)throw Error("Příliš mnoho médií");const bytes=new Uint8Array(await f.arrayBuffer());const a=await makeMediaAsset(bytes,f.type,role,f.name.slice(0,1000));const total=[...entries.values()].reduce((n,b)=>n+b.length,0)+bytes.length;if(total>49*1024**2)throw Error("Balíček by překročil velikostní limit");setEntries(old=>new Map([...old??[],[a.path,bytes]]));setM(old=>({...old,assets:[...old.assets,a],plan:role==="icon"?{...old.plan,iconAssetId:a.id}:old.plan}));setError("");}catch(e){setError(e instanceof Error?e.message:"Médium nelze načíst");}finally{uploadLock.current=false;setMediaBusy(false);}}
  const plan=m.plan;const patchPlan=(p:Manifest)=>setM(old=>({...old,plan:{...old.plan,...p}}));

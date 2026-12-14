@@ -1,3 +1,4 @@
+import {useBackStep} from "../../domain/useBackStep";
 import {useEffect,useState} from "react";
 import {listPackages,type StoredPackage} from "../../domain/fitkoV2Store";
 import {portableKind,projectWithPortable} from "../../domain/fitkoActivity";
@@ -84,6 +85,7 @@ export function CalendarPage({
   const [series, setSeries] = useState<SeriesForm>();
   const [single, setSingle] = useState<OccurrenceForm|undefined>(()=>initialOccurrence?occurrenceForm(initialOccurrence,true):undefined);
   const [error, setError] = useState("");
+  useBackStep(!!series||!!single&&!initialOccurrence,()=>{if(confirm("Zahodit neuložené změny aktivity?")){if(series)setSeries(undefined);else setSingle(undefined);}});
   const start = range && range>date ? range : date;
   const end = addDays(start, 83);
   const entries = projectWithPortable(data,portable.occurrences,start,end).filter(e=>e.status==="planned"||e.status==="confirmed");

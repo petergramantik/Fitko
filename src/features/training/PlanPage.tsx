@@ -1,5 +1,6 @@
 import {isRegularPlan} from "../../domain/planSchedule";
 import { useState, type ReactNode } from "react";
+import {useBackStep} from "../../domain/useBackStep";
 import {PortablePlans} from "./PortablePlans";
 import {timedPlans as availableTimedPlans} from "../../data/timedRoutines";
 import { PlanLauncher } from "./PlanLauncher";
@@ -48,6 +49,7 @@ export function PlanPage({
     draft: Workout;
     original?: Workout;
   }>();
+  useBackStep(!!editor,()=>{if(confirm("Zahodit neuložené změny plánu?"))setEditor(undefined);});
   const [error, setError] = useState("");
   const [loads, setLoads] = useState<Record<string, string>>({});
   const [newExercise, setNewExercise] = useState("");
