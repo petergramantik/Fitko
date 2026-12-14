@@ -17,7 +17,7 @@ export async function encodeFullBackup(snapshot:FullSnapshot){
  const archives:Record<string,string>={};let total=0;const byBlob=new Map<Blob,string>();
  async function archive(blob:Blob){const cached=byBlob.get(blob);if(cached)return cached;if(blob.size>50*MiB||!blob.size)fail("Neplatná velikost plánu");const bytes=new Uint8Array(await blob.arrayBuffer());const hash=await sha256(bytes);if(!Object.hasOwn(archives,hash)){total+=bytes.length;if(total>MAX_ARCHIVES)fail("Média přesahují 100 MiB");archives[hash]=toBase64(bytes);}byBlob.set(blob,hash);return hash;}
  const packages=[];for(const p of snapshot.packages)packages.push({id:p.id,importedAt:p.importedAt,archive:await archive(p.archive)});
- const runs=[];for(const r of snapshot.runs){const {archive:blob,manifest:_,...state}=r;runs.push({...state,archive:await archive(blob)});}
+ const runs=[];for(const r of snapshot.runs){const {archive:blob,manifest:_,versionToken:__,...state}=r;runs.push({...state,archive:await archive(blob)});}
  const raw=JSON.stringify({format:"fitko-full-backup",version:1,createdAt:snapshot.createdAt,data:snapshot.data,archives,packages,runs});if(new Blob([raw]).size>MAX_BACKUP_FILE)fail("Soubor je příliš velký");return raw;
 }
 export async function decodeFullBackup(raw:string,validate:(v:unknown)=>Data):Promise<FullSnapshot>{

@@ -33,9 +33,9 @@ export function validateManifest(value:unknown):Manifest{
  const assets=unique(m.assets,"asset"), exercises=unique(m.exercises,"cvik"), equipment=unique(m.plan.equipment,"vybavení");unique(m.plan.variants,"varianta");unique(m.plan.feedback??[],"hodnocení");
  const paths=new Set();for(const a of m.assets){const key=a.path.toLowerCase();if(paths.has(key))fail("Duplicitní cesta");paths.add(key);if(a.bytes>(a.mime.startsWith("image/")?limits.image:limits.video))fail("Příliš velké médium");}
  const icon=m.assets.find((a:Manifest)=>a.id===m.plan.iconAssetId);if(!icon||icon.role!=="icon"||!icon.mime.startsWith("image/"))fail("Chybí obrázek ikony");
- for(const e of m.exercises){for(const id of e.equipment)if(!equipment.has(id))fail("Neznámé vybavení");for(const t of e.technique)if(!assets.has(t.assetId))fail("Chybí grafika techniky");}
+ for(const e of m.exercises){for(const id of e.equipment)if(!equipment.has(id))fail("Neznámé vybavení");for(const t of e.technique)if(!assets.has(t.assetId)||m.assets.find((a:Manifest)=>a.id===t.assetId)?.role!=="technique")fail("Chybí grafika techniky nebo má nesprávnou roli");}
  for(const f of m.plan.feedback??[])if(f.type==="number"&&f.min>f.max)fail("Neplatný rozsah hodnocení");
- for(const v of m.plan.variants){const ids=new Set();function visit(bs:Manifest[],depth:number):number{if(depth>5)fail("Příliš hluboké opakování");let count=0;for(const b of bs){if(ids.has(b.id))fail("Duplicitní blok");ids.add(b.id);if(b.exerciseId&&!exercises.has(b.exerciseId))fail("Neznámý cvik");if(b.type==="sets"&&b.repsMin>b.repsMax)fail("Neplatný rozsah opakování");count+=b.type==="repeat"?b.repeatCount*visit(b.blocks,depth+1):1;if(count>2000)fail("Příliš mnoho rozvinutých bloků");}return count;}visit(v.blocks,0);}
+ for(const v of m.plan.variants){const ids=new Set();function visit(bs:Manifest[],depth:number):number{if(depth>5)fail("Příliš hluboké opakování");let count=0;for(const b of bs){if(ids.has(b.id))fail("Duplicitní blok");ids.add(b.id);if(b.exerciseId&&!exercises.has(b.exerciseId))fail("Neznámý cvik");if(b.type==="sets"&&b.repsMin>b.repsMax)fail("Neplatný rozsah opakování");count+=b.type==="repeat"?b.repeatCount*visit(b.blocks,depth+1):b.type==="sets"?b.sets+(b.restSec?b.sets-1:0):1;if(count>2000)fail("Příliš mnoho rozvinutých bloků");}return count;}visit(v.blocks,0);}
  visualItems(m);
  return m;
 }

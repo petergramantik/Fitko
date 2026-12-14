@@ -1,6 +1,6 @@
 import {useEffect,useState,useRef,type ReactNode} from "react";
 import {decodeFitkoV2,type Manifest} from "../../domain/fitkoV2";
-import {listPackages,importPackage,exportPackage,removePackage,updatePackage,activeRun,beginRun,saveRun,deleteRun,finishRun,type PortableRun,type StoredPackage} from "../../domain/fitkoV2Store";
+import {listPackages,importPackage,exportPackage,removePackage,updatePackage,activeRun,beginRun,saveRun,cancelRun,finishRun,type PortableRun,type StoredPackage} from "../../domain/fitkoV2Store";
 import {visualItems,type VisualItem} from "../../domain/fitkoVisual";
 import type {Workout,TimedPlan} from "../../domain/data";
 import {migrateLegacyPlan} from "./legacyMigration";
@@ -29,10 +29,10 @@ function Player({run,close}:{run:Run;close:()=>void}){
  const step=steps[index],block=step?.block,exercise=run.manifest.exercises.find((e:Manifest)=>e.id===block?.exerciseId);
  const [now,setNow]=useState(Date.now);
  const seconds=deadline===undefined?remaining:Math.max(0,Math.ceil((deadline-now)/1000));
- async function change(update:(s:PortableRun)=>PortableRun){if(pending.current)return;pending.current=true;setWorking(true);try{const next=update(ref.current);await saveRun(next);ref.current=next;setState(next);setError("");}catch{setError("Změnu se nepodařilo uložit. Opakuj akci.");}finally{pending.current=false;setWorking(false);}}
+ async function change(update:(s:PortableRun)=>PortableRun){if(pending.current)return;pending.current=true;setWorking(true);try{const next=await saveRun(update(ref.current));ref.current=next;setState(next);setError("");}catch(e){setError(e instanceof Error?e.message:"Změnu se nepodařilo uložit.");}finally{pending.current=false;setWorking(false);}}
  useEffect(()=>{if(deadline===undefined)return;const tick=()=>setNow(Date.now());tick();const id=setInterval(tick,250);return()=>clearInterval(id);},[deadline]);
  function next(skipped=false){void change(s=>({...s,index:s.index+1,deadline:undefined,remaining:steps[s.index+1]?.block.durationSec??0,reps:"",weight:"",results:step?{...s.results,[step.key]:skipped?{skipped:true}:{reps:s.reps===""?undefined:Number(s.reps),weight:s.weight===""?undefined:Number(s.weight),loadUnit:block.load?.unit,elapsedSec:block.type==="timed"?block.durationSec-seconds:undefined}}:s.results}));}
- async function closeRun(save:boolean){if(pending.current)return;if(!save&&!confirm("Zrušit trénink bez uložení?"))return;pending.current=true;setWorking(true);try{if(save)await finishRun(ref.current);else await deleteRun("active");close();}catch{setError("Operaci se nepodařilo dokončit.");}finally{pending.current=false;setWorking(false);}}
+ async function closeRun(save:boolean){if(pending.current)return;if(!save&&!confirm("Zrušit trénink bez uložení?"))return;pending.current=true;setWorking(true);try{if(save)await finishRun(ref.current);else await cancelRun(ref.current);close();}catch(e){setError(e instanceof Error?e.message:"Operaci se nepodařilo dokončit.");}finally{pending.current=false;setWorking(false);}}
  const fields=[{id:"rpe",label:"RPE",type:"number",min:0,max:10},...(run.manifest.plan.feedback??[]).filter((f:Manifest)=>f.id!=="rpe")];
  const valid=(state.durationMin===undefined||Number.isFinite(state.durationMin)&&state.durationMin>0&&state.durationMin<=10080)&&fields.every(f=>{const x=feedback[f.id];return x===undefined||f.type!=="number"||typeof x==="number"&&x>=f.min&&x<=f.max;});
  return <section className="panel"><h2>{run.manifest.plan.name} · {run.variant.name}</h2><details open={index===-1}><summary>Přehled tréninku</summary><ol>{steps.map(s=><li key={s.key}>{s.block.title}{s.set?" · "+s.set+"/"+s.sets:""}{s.block.durationSec?" · "+s.block.durationSec+" s":""}</li>)}</ol></details><button className="text-button" disabled={working} onClick={()=>void closeRun(false)}>Zrušit trénink</button><button className="text-button" disabled={working} onClick={close}>Zpět (uloženo)</button>{error&&<p role="alert">{error}</p>}
