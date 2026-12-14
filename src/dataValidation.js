@@ -283,7 +283,7 @@ export function validateData(value, initial) {
       throw Error("Invalid " + key);
   }
 
-  const workouts = (value.workouts ?? initial.workouts).map(workout);
+  const workouts = (value.workouts ?? (value.planFormat===2?[]:initial.workouts)).map(workout);
   if (new Set(workouts.map((w) => w.id)).size !== workouts.length)
     throw Error("Duplicate workout IDs");
   const rawSessions = value.sessions ?? [];
@@ -584,6 +584,7 @@ export function validateData(value, initial) {
     ...value,
     schemaVersion: 1,
     workouts,
+    ...(value.planFormat===2?{timedPlans:[],draft:null,timedDraft:null,planRevisions:[],variantPicks:[]}:{}),
     sessions: distinctRecords(sessions),
     measurements: notes(measurements),
     events: notes(events),

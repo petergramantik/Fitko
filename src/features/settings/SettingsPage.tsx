@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FullBackup } from "./FullBackup";
+import {LocalSettings} from "./LocalSettings";
 import { Download, Upload } from "lucide-react";
 import { initial } from "../../data/initial";
 import { validDate, validateData } from "../../dataValidation.js";
@@ -26,6 +27,9 @@ export function SettingsPage({
   setupCode?: string;
   onSetupDone: () => void;
 }) {
+  return storage.data.planFormat===2?<LocalSettings storage={storage} date={date}/>:<PreviousSettings storage={storage} date={date} setToast={setToast} setupCode={setupCode} onSetupDone={onSetupDone}/>;
+}
+function PreviousSettings({storage,date,setToast,setupCode,onSetupDone}:{storage:ReturnType<typeof useLocalData>;date:string;setToast:(message:string)=>void;setupCode?:string;onSetupDone:()=>void}){
   const { data } = storage;
   const [setup, setSetup] = useState<Setup>();
   const [setupError, setSetupError] = useState("");

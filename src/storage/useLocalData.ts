@@ -109,7 +109,8 @@ export function useLocalData() {
       if (latest.issue && !latest.legacyDraftRaw && !replacement) return false;
       const updated = update(latest.data);
       if (!replacement && updated === latest.data) return false;
-      const data = { ...updated, schemaVersion: 1 as const };
+      if(latest.data.planFormat===2&&updated.planFormat!==2)throw Error("Nelze obnovit neověřený formát místních plánů.");
+      const data = latest.data.planFormat===2?validateData({...updated,schemaVersion:1},initial):{ ...updated, schemaVersion: 1 as const };
       if (data.draft === undefined) data.draft = null;
       const raw = JSON.stringify(data);
       const previousRecovery = replacement
