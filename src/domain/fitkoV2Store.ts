@@ -1,0 +1,11 @@
+import {decodeFitkoV2,encodeFitkoV2,type Manifest} from "./fitkoV2.ts";
+export type StoredPackage={id:string;manifest:Manifest;archive:Blob;importedAt:number};
+const DB="fitko-portable-packages", STORE="packages";
+function open():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(STORE,{keyPath:"id"});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error("Úložiště je blokováno"));});}
+async function run<T>(mode:IDBTransactionMode,action:(s:IDBObjectStore)=>IDBRequest<T>):Promise<T>{const db=await open();try{return await new Promise<T>((resolve,reject)=>{const tx=db.transaction(STORE,mode);const req=action(tx.objectStore(STORE));tx.oncomplete=()=>resolve(req.result);tx.onabort=()=>reject(tx.error??req.error??Error("Transakce zrušena"));tx.onerror=()=>reject(tx.error??req.error);});}finally{db.close();}}
+export async function importPackage(file:Blob):Promise<StoredPackage>{if(file.size>50*1024**2)throw Error("Balíček překračuje limit");const bytes=new Uint8Array(await file.arrayBuffer());const {manifest}=await decodeFitkoV2(bytes);const item:StoredPackage={id:crypto.randomUUID(),manifest,archive:new Blob([bytes],{type:"application/zip"}),importedAt:Date.now()};await run("readwrite",s=>s.add(item));return item;}
+export const listPackages=()=>run<StoredPackage[]>("readonly",s=>s.getAll());
+export const getPackage=(id:string)=>run<StoredPackage|undefined>("readonly",s=>s.get(id));
+export const removePackage=(id:string)=>run("readwrite",s=>s.delete(id));
+export async function updatePackage(id:string,manifest:Manifest){const old=await getPackage(id);if(!old)throw Error("Plán nenalezen");const decoded=await decodeFitkoV2(new Uint8Array(await old.archive.arrayBuffer()));const next={...manifest,packageId:old.manifest.packageId,revision:old.manifest.revision+1};const bytes=await encodeFitkoV2(next,decoded.entries);const item={...old,manifest:next,archive:new Blob([bytes],{type:"application/zip"})};await run("readwrite",s=>s.put(item));return item;}
+export async function exportPackage(id:string){const p=await getPackage(id);if(!p)throw Error("Plán nenalezen");return new File([p.archive],p.manifest.plan.name.replace(/[^\p{L}\p{N} -]/gu,"_")+".fitko",{type:"application/zip"});}

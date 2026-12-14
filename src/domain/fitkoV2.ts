@@ -2,7 +2,7 @@ import {schema} from "./fitkoV2Schema.ts";
 type Rule={ [key:string]: any };
 export type Manifest=Record<string,any>;
 const root=schema as Rule;
-const fail=(msg:string):never=>{throw Error("FITKO 2: "+msg);};
+function fail(msg:string):never{throw Error("FITKO 2: "+msg);}
 const object=(x:unknown):x is Record<string,unknown>=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 const own=(x:object,k:string)=>Object.hasOwn(x,k);
 const limits={zip:50*1024**2,total:100*1024**2,manifest:1024**2,image:8*1024**2,video:30*1024**2};
