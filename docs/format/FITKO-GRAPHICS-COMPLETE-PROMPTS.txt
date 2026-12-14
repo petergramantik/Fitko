@@ -1,0 +1,164 @@
+FITKO 2.0 – KOMPLETNÍ ZADÁNÍ PRO GENEROVÁNÍ ILUSTRACÍ
+Verze 1.0 | 14. 12. 2026 | Osm prioritních cviků
+
+JAK SOUBOR POUŽÍVAT
+Otevři novou samostatnou konverzaci, přilož tento soubor a napiš například:
+„Použij FITKO grafický standard z přiloženého souboru. Vygeneruj pouze cvik 05 – Bird dog, modul A, snímek A2. Nejdříve zkontroluj zadání, potom vytvoř jediný obrázek.“
+Nebo zkopíruj společné zadání a příslušnou položku cviku níže. Pro každý cvik je vhodná vlastní čistá konverzace. Pro další snímek téhož cviku přilož předchozí vyhovující obrázek jako stylovou referenci. Pokud generátor zamění cvik nebo vytvoří plakát, výsledek odmítni a začni v nové konverzaci. Jedna žádost = jeden obrázek; po vytvoření snímku jej zkontroluj, až poté pokračuj.
+
+================================================================
+SPOLEČNÉ ZADÁNÍ (KOPÍROVAT DO NOVÉ KONVERZACE)
+================================================================
+Vytvářím technické instruktážní ilustrace cviků pro aplikaci FITKO. Generuj pouze konkrétní požadovaný cvik, modul a snímek. Technická věrnost je důležitější než estetika. Před generováním si ujasni přesnou variantu, zdroje, anatomii, opory, polohu náčiní a fázi pohybu. Pokud zdroj neodpovídá variantě, upozorni na to a nepředstírej ověření.
+
+VIZUÁLNÍ STANDARD FITKO 1.0
+• Realistická anatomická grafitová kresba na jednolitém slonovinovém pozadí #F7F5F0. Přirozené proporce dospělého sportovce, neutrální výraz, jednoduché antracitové sportovní oblečení, bez log a dekorací. V celé sérii stejná identita, oděv, vybavení, pracovní strana, měřítko a kamera, pokud není výslovně požadován doplňkový pohled.
+• Grafit #777777; hlavní svaly zelená #71964B; pomocné svaly/stabilizace tlumená zlatá #C8A457; chyby červená #C74444; směr pohybu modrá #3679B8. Barva nikdy není jediným rozlišovacím znakem. Popisky, legendy a šipky přednostně přidá aplikace. Protahovanou tkáň označit samostatně, nezaměňovat ji s aktivním svalem.
+• Ukaž všechny relevantní klouby, končetiny, úchop, kontakt s podložkou a pomůcky. Vybavení musí být fyzicky funkční, bez odpojených kabelů, deformovaných kloubů nebo nadbytečných prstů. Nezakrývej rozhodující opory.
+• Žádné plakáty, infografiky, tmavá studia, textové boxy, reklamní prvky, 3D animace, vodoznaky, odznaky „ověřeno“, další cviky ani samovolné změny zadání. Žádné texty přímo v obrázku, pokud nejsou výslovně nutné. Nepředstírej odbornou certifikaci.
+• Jeden samostatný obrázek pro každou fázi, každý detail, každou správnou/chybnou variantu a každou svalovou mapu. Při porovnání chyb používej stejný pohled a stejnou fázi. Aplikace zobrazí správnou a chybnou verzi vedle sebe s označením. Chybný snímek nikdy nezařazuj mezi správné fáze.
+• Svalová mapa: anatomická figurína bez dekorací, nejlépe relevantní pohled zepředu/zezadu. Označ kvalitativní anatomické role, nikoli procenta aktivace. Hluboké svaly pouze v odpovídajícím samostatném anatomickém výřezu. Neobarvuj šlachy či klouby jako svaly.
+• Cílové formáty po exportu: WebP 1200×1200 pro fázi/mapu, 1600×900 pro široké polohy, 1000×1000 pro detail; jiný poměr je možný, pokud je nutný pro zobrazení techniky. Zachovej poměr stran a neořezávej důležité části. Ikona tréninku (je-li potřeba): samostatné PNG 512×512, transparentní pozadí, jednoduchá silueta čitelná při 48 px.
+• U každého obrázku připrav mimo obrázek český popisek a alt text. U náročných nebo rehabilitačních cviků připoj nezávaznou větu „Správnost provedení tohoto cviku je vhodné konzultovat s odborníkem.“ Upozornění není důvod k blokování tréninku a nenahrazuje opravu zjevné chyby.
+
+MODULY A–D
+A: správné fáze pohybu; generuj postupně A1, A2, A3, případně A4.
+B: chybové dvojice; vždy samostatný správný a chybný snímek ve stejném úhlu a fázi (B1-spravne, B1-chyba atd.). U chyby připrav text opravy.
+C: svalová mapa; odděl hlavní, pomocné, stabilizační a protahované tkáně.
+D: kritický technický detail; samostatný snímek úchopu, opory, kloubu či náčiní.
+
+================================================================
+01 – CABLE PULL-THROUGH / Protahování lana mezi nohama
+ID: cable-pull-through
+================================================================
+Přesná varianta: spodní kladka, dvojité lano, cvičenec zády ke kladce. Šikmý boční pohled. Celé chodidlo, obě ruce, oba konce lana, karabina a spodní výstup kabelu musí být zřejmé. Lano vede mezi stehny; kabel se nikdy nesmí tvářit jako vedený vně nohou.
+A1: vzpřímený stoj s mírně odemčenými koleny, stabilní chodidla, dlouhé paže, obě ruce drží oba konce lana před pánví. Kabel vede od nízké kladky za cvičencem středem mezi nohama.
+A2: posun pánve dozadu, předklon z kyčlí, mírné pokrčení kolen, neutrální páteř, dlouhé paže. Lano stále mezi stehny a fyzicky připojené; neměň polohu kladky ani chodidel. Nejde o dřep nebo tah rukama.
+A3: návrat do vzpřímeného stoje extenzí kyčlí bez záklonu v bedrech, stejné opory.
+D1: samostatný šikmý detail úchopu a vedení lana v předklonu; každá ruka drží jeden konec, oba konce navazují na společný střed a jedinou karabinu. Ukázat celou viditelnou dráhu kabelu mezi nohama k nízké kladce; pokud geometrie pohledu zakrývá spojení, vytvoř doplňkový úhel, ne anatomickou fikci.
+B1-spravne: fáze A2 s dlouhými pažemi. B1-chyba: stejný předklon, ale přitahování pokrčenými lokty. Oprava: ponech paže dlouhé a veď pohyb kyčlemi.
+B2-spravne: neutrální stoj A3. B2-chyba: nadměrný záklon v bedrech ve stejné horní fázi. Oprava: skonči vzpřímeně, žebra a pánev pod kontrolou.
+C1: zadní anatomická mapa; hýžďové svaly a hamstringy hlavní, vzpřimovače páteře a trup stabilizují.
+QA: obě ruce a skutečné vedení lana jsou rozhodující; neakceptovat neurčité nebo odpojené konce. Zdroje: https://fysiofitaal.nl/en/exercise/pull-through/ ; https://www.physioprint.org/en/exercise/cable-pull-through
+
+================================================================
+02 – VNITŘNÍ ROTACE RAMENE S GUMOU
+ID: band-internal-rotation
+================================================================
+Přesná varianta: pravá pracující ruka, kotva na pravé straně cvičence v úrovni lokte, lehký odpor. Zepředu mírně šikmo. Loket u boku, přibližně 90°, rovné zápěstí. Cvičenec je bokem ke kotvě; guma táhne od těla ven. Bez rotace trupu.
+A1: předloktí směřuje vpřed a mírně ven, guma v pravé ruce lehce napnutá. Levá ruka volná. Kotva viditelná.
+A2: pravé předloktí se stáčí k břichu, nadloktí a loket zůstávají u boku; poloha hrudníku, pánve a chodidel se nemění. Guma stále v úchopu a připojená ke kotvě.
+A3: pomalý návrat předloktí do výchozí polohy, bez změny lokte.
+D1: detail pravého lokte, rovného zápěstí a skutečného spoje kotva–guma–ruka. Guma nesmí procházet tělem, viset volně nebo končit ve vzduchu.
+B1-spravne: fáze A2, klidný trup. B1-chyba: rotace trupu místo pohybu v rameni. Oprava: sniž odpor a drž chodidla i hrudník ve stejném směru.
+B2-spravne: loket u boku. B2-chyba: loket se odtahuje nebo posouvá vpřed. Oprava: zkrať rozsah a stabilizuj nadloktí.
+C1: anatomický detail rotátorové manžety; hlavní subscapularis (podlopatkový sval), další vnitřní rotátory mohou pomáhat. Hluboký subscapularis ukaž na odpovídajícím předním povrchu lopatky v odděleném anatomickém výřezu, nikoli jako povrchovou skvrnu na zádech.
+QA: strana kotvy, směr tahu a vnitřní rotace; zkontroluj, že nejde o vnější rotaci. Doporučení odborné konzultace. Zdroje: https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-and-shoulder-conditioning-program/ ; https://ases-assn.org/foundation/patient-exercise-programs
+
+================================================================
+03 – PŘEDNÍ STRANA KYČLE V POLOKLEKU
+ID: half-kneeling-hip-flexor
+================================================================
+Pravé koleno na měkké podložce, levé chodidlo celou plochou vpředu. Čistý boční pohled s jasnou orientací pánve. Jde o mobilitu/protažení, ne o hluboký výpad.
+A1: vzpřímený poloklek, přirozená poloha pánve, přední chodidlo stabilní.
+A2: lehce podsaď pánev, aktivuj pravou hýžď, posuň pánev malý kousek vpřed. Bedra zůstávají klidná, žádné zvýšení lordózy. Odliš A1/A2 viditelnou orientací pánve, nikoli přehnaným rozsahem.
+A3: pomalý návrat pánve nad zadní koleno do výchozí polohy.
+D1: boční detail pánve a beder – přirozená poloha vs mírné podsazení. Případná šipka ukazuje malý posun, nikoli záklon.
+B1-spravne: fáze A2, žebra a pánev pod kontrolou. B1-chyba: vystrčená žebra a prohnutá bedra. Oprava: zmenši posun vpřed a lehce podsaď pánev.
+C1: samostatná anatomická mapa pravé přední kyčle jako protahované oblasti (ohybače kyčle, u hlubokých struktur anatomický výřez); pravá hýžď jako aktivní sval, trup stabilizuje. Nezaměňovat protažení a posílení.
+QA: zřetelný rozdíl v poloze pánve, stabilní přední chodidlo, zadní koleno na podložce. Doporučení odborné konzultace. Zdroj: https://www.hss.edu/health-library/move-better/exercises-strengthen-knees (Half-Kneeling Hip Flexor Stretch).
+
+================================================================
+04 – OBRÁCENÉ ZKRACOVAČKY / Reverse crunch
+ID: reverse-crunch
+================================================================
+Boční pohled na celou postavu na podložce; hlava, ramena a paže mají oporu. Důraz na stočení pánve, ne na švih nohou.
+A1: leh na zádech, paže podél těla, kyčle a kolena pokrčené přibližně do pravého úhlu, pánev spočívá na podložce.
+A2: jemné stočení pánve k hrudníku; kostrč se odlepí jen o malý kousek, hlava a ramena zůstávají na podložce, úhel v kolenou se výrazně nemění. Zobraz zřetelnou změnu orientace pánve.
+A3: pomalé položení pánve zpět, bez zhoupnutí nohou.
+D1: boční detail pánve a spodní části trupu, rozdíl mezi oporou a malým odlepením kostrče. Šipka rotace pánve.
+B1-spravne: malý kontrolovaný zdvih A2. B1-chyba: nadměrný zdvih pánve a odvalení těla příliš vysoko. Oprava: zkrať rozsah a ponech ramena v opoře.
+B2-spravne: kontrolované stočení při přibližně neměnném úhlu kolen. B2-chyba: pohyb vedený švihem nohou bez jasné kontroly pánve. Protože statický obraz nedokáže prokázat švih, připoj mimo obrázek textové vysvětlení a neoznačuj samotnou polohu automaticky jako chybnou.
+C1: přední anatomická mapa přímého břišního svalu, pomocné šikmé břišní svaly; bez tvrzení o izolaci spodní části břicha.
+QA: odlišení A1/A2, zachování opor a malý rozsah. Zdroj: https://www.acefitness.org/resources/everyone/exercise-library/76/reverse-crunch/
+
+================================================================
+05 – BIRD DOG
+ID: bird-dog
+================================================================
+Šikmý zadoboční pohled, všechny čtyři končetiny jasně rozlišitelné. Zvedá se PRAVÁ PAŽE a LEVÁ NOHA. Stejná identita a pracovní strana ve všech snímcích.
+A1: poloha na čtyřech, dlaně pod rameny, kolena pod kyčlemi, hlava v prodloužení trupu a neutrální záda.
+A2: pravá paže natažená vpřed, levá noha natažená vzad; levá dlaň a pravé koleno zůstávají na podložce. Pánev a hrudník klidné, dosah do délky místo přílišné výšky.
+A3: návrat pravé paže i levé nohy na podložku, znovu všechny čtyři opory.
+D1: zadní šikmý detail pánve a končetin, zřetelně ukaž protilehlou kombinaci pravá paže/levá noha a dvě zbývající opory.
+B1-spravne: A2 se stabilní pánví. B1-chyba: stejná kombinace končetin, ale vytočená pánev. Oprava: zkrať dosah, srovnej boky.
+B2-spravne: neutrální záda v A2. B2-chyba: noha zvednutá příliš vysoko s bederním prohnutím. Oprava: dosahuj do délky, nikoli do výšky.
+C1: stabilizátory trupu a páteře, hýžďové svaly; hluboké stabilizační struktury pouze v samostatném anatomickém schématu. Nepřisuzovat přesnou míru aktivace.
+QA: nejdůležitější je nezaměnit pravou a levou stranu; počet končetin a opory musí být bez pochybností. Zdroje: https://www.nasm.org/resource-center/exercise-library/bird-dog ; https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/
+
+================================================================
+06 – DEAD BUG
+ID: dead-bug
+================================================================
+Šikmý pohled shora od nohou, aby byly vidět obě ruce a nohy, pánev a podložka. Pracuje PRAVÁ PAŽE a LEVÁ NOHA. Pro kontrolu beder je možné přidat doplňkový boční detail.
+A1: leh na zádech, obě paže vzhůru, kyčle a kolena přibližně 90°, žebra nad pánví, trup stabilní.
+A2: pravá paže se natahuje za hlavu a levá noha vpřed od trupu, levá paže zůstává vzhůru a pravá noha pokrčená. Rozsah pouze do okamžiku, kdy lze udržet kontrolu trupu. Není nutné dotknout se podlahy.
+A3: pomalý návrat pravé paže i levé nohy do A1.
+D1: boční detail vztahu žeber, pánve a beder při dosahu. Přirozená individuální variabilita polohy páteře; nevynucuj anatomicky nepřirozené přitlačení.
+B1-spravne: přiměřený dosah s klidnou pánví. B1-chyba: příliš dlouhý dosah, viditelná ztráta kontroly a zvětšené bederní prohnutí. Oprava: zkrať dosah a vydechuj při natažení.
+B2: zadržování dechu popiš textem; nesnaž se je nepravdivě dokázat statickým obrázkem.
+C1: stabilizace trupu, přímé a šikmé břišní svaly, hluboké stabilizátory v anatomickém výřezu, nikoli povrchové zabarvení.
+QA: jednoznačné protilehlé končetiny a stále viditelná druhá paže/noha. Zdroj: https://www.nasm.org/resource-center/exercise-library/dead-bug
+
+================================================================
+07 – VÝPAD VPŘED S JEDNORUČKAMI
+ID: lunge
+================================================================
+Dvě jednoručky podél těla, šikmý boční pohled. Označ výchozí pozice obou chodidel nenápadnými neutrálními značkami na podlaze. Pravá noha se pohybuje VPŘED, levá zůstává na původní pozici.
+A1: stabilní stoj, jednoručky v obou rukou podél těla.
+A2: pravé chodidlo vykročí dopředu, levá noha zůstává na původním místě. Šipku vpřed přidej jako samostatnou vrstvu, pokud je potřeba.
+A3: kontrolovaný sestup, přední chodidlo celé v opoře, zadní pata zvednutá, zadní koleno nad zemí, přední koleno směřuje ve směru chodidla. Trup stabilní; nepředepisuj univerzální úhel kolene.
+A4: odtlačení a návrat pravého chodidla na původní značku.
+D1: šikmý pohled shora na stopy chodidel a směr předního kroku; zachovej přirozenou šířku opory.
+B1-spravne: spodní fáze A3, přední koleno ve směru chodidla. B1-chyba: výrazný nekontrolovaný pohyb kolena dovnitř. Oprava: zkrať rozsah a drž koleno ve směru chodidla.
+B2-spravne: stabilní opory v A3. B2-chyba: nekontrolované zúžení nebo překřížení stopy a ztráta stability. Oprava: vykroč do vlastní stopy, případně nacvič bez zátěže.
+C1: hlavní čtyřhlavý stehenní sval a hýžďové svaly, stabilizace trupu a pánve.
+QA: přední krok musí být zřetelný z výchozích značek, nezaměnit s výpadem vzad. Obě jednoručky musí zůstat v rukou. Zdroj: https://www.acefitness.org/resources/everyone/exercise-library/363/lunge/
+
+================================================================
+08 – VÝPAD VZAD S JEDNORUČKAMI
+ID: reverse-lunge
+================================================================
+Stejný model, vybavení, pohled a měřítko jako u cviku 07. Pravé chodidlo zůstává na výchozí pozici, LEVÁ noha vykročí DOZADU. Použij nenápadné značky původní pozice chodidel.
+A1: stabilní stoj, dvě jednoručky podél těla.
+A2: pravé chodidlo zůstává na své značce, levá noha vykročí přímo vzad do své stopy. Šipka pohybu dozadu.
+A3: pokles mezi opory, pravá přední pata zůstává na podlaze, levé zadní koleno nad zemí, přední koleno ve směru chodidla, trup stabilní.
+A4: návrat levé zadní nohy do stoje, odtlačení především předním chodidlem.
+D1: šikmý pohled shora na zadní krok a jeho stopu; pravá značka stále v kontaktu s chodidlem.
+B1-spravne: zadní noha ve vlastní stopě. B1-chyba: zadní noha kříží osu těla. Oprava: veď zadní krok přímo vzad, přirozená šířka opory.
+B2-spravne: kontrolovaný sestup, zadní koleno nad zemí. B2-chyba: nepřiměřená hloubka s nekontrolovaným kontaktem kolena s tvrdou podlahou. Oprava: zpomal a uprav hloubku. Samotný jemný dotyk podložky nepovažuj automaticky za chybu.
+C1: hlavní čtyřhlavý stehenní sval a hýžďové svaly; stabilizace trupu.
+QA: pohyb zadní nohy musí být zřejmý; výsledek nesmí být totožný s předním výpadem. Zdroje: https://www.muscleandfitness.com/exercise/workouts/leg-exercises/dumbbell-reverse-lunge/ ; https://www.acefitness.org/resources/pros/expert-articles/5047/strength-training-workout-for-beginners/
+
+================================================================
+KONTROLA KAŽDÉHO OBRÁZKU A PŘEDÁNÍ DO APLIKACE
+================================================================
+1. Porovnej konkrétní variantu a fázi s textem v zadání a dostupnými odbornými podklady; katalogové odkazy znovu ověř při finální QA. Neoznačuj jako odborně schválené, pokud odborná kontrola neproběhla.
+2. Zkontroluj anatomii, počet končetin/prstů, laterálnost, úchop, opory a spojení náčiní. Nepřijímej obrázek, pokud zásadní informace není viditelná.
+3. Zkontroluj kameru, stejnou postavu, pozadí, měřítko a skutečné odlišení fází. Statický obraz neprokazuje rychlost nebo dynamiku, doplň je slovně.
+4. Zkontroluj, že chybové dvojice izolují jedinou chybu, mají stejnou fázi a úhel, a že nesprávný snímek není zaměněn za správný. Popisky a opravy v češtině mimo obrázek.
+5. Svalová mapa musí být anatomicky obhajitelná, odlišovat hlavní/pomocné/stabilizační/protahované tkáně a nemá tvrdit procenta aktivace.
+6. Při nejasné nebo chybné technice vytvoř nový obrázek nebo doplňkový pohled. Stav needs-fix. Bezchybnost nelze garantovat jen na základě AI kontroly. U odborně citlivého cviku zobraz doporučení konzultace, ale neblokuj trénink pouze kvůli nepřítomnosti odborného schválení.
+7. Soubory pojmenuj: <exercise-id>-a1.webp, -a2.webp, -a3.webp, případně -a4.webp, -d1.webp, -b1-correct.webp, -b1-incorrect.webp, -b2-correct.webp, -b2-incorrect.webp, -c1.webp. Zachovej i původní PNG pro revizi. V nové konverzaci můžeš požádat o zabalení všech hotových souborů jednoho cviku do ZIP.
+8. Ke každému snímku eviduj ID cviku, modul, pořadí, pohled, stranu, český popisek a alt text, u chyb ID dvojice a opravu, u svalů roli, zdroje, datum, druh kontroly, stav a skutečný SHA-256, rozměry, MIME, velikost, původ a licenci. Hash počítej z finálního souboru, nevymýšlej jej. Změna obrázku nebo zadání ruší předchozí kontrolu.
+9. Výsledky před zařazením nahraj zpět do konverzace s projektem FITKO jako samostatné soubory nebo ZIP. Teprve po kontrole skutečných nových souborů aktualizovat katalog, exportní metadata a fitkoImagePolicy. Zachovat offline dostupnost, ověřit výřezy, čitelnost na telefonu a testy.
+
+STAV PŘI VYTVOŘENÍ NÁVODU
+Tento návod obsahuje zadání všech osmi prioritních náhrad, nikoli nové ověřené ilustrace. Starší nejednoznačné sekvence jsou v aplikaci dočasně skryty, textové instrukce zůstávají. První pracovní návrh cable pull-through nemá dostatečně viditelný úchop ve střední fázi; nepoužívat jako hotovou náhradu.
+
+ZDROJOVÉ DOKUMENTY PRO BUDOUCÍ ÚPRAVY
+https://github.com/petergramantik/Fitko/blob/main/docs/format/FITKO-VISUAL-STANDARD.md
+https://github.com/petergramantik/Fitko/blob/main/docs/format/FITKO-IMAGE-PROMPT.md
+https://github.com/petergramantik/Fitko/blob/main/docs/format/FITKO-IMAGE-QA.md
+https://github.com/petergramantik/Fitko/blob/main/docs/format/FITKO-IMAGE-REPLACEMENT-BRIEFS.md
+https://github.com/petergramantik/Fitko/blob/main/docs/format/FITKO-VISUAL-IMPLEMENTATION.md
