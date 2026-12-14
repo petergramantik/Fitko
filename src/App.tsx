@@ -1,4 +1,4 @@
-import {activeRun,beginRun,getPackage,listRuns} from "./domain/fitkoV2Store";
+import {activeRun,beginRun,getPackage,listRuns,pendingFullRestore} from "./domain/fitkoV2Store";
 import {portableOccurrences,projectWithPortable} from "./domain/fitkoActivity";
 import type {Manifest} from "./domain/fitkoV2";
 import { isReset, resetLightDay } from "./data/ttReset";
@@ -50,6 +50,8 @@ import {
 export default function App() {
   const storage = useLocalData();
   const { data } = storage;
+  const [interruptedRestore,setInterruptedRestore]=useState(false);
+  useEffect(()=>{let alive=true;const refresh=()=>void pendingFullRestore().then(v=>{if(alive)setInterruptedRestore(v);}).catch(()=>{});refresh();window.addEventListener('fitko-portable-changed',refresh);window.addEventListener('focus',refresh);return()=>{alive=false;window.removeEventListener('fitko-portable-changed',refresh);window.removeEventListener('focus',refresh);};},[]);
   const [setupCode, setSetupCode] = useState(
     () => /^#setup=(.+)$/.exec(location.hash)?.[1],
   );
@@ -399,6 +401,7 @@ export default function App() {
       </header>
       <main id="main">
         <AppUpdateNotice />
+        {interruptedRestore&&tab!=="settings"&&<aside className="panel" role="alert"><p>Předchozí úplná obnova mohla být přerušena. Zkontroluj stav dat, než budeš pokračovat.</p><button className="secondary" onClick={()=>navigate("settings")}>Zkontrolovat obnovu zálohy</button></aside>}
         {storage.issue && (
           <p className="panel" role="alert">
             {storage.issue}

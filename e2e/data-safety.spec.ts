@@ -956,3 +956,45 @@ test("portable stale draft cannot overwrite newer progress from another browser 
  await expect(second.getByText("Trénink byl změněn v jiné kartě. Otevři jej znovu.",{exact:true})).toBeVisible();
  await second.close();
 });
+
+
+test("failed full restore rolls back portable records and preserves previous complete recovery",async({app,page})=>{
+ test.setTimeout(90000);
+ page.on("dialog",d=>d.accept());
+ await openControlled(page,app.url);
+ await openSettings(page);
+ const backupEvent=page.waitForEvent("download");
+ await page.getByRole("button",{name:"Exportovat úplnou zálohu",exact:true}).click();
+ const raw=await readFile((await (await backupEvent).path())!);
+ const management=await openPortableManagement(page);
+ await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ await openSettings(page);
+ await page.evaluate(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==="fitko-data-v1")throw new DOMException("Simulated storage error","QuotaExceededError");return original.call(this,key,value);};});
+ await page.getByLabel("Importovat úplnou zálohu",{exact:true}).setInputFiles({name:"backup.json",mimeType:"application/json",buffer:raw});
+ await expect(page.getByText("Původní úložiště nepřijalo obnovu",{exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Stáhnout předchozí úplný stav",exact:true})).toBeVisible();
+ await page.reload();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ await expect(page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true})).toHaveCount(0);
+});
+
+test("interrupted restore is detected after restart and recovery is available from Today",async({app,page})=>{
+ test.setTimeout(90000);
+ page.on("dialog",d=>d.accept());
+ await openControlled(page,app.url);
+ const management=await openPortableManagement(page);
+ await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ // Model the durable boundary after the portable transaction, before legacy storage is replaced.
+ await page.evaluate(async()=>{const r=indexedDB.open("fitko-portable-packages",3);const db=await new Promise<IDBDatabase>((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(["packages","runs","recovery"],"readwrite"),p=tx.objectStore("packages"),q=p.getAll();q.onsuccess=()=>{tx.objectStore("recovery").put({packages:q.result,runs:[],data:{workouts:[],sessions:[],measurements:[],events:[],health:[],nutrition:[]},createdAt:Date.now()},"previous");tx.objectStore("recovery").put(true,"pending");p.clear();};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);});}finally{db.close();}});
+ await page.reload();
+ await page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true}).click();
+ await expect(page.getByText(/Předchozí obnova mohla být přerušena/)).toBeVisible();
+ await page.getByRole("button",{name:"Obnovit předchozí úplný stav",exact:true}).click();
+ await expect(page.getByText("Předchozí úplný stav obnoven.",{exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
+ await expect(page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true})).toHaveCount(0);
+});

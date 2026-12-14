@@ -32,4 +32,4 @@ export async function replacePortable(next:import("./fitkoBackup.ts").PortableSn
 export const fullRecovery=()=>run<import("./fitkoBackup.ts").FullSnapshot|undefined>("readonly",s=>s.get("previous"),"recovery");
 
 export const pendingFullRestore=async()=>!!await run<boolean|undefined>("readonly",s=>s.get("pending"),"recovery");
-export const acknowledgeFullRestore=()=>run("readwrite",s=>s.delete("pending"),"recovery");
+export const acknowledgeFullRestore=async()=>{await run("readwrite",s=>s.delete("pending"),"recovery");notify();};
