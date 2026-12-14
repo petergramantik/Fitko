@@ -1120,3 +1120,18 @@ test("restoring an unchanged backup invalidates an editor opened in a different 
  await expect(page.locator(".training-tile").filter({hasText:"Stará otevřená revize"})).toHaveCount(0);
  }finally{await other.close();}
 });
+
+test("audited exercise guide keeps instructions and shows nonblocking consultation advice",async({app,page})=>{
+ await openControlled(page,app.url);
+ await page.getByRole("button",{name:"Více",exact:true}).click();
+ await page.getByRole("button",{name:"Knihovna cviků"}).click();
+ const title=page.locator(".library-exercise > summary").filter({hasText:/Vnitřní rotace ramene s gumou/});
+ await title.click();
+ const card=title.locator("..");
+ await expect(card.getByText(/Ilustrace se dočasně nezobrazuje/)).toBeVisible();
+ await expect(card.getByText("Správnost provedení tohoto cviku je vhodné konzultovat s odborníkem.",{exact:true})).toBeVisible();
+ await expect(card.getByRole("list",{name:"Fáze pohybu",exact:true})).toBeVisible();
+ await expect(card.locator(".technique-frame")).toHaveCount(0);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:/Trénink A/})).toBeEnabled();
+});
