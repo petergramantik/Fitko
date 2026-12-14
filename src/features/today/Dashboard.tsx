@@ -1,3 +1,4 @@
+import {usePortableActivity} from "../../domain/usePortableActivity";
 import { ResetChoices } from "../training/ResetChoices";
 import { TrainingIcon } from "../../components/TrainingIcon";
 import { resetLightDay } from "../../data/ttReset";
@@ -26,6 +27,7 @@ type Props = {
   resume: () => void;
   calendar: () => void;
   startTimed: (id: string) => Promise<void>;
+  openPlans:()=>void;
 };
 
 function Checkin({
@@ -169,8 +171,9 @@ function Checkin({
   );
 }
 
-export function Dashboard({date,data,write,start,resume,startTimed,openActivity}:Props) {
-  const entries=projectCalendar(data.events,data.sessions,addDays(date,-7),addDays(date,14));
+export function Dashboard({date,data,write,start,resume,startTimed,openActivity,openPlans}:Props) {
+  const portable=usePortableActivity();
+  const entries=[...projectCalendar(data.events,data.sessions,addDays(date,-7),addDays(date,14)),...portable.occurrences.filter(e=>e.date>=addDays(date,-7)&&e.date<=date)];
   const checkin=data.checkins?.find(e=>e.date===date);
   const recommendation=recommend(data,entries,date,checkin);
   const health=currentHealth(data,date);
@@ -185,6 +188,7 @@ export function Dashboard({date,data,write,start,resume,startTimed,openActivity}
       {recommendation.source&&<p><a href={recommendation.source} target="_blank" rel="noreferrer">Zdroj doporučení</a></p>}
       <Checkin key={date} date={date} existing={checkin} write={write}/>
     </details>
+    {portable.error&&<p role="status">Přenosnou historii nelze načíst; doporučení ji nezohledňuje.</p>}{portable.active&&<button className="primary" onClick={openPlans}>Pokračovat v přenosném tréninku</button>}
     {(data.draft||data.timedDraft)&&<button className="primary" onClick={resume}><Dumbbell size={17}/> Pokračovat v tréninku</button>}
     {pending.map(entry=>{
       const workout=data.workouts.find(w=>w.id===entry.event?.workoutId&&!w.archived);

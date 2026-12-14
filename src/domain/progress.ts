@@ -1,7 +1,7 @@
 import { catalogId, getExercise } from "../data/exercises.ts";
 import type { Data, LoadUnit, NutritionDay, Session, SetLog } from "./data.ts";
 import { addDays, dayNumber } from "./date.ts";
-import { projectCalendar } from "./calendar.ts";
+import { projectCalendar,type Occurrence } from "./calendar.ts";
 
 export type Point = { label: string; date: string; value: number };
 type LoggedUnit = LoadUnit | "legacy";
@@ -80,15 +80,10 @@ export function energyBalance(day: NutritionDay) {
     : day.intakeKcal - day.expenditureKcal;
 }
 
-export function recentWeeks(data: Data, today: string) {
+export function recentWeeks(data: Data, today: string, portable:Occurrence[] = []) {
   const weekday = (((dayNumber(today) + 3) % 7) + 7) % 7;
   const current = addDays(today, -weekday);
-  const entries = projectCalendar(
-    data.events,
-    data.sessions,
-    addDays(current, -35),
-    today,
-  ).filter((entry) => entry.status === "completed");
+  const entries = [...projectCalendar(data.events,data.sessions,addDays(current,-35),today),...portable.filter(e=>e.date>=addDays(current,-35)&&e.date<=today)].filter(entry=>entry.status==="completed");
   return Array.from({ length: 6 }, (_, index) => {
     const start = addDays(current, -7 * index);
     const end = addDays(start, 6);

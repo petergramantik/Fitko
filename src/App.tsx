@@ -394,6 +394,7 @@ export default function App() {
             start={start}
             resume={() => navigate(draft ? "workout" : "timed")}
             calendar={() => navigate("calendar")}
+            openPlans={()=>navigate("plan")}
             startTimed={startTimed}
             openActivity={entry=>{setActivity(entry);navigate("activity");}}
           />
