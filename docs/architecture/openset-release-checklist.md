@@ -15,3 +15,11 @@ Open Více → Nastavení a zálohy and export the complete backup; keep it outs
 
 ## Release verification
 `npm ci`, `npm test`, `npm run build`, `node build/auditDistribution.mjs`, `node build/auditSourceDependencies.mjs`, `npm run test:e2e`. Use the CI results for the exact release commit, not a prior passing commit. A successful CI run is not a substitute for testing the owner's actual device and personal backup.
+
+## Single validated production artifact
+
+- Pull request to main: `Validate Fitko` runs all existing unit, build, privacy/source audits and Chromium/WebKit regressions. The existing pull request check name remains unchanged.
+- Push to main (including an approved merge), or manual dispatch explicitly on main: `Deploy Fitko to GitHub Pages` is the only production workflow. Its `build` job runs the same complete QA once on the exact release commit, then uploads the already tested `dist` as a Pages artifact. There is no separate duplicate validation workflow for main.
+- The `deploy` job depends on the successful `build` job and uses its Pages artifact within the same workflow run. It does not check out code, reinstall dependencies or browsers, rebuild or retest. No production deployment on failed or cancelled validation or on other branches.
+- A manual redeployment on main creates a fresh validated artifact. A retry of only the failed deployment job can reuse the successful artifact from the same run if it is still available.
+- Concurrent runs on main retain newest-release cancellation behavior; other branch dispatches cannot share the production concurrency group. Previous workflow runs already started before the change retain their original definitions.

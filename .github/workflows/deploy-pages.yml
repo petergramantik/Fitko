@@ -11,11 +11,13 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
+    name: Validate and package exact release
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,6 +32,10 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Audit distributed application for retired personal plans
+        run: node build/auditDistribution.mjs
+      - name: Inventory unused production source
+        run: node build/auditSourceDependencies.mjs
       - name: Install browser engines
         run: npx playwright install --with-deps --only-shell chromium webkit
       - name: Test data safety in browsers
@@ -41,6 +47,8 @@ jobs:
         with:
           path: dist
   deploy:
+    name: Deploy validated artifact
+    if: github.ref == 'refs/heads/main' && success()
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
