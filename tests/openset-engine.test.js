@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {validateLibrary} from "../src/domain/opensetValidation.ts";
+import {expandOpenSet,recordOpenSet,completeOpenSet,seconds} from "../src/domain/opensetEngine.ts";
+const lib=validateLibrary(JSON.parse(readFileSync(new URL("../public/spec/catalog-base.json",import.meta.url),"utf8")));
+const set={dimensions:["reps","load"],reps:{type:"range",min:8,max:12},load:{type:"fixed",value:20,unit:"kg"}};
+const workout=(mode="SEQUENTIAL")=>({openset_version:"1.2",type:"workout",id:"demo",name:"Demo",library:{id:lib.id,version:lib.version},blocks:[{series:[{execution_mode:mode,rounds:{type:"fixed",value:2},rest_after:{type:"fixed",value:30,unit:"s"},exercises:[{exercise_id:"bench_press",sets:[set,set]},{exercise_id:"back_squat",sets:[set,set]}]}]}]});
+test("native sequential and circuit order; no Plus dependency",()=>{
+ const a=expandOpenSet(workout(),lib),b=expandOpenSet(workout("CIRCUIT"),lib);
+ assert.equal(a.length,8);assert.equal(new Set(a.map(x=>x.key)).size,8);
+ assert.deepEqual(a.slice(0,4).map(x=>x.exercise.id),["bench_press","bench_press","back_squat","back_squat"]);
+ assert.deepEqual(b.slice(0,4).map(x=>x.exercise.id),["bench_press","back_squat","bench_press","back_squat"]);
+ assert.equal(seconds(a[0].rest),30);
+ assert.throws(()=>expandOpenSet(workout("AMRAP"),lib),/nepodporovaný/);
+});
+test("native execution records only actual values and preserves canonical references",()=>{
+ const w=workout(),steps=expandOpenSet(w,lib),start="2026-12-15T12:00:00Z",end="2026-12-15T12:10:00Z";
+ const results=steps.map((s,i)=>recordOpenSet(s,{started_at:start,completed_at:end,actuals:i===0?{}:{reps:{value:10},load:{value:20,unit:"kg"}},skip:i===0}));
+ const doc=completeOpenSet(w,lib,results,{id:"run",started_at:start,completed_at:end});
+ assert.equal(doc.type,"workout_execution");assert.equal(doc.summary.sets_completed,7);assert.equal(doc.summary.sets_skipped,1);
+ assert.deepEqual(doc.set_executions[0].dimensions,{});
+ assert.equal(doc.set_executions[1].exercise_id,"bench_press");
+ assert.throws(()=>completeOpenSet(w,lib,results.slice(1),{id:"bad",started_at:start,completed_at:end}),/Neúplný/);
+ assert.throws(()=>recordOpenSet(steps[0],{started_at:start,completed_at:end,actuals:{load:{value:20,unit:"lb"}}}),/jednotka/);
+});

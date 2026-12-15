@@ -1,0 +1,81 @@
+import {validateOpenSet,resolveExerciseReferences,type ExerciseLibrary} from "./opensetValidation.ts";
+import type {BaseExercise} from "./fitplus.ts";
+
+type Document=Record<string,any>;
+export type SetRef={block:number;series:number;exercise:number;set:number};
+export type SetStep={key:string;ref:SetRef;round:number;exercise:BaseExercise;prescription:Document;rest?:Document;mode:string};
+export type Actual={value:number;unit?:string};
+export type SetResult={key:string;status:"skipped"|"partial"|"completed";started_at:string;completed_at:string;dimensions:Record<string,{value:number;unit?:string;completion:"met"|"partial"|"missed"|"not_logged"}>;rpe?:number;rest_actual?:number;feedback?:string};
+const fail=(s:string):never=>{throw Error("OpenSet trénink: "+s);};
+const MAX_STEPS=4000;
+const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
+const positiveInt=(n:unknown):n is number=>finite(n)&&Number.isSafeInteger(n)&&n>0;
+const modeSet=new Set(["SEQUENTIAL","CIRCUIT","SUPERSET","INTERVAL","TABATA","LADDER","CLUSTER"]);
+export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[]{
+ validateOpenSet(workout);resolveExerciseReferences(workout,library);
+ const lookup=new Map(library.exercises.map(e=>[e.id,e])),out:SetStep[]=[];
+ for(const [bi,b] of workout.blocks.entries())for(const [si,s] of b.series.entries()){
+  const mode=s.execution_mode;
+  // Do not silently flatten time-governed modes with no agreed completion rule.
+  if(!modeSet.has(mode))fail("Režim zatím není podporovaný: "+mode);
+  if(s.rounds&&s.rounds.type!=="fixed")fail("Počet kol musí být pevný");
+  const rounds=s.rounds?.value??1;if(!positiveInt(rounds)||rounds>1000)fail("Neplatný počet kol");
+  function add(ei:number,ti:number,round:number){
+   if(out.length>=MAX_STEPS)fail("Příliš dlouhý trénink");
+   const e=s.exercises[ei],p=e.sets[ti];const ex=lookup.get(e.exercise_id);
+   if(!ex)return fail("Neznámý cvik");
+   if(p.rounds)fail("Kola uvnitř série cviku zatím nejsou podporována");
+   const ref={block:bi,series:si,exercise:ei,set:ti};
+   out.push({key:[bi,si,ei,ti,round].join(":"),ref,round,exercise:ex,prescription:p,rest:p.rest_after??s.rest_after,mode});
+  }
+  for(let round=0;round<rounds;round++){
+   if(mode==="SEQUENTIAL"||mode==="LADDER"||mode==="CLUSTER"){
+    for(const [ei,e] of s.exercises.entries())for(let ti=0;ti<e.sets.length;ti++)add(ei,ti,round);
+   }else{
+    const max=Math.max(...s.exercises.map((e:Document)=>e.sets.length));
+    for(let ti=0;ti<max;ti++)for(const [ei,e] of s.exercises.entries())if(ti<e.sets.length)add(ei,ti,round);
+   }
+  }
+ }
+ if(!out.length)fail("Prázdný trénink");return out;
+}
+export function seconds(value:Document|undefined):number|undefined{
+ if(!value||value.type!=="fixed"||!finite(value.value)||value.value<0)return undefined;
+ const factor:Record<string,number>={s:1,min:60,h:3600};if(!Object.hasOwn(factor,value.unit))return undefined;
+ return value.value*factor[value.unit];
+}
+function completion(target:Document,actual:number):"met"|"partial"|"missed"|"not_logged"{
+ if(target.type==="fixed")return actual===target.value?"met":actual===0?"missed":"partial";
+ if(target.type==="range")return actual>=target.min&&actual<=target.max?"met":actual===0?"missed":"partial";
+ if(target.type==="min")return actual>=target.value?"met":actual===0?"missed":"partial";
+ return "not_logged"; // AMRAP/max require subjective or contextual evaluation.
+}
+const dates=(start:string,end:string)=>{if(!Number.isFinite(Date.parse(start))||!Number.isFinite(Date.parse(end))||Date.parse(start)>Date.parse(end))fail("Neplatný čas");};
+export function recordOpenSet(step:SetStep,input:{started_at:string;completed_at:string;actuals:Record<string,Actual>;skip?:boolean;rpe?:number;rest_actual?:number;feedback?:string}):SetResult{
+ dates(input.started_at,input.completed_at);
+ const dimensions:SetResult["dimensions"]={};
+ if(input.skip&&Object.keys(input.actuals).length)fail("Přeskočená série nemá skutečné hodnoty");
+ for(const [name,a] of Object.entries(input.actuals)){
+  if(!step.prescription.dimensions.includes(name)||!Object.hasOwn(step.prescription,name))fail("Nepředepsaná dimenze "+name);
+  if(!finite(a.value)||a.value<0)fail("Neplatná hodnota "+name);
+  const target=step.prescription[name];
+  if(a.unit!==target.unit)fail("Neshodná jednotka "+name);
+  if(["reps","sides","rounds"].includes(name)&&!Number.isSafeInteger(a.value))fail("Počet musí být celé číslo");
+  if(["rpe","rir"].includes(name)&&a.value>10)fail("Hodnota musí být od 0 do 10");
+  dimensions[name]={value:a.value,...(a.unit!==undefined?{unit:a.unit}:{}),completion:completion(target,a.value)};
+ }
+ if(input.rpe!==undefined&&(!finite(input.rpe)||input.rpe<0||input.rpe>10))fail("Neplatné RPE");
+ if(input.rest_actual!==undefined&&(!finite(input.rest_actual)||input.rest_actual<0))fail("Neplatný odpočinek");
+ const logged=Object.values(dimensions);
+ const status=input.skip?"skipped":logged.length===step.prescription.dimensions.length&&logged.every(x=>x.completion==="met")?"completed":"partial";
+ return {key:step.key,status,started_at:input.started_at,completed_at:input.completed_at,dimensions,...(input.rpe!==undefined?{rpe:input.rpe}:{}),...(input.rest_actual!==undefined?{rest_actual:input.rest_actual}:{}),...(input.feedback?{feedback:input.feedback}:{})};
+}
+export function completeOpenSet(workout:Document,library:ExerciseLibrary,results:SetResult[],meta:{id:string;started_at:string;completed_at:string;feedback?:string}){
+ dates(meta.started_at,meta.completed_at);
+ if(typeof workout.id!=="string"||!workout.id.trim())fail("Trénink musí mít ID");
+ const steps=expandOpenSet(workout,library);
+ if(results.length!==steps.length||results.some((r,i)=>r.key!==steps[i].key))fail("Neúplný nebo nesprávně seřazený trénink");
+ for(const r of results){dates(r.started_at,r.completed_at);if(Date.parse(r.started_at)<Date.parse(meta.started_at)||Date.parse(r.completed_at)>Date.parse(meta.completed_at))fail("Série mimo čas tréninku");}
+ const doc={openset_version:"1.2",type:"workout_execution",execution_id:meta.id,workout_ref:{workout_id:workout.id,...(workout.date?{date:workout.date}:{})},started_at:meta.started_at,completed_at:meta.completed_at,set_executions:results.map(({key,...r},i)=>({...r,set_ref:steps[i].ref,exercise_id:steps[i].exercise.id})),summary:{sets_completed:results.filter(r=>r.status==="completed").length,sets_skipped:results.filter(r=>r.status==="skipped").length},...(meta.feedback?{feedback:meta.feedback}:{})};
+ return validateOpenSet(doc);
+}
