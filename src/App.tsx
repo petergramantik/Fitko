@@ -133,7 +133,7 @@ export default function App() {
             openActivity={entry=>navigate("activity",entry)} openProgress={()=>navigate("history")} openHealth={()=>navigate("health")} openCalendar={()=>navigate("calendar")}
           />
         )}
-        {tab === "plan" && <PlanPage startPlan={startLocal}/>}
+        {tab === "plan" && <PlanPage startPlan={startLocal} onExit={()=>navigate("today")}/>}
         {tab === "history" && (
           <ProgressPage data={data} date={date} write={storage.write} onActivity={entry=>navigate("activity",entry)} />
         )}
