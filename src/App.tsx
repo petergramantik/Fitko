@@ -116,7 +116,7 @@ export default function App() {
     return()=>window.removeEventListener("popstate",listener);
   },[]);
   return (
-    <div className="app-shell">
+    <div className="app-shell" onInvalidCapture={e=>{e.preventDefault();const field=e.target as HTMLInputElement;setToast(field.validationMessage||"Zkontroluj vyplněnou hodnotu.");field.focus();}}>
       <a href="#main" className="skip-link">
         Přeskočit na obsah
       </a>

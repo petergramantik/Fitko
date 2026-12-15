@@ -951,3 +951,18 @@ textarea.field {
 .training-catalog-card .dash-exercise-toggle{width:100%}
 .training-library-choice{margin:0}
 @media(max-width:350px){.training-filter-grid{grid-template-columns:1fr}.training-card-head{grid-template-columns:30px minmax(0,1fr) 44px 44px;gap:3px}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.training-title-button{border:0;background:transparent;padding:0;text-align:left;width:100%;font-size:inherit;font-weight:inherit;min-height:0;white-space:normal;overflow-wrap:anywhere}
+.fit-select-options{width:100%;max-width:100%;min-width:0}
+.fit-select-options button span{min-width:0;overflow-wrap:anywhere}
+.fit-date-input{display:flex;gap:6px;align-items:center}
+.fit-date-input input{flex:1;min-width:0}
+.fit-date-input button{min-width:44px;min-height:44px}
+.fit-date-field{min-width:0}
+.fit-calendar-head{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:8px}
+.fit-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;align-items:center}
+.fit-calendar-grid button{min-width:0;min-height:38px;padding:4px}
+.fit-calendar-grid button.selected{border-color:var(--accent);color:var(--accent)}
+.fit-time-options{display:flex;gap:8px}
+.fit-time-options>*{flex:1;min-width:0}

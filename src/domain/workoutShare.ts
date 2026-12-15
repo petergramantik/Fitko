@@ -30,8 +30,9 @@ export function readWorkoutShare(raw:unknown):ShareItem[]|undefined{
  const doc=validateOpenSet(item.document);if(doc.type!=="workout")throw Error("Sdílený soubor smí obsahovat pouze tréninky.");
  const document=cleanWorkout(doc),library=validateLibrary(item.library);expandOpenSet(document,library);return {document,library};});
 }
-export function shareIdentity(doc:Doc){const d=cleanWorkout(doc);delete d.library;return JSON.stringify(d);}
-export function duplicateShareItems(items:ShareItem[],plans:StoredWorkout[]){const existing=new Set(plans.map(p=>shareIdentity(p.document)));return items.filter(item=>{const key=shareIdentity(item.document);if(existing.has(key))return false;existing.add(key);return true;});}
+function canonical(value:unknown):unknown{if(Array.isArray(value))return value.map(canonical);if(plain(value))return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])]));return value;}
+ export function shareIdentity(doc:Doc,library?:ExerciseLibrary){const d=cleanWorkout(doc);delete d.library;const used=library?expandOpenSet(doc,library).map(s=>s.exercise):[];return JSON.stringify(canonical({document:d,used}));}
+export function duplicateShareItems(items:ShareItem[],plans:StoredWorkout[],libraryFor:(p:StoredWorkout)=>ExerciseLibrary|undefined=()=>undefined){const existing=new Set(plans.flatMap(p=>{try{const lib=libraryFor(p);return lib?[shareIdentity(p.document,lib)]:[];}catch{return [];}}));return items.filter(item=>{const key=shareIdentity(item.document,item.library);if(existing.has(key))return false;existing.add(key);return true;});}
 export function shareFile(bundle:WorkoutShare,title:string){const name=(title.normalize("NFC").replace(/[\\/:*?"<>|\u0000-\u001f]/g,"-").trim()||"trenink").slice(0,100);return new File([JSON.stringify(bundle,null,2)],name+".fitko.json",{type:"application/json"});}
 export function saveShareFile(file:File){const url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 export function workoutShareText(items:ShareItem[]){
