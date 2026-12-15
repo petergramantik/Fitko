@@ -54,7 +54,7 @@ export function validateOpenSet(value:unknown):Document{
 export function validateLibrary(value:unknown):ExerciseLibrary{
  const d=validateOpenSet(value);if(d.type!=="exercise_library")return bad("Nejde o knihovnu cviků");return d as ExerciseLibrary;
 }
-export function resolveExerciseReferences(workout:Document,library:ExerciseLibrary){
+export function resolveExerciseReferences(workout:Document,library:ExerciseLibrary):BaseExercise[]{
  if(workout.type!=="workout")return bad("Očekáván samostatný workout");
  if(workout.library?.id&&workout.library.id!==library.id||workout.library?.version&&workout.library.version!==library.version)return bad("Nekompatibilní knihovna");
  const index=new Map(library.exercises.map(e=>[e.id,e]));

@@ -10,7 +10,7 @@ let pending:Promise<Catalog>|undefined;
 async function json(relative:string){const response=await fetch(path(relative));if(!response.ok)throw Error("Katalog není dostupný: "+response.status);return response.json();}
 export function loadCatalog(){return pending??=(async()=>{const [raw,index]=await Promise.all([json("spec/catalog.json"),json("spec/catalog-index.json")]);return {library:validateLibrary(raw),index:index as CatalogIndex};})().catch(error=>{pending=undefined;throw error;});}
 export async function loadBuiltInPlus(catalog:Catalog,exercise:BaseExercise):Promise<LoadedPlus|undefined>{
- if(!Object.hasOwn(catalog.index.plus,exercise.id))return undefined;
+ if(catalog.library.id!=="fitko-catalog"||!Object.hasOwn(catalog.index.plus,exercise.id))return undefined;
  const info=catalog.index.plus[exercise.id];
  if(info.path!=="spec/plus/"+exercise.id+".fitplus")throw Error("Neplatná cesta Plus");
  const r=await fetch(path(info.path));if(!r.ok)throw Error("Plus balíček není dostupný");
