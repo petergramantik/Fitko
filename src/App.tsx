@@ -51,7 +51,7 @@ export default function App() {
     if(!library)throw Error("Knihovna tréninku není dostupná.");
     const expectedRaw=localStorage.getItem("fitko-data-v1");
     // Only allow automation when the current UI data matches the persisted data.
-    let safeAuto=false;try{const persisted=JSON.parse(expectedRaw??"null");safeAuto=!!data.coachAuto&&!storage.issue&&JSON.stringify(persisted)===JSON.stringify(data);}catch{}
+    const safeAuto=!!data.coachAuto&&!storage.issue&&storage.matchesPersisted(expectedRaw);
     const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto&&!exerciseChoice&&choice?.autoPrepareMs===undefined?{data,date,expectedRaw}:undefined,exerciseChoice?{base:c.library,variants:exerciseChoice.variants,equipment:data.equipment}:undefined,choice?.recommendation,choice?.autoPrepareMs);
     if(!choice&&JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese navrhla zátěž pro tento trénink. Do plánu se uloží až po dokončení.");
     resumeLocal();
