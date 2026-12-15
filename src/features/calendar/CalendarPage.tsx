@@ -27,7 +27,6 @@ type Props = {
   data: Data;
   date: string;
   write: (update: (data: Data) => Data) => Promise<boolean>;
-  start: (planId: string, entry: Occurrence) => void;
   startPortable?:(entry:Occurrence)=>void;
   initialOccurrence?:Occurrence;
   onBack?:()=>void;
@@ -37,7 +36,6 @@ type SeriesForm = {
   title: string;
   date: string;
   time: string;
-  workoutId: string;
   portablePlan?:CalendarEvent["portablePlan"];
   skipMatchDays: boolean;
   durationMin: string;
@@ -77,7 +75,7 @@ export function CalendarPage({
   data,
   date,
   write,
-  start: startWorkout, startPortable, initialOccurrence, onBack,
+  startPortable, initialOccurrence, onBack,
 }: Props) {
   const portable=usePortableActivity();const {plans:packages,error:packageError}=useLocalPlans();
   const [range, setRange] = useState<string>();
@@ -97,7 +95,7 @@ export function CalendarPage({
             title: event.title,
             date: event.date,
             time: event.time ?? "",
-            workoutId: event.workoutId ?? "",portablePlan:event.portablePlan,
+            portablePlan:event.portablePlan,
             skipMatchDays: event.skipMatchDays ?? false,
             kind: event.kind,
             durationMin: String(event.durationMin),
@@ -111,7 +109,6 @@ export function CalendarPage({
             title: "",
             date,
             time: "",
-            workoutId: "",
             skipMatchDays: false,
             kind: "table-tennis",
             durationMin: "60",
@@ -159,10 +156,7 @@ export function CalendarPage({
                 title: series.title.trim(),
                 date: series.date,
                 time: series.time || undefined,
-                workoutId:
-                  series.kind === "strength" && !series.portablePlan
-                    ? series.workoutId || undefined
-                    : undefined,
+                workoutId:undefined,
                 portablePlan:series.portablePlan,
                 skipMatchDays:
                   series.kind === "football" && series.skipMatchDays
@@ -230,33 +224,9 @@ export function CalendarPage({
                 }
               />
             </label>
-            {data.planFormat!==2&&series.kind === "strength" && !series.portablePlan && (
-              <label>
-                Silová sestava{" "}
-                <select
-                  value={series.workoutId}
-                  onChange={(event) =>
-                    setSeries({ ...series, workoutId: event.target.value })
-                  }
-                >
-                  <option value="">Neurčena</option>
-                  {data.workouts
-                    .filter(
-                      (workout) =>
-                        !workout.archived || workout.id === series.workoutId,
-                    )
-                    .map((workout) => (
-                      <option key={workout.id} value={workout.id}>
-                        {workout.name}
-                        {workout.archived && " · v archivu"}
-                      </option>
-                    ))}
-                </select>
-              </label>
-            )}
           </div>
           {packageError&&<p role="status">Přenosné plány nelze načíst.</p>}
-          <label className="stack-label">Přenosný trénink FITKO 2.0<select aria-label="Přenosný trénink FITKO 2.0" value={series.portablePlan?JSON.stringify([series.portablePlan.packageId,series.portablePlan.variantId]):""} onChange={e=>{if(!e.target.value){setSeries({...series,portablePlan:undefined});return;}const [packageId,variantId]=JSON.parse(e.target.value);const p=packages.find(x=>x.id===packageId),v=p?.manifest.plan.variants.find((x:Manifest)=>x.id===variantId);if(!p||!v)return;const kind=portableKind(p.manifest);setSeries({...series,portablePlan:{packageId,variantId},workoutId:"",kind:series.original?series.kind:kind==="hiit"||kind==="mobility"?"other":kind,title:series.title||p.manifest.plan.name+" · "+v.name,durationMin:v.estimatedDurationSec?String(Math.ceil(v.estimatedDurationSec/60)):series.durationMin});}}><option value="">Bez přenosného plánu</option>{series.portablePlan&&!packages.some(p=>p.id===series.portablePlan?.packageId&&p.manifest.plan.variants.some((v:Manifest)=>v.id===series.portablePlan?.variantId))&&<option value={JSON.stringify([series.portablePlan.packageId,series.portablePlan.variantId])}>Původní varianta nedostupná</option>}{packages.filter(p=>!p.archived||p.id===series.portablePlan?.packageId).flatMap(p=>p.manifest.plan.variants.map((v:Manifest)=><option key={p.id+":"+v.id} value={JSON.stringify([p.id,v.id])}>{p.manifest.plan.name} · {v.name}{p.archived?" · v archivu":""}</option>))}</select></label>
+          <label className="stack-label">Přenosný trénink FITKO 2.0<select aria-label="Přenosný trénink FITKO 2.0" value={series.portablePlan?JSON.stringify([series.portablePlan.packageId,series.portablePlan.variantId]):""} onChange={e=>{if(!e.target.value){setSeries({...series,portablePlan:undefined});return;}const [packageId,variantId]=JSON.parse(e.target.value);const p=packages.find(x=>x.id===packageId),v=p?.manifest.plan.variants.find((x:Manifest)=>x.id===variantId);if(!p||!v)return;const kind=portableKind(p.manifest);setSeries({...series,portablePlan:{packageId,variantId},kind:series.original?series.kind:kind==="hiit"||kind==="mobility"?"other":kind,title:series.title||p.manifest.plan.name+" · "+v.name,durationMin:v.estimatedDurationSec?String(Math.ceil(v.estimatedDurationSec/60)):series.durationMin});}}><option value="">Bez přenosného plánu</option>{series.portablePlan&&!packages.some(p=>p.id===series.portablePlan?.packageId&&p.manifest.plan.variants.some((v:Manifest)=>v.id===series.portablePlan?.variantId))&&<option value={JSON.stringify([series.portablePlan.packageId,series.portablePlan.variantId])}>Původní varianta nedostupná</option>}{packages.filter(p=>!p.archived||p.id===series.portablePlan?.packageId).flatMap(p=>p.manifest.plan.variants.map((v:Manifest)=><option key={p.id+":"+v.id} value={JSON.stringify([p.id,v.id])}>{p.manifest.plan.name} · {v.name}{p.archived?" · v archivu":""}</option>))}</select></label>
           {series.kind === "football" && (
             <label className="check-label">
               <input
@@ -656,9 +626,6 @@ export function CalendarPage({
       )}
       {entries.map((entry) => {
         const load = sessionLoad(entry);
-        const workout = data.workouts.find(
-          (plan) => plan.id === entry.event?.workoutId,
-        );
         return (
           <article className="history-card" key={entry.id}>
             <div>
@@ -694,29 +661,10 @@ export function CalendarPage({
               )}
               {entry.event?.note && <p>{entry.event.note}</p>}
               {entry.session && <small>Záznam z tréninkového deníku</small>}
-              {workout?.archived &&
-                (entry.status === "planned" ||
-                  entry.status === "confirmed") && (
-                  <small>Silová sestava je v archivu</small>
-                )}
             </div>
             {entry.event && (
               <div className="calendar-actions">
                 {entry.event.portablePlan&&entry.date===date&&startPortable&&packages.some(p=>p.id===entry.event?.portablePlan?.packageId&&!p.archived&&p.manifest.plan.variants.some((v:Manifest)=>v.id===entry.event?.portablePlan?.variantId))&&<button className="text-button" onClick={()=>startPortable(entry)}>Zahájit přenosný trénink</button>}
-                {data.planFormat!==2&&entry.kind === "strength" && !entry.event.portablePlan &&
-                  entry.date === date &&
-                  (entry.status === "planned" ||
-                    entry.status === "confirmed") &&
-                  workout &&
-                  !workout.archived &&
-                  workout.exercises.length > 0 && (
-                    <button
-                      className="text-button"
-                      onClick={() => startWorkout(workout.id, entry)}
-                    >
-                      Zahájit trénink
-                    </button>
-                  )}
                 {!entry.session && (
                   <button
                     className="text-button"
