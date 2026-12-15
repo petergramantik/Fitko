@@ -51,7 +51,7 @@ export default function App() {
     const expectedRaw=localStorage.getItem("fitko-data-v1");
     // Only allow automation when the current UI data matches the persisted data.
     let safeAuto=false;try{const persisted=JSON.parse(expectedRaw??"null");safeAuto=!!data.coachAuto&&!storage.issue&&JSON.stringify(persisted)===JSON.stringify(data);}catch{}
-    const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto&&!exerciseChoice?{data,date,expectedRaw}:undefined,exerciseChoice?{base:c.library,variants:exerciseChoice.variants,equipment:data.equipment}:undefined,choice?.recommendation);
+    const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto&&!exerciseChoice&&choice?.autoPrepareMs===undefined?{data,date,expectedRaw}:undefined,exerciseChoice?{base:c.library,variants:exerciseChoice.variants,equipment:data.equipment}:undefined,choice?.recommendation,choice?.autoPrepareMs);
     if(!choice&&JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese upravila zátěž podle dvou předchozích tréninků.");
     resumeLocal();
   }
@@ -133,7 +133,7 @@ export default function App() {
             openActivity={entry=>navigate("activity",entry)} openProgress={()=>navigate("history")} openHealth={()=>navigate("health")} openCalendar={()=>navigate("calendar")}
           />
         )}
-        {tab === "plan" && <PlanPage startPlan={startLocal}/>}
+        {tab === "plan" && <PlanPage startPlan={startLocal} onExit={()=>navigate("today")}/>}
         {tab === "history" && (
           <ProgressPage data={data} date={date} write={storage.write} onActivity={entry=>navigate("activity",entry)} />
         )}

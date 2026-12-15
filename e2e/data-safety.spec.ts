@@ -412,3 +412,44 @@ test("inline variant menu opens only one row, preserves selection and closes on 
  await one.click();await expect(card.getByRole("group",{name:"Výběr varianty cviku 1"}).getByRole("button",{name:/Tlaky s jednoručkami na rovné lavici/})).toHaveAttribute("aria-pressed","true");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
 });
+
+
+test("AUTO pauses for full technique, resumes explicitly after reload and records timed intervals only",async({app,page,context})=>{
+ test.setTimeout(60000);
+ await openControlled(page,app.url);
+ await page.evaluate(()=>localStorage.setItem("fitko-auto-settings-v1",JSON.stringify({prepareSeconds:0,resumeSeconds:0,sound:false,voice:false,vibration:false,wakeLock:false,countdown:false})));
+ const doc=await fixture(page,"AUTO timed test",true);Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
+ const first=doc.blocks[0].series[0].exercises[0];
+ Object.assign(first.sets[0],{duration:{type:"fixed",value:4,unit:"s"},rest_after:{type:"fixed",value:2,unit:"s"}});
+ first.sets.push({dimensions:["duration"],duration:{type:"fixed",value:3,unit:"s"}} as any);
+ await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"AUTO timed test",exact:true})});
+ await card.getByRole("button",{name:"AUTO",exact:true}).click();
+ const player=page.locator(".auto-player"),timer=player.getByRole("timer");
+ await expect(player).toBeVisible();await expect(timer).toHaveText("00:04");await expect(player.locator(".auto-status")).toHaveText("POZASTAVENO");
+ await player.getByRole("button",{name:"Pokračovat v tréninku",exact:true}).click();
+ await expect(timer).toHaveText("00:03",{timeout:10000});
+ await player.getByRole("button",{name:"Technika cviku",exact:true}).click();
+ await expect(player.getByRole("dialog",{name:"Technika cviku"})).toBeVisible();
+ await expect(player.getByText("Fitko Plus",{exact:true})).toBeVisible();
+ await expect(player.locator(".auto-status")).toHaveText("POZASTAVENO");
+ await player.getByRole("button",{name:"Zavřít techniku",exact:true}).first().click();
+ await expect(player.getByRole("button",{name:"Pokračovat v tréninku",exact:true})).toBeVisible();
+ await expect(timer).toHaveText(/00:0[1-3]/);
+ const paused=await timer.innerText();
+ await page.waitForTimeout(1400);await expect(timer).toHaveText(paused);
+ await context.setOffline(true);await page.reload();
+ await page.getByRole("button",{name:"Pokračovat v tréninku",exact:true}).click();
+ await expect(player.locator(".auto-status")).toHaveText("POZASTAVENO");await expect(timer).toHaveText(paused);
+ await player.getByRole("button",{name:"Pokračovat v tréninku",exact:true}).click();
+ await expect(player.getByRole("heading",{name:"Pauza",exact:true})).toBeVisible({timeout:15000});
+ await player.getByRole("button",{name:"Pozastavit trénink",exact:true}).click();
+ const rest=await timer.innerText();await page.waitForTimeout(1300);await expect(timer).toHaveText(rest);
+ await player.getByRole("button",{name:"Pokračovat v tréninku",exact:true}).click();
+ await expect(player.getByRole("heading",{name:"Trénink dokončen",exact:true})).toBeVisible({timeout:20000});
+ await player.getByLabel("RPE tréninku (0–10, volitelné)").fill("4");await player.getByRole("button",{name:"Uložit trénink"}).click();
+ await expect(page.getByRole("heading",{name:"OpenSet tréninky"})).toBeVisible();
+ const b=await backup(page);expect(b.snapshot.active).toHaveLength(0);expect(b.snapshot.executions).toHaveLength(1);
+ const d=b.snapshot.executions[0].document;expect(d.app_fitko_auto).toEqual({activeMs:7000,restMs:2000});expect(d.app_fitko_session_rpe).toBe(4);
+ expect(d.set_executions.map((s:any)=>s.dimensions.duration.value)).toEqual([4,3]);expect(d.set_executions[0].rest_actual).toBe(2);
+});

@@ -20,8 +20,9 @@ export const localDay=(iso:string)=>{const d=new Date(iso);return [d.getFullYear
 export type NativeOccurrence=Occurrence&{openSetExecutionId?:string;ref?:OccurrenceRef};
 export function executionOccurrences(runs:StoredExecution[]):NativeOccurrence[]{
  return runs.map(r=>{
- const d=r.document,date=localDay(d.completed_at);
- return {id:"openset:"+r.id,openSetExecutionId:r.id,ref:r.calendarOccurrence,date,originalDate:date,title:String(r.workout.name??r.workout.id),kind:workoutKind(r.workout),status:"completed",actualDurationMin:Math.round((Date.parse(d.completed_at)-Date.parse(d.started_at))/60000*10)/10,...(typeof d.app_fitko_session_rpe==="number"?{actualRpe:d.app_fitko_session_rpe}:{})};
+ const d=r.document,date=localDay(d.completed_at),auto=d.app_fitko_auto;
+ const elapsed=auto&&typeof auto.activeMs==="number"&&typeof auto.restMs==="number"?auto.activeMs+auto.restMs:Date.parse(d.completed_at)-Date.parse(d.started_at);
+ return {id:"openset:"+r.id,openSetExecutionId:r.id,ref:r.calendarOccurrence,date,originalDate:date,title:String(r.workout.name??r.workout.id),kind:workoutKind(r.workout),status:"completed",actualDurationMin:Math.round(elapsed/60000*10)/10,...(typeof d.app_fitko_session_rpe==="number"?{actualRpe:d.app_fitko_session_rpe}:{})};
  });
 }
 export function projectNative(data:Pick<Data,"events"|"sessions">,native:NativeOccurrence[],start:string,end:string):NativeOccurrence[]{
