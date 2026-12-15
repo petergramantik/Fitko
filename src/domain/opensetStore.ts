@@ -3,6 +3,7 @@ import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,emomWindow,seriesKey
 import {decodeFitPlus,encodeFitPlus,plusCompatible,type FitPlus} from "./fitplus.ts";
 
 import {automaticNativeRevision} from "./opensetCoach.ts";
+import {advanceAuto,initialAutoState,validateAutoState,type AutoState,type AutoAction} from "./autoEngine.ts";
 import type {GroupRecommendation} from "./workoutGroups.ts";
 import {sessionVariant,type VariantSelection} from "./dashboardModel.ts";
 import type {Data,OccurrenceRef,Equipment} from "./data.ts";
@@ -11,7 +12,7 @@ export type StoredWorkout={id:string;document:Document;importedAt:number;token:s
 export type StoredExecution={id:string;document:Document;workout:Document;library:ExerciseLibrary;planId:string;calendarOccurrence?:OccurrenceRef};
 export type StoredPlus={id:string;manifest:FitPlus;bytes:Uint8Array;importedAt:number};
 export type NativeTimer={key:string;remainingMs:number;deadline?:number};
-export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[];timer?:NativeTimer;restUntil?:number;emom?:EmomClock;amrap?:AmrapClock};
+export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[];timer?:NativeTimer;restUntil?:number;emom?:EmomClock;amrap?:AmrapClock;auto?:AutoState};
 const DB="fitko-openset";
 const stores=["workouts","executions","plus","libraries","active","plusSelection"] as const;
 type Store=typeof stores[number];
@@ -91,7 +92,7 @@ export async function removeLocalPlus(id:string){const db=await open();try{await
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}notify();}
 export const getActiveOpenSet=()=>request<ActiveOpenSet|undefined>("active","readonly",s=>s.get("active"));
-export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null},choice?:{base:ExerciseLibrary;variants:VariantSelection;equipment?:Equipment[]},recommendation?:GroupRecommendation){
+export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null},choice?:{base:ExerciseLibrary;variants:VariantSelection;equipment?:Equipment[]},recommendation?:GroupRecommendation,autoPrepareMs?:number){
  const prepared=choice?sessionVariant(item.document,library,choice.base,choice.variants,choice.equipment):{document:item.document,library};
  expandOpenSet(prepared.document,prepared.library);
  const used=new Set(resolveExerciseReferences(prepared.document,prepared.library).map(e=>e.id));
@@ -116,6 +117,7 @@ export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,ca
     }
     if(recommendation)document={...document,x_extensions:[...new Set([...(document.x_extensions??[]),"app_fitko"])],app_fitko_daily_recommendation:structuredClone(recommendation)};
     active={id:"active",token:uuid(),planId:item.id,...(calendarOccurrence?{calendarOccurrence}:{}),workout:structuredClone(document),library:structuredClone(snapshot),startedAt:new Date().toISOString(),results:[]};
+    if(autoPrepareMs!==undefined)active.auto=initialAutoState(expandOpenSet(active.workout,active.library),Date.parse(active.startedAt),autoPrepareMs);
     s.add(active);
    }catch(e){failure=e;tx.abort();}};
   }catch(e){failure=e;tx.abort();}};
@@ -130,8 +132,19 @@ async function changeActive<T>(expected:ActiveOpenSet,work:(tx:IDBTransaction,cu
  tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}
 }
+export async function updateAutoSession(expected:ActiveOpenSet,action:AutoAction){
+ const next=await changeActive(expected,(tx,current)=>{
+  if(!current.auto)return invalid("AUTO režim není aktivní");
+  const steps=expandOpenSet(current.workout,current.library),now=Date.now();
+  validateAutoState(current.auto,steps,current.results.length,Date.parse(current.startedAt),now);
+  const changed=advanceAuto(steps,current.results,current.auto,action,now);
+  validateAutoState(changed.auto,steps,changed.results.length,Date.parse(current.startedAt),now);
+  const next={...current,...changed,token:uuid()};tx.objectStore("active").put(next);return next;
+ });return next;
+}
 export async function appendOpenSetResult(expected:ActiveOpenSet,result:SetResult){
  const next=await changeActive(expected,(tx,current)=>{
+ if(current.auto)return invalid("Použij ovládání AUTO režimu");
  const step=expandOpenSet(current.workout,current.library)[current.results.length];
  if(current.amrap?.endedAt!==undefined)return invalid("AMRAP byl ukončen");
  if(current.restUntil!==undefined&&current.restUntil>Date.now())return invalid("Nejprve dokonči nebo přeskoč odpočinek");
@@ -149,7 +162,8 @@ export async function appendOpenSetResult(expected:ActiveOpenSet,result:SetResul
 }
 export async function finishOpenSet(expected:ActiveOpenSet,feedback?:string,sessionRpe?:number){
  const next=await changeActive(expected,(tx,current)=>{
- const id=uuid(),document=completeOpenSet(current.workout,current.library,current.results,{id,started_at:current.startedAt,completed_at:new Date().toISOString(),feedback,sessionRpe,amrap:current.amrap});
+ const id=uuid();let document=completeOpenSet(current.workout,current.library,current.results,{id,started_at:current.startedAt,completed_at:new Date().toISOString(),feedback,sessionRpe,amrap:current.amrap});
+ if(current.auto){if(current.auto.phase!=="done")return invalid("AUTO trénink ještě není ukončen");document=validateOpenSet({...document,x_extensions:[...new Set([...(document.x_extensions??[]),"app_fitko"])],app_fitko_auto:{activeMs:current.auto.activeMs,restMs:current.auto.restMs}});}
  const item:StoredExecution={id,document,workout:current.workout,library:current.library,planId:current.planId,calendarOccurrence:current.calendarOccurrence};tx.objectStore("executions").add(item);tx.objectStore("active").delete("active");return item;
  });notify();return next;
 }
