@@ -1,35 +1,11 @@
 import { catalogId } from "../data/exercises.ts";
 import type {
-  Data,
   Draft,
   Ex,
   LoadUnit,
   Session,
   SetLog,
-  Workout,
 } from "./data.ts";
-
-export function isModelPlan(plan: Workout) {
-  return plan.id === "A" || plan.id === "B";
-}
-
-export function archiveModelPlan(
-  data: Data,
-  id: string,
-  archived: boolean,
-): Data {
-  const plan = data.workouts.find((workout) => workout.id === id);
-  if (!plan || Boolean(plan.archived) === archived)
-    return data;
-  return {
-    ...data,
-    workouts: data.workouts.map((workout) =>
-      workout.id === id
-        ? { ...workout, archived: archived || undefined }
-        : workout,
-    ),
-  };
-}
 
 export const loadLabels: Record<LoadUnit, string> = {
   total: "kg celkem",
