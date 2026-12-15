@@ -3,7 +3,7 @@ import {ArrowLeft,BookOpen,Pause,Play,RotateCcw,SkipForward,Volume2,Settings,X} 
 import {autoRemaining,isPauseExercise,type AutoAction} from "../../domain/autoEngine";
 import {readAutoSettings,writeAutoSettings,type AutoSettings} from "../../domain/autoSettings";
 import {expandOpenSet,type Actual,type SetStep,type SetQuality} from "../../domain/opensetEngine";
-import {finishOpenSet,updateAutoSession,type ActiveOpenSet} from "../../domain/opensetStore";
+import {cancelOpenSet,finishOpenSet,updateAutoSession,type ActiveOpenSet} from "../../domain/opensetStore";
 import {localized,loadExercisePlus,type Catalog,type LoadedPlus} from "../../domain/opensetCatalog";
 import {resolvePlusLocale} from "../../domain/fitplus";
 import {exerciseTextSections} from "../../domain/exerciseText";
@@ -86,6 +86,7 @@ export function AutoPlayer({initial,catalog,onExit,onChange}:{initial:ActiveOpen
  },[running,settings.wakeLock]);
  function saveSetting<K extends keyof AutoSettings>(key:K,value:AutoSettings[K]){const next={...settingsRef.current,[key]:value};settingsRef.current=next;setSettings(next);if(!writeAutoSettings(next))setError("Nastavení se nepodařilo uložit.");}
  function exit(){pause();onExit();}
+ async function discard(){pause();if(busyRef.current||!confirm("Zrušit celý trénink bez uložení? Všechny rozpracované výsledky budou zahozeny."))return;busyRef.current=true;setBusy(true);try{await cancelOpenSet(current.current);await onChange();onExit();}catch(e){setError(e instanceof Error?e.message:String(e));}finally{busyRef.current=false;if(live.current)setBusy(false);}}
  useBackStep(true,()=>{if(guide)setGuide(false);else if(settingsOpen)setSettingsOpen(false);else if(runningRef.current)pause();else exit();});
  const heading=done?"HOTOVO":!running?"POZASTAVENO":resume?"PŘÍPRAVA":state.phase==="prepare"?"PŘÍPRAVA":rest?"ODPOČINEK":state.phase==="manual"?"RUČNÍ ZÁPIS":"CVIČENÍ";
  const timer=resume?resume*1000:state.remainingMs,total=resume?settings.resumeSeconds*1000:state.totalMs;
@@ -102,6 +103,7 @@ export function AutoPlayer({initial,catalog,onExit,onChange}:{initial:ActiveOpen
  <div className="auto-controls"><button type="button" disabled={busy||state.phase==="manual"} onClick={()=>{pause();if(confirm("Spustit aktuální úsek znovu? Dosavadní skutečný čas zůstane zaznamenán."))void apply({type:"restart"});}}><RotateCcw/><small>Znovu</small></button><button type="button" className="primary auto-play" disabled={!running&&(busy||guide||settingsOpen)} aria-label={running?"Pozastavit trénink":"Pokračovat v tréninku"} onClick={()=>running?pause():start()}>{running?<Pause size={32}/>:<Play size={32}/>}</button><button type="button" disabled={busy} onClick={()=>{pause();if(confirm("Přeskočit aktuální úsek?"))void apply({type:"skip"});}}><SkipForward/><small>Další</small></button></div>
  <button type="button" className="text-button auto-end" disabled={busy} onClick={()=>{pause();if(confirm("Ukončit trénink? Neprovedené úseky budou označeny jako přeskočené."))void apply({type:"end"});}}>Ukončit trénink</button>
  </>}
+ <button type="button" className="text-button auto-cancel" disabled={busy} onClick={()=>void discard()}>Zrušit trénink bez uložení</button>
  {guide&&step&&<div className="auto-modal" role="dialog" aria-modal="true" aria-label="Technika cviku"><header><h2>{name(step)}</h2><button className="icon-button" aria-label="Zavřít techniku" onClick={()=>setGuide(false)}><X/></button></header><p>Trénink je pozastavený.</p><AutoGuide key={step.key} step={step} active={active} catalog={catalog}/><button className="secondary" onClick={()=>setGuide(false)}>Zavřít techniku</button></div>}
  {settingsOpen&&<div className="auto-modal" role="dialog" aria-modal="true" aria-label="Nastavení AUTO"><header><h2>Nastavení AUTO</h2><button className="icon-button" aria-label="Zavřít nastavení" onClick={()=>setSettingsOpen(false)}><X/></button></header>{([["sound","Zvukové signály"],["voice","České hlasové instrukce"],["vibration","Vibrace"],["wakeLock","Udržet displej aktivní"],["countdown","Odpočet posledních 3 sekund"]] as const).map(([key,label])=><label key={key} className="check-label"><input type="checkbox" checked={settings[key]} onChange={e=>saveSetting(key,e.target.checked)}/>{label}</label>)}<label>Příprava před novým tréninkem<select value={settings.prepareSeconds} onChange={e=>saveSetting("prepareSeconds",Number(e.target.value))}>{[0,3,5,10].map(s=><option key={s} value={s}>{s} s</option>)}</select></label><label>Příprava při pokračování<select value={settings.resumeSeconds} onChange={e=>saveSetting("resumeSeconds",Number(e.target.value))}>{[0,3,5].map(s=><option key={s} value={s}>{s} s</option>)}</select></label><p className="muted">Hlas, vibrace a aktivní displej závisejí na podpoře zařízení. Po přerušení se trénink neobnoví sám.</p><button className="primary" onClick={()=>setSettingsOpen(false)}>Hotovo</button></div>}
  </section>;
