@@ -21,7 +21,7 @@ test("catalog groups duration variants and combines favorite, sport, AUTO, durat
  assert.equal(matchesCatalog(items[0],{...defaultFilters,equipment:"own"},availableEquipment([{id:"a",name:"Osa",kind:"bar",count:1},{id:"b",name:"Lavice",count:1}])),items[0].equipment.filter(e=>!["none","bodyweight","body_weight"].includes(e)).every(e=>availableEquipment([{id:"a",name:"Osa",kind:"bar",count:1},{id:"b",name:"Lavice",count:1}]).has(e.toLowerCase().replace(/[ -]/g,"_"))));
 });
 test("manual metadata is separate from completed RPE and unknown length is not falsely classified",()=>{
- const p=plan("x",{...doc("Other",20,"other"),duration:undefined,app_fitko_catalog:{effort:"Velmi vysoká",minutes:35,focus:["Dynamika"],areas:["Dolní část těla"]}});
+ const p=plan("x",{...doc("Other",20,"other"),name:"Other",duration:undefined,app_fitko_catalog:{effort:"Velmi vysoká",minutes:35,focus:["Dynamika"],areas:["Dolní část těla"]}});
  const i=classifyWorkout(p,lib,[],{},[],date,false);assert.equal(i.minutes,35);assert.equal(i.effort,"Velmi vysoká");assert.deepEqual(i.focus,["Dynamika"]);assert.deepEqual(i.areas,["Dolní část těla"]);
  assert.equal(i.count,0);
 });
