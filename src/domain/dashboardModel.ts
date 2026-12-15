@@ -1,3 +1,4 @@
+import type {GroupRecommendation} from "./workoutGroups.ts";
 import {bodyTrendSummary} from "./bodyComposition.ts";
 import {expandOpenSet} from "./opensetEngine.ts";
 import {exerciseIdentity} from "./fitplus.ts";
@@ -5,7 +6,7 @@ import type {ExerciseLibrary} from "./opensetValidation.ts";
 import type {Data,Equipment} from "./data.ts";
 type Doc=Record<string,any>;
 export type VariantSelection=Record<string,string>;
-export type SessionChoice={token:string;variants:VariantSelection};
+export type SessionChoice={token:string;variants:VariantSelection;recommendation?:GroupRecommendation};
 // Explicitly reviewed bilateral movement alternatives; no broad name-based inference.
 const equivalents:Record<string,string[]>={back_squat:["goblet_squat","fitko_landmine_squat","fitko_kb_goblet_squat"],goblet_squat:["back_squat"],bench_press:["dumbbell_bench_press","fedb_incline_dumbbell_press"],fedb_incline_dumbbell_press:["dumbbell_bench_press","bench_press"],dumbbell_bench_press:["bench_press","fedb_incline_dumbbell_press"],romanian_deadlift:["fedb_romanian_deadlift"],fedb_romanian_deadlift:["romanian_deadlift"],fitko_dead_bug:["fitko_bird_dog"],fitko_bird_dog:["fitko_dead_bug"]};
 const bilateral=new Set(["back_squat","goblet_squat","fitko_landmine_squat","fitko_kb_goblet_squat","bench_press","dumbbell_bench_press","fedb_incline_dumbbell_press","romanian_deadlift","fedb_romanian_deadlift"]);
