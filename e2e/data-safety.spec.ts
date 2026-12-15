@@ -468,8 +468,18 @@ test("daily selection removes the whole regular group, survives reload and pins 
  await expect(card).toHaveCount(1);const remove=card.getByRole("button",{name:"Odebrat z dnešních tréninků: BH Daily Test"});
  await expect(card.locator(".dash-workout-topline")).toContainText("PRAVIDELNÝ TRÉNINK");await expect(card.locator("summary").getByRole("button",{name:/Odebrat/})).toHaveCount(0);
  await remove.click();await expect(card).toHaveCount(0);
- await page.reload();await expect(page.getByText("Odebrané tréninky (1)",{exact:true})).toBeVisible();await expect(card).toHaveCount(0);
- await page.locator(".dash-removed summary").click();await page.locator(".dash-removed").getByRole("button",{name:"Obnovit",exact:true}).click();await expect(card).toHaveCount(1);
+ await page.reload();const removed=page.locator(".dash-removed");await expect(removed.locator("summary>b")).toHaveText("Odebrané tréninky");await expect(removed.locator("summary>small")).toHaveText("1");await expect(card).toHaveCount(0);
+ await removed.locator("summary").click();
+ const restoredRow=removed.locator(".dash-removed-row"),restoreButton=restoredRow.getByRole("button",{name:"Obnovit",exact:true});await expect(restoreButton).toBeVisible();
+ // Guard against the globally full-width secondary button collapsing the title.
+ const originalViewport=page.viewportSize()!;
+ for(const width of [320,360,412]){
+   await page.setViewportSize({width,height:originalViewport.height});
+   const metrics=await restoredRow.evaluate(el=>{const title=el.querySelector("span")!,button=el.querySelector("button")!,row=el.getBoundingClientRect(),t=title.getBoundingClientRect(),b=button.getBoundingClientRect();return {rowWidth:row.width,titleWidth:t.width,titleHeight:t.height,lineHeight:parseFloat(getComputedStyle(title).lineHeight),buttonWidth:b.width,buttonHeight:b.height,gap:b.left-t.right,buttonRight:b.right,rowRight:row.right,scrollWidth:document.documentElement.scrollWidth};});
+   expect(metrics.titleWidth).toBeGreaterThan(100);expect(metrics.titleHeight).toBeLessThanOrEqual(metrics.lineHeight*3+1);expect(metrics.buttonWidth).toBeLessThan(metrics.rowWidth*0.5);expect(metrics.buttonHeight).toBeGreaterThanOrEqual(44);expect(metrics.gap).toBeGreaterThanOrEqual(8);expect(metrics.buttonRight).toBeLessThanOrEqual(metrics.rowRight+1);expect(metrics.scrollWidth).toBeLessThanOrEqual(width);
+ }
+ await page.setViewportSize(originalViewport);
+ await restoreButton.click();await expect(card).toHaveCount(1);
  await openTraining(page);const plan=await expandCard(page,"BH Daily Test");await plan.getByRole("button",{name:"15 min",exact:true}).click();
  await plan.getByRole("button",{name:"Přidat na Dnes",exact:true}).click();await plan.getByRole("button",{name:"Již na Dnes",exact:true}).click();
  await page.getByRole("button",{name:"Dnes",exact:true}).click();

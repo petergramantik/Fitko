@@ -14,3 +14,7 @@
 ## Ověření
 
 Jednotkové testy klasifikace, sdílení a statického UI pravidla, regresní testy Chromium/WebKit: staré scénáře s novými dialogy, filtry v jedné řádce, skupiny, oblíbené, přidání na Dnes, export/import a duplicity, Back v dialogu. Produkční nasazení až po úspěšné validaci.
+
+## V3.3.1 – mobilní rozložení odebraných tréninků
+
+Karta Dnes: záhlaví Odebrané tréninky sjednocené s Oblíbenými (ikona, název, počet, šipka). Řádky používají grid s pružným názvem a tlačítkem Obnovit s vlastní automatickou šířkou a minimální výškou 44 px; globální 100% šířka sekundárního tlačítka se zde neuplatní. Funkce obnovy, datum a uložená data beze změny. Regrese kontroluje šířku, zalamování, dotykovou plochu a nepřetékání při 320, 360 a 412 px v Chromium i WebKit.
