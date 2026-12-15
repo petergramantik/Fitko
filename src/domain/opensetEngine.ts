@@ -3,7 +3,7 @@ import type {BaseExercise} from "./fitplus.ts";
 
 type Document=Record<string,any>;
 export type SetRef={block:number;series:number;exercise:number;set:number};
-export type SetStep={key:string;ref:SetRef;round:number;exercise:BaseExercise;prescription:Document;rest?:Document;mode:string};
+export type SetStep={key:string;ref:SetRef;round:number;exercise:BaseExercise;prescription:Document;rest?:Document;mode:string;amrapSeconds?:number};
 export type Actual={value:number;unit?:string};
 export type SetQuality={rir?:number;techniqueStable?:boolean};
 export type SetResult={quality?:SetQuality;key:string;status:"skipped"|"partial"|"completed";started_at:string;completed_at:string;dimensions:Record<string,{value:number;unit?:string;completion:"met"|"partial"|"missed"|"not_logged"}>;rpe?:number;rest_actual?:number;feedback?:string};
@@ -11,7 +11,7 @@ const fail=(s:string):never=>{throw Error("OpenSet trénink: "+s);};
 const MAX_STEPS=4000;
 const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
 const positiveInt=(n:unknown):n is number=>finite(n)&&Number.isSafeInteger(n)&&n>0;
-const modeSet=new Set(["SEQUENTIAL","CIRCUIT","SUPERSET","INTERVAL","TABATA","LADDER","CLUSTER","FOR_TIME","EMOM"]);
+const modeSet=new Set(["SEQUENTIAL","CIRCUIT","SUPERSET","INTERVAL","TABATA","LADDER","CLUSTER","FOR_TIME","EMOM","AMRAP"]);
 export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[]{
  validateOpenSet(workout);resolveExerciseReferences(workout,library);
  const lookup=new Map(library.exercises.map(e=>[e.id,e])),out:SetStep[]=[];
@@ -20,8 +20,17 @@ export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[
   // Do not silently flatten time-governed modes with no agreed completion rule.
   if(!modeSet.has(mode))fail("Režim zatím není podporovaný: "+mode);
   if(mode==="EMOM"&&(!s.rounds||s.rounds.type!=="fixed"))fail("EMOM vyžaduje pevný počet minut");
-  if(s.rounds&&s.rounds.type!=="fixed")fail("Počet kol musí být pevný");
-  const rounds=s.rounds?.value??1;if(!positiveInt(rounds)||rounds>1000)fail("Neplatný počet kol");
+  let amrapSeconds:number|undefined;
+  if(mode==="AMRAP"){
+   if(bi!==workout.blocks.length-1||si!==b.series.length-1)fail("AMRAP musí být poslední série tréninku");
+   if(s.rounds&&s.rounds.type!=="amrap")fail("AMRAP nesmí předepisovat pevný počet kol");
+   const d=workout.duration;
+   amrapSeconds=workout.app_fitko_amrap_seconds??(workout.blocks.length===1&&b.series.length===1&&d?seconds({type:"fixed",...d}):undefined);
+   if(!positiveInt(amrapSeconds)||amrapSeconds>7200)fail("AMRAP vyžaduje časový limit 1 až 7200 sekund");
+  }
+  if(mode!=="AMRAP"&&s.rounds&&s.rounds.type!=="fixed")fail("Počet kol musí být pevný");
+  const count=s.exercises.reduce((n:number,e:Document)=>n+e.sets.length,0);
+  const rounds=mode==="AMRAP"?Math.min(200,Math.floor((MAX_STEPS-out.length)/count)):s.rounds?.value??1;if(!positiveInt(rounds)||rounds>1000)fail("Neplatný počet kol");
   function add(ei:number,ti:number,round:number){
    if(out.length>=MAX_STEPS)fail("Příliš dlouhý trénink");
    const e=s.exercises[ei],p=e.sets[ti];const ex=lookup.get(e.exercise_id);
@@ -30,7 +39,7 @@ export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[
    if(p.rounds?.type==="fixed"&&!positiveInt(p.rounds.value))fail("Neplatný počet kol cviku");
    if(mode==="EMOM"&&(p.rest_after??s.rest_after)&&seconds(p.rest_after??s.rest_after)!==0)fail("EMOM používá zbytek minuty jako odpočinek; další pauza není podporována");
    const ref={block:bi,series:si,exercise:ei,set:ti};
-   out.push({key:[bi,si,ei,ti,round].join(":"),ref,round,exercise:ex,prescription:p,rest:p.rest_after??s.rest_after,mode});
+   out.push({key:[bi,si,ei,ti,round].join(":"),ref,round,exercise:ex,prescription:p,rest:p.rest_after??s.rest_after,mode,...(amrapSeconds!==undefined?{amrapSeconds}:{})});
   }
   for(let round=0;round<rounds;round++){
    if(mode==="SEQUENTIAL"||mode==="LADDER"||mode==="CLUSTER"){
@@ -76,14 +85,14 @@ export function recordOpenSet(step:SetStep,input:{started_at:string;completed_at
  const status=input.skip?"skipped":logged.length===step.prescription.dimensions.length&&logged.every(x=>x.completion==="met")?"completed":"partial";
  return {key:step.key,status,...(q&&Object.keys(q).length?{quality:q}:{}),started_at:input.started_at,completed_at:input.completed_at,dimensions,...(input.rpe!==undefined?{rpe:input.rpe}:{}),...(input.rest_actual!==undefined?{rest_actual:input.rest_actual}:{}),...(input.feedback?{feedback:input.feedback}:{})};
 }
-export function completeOpenSet(workout:Document,library:ExerciseLibrary,results:SetResult[],meta:{id:string;started_at:string;completed_at:string;feedback?:string;sessionRpe?:number}){
+export function completeOpenSet(workout:Document,library:ExerciseLibrary,results:SetResult[],meta:{id:string;started_at:string;completed_at:string;feedback?:string;sessionRpe?:number;amrap?:AmrapClock}){
  dates(meta.started_at,meta.completed_at);
  if(meta.sessionRpe!==undefined&&(!finite(meta.sessionRpe)||meta.sessionRpe<0||meta.sessionRpe>10))fail("Neplatné RPE tréninku");
  if(typeof workout.id!=="string"||!workout.id.trim())fail("Trénink musí mít ID");
- const steps=expandOpenSet(workout,library);
+ const steps=executionSteps(workout,library,results.length,meta.amrap,meta.started_at,meta.completed_at);
  if(results.length!==steps.length||results.some((r,i)=>r.key!==steps[i].key))fail("Neúplný nebo nesprávně seřazený trénink");
- for(const r of results){dates(r.started_at,r.completed_at);if(Date.parse(r.started_at)<Date.parse(meta.started_at)||Date.parse(r.completed_at)>Date.parse(meta.completed_at))fail("Série mimo čas tréninku");}
- const doc={openset_version:"1.2",type:"workout_execution",execution_id:meta.id,workout_ref:{workout_id:workout.id,...(workout.date?{date:workout.date}:{})},started_at:meta.started_at,completed_at:meta.completed_at,set_executions:results.map(({key,quality,...r},i)=>({...r,set_ref:steps[i].ref,exercise_id:steps[i].exercise.id})),summary:{sets_completed:results.filter(r=>r.status==="completed").length,sets_skipped:results.filter(r=>r.status==="skipped").length},...(meta.feedback?{feedback:meta.feedback}:{}),...(meta.sessionRpe!==undefined||results.some(r=>r.quality)?{x_extensions:["app_fitko"]}:{}),...(meta.sessionRpe!==undefined?{app_fitko_session_rpe:meta.sessionRpe}:{}),...(results.some(r=>r.quality)?{app_fitko_set_quality:results.map(r=>r.quality??null)}:{})};
+ for(const [i,r] of results.entries()){dates(r.started_at,r.completed_at);if(steps[i].mode==="AMRAP"&&meta.amrap&&(Date.parse(r.started_at)<meta.amrap.startedAt||Date.parse(r.started_at)>=meta.amrap.startedAt+steps[i].amrapSeconds!*1000&&r.status!=="skipped"||Date.parse(r.completed_at)>meta.amrap.endedAt!))fail("Výkon mimo čas AMRAP");if(Date.parse(r.started_at)<Date.parse(meta.started_at)||Date.parse(r.completed_at)>Date.parse(meta.completed_at))fail("Série mimo čas tréninku");}
+ const doc={openset_version:"1.2",type:"workout_execution",execution_id:meta.id,workout_ref:{workout_id:workout.id,...(workout.date?{date:workout.date}:{})},started_at:meta.started_at,completed_at:meta.completed_at,set_executions:results.map(({key,quality,...r},i)=>({...r,set_ref:steps[i].ref,exercise_id:steps[i].exercise.id})),summary:{sets_completed:results.filter(r=>r.status==="completed").length,sets_skipped:results.filter(r=>r.status==="skipped").length},...(meta.feedback?{feedback:meta.feedback}:{}),...(meta.sessionRpe!==undefined||meta.amrap!==undefined||results.some(r=>r.quality)?{x_extensions:["app_fitko"]}:{}),...(meta.sessionRpe!==undefined?{app_fitko_session_rpe:meta.sessionRpe}:{}),...(meta.amrap?{app_fitko_amrap:meta.amrap}:{}),...(results.some(r=>r.quality)?{app_fitko_set_quality:results.map(r=>r.quality??null)}:{})};
  return validateOpenSet(doc);
 }
 
@@ -93,4 +102,18 @@ export function emomWindow(step:SetStep,clock:EmomClock|undefined,now:number){
  if(step.mode!=="EMOM"||!clock||clock.seriesKey!==seriesKey(step))return undefined;
  const startsAt=clock.startedAt+step.round*60000,endsAt=startsAt+60000;
  return {startsAt,endsAt,waitMs:Math.max(0,startsAt-now),remainingMs:Math.max(0,endsAt-Math.max(now,startsAt)),overrunMs:Math.max(0,now-endsAt)};
+}
+
+export type AmrapClock={seriesKey:string;startedAt:number;endedAt?:number};
+export function amrapWindow(step:SetStep|undefined,clock:AmrapClock|undefined,now:number){
+ if(!step||step.mode!=="AMRAP"||!clock||clock.seriesKey!==seriesKey(step)||step.amrapSeconds===undefined)return undefined;
+ const endsAt=clock.startedAt+step.amrapSeconds*1000;
+ return {endsAt,remainingMs:Math.max(0,endsAt-now),expired:now>=endsAt};
+}
+/** A closed AMRAP is a prefix of the available rounds, not skipped fictional sets. */
+export function executionSteps(workout:Document,library:ExerciseLibrary,count:number,clock:AmrapClock|undefined,started:string,completed:string){
+ const steps=expandOpenSet(workout,library),first=steps.findIndex(s=>s.mode==="AMRAP");
+ if(first<0){if(clock!==undefined)fail("Neočekávaný AMRAP časovač");return steps;}
+ if(!clock||clock.seriesKey!==seriesKey(steps[first])||!Number.isSafeInteger(clock.startedAt)||!Number.isSafeInteger(clock.endedAt)||clock.startedAt<Date.parse(started)||clock.endedAt!<clock.startedAt||clock.endedAt!>Date.parse(completed)||!Number.isSafeInteger(count)||count<first||count>steps.length)fail("Neukončený nebo neplatný AMRAP");
+ return steps.slice(0,count);
 }

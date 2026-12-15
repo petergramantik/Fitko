@@ -1,7 +1,7 @@
 import type {Data} from "./data.ts";
 import {validateOpenSet,validateLibrary,type ExerciseLibrary} from "./opensetValidation.ts";
 import {decodeFitPlus,plusCompatible} from "./fitplus.ts";
-import {expandOpenSet,recordOpenSet,completeOpenSet,seconds,seriesKey,type SetResult} from "./opensetEngine.ts";
+import {expandOpenSet,recordOpenSet,completeOpenSet,seconds,seriesKey,executionSteps,type SetResult} from "./opensetEngine.ts";
 import type {OpenSetSnapshot,StoredWorkout,StoredExecution,ActiveOpenSet,StoredPlus,PlusSelection} from "./opensetStore.ts";
 import {sha256} from "./mediaArchive.ts";
 const MiB=1024**2;
@@ -41,11 +41,11 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
  const executions:StoredExecution[]=rows(s.executions,10000).map(x=>{
   const document=validateOpenSet(x.document),workout=validateOpenSet(x.workout),library=validateLibrary(x.library);
   if(document.type!=="workout_execution"||workout.type!=="workout"||!id(x.id)||!id(x.planId)||document.execution_id!==x.id||document.workout_ref.workout_id!==workout.id)return fail("Neplatný výkon");
-  const steps=expandOpenSet(workout,library);
+  const steps=executionSteps(workout,library,document.set_executions.length,document.app_fitko_amrap,document.started_at,document.completed_at);
   if(document.set_executions.length!==steps.length)return fail("Neshoda počtu sérií");
   const quality=document.app_fitko_set_quality;if(quality!==undefined&&(!Array.isArray(quality)||quality.length!==steps.length))return fail("Neplatné hodnocení sérií");
   const results:SetResult[]=document.set_executions.map((r:Record<string,any>,i:number)=>{const step=steps[i];if(Object.entries(step.ref).some(([k,v])=>r.set_ref[k]!==v)||r.exercise_id!==step.exercise.id)return fail("Neshoda odkazu na cvik");return checkedResult(step,{...r,key:step.key,quality:quality?.[i]===null?undefined:quality?.[i]});});
-  completeOpenSet(workout,library,results,{id:x.id,started_at:document.started_at,completed_at:document.completed_at,feedback:document.feedback,sessionRpe:document.app_fitko_session_rpe});
+  completeOpenSet(workout,library,results,{id:x.id,started_at:document.started_at,completed_at:document.completed_at,feedback:document.feedback,sessionRpe:document.app_fitko_session_rpe,amrap:document.app_fitko_amrap});
   return {id:x.id,document,workout,library,planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence)};
  });keys(executions);
  const active:ActiveOpenSet[]=rows(s.active,1).map(x=>{
@@ -56,7 +56,10 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
   const next=steps[results.length];let timer:ActiveOpenSet["timer"];if(x.timer!==undefined){const t=x.timer,d=next&&seconds(next.prescription.duration??next.prescription.duration_per_side);if(!obj(t)||!next||t.key!==next.key||d===undefined||typeof t.remainingMs!=="number"||!Number.isFinite(t.remainingMs)||t.remainingMs<0||t.remainingMs>d*1000||t.deadline!==undefined&&!time(t.deadline))return fail("Neplatný časovač");timer={key:t.key,remainingMs:t.deadline===undefined?t.remainingMs:Math.max(0,Math.min(t.remainingMs,t.deadline-b.createdAt))};}
   let emom:ActiveOpenSet["emom"];
   if(x.emom!==undefined){const c=x.emom;if(!obj(c)||!next||next.mode!=="EMOM"||c.seriesKey!==seriesKey(next)||!time(c.startedAt)||c.startedAt<Date.parse(x.startedAt)||c.startedAt>b.createdAt)return fail("Neplatný časovač EMOM");emom={seriesKey:c.seriesKey,startedAt:c.startedAt};}
-  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer,emom};
+  let amrap:ActiveOpenSet["amrap"];
+  if(x.amrap!==undefined){const c=x.amrap,first=steps.find(s=>s.mode==="AMRAP");if(!obj(c)||!first||c.seriesKey!==seriesKey(first)||!time(c.startedAt)||c.startedAt<Date.parse(x.startedAt)||c.startedAt>b.createdAt||c.endedAt!==undefined&&(!time(c.endedAt)||c.endedAt<c.startedAt||c.endedAt>b.createdAt))return fail("Neplatný AMRAP časovač");amrap={seriesKey:c.seriesKey,startedAt:c.startedAt,...(c.endedAt!==undefined?{endedAt:c.endedAt}:{})};if(amrap.endedAt!==undefined)executionSteps(workout,library,results.length,amrap,x.startedAt,new Date(b.createdAt).toISOString());if(results.some((r,i)=>steps[i].mode==="AMRAP"&&(Date.parse(r.started_at)<c.startedAt||Date.parse(r.started_at)>=c.startedAt+first.amrapSeconds!*1000&&r.status!=="skipped"||c.endedAt!==undefined&&Date.parse(r.completed_at)>c.endedAt)))return fail("Výkon mimo AMRAP");}
+  else if(results.some((_,i)=>steps[i].mode==="AMRAP"))return fail("Chybí časovač AMRAP");
+  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer,emom,amrap};
  });
  const archives=new Map<string,Uint8Array>();let total=0;
  if(Object.keys(b.archives).length>1000)fail("Příliš mnoho archivů");

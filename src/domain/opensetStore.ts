@@ -1,5 +1,5 @@
 import {validateOpenSet,validateLibrary,resolveExerciseReferences,type ExerciseLibrary} from "./opensetValidation.ts";
-import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,emomWindow,seriesKey,type EmomClock,type SetResult} from "./opensetEngine.ts";
+import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,emomWindow,seriesKey,amrapWindow,type AmrapClock,type EmomClock,type SetResult} from "./opensetEngine.ts";
 import {decodeFitPlus,encodeFitPlus,plusCompatible,type FitPlus} from "./fitplus.ts";
 
 import {automaticNativeRevision} from "./opensetCoach.ts";
@@ -9,7 +9,7 @@ export type StoredWorkout={id:string;document:Document;importedAt:number;token:s
 export type StoredExecution={id:string;document:Document;workout:Document;library:ExerciseLibrary;planId:string;calendarOccurrence?:OccurrenceRef};
 export type StoredPlus={id:string;manifest:FitPlus;bytes:Uint8Array;importedAt:number};
 export type NativeTimer={key:string;remainingMs:number;deadline?:number};
-export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[];timer?:NativeTimer;restUntil?:number;emom?:EmomClock};
+export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[];timer?:NativeTimer;restUntil?:number;emom?:EmomClock;amrap?:AmrapClock};
 const DB="fitko-openset";
 const stores=["workouts","executions","plus","libraries","active","plusSelection"] as const;
 type Store=typeof stores[number];
@@ -127,8 +127,10 @@ async function changeActive<T>(expected:ActiveOpenSet,work:(tx:IDBTransaction,cu
 export async function appendOpenSetResult(expected:ActiveOpenSet,result:SetResult){
  const next=await changeActive(expected,(tx,current)=>{
  const step=expandOpenSet(current.workout,current.library)[current.results.length];
+ if(current.amrap?.endedAt!==undefined)return invalid("AMRAP byl ukončen");
  if(!step||step.key!==result.key)return invalid("Nesprávné pořadí sérií");
  if(step.mode==="EMOM"){const window=emomWindow(step,current.emom,Date.now());if(!window||window.waitMs>0)return invalid("Nejprve spusť příslušnou minutu EMOM");if(Date.parse(result.started_at)<window.startsAt)return invalid("Série začíná před příslušnou minutou EMOM");}
+ if(step.mode==="AMRAP"){const clock=current.amrap,window=amrapWindow(step,clock,Date.now());if(!clock||!window||Date.parse(result.started_at)<clock.startedAt||Date.parse(result.started_at)>=window.endsAt&&result.status!=="skipped")return invalid("Výkon mimo čas AMRAP");}
  const actuals=Object.fromEntries(Object.entries(result.dimensions).map(([k,v])=>[k,{value:v.value,...(v.unit!==undefined?{unit:v.unit}:{})}]));
  const checked=recordOpenSet(step,{actuals,skip:result.status==="skipped",started_at:result.started_at,completed_at:result.completed_at,rpe:result.rpe,rest_actual:result.rest_actual,feedback:result.feedback,quality:result.quality});
  if(Date.parse(checked.started_at)<Date.parse(current.startedAt))return invalid("Série začíná před tréninkem");
@@ -140,7 +142,7 @@ export async function appendOpenSetResult(expected:ActiveOpenSet,result:SetResul
 }
 export async function finishOpenSet(expected:ActiveOpenSet,feedback?:string,sessionRpe?:number){
  const next=await changeActive(expected,(tx,current)=>{
- const id=uuid(),document=completeOpenSet(current.workout,current.library,current.results,{id,started_at:current.startedAt,completed_at:new Date().toISOString(),feedback,sessionRpe});
+ const id=uuid(),document=completeOpenSet(current.workout,current.library,current.results,{id,started_at:current.startedAt,completed_at:new Date().toISOString(),feedback,sessionRpe,amrap:current.amrap});
  const item:StoredExecution={id,document,workout:current.workout,library:current.library,planId:current.planId,calendarOccurrence:current.calendarOccurrence};tx.objectStore("executions").add(item);tx.objectStore("active").delete("active");return item;
  });notify();return next;
 }
@@ -211,6 +213,22 @@ export async function startEmomClock(expected:ActiveOpenSet){
   if(!step||step.mode!=="EMOM"||step.round!==0)return invalid("Časovač EMOM lze spustit jen na začátku série");
   if(current.emom)return invalid("Časovač EMOM již běží");
   const next={...current,token:uuid(),emom:{seriesKey:seriesKey(step),startedAt:Date.now()}};
+  tx.objectStore("active").put(next);return next;
+ });notify();return next;
+}
+
+export async function startAmrapClock(expected:ActiveOpenSet){
+ const next=await changeActive(expected,(tx,current)=>{
+  const step=expandOpenSet(current.workout,current.library)[current.results.length];
+  if(!step||step.mode!=="AMRAP"||step.round!==0||current.amrap)return invalid("AMRAP nelze spustit");
+  const next={...current,token:uuid(),amrap:{seriesKey:seriesKey(step),startedAt:Date.now()}};
+  tx.objectStore("active").put(next);return next;
+ });notify();return next;
+}
+export async function endAmrapClock(expected:ActiveOpenSet){
+ const next=await changeActive(expected,(tx,current)=>{
+  const clock=current.amrap;if(!clock||clock.endedAt!==undefined)return invalid("AMRAP neběží");
+  const next={...current,token:uuid(),amrap:{...clock,endedAt:Date.now()},timer:undefined,restUntil:undefined};
   tx.objectStore("active").put(next);return next;
  });notify();return next;
 }
