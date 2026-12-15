@@ -48,7 +48,7 @@ export async function buildOpenSetCatalog(){
    const aid=await add(diagram.asset,diagram.note,{width:diagram.width,height:diagram.height});
    content.mediaNote=diagram.note;
    for(const [i,p] of content.phases!.entries()){const f=diagram.frames[i];if(f)p.media={assetId:aid,alt:f.alt,crop:f.crop};}
-  }else if(pending)content.mediaNote="Ilustrace čeká na opravu: "+pending;
+  }else if(pending)content.mediaNote="Ilustrace se dočasně nezobrazuje: "+pending+" Textový návod je zachován.";
   for(const illustration of e.illustrations??[]){
    const aid=await add(illustration.asset,illustration.alt);
    (content.illustrations??=[]).push({kind:"incorrect",caption:illustration.label,media:{assetId:aid,alt:illustration.alt}});
@@ -56,16 +56,17 @@ export async function buildOpenSetCatalog(){
   const manifest:FitPlus={format:"fitko-plus",version:"1.0.0",id:"plus_"+id,revision:1,target:{libraryId:library.id,exerciseId:id,libraryVersion:library.version,fingerprint:await exerciseFingerprint(base)},author:"Fitko",license,review:{status:"unreviewed"},sources:t.sources.map(s=>({...s})),locales:{cs:content},assets};
   const path="spec/plus/"+id+".fitplus";
   packages.set(path,await encodeFitPlus(manifest,media));
-  plusIndex[id]={path,revision:1,review:manifest.review.status,locale:"cs",legacyId:oldId};
+  plusIndex[id]={path,revision:1,review:manifest.review.status,locale:"cs",legacyId:oldId,fingerprint:manifest.target.fingerprint};
  }
  provenance.sources.fitko={license,description:"Existing Fitko technical cards; no new license granted"};
  validateLibrary(library);
- return {library,provenance,packages,plusIndex};
+ const fingerprints=Object.fromEntries(await Promise.all(library.exercises.map(async e=>[e.id,await exerciseFingerprint(e)])));
+ return {library,provenance,packages,plusIndex,fingerprints};
 }
 export function opensetCatalog():Plugin{return {name:"fitko-openset-catalog",apply:"build",async generateBundle(){
  const result=await buildOpenSetCatalog();
  this.emitFile({type:"asset",fileName:"spec/catalog.json",source:JSON.stringify(result.library)});
- this.emitFile({type:"asset",fileName:"spec/catalog-index.json",source:JSON.stringify({provenance:result.provenance,plus:result.plusIndex},null,2)});
+ this.emitFile({type:"asset",fileName:"spec/catalog-index.json",source:JSON.stringify({provenance:result.provenance,plus:result.plusIndex,fingerprints:result.fingerprints},null,2)});
  for(const [fileName,source] of result.packages)this.emitFile({type:"asset",fileName,source});
  console.log("Fitko OpenSet catalog: "+result.library.exercises.length+" records; "+result.packages.size+" Plus packages");
 }};}

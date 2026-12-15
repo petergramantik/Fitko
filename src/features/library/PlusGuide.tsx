@@ -16,13 +16,13 @@ export function PlusGuide({plus}:{plus:LoadedPlus}){
  const media=(m?:MediaRef)=>m&&<Media value={m} plus={plus}/>;
  return <div className="guide-body"><h3>Fitko Plus</h3><p className="muted">{plus.manifest.review.status==="expert"?"Deklarována odborná revize: "+plus.manifest.review.reviewer:"Návod bez doložené odborné revize"}</p>
  {c.setup&&<p><b>Příprava</b> {c.setup}</p>}{c.mediaNote&&<p>{c.mediaNote}</p>}
- {c.phases&&<ol className="technique-phases">{c.phases.map((p,i)=><li key={i}><b>{p.title}</b><p>{p.instruction}</p>{media(p.media)}</li>)}</ol>}
+ {c.phases&&<ol className="technique-phases" aria-label="Fáze pohybu">{c.phases.map((p,i)=><li key={i}><b>{p.title}</b><p>{p.instruction}</p>{media(p.media)}</li>)}</ol>}
  {c.breathing&&<p><b>Dýchání</b> {c.breathing}</p>}
  {c.checkpoints?.map((t,i)=><p key={i}><b>Kontrola:</b> {t}</p>)}
- {c.mistakes?.map((m,i)=><section key={i} className="technique-corrections"><p><b>Chyba:</b> {m.mistake}</p><p><b>Náprava:</b> {m.correction}</p>{media(m.illustration)}{m.comparison&&<><p>Správně · {m.comparison.view}</p>{media(m.comparison.correct)}<p>Chybně · {m.comparison.view}</p>{media(m.comparison.incorrect)}</>}</section>)}
+ {c.mistakes&&<section aria-label="Časté chyby a opravy" className="technique-corrections">{c.mistakes.map((m,i)=><div key={i}><p><b>Chyba:</b> {m.mistake}</p><p><b>Náprava:</b> {m.correction}</p>{media(m.illustration)}{m.comparison&&<><p>Správně · {m.comparison.view}</p>{media(m.comparison.correct)}<p>Chybně · {m.comparison.view}</p>{media(m.comparison.incorrect)}</>}</div>)}</section>}
  {c.details?.map((p,i)=><div key={i}><b>{p.title}</b><p>{p.instruction}</p>{media(p.media)}</div>)}
  {c.illustrations?.map((p,i)=><figure key={i}><figcaption>{p.kind==="incorrect"?"Chyba: ":""}{p.caption}</figcaption>{media(p.media)}</figure>)}
  {c.muscles?.map((m,i)=><p key={i}>{m.name} · {m.role}</p>)}
  {c.safety?.map((s,i)=><p key={i} className="guide-focus">{s}</p>)}
- <details><summary>Podklady a licence</summary><p>{plus.manifest.license}</p>{plus.manifest.sources.map((s,i)=><p key={i}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></p>)}</details></div>;
+ <div className="technique-sources"><b>Podklady a licence</b><p>{plus.manifest.license}</p>{plus.manifest.sources.map((s,i)=><p key={i}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></p>)}</div></div>;
 }
