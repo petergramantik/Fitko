@@ -25,7 +25,7 @@ export function workoutGroup(doc:Doc,kind:string):VariantGroup|undefined{
  }
  if(kind==="strength")return undefined;
  const name=nameOf(doc);
- const m=name.match(/^(.*?)\s*[\s·–—\-:,(]*\s*(?:(?:krátk[ýáé]|zkrácen[ýáé]|dlouh[ýáé]|pln[ýáé]|short|long|full)(?:\s+varianta)?[\s·–—\-:,]*)?(\d{1,3})\s*(?:min(?:ut(?:y|a)?)?\.?|m)\s*\)?\s*$/iu)
+ const m=name.match(/^(.*?)\s*[\s·–—\-:,(]*\s*(?:(?:kr[aá]tk[yýáaé]|zkr[aá]cen[yýáaé]|dlouh[yýáaé]|pln[yýáaé]|short|long|full)(?:\s+varianta)?[\s·–—\-:,(]*)?(\d{1,3})\s*(?:min(?:ut(?:y|a)?)?\.?|m)\s*\)?\s*$/iu)
   ??(kind==="table-tennis"?name.match(/^(.*?)\s+(\d{1,3})\s*$/u):null);
  if(!m)return undefined;
  const label=m[1].replace(/[\s·–—\-:,(]+$/u,"").trim(),minutes=Number(m[2]),base=normalize(label);
