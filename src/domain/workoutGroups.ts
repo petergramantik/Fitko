@@ -11,7 +11,7 @@ export type GroupContext={checkin?:DailyCheckin;ill?:boolean;areas?:ReadonlySet<
 export type GroupRecommendation={groupId:string;recommendedWorkoutId:string;selectedWorkoutId:string;reason:string;date:string};
 export type DailyGroup={id:string;label:string;options:StoredWorkout[];reason:string;minutes:number};
 
-function nameOf(doc:Doc):string {const n=doc.name??doc.id;return typeof n==="string"?n:typeof n?.cs==="string"?n.cs:typeof n?.en==="string"?n.en:"";}
+function nameOf(doc:Doc):string {const n=doc.name??doc.id;if(typeof n==="string")return n;if(!n||typeof n!=="object")return "";const value=n.cs??n.en??Object.values(n).find(v=>typeof v==="string");return typeof value==="string"?value:"";}
 function normalize(s:string){return s.normalize("NFD").replace(/\p{Mark}/gu,"").trim().toLowerCase().replace(/\s+/g," ");}
 function positiveMinutes(value:unknown):value is number{return typeof value==="number"&&Number.isFinite(value)&&value>0&&value<=1440;}
 
@@ -21,7 +21,8 @@ export function workoutGroup(doc:Doc,kind:string):VariantGroup|undefined{
  const g=doc.app_fitko_variant_group;
  if(g!==undefined){
   if(g&&typeof g.id==="string"&&g.id.trim()&&typeof g.label==="string"&&g.label.trim()&&positiveMinutes(g.minutes)&&["upper","lower","general"].includes(g.area))return {id:"explicit:"+kind+":"+g.id.trim(),label:g.label.trim(),minutes:g.minutes,area:g.area};
-  return undefined;
+  // Older imported extension payloads may not match the current metadata shape.
+  // Fall back to the exact displayed name rather than silently losing grouping.
  }
  if(kind==="strength")return undefined;
  const name=nameOf(doc);
