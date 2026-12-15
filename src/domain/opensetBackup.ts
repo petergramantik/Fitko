@@ -1,3 +1,4 @@
+import {validateAutoState} from "./autoEngine.ts";
 import type {Data} from "./data.ts";
 import {validateOpenSet,validateLibrary,type ExerciseLibrary} from "./opensetValidation.ts";
 import {decodeFitPlus,plusCompatible} from "./fitplus.ts";
@@ -41,6 +42,7 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
  const executions:StoredExecution[]=rows(s.executions,10000).map(x=>{
   const document=validateOpenSet(x.document),workout=validateOpenSet(x.workout),library=validateLibrary(x.library);
   if(document.type!=="workout_execution"||workout.type!=="workout"||!id(x.id)||!id(x.planId)||document.execution_id!==x.id||document.workout_ref.workout_id!==workout.id)return fail("Neplatný výkon");
+  const auto=document.app_fitko_auto;if(auto!==undefined&&(!obj(auto)||!time(auto.activeMs)||!time(auto.restMs)||auto.activeMs+auto.restMs>Date.parse(document.completed_at)-Date.parse(document.started_at)+2000))return fail("Neplatný AUTO souhrn");
   const steps=executionSteps(workout,library,document.set_executions.length,document.app_fitko_amrap,document.started_at,document.completed_at);
   if(document.set_executions.length!==steps.length)return fail("Neshoda počtu sérií");
   const quality=document.app_fitko_set_quality;if(quality!==undefined&&(!Array.isArray(quality)||quality.length!==steps.length))return fail("Neplatné hodnocení sérií");
@@ -62,7 +64,8 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
   let restUntil:number|undefined;
   if(x.restUntil!==undefined&&!time(x.restUntil))return fail("Neplatná pauza");
   if(x.restUntil!==undefined&&x.restUntil>b.createdAt){if(!next||!results.length||timer||amrap?.endedAt!==undefined)return fail("Neplatná pauza");const prior=steps[results.length-1],rest=seconds(prior.rest);if(rest===undefined||rest<=0||results.at(-1)?.status==="skipped"||x.restUntil<Date.parse(results.at(-1)!.completed_at)||x.restUntil>b.createdAt+rest*1000+2000)return fail("Neplatná pauza");const remaining=Math.max(0,Math.min(rest*1000,x.restUntil-b.createdAt));if(remaining>0)restUntil=Date.now()+remaining;}
-  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer,emom,amrap,restUntil};
+  const auto=x.auto===undefined?undefined:validateAutoState(x.auto,steps,results.length,Date.parse(x.startedAt),b.createdAt);if(auto&&(timer||emom||amrap||restUntil))return fail("Konflikt AUTO časovače");
+  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer,emom,amrap,restUntil,...(auto?{auto}:{})};
  });
  const archives=new Map<string,Uint8Array>();let total=0;
  if(Object.keys(b.archives).length>1000)fail("Příliš mnoho archivů");
