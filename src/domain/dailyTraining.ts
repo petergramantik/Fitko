@@ -13,7 +13,7 @@ function writeSelection(data:Data,selection:DailyTrainingSelection):Data{
 }
 export function dailyCardKey(plan:StoredWorkout,kind:string,rotation=false){
  const group=workoutGroup(plan.document,kind);
- return group?"group:"+group.id:rotation&&kind==="strength"?"rotation:strength":"plan:"+plan.id;
+ return rotation&&kind==="strength"?"rotation:strength":group&&kind!=="strength"?"group:"+group.id:"plan:"+plan.id;
 }
 export function dismissDaily(data:Data,date:string,item:DailyTrainingDismissal){
  const s=dailySelection(data,date);
