@@ -1,6 +1,6 @@
 import type {Data,Draft,TimedDraft,Workout,TimedPlan,LoadUnit} from "./data.ts";
 import type {Manifest} from "./fitkoV2.ts";
-import {decodeFitkoV2} from "./fitkoV2.ts";
+import {decodeFitkoV2,encodeFitkoV2} from "./fitkoV2.ts";
 import type {PortableRun,LocalPlanMigrationJournal} from "./fitkoV2Store.ts";
 import {expandProgram} from "./fitkoV2Program.ts";
 import {confirmed,entered,draftMinutes} from "./training.ts";
@@ -58,8 +58,16 @@ export async function prepareActiveDraft(data:Pick<Data,"draft"|"timedDraft">,jo
  const d=data.draft,t=data.timedDraft;
  if(!d&&!t)return;
  const p:Workout|TimedPlan=d?{...d.workout,exercises:d.workout.exercises.map(e=>({...e,sets:Math.max(d.setCounts?.[e.id]??e.sets,d.logs[e.id]?.length??0)}))}:{id:t!.planId??"timed-"+t!.kind,name:t!.name??(t!.kind==="hiit"?"HIIT":"Mobilita"),kind:t!.kind,category:t!.category,regular:t!.regular,group:t!.group,steps:t!.steps};
- const archive=await convert(p);
- const {manifest}=await decodeFitkoV2(new Uint8Array(await archive.arrayBuffer()));
- const packageId=Object.hasOwn(journal.bindings,p.id)?journal.bindings[p.id].packageId:"snapshot-"+crypto.randomUUID();
+ let archive=await convert(p);
+ const {manifest,entries}=await decodeFitkoV2(new Uint8Array(await archive.arrayBuffer()));
+ const binding=Object.hasOwn(journal.bindings,p.id)?journal.bindings[p.id]:undefined;
+ const packageId=binding?.packageId??"snapshot-"+crypto.randomUUID();
+ if(binding){
+  // Match the launcher identity while retaining the distinct immutable snapshot.
+  // Never claim that this separately converted archive is the current revision.
+  manifest.plan.variants[0].id=binding.variantId;
+  if(p.group&&p.name.startsWith(p.group+" · ")){manifest.plan.name=p.group;manifest.plan.variants[0].name=p.name.slice(p.group.length+3);}
+  archive=new Blob([Uint8Array.from(await encodeFitkoV2(manifest,entries))],{type:"application/zip"});
+ }
  return d?projectStrengthDraft(d,manifest,archive,packageId,now):projectTimedDraft(t!,manifest,archive,packageId,now);
 }

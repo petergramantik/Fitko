@@ -25,3 +25,14 @@ test("timed draft preserves exact position and paused remaining time without fab
 test("two simultaneous active drafts are rejected before any conversion",async()=>{
  await assert.rejects(prepareActiveDraft({draft:{},timedDraft:{}},{bindings:{}},()=>{throw Error("must not convert");}),/dva rozpracované/);
 });
+
+import {migratedStepInputs,isManualStrengthStep} from "../src/domain/localDraftInputs.ts";
+test("later unfinished migrated sets recover their own inputs rather than losing them",()=>{
+ const ex={id:"e",name:"Cvik",sets:3,reps:"8–12"};
+ const draft={id:"d",date:"2026-12-14",workout:{id:"A",name:"A",exercises:[ex]},note:"",logs:{e:[{weight:10,reps:5,confirmed:false,weightEntered:true},{weight:12,reps:4,confirmed:false,weightEntered:true,rir:2},{weight:14,reps:8,confirmed:true}]}};
+ const m=manifest(legacyStrengthBlocks(ex,"x")),steps=expandProgram(m.plan.variants[0].blocks);
+ const r=projectStrengthDraft(draft,m,archive,"p",now);
+ assert.deepEqual(migratedStepInputs(r,steps,1),{reps:"4",weight:"12",rir:2,techniqueStable:undefined});
+ assert.equal(migratedStepInputs(r,steps,2).reps,"");
+ assert.equal(isManualStrengthStep(expandProgram(legacyStrengthBlocks({...ex,reps:"10 / 10"},"x"))[0]),true);
+});

@@ -48,7 +48,11 @@ export const deleteRun=async(id:string)=>{if(id==="active")throw Error("Aktivní
 export async function beginRun(p:StoredPackage,variantId:string,calendarOccurrence?:PortableRun["calendarOccurrence"],replace?:PortableRun):Promise<PortableRun>{
  if(p.archived||!p.manifest.plan.variants.some((v:Manifest)=>v.id===variantId))throw Error("Vybraný plán nebo varianta není dostupná.");
  const item:PortableRun={id:"active",versionToken:crypto.randomUUID(),packageId:p.id,variantId,manifest:structuredClone(p.manifest),archive:p.archive,createdAt:Date.now(),calendarOccurrence,index:-1,remaining:0,results:{},reps:"",weight:"",feedback:{}};
- const disk=await pack(item);if(replace)await guardedUpdate<Disk<PortableRun>>("runs","active",current=>{assertRun(current,replace);return disk;});else await run("readwrite",s=>s.add(disk),"runs");notify();return item;
+ const disk=await pack(item),db=await open();try{await new Promise<void>((resolve,reject)=>{
+ const tx=db.transaction([STORE,"runs","recovery"],"readwrite"),plans=tx.objectStore(STORE),runs=tx.objectStore("runs");let failure:unknown;
+ beforeMutation(tx,()=>{const q=plans.get(p.id),a=runs.get("active");a.onsuccess=()=>{try{if(!samePackageVersion(q.result,p)||q.result.archived)throw Error("Plán byl mezitím změněn nebo archivován.");if(replace){assertRun(a.result,replace);runs.put(disk);}else{if(a.result)throw Error("Jiný trénink byl mezitím otevřen.");runs.add(disk);}}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
+ tx.oncomplete=()=>{notify();resolve();};tx.onabort=()=>reject(failure??tx.error??Error("Trénink nelze otevřít"));tx.onerror=()=>reject(failure??tx.error);
+ });}finally{db.close();}return item;
 }
 export async function activeRun(){const x=await run<Disk<PortableRun>|undefined>("readonly",s=>s.get("active"),"runs");return x&&unpack<PortableRun>(x);}
 export async function finishRun(item:PortableRun){const disk=await pack(item);const db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(["runs","recovery"],"readwrite"),s=tx.objectStore("runs");let failure:unknown;beforeMutation(tx,()=>{const q=s.get("active");q.onsuccess=()=>{try{assertRun(q.result,item);s.add({...disk,id:crypto.randomUUID(),finishedAt:Date.now(),deadline:undefined});s.delete("active");}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});tx.oncomplete=()=>{notify();resolve();};tx.onabort=()=>reject(failure??tx.error??Error("Uložení selhalo"));tx.onerror=()=>reject(failure??tx.error);});}finally{db.close();}}
