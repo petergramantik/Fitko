@@ -127,6 +127,8 @@ export function useLocalData() {
 
   return {
     data: state.data,
+    // Compare the exact source of the rendered snapshot, not its normalized JSON representation.
+    matchesPersisted: (raw: string | null) => !state.issue && raw === state.raw && current.current === state,
     issue: writeError || state.issue,
     raw: state.issue ? state.raw : null,
     recoveryAvailable,
