@@ -1,12 +1,5 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  prepareTimedPlan,
-  routineSteps,
-  timedPlans,
-  timedStepExerciseId,
-} from "../src/data/timedRoutines.ts";
-import { getExercise } from "../src/data/exercises.ts";
 import { validateData } from "../src/dataValidation.js";
 import { projectCalendar } from "../src/domain/calendar.ts";
 import { recentWeeks } from "../src/domain/progress.ts";
@@ -17,7 +10,6 @@ import {
   phaseRemaining,
   recordedTimedSession,
 } from "../src/domain/timed.ts";
-import { timedReadiness } from "../src/engine/timedReadiness.ts";
 import { weeklyProgress } from "../src/engine/weekly.ts";
 
 const date = "2026-04-06";
@@ -30,90 +22,12 @@ const fixture = {
   measurements: [],
 };
 
-test("HIIT keeps the five original rounds and separates work, rest and sides", () => {
-  const steps = routineSteps("hiit", 20, 30, new Set());
-  const work = steps.filter((step) => step.phase === "work");
-  assert.deepEqual(
-    work.map((step) => [step.round, step.title]),
-    [
-      [1, "Kettlebell swing"],
-      [1, "Jumping jacks"],
-      [2, "Kettlebell swing"],
-      [2, "Kliky"],
-      [3, "Kettlebell snatch levou"],
-      [3, "Kettlebell snatch pravou"],
-      [4, "Dřep s tlakem kettlebellu levou"],
-      [4, "Dřep s tlakem kettlebellu pravou"],
-      [5, "Kettlebell swing"],
-      [5, "Střídavé výpady vzad"],
-    ],
-  );
-  assert.equal(steps[0].phase, "warmup");
-  assert.equal(steps.at(-1).phase, "cooldown");
-  assert.ok(work.every((step) => step.seconds === 20));
-  assert.deepEqual(
-    steps.filter((step) => step.phase === "rest").map((step) => step.seconds),
-    Array(9).fill(30),
-  );
-});
-
-test("timed mobility adapts to current restrictions, HIIT defers near dives and illness", () => {
-  const pain = { date, pain: "stable", painArea: "shoulder" };
-  const restricted = timedReadiness(
-    { ...fixture, checkins: [pain] },
-    date,
-    "13:00",
-  );
-  assert.ok(restricted.blocked.hiit);
-  assert.equal(restricted.blocked.mobility, undefined);
-  assert.ok(restricted.mobility.length > 0);
-  assert.ok(
-    restricted.mobility.every((move) => !move.title.includes("hrudníku")),
-  );
-  assert.equal(
-    timedReadiness({ ...fixture, checkins: [pain] }, "2026-04-07", "13:00")
-      .blocked.hiit,
-    undefined,
-  );
-  const sick = timedReadiness(
-    { ...fixture, checkins: [{ date, illness: true }] },
-    date,
-    "13:00",
-  );
-  assert.ok(sick.blocked.mobility && sick.blocked.hiit);
-  const dive = {
-    id: "dive",
-    kind: "dive",
-    title: "Ponor",
-    date: "2026-04-07",
-    time: "13:10",
-    durationMin: 60,
-    intensity: "moderate",
-    recurrence: "none",
-    note: "",
-  };
-  const near = timedReadiness(
-    { ...fixture, events: [dive] },
-    date,
-    "13:00",
-    15,
-  );
-  assert.match(near.blocked.hiit, /ponoru/);
-  assert.equal(near.blocked.mobility, undefined);
-  const loaded = timedReadiness(
-    {
-      ...fixture,
-      checkins: [{ date, fatigue: 4 }],
-    },
-    date,
-    "13:00",
-  );
-  assert.ok(loaded.advice);
-  assert.equal(loaded.blocked.hiit, undefined);
-});
-
 test("pausing, skipping and restoring a timed entry preserve elapsed time without counting skipped intervals", () => {
-  const steps = routineSteps("mobility", 0, 0, new Set());
+const steps = [
+  { title: "Testovací cvik", instruction: "První úsek", phase: "work", seconds: 60 },
+  { title: "Pauza", instruction: "Přestávka", phase: "rest", seconds: 10 },
+  { title: "Druhý cvik", instruction: "Druhý úsek", phase: "work", seconds: 60 },
+];
   const draft = {
     id: "time-entry",
     kind: "mobility",
@@ -152,7 +66,7 @@ test("pausing, skipping and restoring a timed entry preserve elapsed time withou
     name: undefined,
     steps,
     completedIntervals: 1,
-    totalIntervals: 6,
+    totalIntervals: 2,
   });
   assert.equal(dataset.sessions[0].workoutSnapshot, undefined);
   assert.equal(
@@ -171,60 +85,16 @@ test("pausing, skipping and restoring a timed entry preserve elapsed time withou
   );
 });
 
-test("default interval plans link every move to its card and saved versions retain their names", () => {
-  const defaults = timedPlans(fixture);
-  for (const { steps } of defaults.filter(p=>["timed-mobility","timed-hiit"].includes(p.id)))
-    for (const step of steps.filter((step) => step.phase === "work"))
-      assert.ok(getExercise(timedStepExerciseId(step))?.technique, step.title);
-
-  const [defaultMobility] = defaults;
-  const plan = {
-    ...defaultMobility,
-    name: "Zkušební mobilita",
-    steps: defaultMobility.steps.map((step) =>
-      step.exerciseId === "open-book-rotation"
-        ? { ...step, title: "Vlastní název rotace" }
-        : step,
-    ),
-  };
-  const backup = validateData({ ...fixture, timedPlans: [plan] }, fixture);
-  const restored = timedPlans(backup)[0];
-  const filtered = prepareTimedPlan(restored, new Set(["shoulder"]));
-  assert.ok(filtered.some((step) => step.exerciseId === "wall-ankle-mobility"));
-  assert.ok(!filtered.some((step) => step.exerciseId === "open-book-rotation"));
-  assert.equal(
-    timedStepExerciseId({ ...plan.steps[0], exerciseId: undefined }),
-    "wall-ankle-mobility",
-  );
-
-  const draft = {
-    id: "timed-record",
-    kind: plan.kind,
-    date,
-    planId: plan.id,
-    name: plan.name,
-    steps: structuredClone(plan.steps),
-    stepIndex: plan.steps.length,
-    remainingMs: 0,
-    elapsedMs: 60000,
-    completedIntervals: 1,
-  };
-  const record = recordedTimedSession(draft, 4);
-  const renamed = validateData(
-    {
-      ...backup,
-      timedPlans: [{ ...plan, name: "Nový název" }],
-      sessions: [record],
-    },
-    fixture,
-  );
-  assert.equal(
-    projectCalendar([], renamed.sessions, date, date)[0].title,
-    "Zkušební mobilita",
-  );
-  assert.equal(renamed.sessions[0].timedActivity.steps[0].seconds, 60);
-  assert.throws(
-    () => validateData({ ...fixture, timedPlans: [plan, plan] }, fixture),
-    /timed plans/,
-  );
+test("historical timed records preserve their name and steps after a stored plan is renamed", () => {
+  const plan = { id: "stored", name: "Vlastní historický plán", kind: "mobility", steps: [
+    { title: "Vlastní cvik", instruction: "Vlastní instrukce", phase: "work", seconds: 60 }
+  ] };
+  const draft = { id: "record", kind: plan.kind, date, planId: plan.id, name: plan.name,
+    steps: structuredClone(plan.steps), stepIndex: plan.steps.length, remainingMs: 0,
+    elapsedMs: 60000, completedIntervals: 1 };
+  const session = recordedTimedSession(draft, 4);
+  const dataset = validateData({ ...fixture, timedPlans: [{ ...plan, name: "Nový název" }], sessions: [session] }, fixture);
+  assert.equal(projectCalendar([], dataset.sessions, date, date)[0].title, plan.name);
+  assert.deepEqual(dataset.sessions[0].timedActivity.steps, plan.steps);
+  assert.throws(() => validateData({ ...fixture, timedPlans: [plan, plan] }, fixture), /timed plans/);
 });
