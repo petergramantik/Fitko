@@ -51,14 +51,18 @@ export async function installOpenSetLibrary(value:unknown){
  });}finally{db.close();}notify();return library;
 }
 export async function listOpenSetLibraries(){return (await request<{id:string;library:ExerciseLibrary}[]>("libraries","readonly",s=>s.getAll())).map(x=>x.library);}
-export async function importLocalPlus(bytes:Uint8Array,library:ExerciseLibrary){
+export async function importLocalPlus(bytes:Uint8Array,library:ExerciseLibrary,activate=false){
  const {manifest}=await decodeFitPlus(bytes);
  const ex=library.exercises.find(e=>e.id===manifest.target.exerciseId);
  if(!ex||!await plusCompatible(manifest,library.id,ex))return invalid("Plus nemá kompatibilní cílový cvik");
  const item:StoredPlus={id:uuid(),manifest,bytes:Uint8Array.from(bytes),importedAt:Date.now()};
- await request("plus","readwrite",s=>s.add(item));notify();return item;
+ const db=await open();try{await new Promise<void>((resolve,reject)=>{
+ const tx=db.transaction(["plus","plusSelection","recovery"],"readwrite");let failure:unknown;
+ guard(tx,()=>{tx.objectStore("plus").add(item);if(activate)tx.objectStore("plusSelection").put({id:selectionId(library.id,ex.id),packageId:item.id});},e=>{failure=e;});
+ tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
+ });}finally{db.close();}notify();return item;
 }
-export async function importTextPlus(value:unknown,library:ExerciseLibrary){return importLocalPlus(await encodeFitPlus(value,new Map()),library);}
+export async function importTextPlus(value:unknown,library:ExerciseLibrary,activate=false){return importLocalPlus(await encodeFitPlus(value,new Map()),library,activate);}
 export const listLocalPlus=()=>request<StoredPlus[]>("plus","readonly",s=>s.getAll());
 export async function removeLocalPlus(id:string){const db=await open();try{await new Promise<void>((resolve,reject)=>{
  const tx=db.transaction(["plus","plusSelection","recovery"],"readwrite");let failure:unknown;
@@ -110,7 +114,11 @@ const selectionId=(libraryId:string,exerciseId:string)=>JSON.stringify([libraryI
 export async function selectLocalPlus(item:StoredPlus,library:ExerciseLibrary){
  const ex=library.exercises.find(e=>e.id===item.manifest.target.exerciseId);
  if(!ex||!await plusCompatible(item.manifest,library.id,ex))return invalid("Nekompatibilní rozšíření");
- await request("plusSelection","readwrite",s=>s.put({id:selectionId(library.id,ex.id),packageId:item.id}));notify();
+ const db=await open();try{await new Promise<void>((resolve,reject)=>{
+ const tx=db.transaction(["plus","plusSelection","recovery"],"readwrite");let failure:unknown;
+ guard(tx,()=>{const q=tx.objectStore("plus").get(item.id);q.onsuccess=()=>{try{if(!q.result||JSON.stringify(q.result.manifest)!==JSON.stringify(item.manifest))throw Error("Plus balíček již není dostupný");tx.objectStore("plusSelection").put({id:selectionId(library.id,ex.id),packageId:item.id});}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
+ tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
+ });}finally{db.close();}notify();
 }
 export async function selectedLocalPlus(library:ExerciseLibrary,exerciseId:string){
  const ex=library.exercises.find(e=>e.id===exerciseId);if(!ex)return undefined;

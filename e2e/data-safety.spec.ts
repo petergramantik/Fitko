@@ -223,3 +223,35 @@ test("reads a Czech report image offline, reviews data and builds a deduplicated
   expect(raw).not.toContain("example.invalid");
   expect(raw).not.toContain("synteticky-report.png");
 });
+
+test("mixed private library inherits matching Plus and runs new base-only exercise",async({app,page,context})=>{
+ await openControlled(page,app.url);const base=await catalog(page);
+ const exercise=structuredClone(base.exercises.find((e:{id:string})=>e.id==="bench_press"));
+ for(const k of ["progressions","regressions","variations"])delete exercise[k];
+ const mixed={openset_version:"1.2",type:"exercise_library",id:"private_test_library",name:"Test mixed library",version:"1.0.0",provider:"Test",license:"MIT",exercises:[exercise,{id:"new_test_movement",name:{cs:"Testovací nový cvik"},description:{cs:"Samostatná základní definice."},common_dimensions:[["reps"]]}]};
+ await importWorkout(page,mixed);await expect(page.getByRole("button",{name:"Potvrdit import"})).toHaveCount(0);
+ const doc=await fixture(page,"Mixed test");doc.library={id:mixed.id,version:mixed.version};doc.blocks[0].series[0].exercises[0].sets.splice(1);
+ doc.blocks[0].series[0].exercises.push({exercise_id:"new_test_movement",sets:[{dimensions:["reps"],reps:{type:"fixed",value:8}}]} as any);
+ await importWorkout(page,doc);await start(page,"Mixed test");
+ await page.getByText("Technika",{exact:true}).click();await expect(page.getByRole("heading",{name:"Fitko Plus"})).toBeVisible();
+ await context.setOffline(true);await record(page);
+ await expect(page.getByRole("heading",{name:"Testovací nový cvik"})).toBeVisible();await page.getByLabel(/^reps:/).fill("8");await page.getByRole("button",{name:"Potvrdit sérii"}).click();
+ await page.getByRole("button",{name:"Dokončit trénink"}).click();await expect(page.getByRole("heading",{name:"OpenSet tréninky"})).toBeVisible();
+ const b=await backup(page);expect(b.snapshot.executions[0].document.set_executions.map((s:{exercise_id:string})=>s.exercise_id)).toEqual(["bench_press","new_test_movement"]);
+});
+test("local Plus can replace and remove a guide without altering the exercise definition",async({app,page})=>{
+ await openControlled(page,app.url);const base=await catalog(page);
+ const index=await page.evaluate(async()=>await (await fetch("./spec/catalog-index.json")).json());
+ const plus={format:"fitko-plus",version:"1.0.0",id:"test_bench_plus",revision:1,target:{libraryId:base.id,exerciseId:"bench_press",libraryVersion:base.version,fingerprint:index.fingerprints.bench_press},author:"Test",license:"MIT",review:{status:"unreviewed"},sources:[],locales:{cs:{setup:"Testovací místní Plus návod"}},assets:[]};
+ await library(page);await page.getByText("Správa Plus balíčků",{exact:true}).click();
+ await page.getByLabel("Importovat Plus").setInputFiles({name:"local-plus.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(plus))});
+ await expect(page.getByText(/bench_press · test_bench_plus · revize 1/)).toBeVisible();
+ await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("bench press");
+ const row=page.locator("details.library-exercise").filter({has:page.getByText("Bench press",{exact:true})}).first();await row.locator("summary").click();
+ await expect(row.getByText("Testovací místní Plus návod")).toBeVisible();
+ page.once("dialog",d=>d.accept());await page.getByRole("button",{name:"Odstranit",exact:true}).click();
+ await expect(row.getByText("Testovací místní Plus návod")).toHaveCount(0);
+ await expect(row.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem")).toHaveCount(3);
+ expect((await catalog(page)).exercises.find((e:{id:string})=>e.id==="bench_press")).toEqual(base.exercises.find((e:{id:string})=>e.id==="bench_press"));
+ const b=await backup(page);expect(b.snapshot.plus).toHaveLength(0);expect(b.snapshot.plusSelection).toHaveLength(0);
+});

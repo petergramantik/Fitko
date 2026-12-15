@@ -15,7 +15,7 @@ export async function loadBuiltInPlus(catalog:Catalog,exercise:BaseExercise):Pro
  if(info.path!=="spec/plus/"+exercise.id+".fitplus")throw Error("Neplatná cesta Plus");
  const r=await fetch(path(info.path));if(!r.ok)throw Error("Plus balíček není dostupný");
  const plus=await decodeFitPlus(new Uint8Array(await r.arrayBuffer()));
- if(!await plusCompatible(plus.manifest,catalog.library.id,exercise))throw Error("Plus není kompatibilní s cvikem");
+ if(!await plusCompatible(plus.manifest,catalog.library.id,exercise))return undefined;
  return plus;
 }
 
