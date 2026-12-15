@@ -64,17 +64,29 @@ async function openControlled(page: Page, url: string) {
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
 }
 
-async function recordSet(page: Page) {
-  await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.locator(".training-tile").filter({hasText: /Trénink A/}).click();
-  await page.getByLabel("Váha, série 1", { exact: true }).fill("12.5");
-  await page.getByLabel("Opakování, série 1", { exact: true }).fill("8");
-  await page
-    .getByRole("button", { name: "Potvrdit sérii 1", exact: true })
-    .click();
-  await expect(
-    page.getByText("12.5 kg na ruku × 8", { exact: true }),
-  ).toBeVisible();
+async function importStrength(page:Page){
+ const management=await openPortableManagement(page),decoded=await decodeFitkoV2(new Uint8Array(await portableFixture()));
+ const m=decoded.manifest;m.plan.name="Silový test";m.plan.category="strength";m.plan.scheduleMode="regular";m.requiredFeatures=["sets"];m.plan.variants[0].blocks=[{id:"sets",type:"sets",title:"Testovací série",exerciseId:"ex",phase:"work",sets:2,repsMin:8,repsMax:12,load:{unit:"kg-per-hand",value:12.5}}];
+ await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"strength.fitko",mimeType:"application/zip",buffer:Buffer.from(await encodeFitkoV2(m,decoded.entries))});
+ await management.getByRole("button",{name:"Potvrdit import",exact:true}).click();
+ await page.locator(".training-tile").filter({hasText:"Silový test"}).click();
+ await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+}
+async function recordSet(page:Page){
+ await importStrength(page);
+ await page.getByLabel("Opakování",{exact:true}).fill("8");
+ await page.getByLabel(/Zátěž kg-per-hand/).fill("12.5");
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await expect(page.getByText("Série 2/2 · 8–12 opakování",{exact:true})).toBeVisible();
+}
+async function resume(page:Page){
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Pokračovat v přenosném tréninku",exact:true}).click();
+}
+async function exportFull(page:Page){
+ await openSettings(page);const event=page.waitForEvent("download");
+ await page.getByRole("button",{name:"Exportovat úplnou zálohu",exact:true}).click();
+ return readFile((await (await event).path())!);
 }
 
 async function openSettings(page: Page) {
@@ -82,233 +94,64 @@ async function openSettings(page: Page) {
   await page.getByRole("button", { name: "Nastavení a zálohy" }).click();
 }
 
-test("an offline HIIT draft keeps its intervals and saves exactly one non-strength activity", async ({
-  app,
-  page,
-  context,
-}) => {
-  await page.clock.install({ time: new Date("2026-04-06T13:00:00+02:00") });
-  await openControlled(page, app.url);
-  await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
-  await page.locator(".timed-plans").getByText("HIIT s kettlebellem", { exact: true }).click();
-  await page
-    .locator(".timed-plans")
-    .getByRole("button", { name: "Upravit plán", exact: true })
-    .click();
-  const intervals = page.locator(".timed-edit-step");
-  await intervals.nth(1).getByLabel("Délka (s)", { exact: true }).fill("10");
-  await intervals.nth(2).getByLabel("Délka (s)", { exact: true }).fill("12");
-  await page.getByRole("button", { name: "Uložit nárazový plán" }).click();
-  await expect(page.locator(".timed-plans").getByRole("status")).toHaveText(
-    "Plán uložen.",
-  );
-  await page.locator(".timed-plans").getByText("HIIT s kettlebellem", { exact: true }).click();
-  await page.getByRole("button", { name: "Zahájit HIIT", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Rozcvičení" })).toBeVisible();
-  await page.getByRole("button", { name: "Další krok", exact: true }).click();
-  await expect(page.getByRole("timer")).toHaveText("0:10");
-  await page.getByRole("button", { name: "Spustit časovač" }).click();
-  await expect(page.getByRole("button", { name: "Pozastavit" })).toBeVisible();
-  await page.clock.runFor(3000);
-  await page.getByRole("button", { name: "Pozastavit" }).click();
-  await expect(
-    page.getByRole("button", { name: "Pokračovat", exact: true }),
-  ).toBeVisible();
-  const remaining = await page.getByRole("timer").innerText();
-  expect(remaining).toMatch(/^0:0[5-8]$/);
-  await context.setOffline(true);
-  await page.reload();
-  await expect(page.getByRole("timer")).toHaveText(remaining);
-  await page.getByText("Technika provedení", { exact: true }).click();
-  const art = page.locator(".timed-technique img");
-  await expect(art).toHaveCount(3);
-  for (const frame of await art.all()) {
-    await frame.scrollIntoViewIfNeeded();
-    expect(
-      await frame.evaluate(async (img: HTMLImageElement) => {
-        await img.decode();
-        return img.naturalWidth;
-      }),
-    ).toBeGreaterThan(0);
-  }
-  await page.getByRole("button", { name: "Pokračovat", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Pozastavit" })).toBeVisible();
-  await page.clock.runFor(8000);
-  await expect(
-    page.getByRole("heading", { name: "Pauza", exact: true }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Přeskočit pauzu" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Jumping jacks" }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Ukončit a zobrazit souhrn" }).click();
-  await expect(page.getByText(/1 z 10 celých úseků/)).toBeVisible();
-  await page.getByLabel(/Náročnost RPE/).fill("6");
-  await page
-    .getByRole("button", { name: "Uložit aktivitu", exact: true })
-    .click();
-  const history = page
-    .locator(".history-card")
-    .filter({ hasText: "HIIT s kettlebellem" });
-  await expect(history).toHaveCount(1);
-  await expect(history).toContainText("1/10 celých úseků · RPE 6");
-  await expect(
-    page.getByText(/1 uložených aktivit · z toho 0 silových/),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Kalendář", exact: true }).click();
-  await expect(page.locator(".history-card").filter({ hasText: "HIIT s kettlebellem" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Progres", exact: true }).click();
-  await expect(page.locator(".history-card").filter({ hasText: "HIIT s kettlebellem" })).toHaveCount(1);
+test("an offline timed draft keeps its timer and saves exactly one non-strength activity",async({app,page,context})=>{
+ await page.clock.install({time:new Date("2026-04-06T13:00:00+02:00")});
+ await openControlled(page,app.url);const management=await openPortableManagement(page);await importPortable(page,management);
+ await page.locator(".training-tile").filter({hasText:"E2E přenosný plán"}).click();
+ await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Spustit časovač",exact:true}).click();await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toBeVisible();
+ await page.clock.runFor(3000);await page.getByRole("button",{name:"Pozastavit",exact:true}).click();
+ await expect(page.getByRole("button",{name:"Spustit časovač",exact:true})).toBeEnabled();
+ const remaining=await page.getByRole("timer").innerText();expect(remaining).toMatch(/^0:0[5-8]$/);
+ await context.setOffline(true);await page.reload();await resume(page);await expect(page.getByRole("timer")).toHaveText(remaining);
+ await page.getByText("Technika provedení",{exact:true}).click();await expect(page.getByAltText("Ukázka cviku")).toBeVisible();
+ await page.getByRole("button",{name:"Spustit časovač",exact:true}).click();await page.clock.runFor(9000);
+ await expect(page.getByRole("timer")).toHaveText("0:00");
+ await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();await page.getByRole("button",{name:"Potvrdit a pokračovat",exact:true}).click();
+ await page.getByLabel("Skutečná délka tréninku (min)",{exact:true}).fill("1");await page.getByLabel("RPE",{exact:true}).fill("6");
+ await page.getByRole("button",{name:"Uložit trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Progres",exact:true}).click();await expect(page.getByText(/^E2E přenosný plán · /)).toHaveCount(1);
+ const backup=JSON.parse((await exportFull(page)).toString());expect(backup.runs).toHaveLength(1);expect(backup.runs[0].finishedAt).toBeDefined();expect(backup.data.sessions).toHaveLength(0);
 });
 
-test("a timed plan can be copied, rearranged, renamed and archived without changing an active draft", async ({
-  app,
-  page,
-}) => {
-  await page.clock.install({ time: new Date("2026-04-06T13:00:00+02:00") });
-  await openControlled(page, app.url);
-  const openPlans = async () => {
-    await page.getByRole("button", { name: "Trénink", exact: true }).click();
-    await page.getByText("Správa tréninkových plánů", {exact:true}).click();
-  };
-  const timed = page.locator(".timed-plans");
-  await openPlans();
-  await timed.getByText("Mobilita celého těla", { exact: true }).click();
-  await timed.getByRole("button", { name: "Kopírovat", exact: true }).click();
-  await timed
-    .getByLabel("Název plánu", { exact: true })
-    .fill("Krátká mobilita");
-  await timed.getByRole("button", { name: "Posunout úsek 1 dolů" }).click();
-  await timed
-    .getByRole("button", { name: "Odebrat úsek 1", exact: true })
-    .click();
-  await timed
-    .locator(".timed-edit-step")
-    .first()
-    .getByLabel("Délka (s)")
-    .fill("25");
-  await timed.getByRole("button", { name: "Uložit nárazový plán" }).click();
-  await timed.getByText("Krátká mobilita", { exact: true }).click();
-  const ankleCard = timed
-    .locator(".timed-plan[open] > ol .plan-exercise")
-    .filter({
-      has: page.getByText("Kotníky u stěny", { exact: true }),
-    });
-  await ankleCard.locator(".plan-exercise-name").click();
-  await expect(ankleCard.locator("img")).toHaveCount(3);
-  await timed.getByRole("button", { name: "Zahájit mobilitu" }).click();
-  await expect(page.getByRole("timer")).toHaveText("0:25");
-  await openPlans();
-  await timed.getByText("Krátká mobilita", { exact: true }).click();
-  await timed.getByRole("button", { name: "Upravit plán" }).click();
-  await timed
-    .getByLabel("Název plánu", { exact: true })
-    .fill("Mobilita po úpravě");
-  await timed
-    .locator(".timed-edit-step")
-    .first()
-    .getByLabel("Délka (s)")
-    .fill("35");
-  await timed.getByRole("button", { name: "Uložit nárazový plán" }).click();
-  await timed.getByText("Mobilita po úpravě", { exact: true }).click();
-  await timed.getByRole("button", { name: "Archivovat", exact: true }).click();
-  await expect(timed.getByRole("status")).toHaveText("Plán je v archivu.");
-  await timed.getByText("Archiv nárazových plánů", { exact: true }).click();
-  await timed.getByRole("button", { name: "Obnovit plán" }).click();
-  await timed
-    .getByRole("button", { name: "Pokračovat v rozpracovaném tréninku" })
-    .click();
-  await expect(
-    page.getByRole("heading", { name: "Krátká mobilita", exact: true }),
-  ).toBeVisible();
-  await expect(page.getByRole("timer")).toHaveText("0:25");
-  await page.getByRole("button", { name: "Spustit časovač" }).click();
-  await expect(page.getByRole("button", { name: "Pozastavit" })).toBeVisible();
-  await page.clock.runFor(2000);
-  await page.getByRole("button", { name: "Ukončit a zobrazit souhrn" }).click();
-  await page.getByRole("button", { name: "Uložit aktivitu" }).click();
-  const history = page
-    .locator(".history-card")
-    .filter({ hasText: "Krátká mobilita" });
-  await history.getByText("Sestava při spuštění", { exact: true }).click();
-  await expect(history).toContainText("Kotníky u stěny · 25 s");
+test("a local plan can be renamed, edited and archived without changing an active snapshot",async({app,page})=>{
+ await openControlled(page,app.url);let management=await openPortableManagement(page);await importPortable(page,management);
+ await page.locator(".training-tile").filter({hasText:"E2E přenosný plán"}).click();await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+ await expect(page.getByRole("timer")).toHaveText("0:10");await page.getByRole("button",{name:"Zpět (uloženo)",exact:true}).click();
+ management=await openPortableManagement(page);await management.getByText("E2E přenosný plán · nárazový",{exact:true}).click();await management.getByRole("button",{name:"Upravit plán",exact:true}).click();
+ await page.getByLabel("Název",{exact:true}).fill("Nová revize");
+ await page.getByRole("button",{name:"Uložit plán",exact:true}).click();
+ management=await openPortableManagement(page);await management.getByText("Nová revize · nárazový",{exact:true}).click();
+ await management.getByRole("button",{name:"Přesunout do archivu",exact:true}).click();await expect(page.locator(".training-tile").filter({hasText:"Nová revize"})).toHaveCount(0);
+ await management.getByText("Archiv plánů",{exact:true}).click();await management.getByRole("button",{name:"Obnovit plán",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:"Nová revize"})).toHaveCount(1);
+ await resume(page);await expect(page.getByRole("heading",{name:"E2E přenosný plán · Krátká varianta",exact:true})).toBeVisible();await expect(page.getByRole("timer")).toHaveText("0:10");
 });
 
-test("offline draft survives a failed save and can then be saved once", async ({
-  app,
-  page,
-  context,
-}) => {
-  await openControlled(page, app.url);
-  await recordSet(page);
-  const draft = page.getByText("12.5 kg na ruku × 8", { exact: true });
-
-  await context.setOffline(true);
-  await page.reload();
-  await expect(draft).toBeVisible();
-  await page.evaluate(() => {
-    const original = Storage.prototype.setItem;
-    Storage.prototype.setItem = function (key, value) {
-      if (key === "fitko-data-v1" && JSON.parse(value).draft === null) {
-        throw new DOMException("Simulated full storage", "QuotaExceededError");
-      }
-      original.call(this, key, value);
-    };
-  });
-  await page.getByRole("button", { name: "Uložit trénink" }).click();
-  await expect(page.getByRole("alert")).toContainText("nepodařilo uložit");
-
-  await page.reload();
-  await expect(draft).toBeVisible();
-  await page.getByRole("button", { name: "Uložit trénink" }).click();
-  const history = page.getByText("Low Row s jednoručkami: 12.5 kg na ruku × 8");
-  await expect(history).toHaveCount(1);
-
-  await page.reload();
-  await page.getByRole("button", { name: "Progres", exact: true }).click();
-  await expect(history).toHaveCount(1);
+test("offline strength draft survives a failed IndexedDB completion and can then be saved once",async({app,page,context})=>{
+ await openControlled(page,app.url);await recordSet(page);
+ await context.setOffline(true);await page.reload();await resume(page);
+ await expect(page.getByText("Série 2/2 · 8–12 opakování",{exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Přeskočit",exact:true}).click();await expect(page.getByRole("heading",{name:"Souhrn tréninku",exact:true})).toBeVisible();
+ await page.evaluate(()=>{const original=IDBObjectStore.prototype.add;IDBObjectStore.prototype.add=function(value,key){if(this.name==="runs"&&value.finishedAt!==undefined)throw new DOMException("Simulated storage error","QuotaExceededError");return original.call(this,value,key);};});
+ await page.getByRole("button",{name:"Uložit trénink",exact:true}).click();await expect(page.getByRole("alert")).toBeVisible();
+ await page.reload();await resume(page);await expect(page.getByRole("heading",{name:"Souhrn tréninku",exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Uložit trénink",exact:true}).click();await page.getByRole("button",{name:"Progres",exact:true}).click();
+ await expect(page.getByText(/^Silový test · /)).toHaveCount(1);await page.getByText(/^Silový test · /).click();await page.getByText("Výsledky kroků",{exact:true}).click();await expect(page.getByText(/8 opak.*12.5/)).toBeVisible();
+ const backup=JSON.parse((await exportFull(page)).toString());expect(backup.runs).toHaveLength(1);expect(backup.runs[0].id).not.toBe("active");
 });
 
-test("import rejects an invalid backup and can restore the previous draft", async ({
-  app,
-  page,
-}) => {
-  await openControlled(page, app.url);
-  await recordSet(page);
-  await openSettings(page);
-
-  const input = page.getByLabel("Importovat zálohu");
-  const status = page.getByRole("status");
-  await input.setInputFiles({
-    name: "neplatna.json",
-    mimeType: "application/json",
-    buffer: Buffer.from("{}"),
-  });
-  await expect(status).toContainText("neplatný formát");
-  await expect(
-    page.getByRole("button", { name: "Obnovit předchozí stav" }),
-  ).toHaveCount(0);
-
-  page.on("dialog", (dialog) => dialog.accept());
-  await input.setInputFiles({
-    name: "synteticka.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify({ workouts: [] })),
-  });
-  await expect(status).toContainText("Záloha obnovena");
-  const today = page.getByRole("button", { name: "Dnes", exact: true });
-  const resume = page.getByRole("button", { name: /Pokračovat v tréninku/ });
-  await today.click();
-  await expect(resume).toHaveCount(0);
-  await openSettings(page);
-  await page.getByRole("button", { name: "Obnovit předchozí stav" }).click();
-  await today.click();
-  await expect(resume).toBeVisible();
-  await page.reload();
-  await expect(
-    page.getByText("12.5 kg na ruku × 8", { exact: true }),
-  ).toBeVisible();
+test("complete backup rejects invalid data and restores the previous active draft",async({app,page})=>{
+ await openControlled(page,app.url);const empty=await exportFull(page);await recordSet(page);await openSettings(page);
+ const input=page.getByLabel("Importovat úplnou zálohu",{exact:true});
+ await input.setInputFiles({name:"invalid.json",mimeType:"application/json",buffer:Buffer.from("{}")});
+ await expect(page.getByText(/Záloha FITKO: Neplatná struktura/)).toBeVisible();
+ await expect(page.getByRole("button",{name:"Obnovit předchozí úplný stav",exact:true})).toHaveCount(0);
+ page.on("dialog",d=>d.accept());await input.setInputFiles({name:"empty.json",mimeType:"application/json",buffer:empty});
+ await expect(page.getByText(/Úplná záloha obnovena/)).toBeVisible();
+ await page.getByRole("button",{name:"Dnes",exact:true}).click();await expect(page.getByRole("button",{name:"Pokračovat v přenosném tréninku",exact:true})).toHaveCount(0);
+ await openSettings(page);await page.getByRole("button",{name:"Obnovit předchozí úplný stav",exact:true}).click();await expect(page.getByText(/Úplná záloha obnovena|Předchozí úplný stav obnoven/)).toBeVisible();
+ await page.reload();await resume(page);await expect(page.getByText("Série 2/2 · 8–12 opakování",{exact:true})).toBeVisible();
 });
 
 test("a new service worker waits for all open tabs and preserves a draft", async ({
@@ -357,9 +200,8 @@ test("a new service worker waits for all open tabs and preserves a draft", async
   await expect(
     reopened.getByText("Nová verze Fitka je připravená.", { exact: true }),
   ).toHaveCount(0);
-  await expect(
-    reopened.getByText("12.5 kg na ruku × 8", { exact: true }),
-  ).toBeVisible();
+  await resume(reopened);
+  await expect(reopened.getByText("Série 2/2 · 8–12 opakování",{exact:true})).toBeVisible();
 });
 
 test("offline exercise cards show verified phases and their sources in the library and training plans", async ({
@@ -414,24 +256,11 @@ test("offline exercise cards show verified phases and their sources in the libra
     360,
   );
 
-  await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
-  const mixedCard = page.locator(".plan-exercise").filter({
-    has: page
-      .locator(".plan-exercise-name")
-      .filter({ hasText: "Roller / zvedání kolen ve visu" }),
-  });
-  await mixedCard.locator(".plan-exercise-name").click();
-  await mixedCard
-    .locator("summary")
-    .filter({ hasText: /^Zvedání kolen ve visu$/ })
-    .click();
-  await expect(
-    mixedCard.getByRole("list", { name: "Fáze pohybu" }).getByRole("listitem"),
-  ).toHaveCount(3);
-  await expect(
-    mixedCard.getByRole("link", { name: /Swim England/ }),
-  ).toBeVisible();
+  const management=await openPortableManagement(page);await importPortable(page,management);
+  await page.locator(".training-tile").filter({hasText:"E2E přenosný plán"}).click();
+  await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+  await page.getByText("Technika provedení",{exact:true}).click();
+  await expect(page.getByAltText("Ukázka cviku")).toBeVisible();
 });
 
 test("expanded exercise titles stay reachable while scrolling through a guide", async ({
@@ -475,48 +304,6 @@ test("expanded exercise titles stay reachable while scrolling through a guide", 
   await expect(libraryCard).not.toHaveAttribute("open");
   await expect(libraryTitle).toBeInViewport();
 
-  await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
-  const strengthPlan = page.locator(".plan-card").filter({
-    has: page.getByRole("heading", { name: /^Trénink A/ }),
-  });
-  const swapButton = { name: "Vyměnit cvik Bench press", exact: true };
-  const strengthRow = strengthPlan.locator(".plan-exercise").filter({
-    has: page.getByRole("button", swapButton),
-  });
-  const swap = strengthRow.getByRole("button", swapButton);
-  const strengthTitle = strengthRow.locator(".plan-exercise-name");
-  const strengthHeader = strengthRow.locator(".plan-exercise-head");
-  await strengthTitle.click();
-  await scrollIntoGuide(strengthRow, strengthHeader);
-  await checkGuideEnd(strengthRow, strengthHeader);
-  await scrollIntoGuide(strengthRow, strengthHeader);
-  await swap.click();
-  const option = strengthRow
-    .getByRole("region", { name: "Alternativy pro Bench press" })
-    .getByRole("button")
-    .first();
-  await expect(option).toBeInViewport();
-  await swap.click();
-  await scrollIntoGuide(strengthRow, strengthHeader);
-  await strengthTitle.click();
-  await expect(strengthTitle).toHaveAttribute("aria-expanded", "false");
-  await expect(strengthTitle).toBeInViewport();
-
-  const timedPlan = page.locator(".timed-plan").filter({
-    has: page.getByText("HIIT s kettlebellem", { exact: true }),
-  });
-  await timedPlan.locator(":scope > summary").click();
-  const timedRow = timedPlan.locator(".plan-exercise").first();
-  const timedTitle = timedRow.locator(".plan-exercise-name");
-  await timedTitle.click();
-  await scrollIntoGuide(timedRow, timedRow.locator(".plan-exercise-head"));
-  await expect(timedTitle).toHaveAttribute("aria-expanded", "true");
-  await timedTitle.focus();
-  await expect(timedTitle).toBeFocused();
-  await timedTitle.press("Enter");
-  await expect(timedTitle).toHaveAttribute("aria-expanded", "false");
-  await expect(timedTitle).toBeInViewport();
 });
 
 test("reads a Czech report image offline, reviews data and builds a deduplicated trend", async ({
@@ -639,221 +426,65 @@ test("reads a Czech report image offline, reviews data and builds a deduplicated
   expect(raw).not.toContain("synteticky-report.png");
 });
 
-test("a plan exercise highlights independently of its alternatives and keeps snapshots", async ({
-  app,
-  page,
-}) => {
-  const old = {
-    id: "first",
-    name: "Bench press",
-    exerciseId: "bench",
-    sets: 3,
-    reps: "6–8",
-    targetWeight: 25,
-    targetUnit: "total",
-  };
-  const second = {
-    id: "second",
-    name: "Dřep s osou na zádech",
-    exerciseId: "squat",
-    sets: 2,
-    reps: "6–8",
-  };
-  const workout = {
-    id: "fixture-strength",
-    name: "Zkušební pár cviků",
-    exercises: [second, old],
-  };
-  await page.addInitScript(
-    ({ old, workout }) => {
-      const key = "fitko-data-v1";
-      if (localStorage.getItem(key)) return;
-      localStorage.setItem(
-        key,
-        JSON.stringify({
-          workouts: [workout],
-          sessions: [
-            {
-              id: "logged",
-              workoutId: workout.id,
-              workoutSnapshot: workout,
-              date: "2026-04-05",
-              note: "",
-              logs: {},
-            },
-          ],
-          draft: {
-            id: "draft",
-            workout,
-            date: "2026-04-06",
-            note: "",
-            logs: {},
-          },
-          variantPicks: [
-            { planId: workout.id, position: old.id, key: "db-flat-press" },
-          ],
-        }),
-      );
-    },
-    { old, workout },
-  );
-  await openControlled(page, app.url);
-  const plan = page.locator(".plan-card").filter({
-    has: page.getByRole("heading", { name: workout.name, exact: true }),
-  });
-  await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
-  const chosen = plan.locator(".plan-exercise").last();
-  const prior = plan.locator(".plan-exercise").first();
-  const openGuide = chosen.locator(".plan-exercise-name");
-  await chosen.getByText("Bench press", { exact: true }).click();
-  await expect(openGuide).toHaveAttribute("aria-expanded", "true");
-  expect(
-    await chosen.evaluate(
-      (element) => getComputedStyle(element).backgroundColor,
-    ),
-  ).not.toBe(
-    await prior.evaluate(
-      (element) => getComputedStyle(element).backgroundColor,
-    ),
-  );
-  expect(
-    await chosen.evaluate((element) => getComputedStyle(element).boxShadow),
-  ).not.toBe("none");
-  const previousGuide = prior.locator(".plan-exercise-name");
-  await previousGuide.click();
-  await expect(previousGuide).toHaveAttribute("aria-expanded", "true");
-  await expect(openGuide).toHaveAttribute("aria-expanded", "false");
-  await chosen.getByText("Bench press", { exact: true }).click();
-  await expect(openGuide).toHaveAttribute("aria-expanded", "true");
-  await expect(previousGuide).toHaveAttribute("aria-expanded", "false");
-  const swap = chosen.getByRole("button", { name: "Vyměnit cvik Bench press" });
-  await swap.focus();
-  await swap.press("Enter");
-  const options = chosen.getByRole("region", {
-    name: "Alternativy pro Bench press",
-  });
-  await expect(options).toBeVisible();
-  expect((await options.boundingBox())!.y).toBeLessThan(
-    (await chosen.locator(".plan-exercise-content").boundingBox())!.y,
-  );
-  await expect(openGuide).toHaveAttribute("aria-expanded", "true");
-  await swap.press("Escape");
-  await expect(options).toBeHidden();
-  await expect(swap).toBeFocused();
-  await swap.click();
-  await options
-    .getByRole("button", { name: /Tlaky jednoruček vleže na zemi/ })
-    .click();
-  await expect(
-    chosen.getByText(/Tlaky jednoruček vleže na zemi/),
-  ).toBeVisible();
-  await expect(chosen.getByText("Cílová zátěž", { exact: false })).toHaveCount(
-    0,
-  );
-  await page.reload();
-  await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
-  await expect(
-    chosen.getByRole("button", {
-      name: /Vyměnit cvik Tlaky jednoruček vleže na zemi/,
-    }),
-  ).toBeVisible();
-  const persisted = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("fitko-data-v1")!),
-  );
-  expect(persisted.workouts[0].exercises[1].exerciseId).toBe("db-floor-press");
-  expect(persisted.draft.workout.exercises[1].exerciseId).toBe("bench");
-  expect(persisted.sessions[0].workoutSnapshot.exercises[1].exerciseId).toBe(
-    "bench",
-  );
-  expect(persisted.variantPicks).toEqual([]);
+test("migration preserves historical exercise snapshots and active confirmed sets",async({app,page})=>{
+ const workout={id:"fixture-strength",name:"Zkušební pár cviků",exercises:[{id:"first",name:"Bench press",exerciseId:"bench",sets:2,reps:"6–8",targetWeight:25,targetUnit:"total"}]};
+ await page.addInitScript(workout=>{if(localStorage.getItem("fitko-data-v1"))return;localStorage.setItem("fitko-data-v1",JSON.stringify({workouts:[workout],sessions:[{id:"logged",workoutId:workout.id,workoutSnapshot:workout,date:"2026-04-05",note:"",logs:{}}],draft:{id:"draft",workout,date:"2026-04-06",note:"",logs:{first:[{weight:25,reps:8,loadUnit:"total",confirmed:true,rir:2,techniqueStable:true}]}}}));},workout);
+ await openControlled(page,app.url);await resume(page);await expect(page.getByText("Série 2/2 · 6–8 opakování",{exact:true})).toBeVisible();
+ const raw=JSON.parse((await exportFull(page)).toString());expect(raw.data.planFormat).toBe(2);expect(raw.data.sessions[0].workoutSnapshot.exercises[0].exerciseId).toBe("bench");expect(raw.runs.find((r:any)=>r.id==="active").migrationProgress.strength.logs.first[0]).toMatchObject({weight:25,reps:8,rir:2});
 });
 
-test("timed exercise replacement can restore the original after reopening Fitko", async ({
-  app,
-  page,
-}) => {
-  await openControlled(page, app.url);
-  await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
-  const plan = page
-    .locator(".timed-plan")
-    .filter({ has: page.getByText("HIIT s kettlebellem", { exact: true }) });
-  await plan.locator(":scope > summary").click();
-  await plan.getByRole("button", { name: "Zahájit HIIT" }).click();
-  await expect(page.getByRole("heading", { name: "Rozcvičení" })).toBeVisible();
-  await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
-  await plan.locator(":scope > summary").click();
-  const first = plan.locator(".plan-exercise").first();
-  await first
-    .getByRole("button", { name: "Vyměnit cvik Kettlebell swing" })
-    .click();
-  await expect(first.locator(".plan-exercise-name")).toHaveAttribute(
-    "aria-expanded",
-    "false",
-  );
-  await first
-    .getByRole("button", { name: /^Pomalý předklon v kyčlích/ })
-    .click();
-  await expect(first.locator(".plan-exercise-name")).toContainText(
-    "Pomalý předklon v kyčlích",
-  );
-  await expect(first.locator(".plan-exercise-name")).toContainText("20 s");
-  const stored = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("fitko-data-v1")!),
-  );
-  expect(
-    stored.timedPlans.find((item: { id: string }) => item.id === "timed-hiit")
-      .steps[1].exerciseId,
-  ).toBe("bodyweight-hip-hinge");
-  expect(stored.timedDraft.steps[1].exerciseId).toBe("kb-swing");
-  const timedGuide = first.locator(".plan-exercise-name");
-  await timedGuide.click();
-  await expect(timedGuide).toHaveAttribute("aria-expanded", "true");
-  await page.locator(".plan-card .plan-exercise-name").first().click();
-  await expect(timedGuide).toHaveAttribute("aria-expanded", "false");
-
-  await page.reload();
-  await page.getByRole("button", { name: "Trénink", exact: true }).click();
-  await page.getByText("Správa tréninkových plánů", {exact:true}).click();
-  await plan.locator(":scope > summary").click();
-  await first
-    .getByRole("button", { name: "Vyměnit cvik Pomalý předklon v kyčlích" })
-    .click();
-  const original = first.getByRole("button", {
-    name: /^Kettlebell swing Původní cvik/,
-  });
-  await expect(original).toBeVisible();
-  await original.click();
-  await expect(timedGuide).toContainText("Kettlebell swing");
-  await expect(timedGuide).toContainText("20 s");
-  const restored = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("fitko-data-v1")!),
-  );
-  const restoredStep = restored.timedPlans.find(
-    (item: { id: string }) => item.id === "timed-hiit",
-  ).steps[1];
-  expect(restoredStep).toMatchObject({
-    exerciseId: "kb-swing",
-    seconds: 20,
-    round: 1,
-  });
-  expect(restoredStep.instruction).toBe(stored.timedDraft.steps[1].instruction);
-  expect(restored.timedDraft).toEqual(stored.timedDraft);
-});
-
- test("compact launcher exposes both reset variants and starts a single plan", async ({app,page})=>{
- await openControlled(page,app.url);
- await page.getByRole("button",{name:"Trénink",exact:true}).click();
- await page.getByRole("button",{name:"BH Reset",exact:true}).click();
- await expect(page.getByRole("button",{name:/BH Reset · 15 min/})).toBeVisible();
- await expect(page.getByRole("button",{name:/BH Reset · 5 min/})).toBeVisible();
- page.on("dialog",dialog=>dialog.accept());
- await page.getByRole("button",{name:/BH Reset · 5 min/}).click();
- await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
+test("editing a timed block preserves the previous active archive after reopening Fitko",async({app,page})=>{
+ await test.step("Start the original ten-second interval",async()=>{
+  await openControlled(page,app.url);const management=await openPortableManagement(page);await importPortable(page,management);
+  await page.locator(".training-tile").filter({hasText:"E2E přenosný plán"}).click();
+  await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Testovací interval",exact:true})).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveText("0:10");
+  await page.getByRole("button",{name:"Zpět (uloženo)",exact:true}).click();
  });
+ await test.step("Edit both title and duration in the nested block editor",async()=>{
+  const management=await openPortableManagement(page);
+  await management.getByText("E2E přenosný plán · nárazový",{exact:true}).click();
+  await management.getByRole("button",{name:"Upravit plán",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Upravit přenosný plán",exact:true})).toBeVisible();
+  const variant=page.locator("details.panel").filter({has:page.locator("summary").filter({hasText:/^Krátká varianta$/})}).last();
+  await variant.locator(":scope > summary").click();
+  const block=variant.locator("details.panel").first();
+  await expect(block.locator(":scope > summary")).toHaveText("1. Testovací interval · Čas");
+  await block.locator(":scope > summary").click();
+  await expect(block.getByLabel("Název úseku",{exact:true})).toBeVisible();
+  await block.getByLabel("Název úseku",{exact:true}).fill("Změněný interval");
+  await block.getByLabel("Doba (s)",{exact:true}).fill("25");
+  await page.getByRole("button",{name:"Uložit plán",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Upravit přenosný plán",exact:true})).toHaveCount(0);
+  await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toBeVisible();
+ });
+ await test.step("Reload and verify the immutable active snapshot",async()=>{
+  await page.reload();await resume(page);
+  await expect(page.getByRole("heading",{name:"Testovací interval",exact:true})).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveText("0:10");
+  await page.getByRole("button",{name:"Zpět (uloženo)",exact:true}).click();
+ });
+ await test.step("Export and verify the saved new revision independently",async()=>{
+  const management=await openPortableManagement(page);
+  await management.getByText("E2E přenosný plán · nárazový",{exact:true}).click();
+  const event=page.waitForEvent("download");
+  await management.getByRole("button",{name:"Exportovat plán",exact:true}).click();
+  const d=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));
+  expect(d.manifest.revision).toBe(2);
+  expect(d.manifest.plan.variants[0].blocks[0]).toMatchObject({title:"Změněný interval",durationSec:25});
+ });
+});
+
+ test("compact launcher exposes both migrated variants and starts the selected one",async({app,page})=>{
+ await openControlled(page,app.url);
+ await importNamedPlan(page,"BH Reset",["15 min","5 min"]);
+ await page.getByRole("button",{name:"BH Reset",exact:true}).click();
+ await expect(page.getByRole("button",{name:"15 min",exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"5 min",exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"5 min",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
+});
 
 
 async function portableFixture(){
@@ -866,11 +497,20 @@ async function importPortable(page:Page,management:Locator){
  await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"test.fitko",mimeType:"application/zip",buffer:await portableFixture()});
  try{await management.getByRole("button",{name:"Potvrdit import",exact:true}).click({timeout:15000});await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1,{timeout:15000});}catch(e){const details=await management.innerText().catch(()=>"");throw new Error("Import FITKO 2.0 neproběhl: "+details+"\n"+String(e));}
 }
+async function importNamedPlan(page:Page,name:string,variants:string[]){
+ const management=await openPortableManagement(page);
+ const decoded=await decodeFitkoV2(new Uint8Array(await portableFixture()));
+ const m=decoded.manifest;m.plan.name=name;m.plan.scheduleMode="regular";
+ m.plan.variants=variants.map((v,i)=>({id:"variant-"+i,name:v,blocks:m.plan.variants[0].blocks.map((b:any,j:number)=>({...b,id:"block-"+i+"-"+j}))}));
+ await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"plan.fitko",mimeType:"application/zip",buffer:Buffer.from(await encodeFitkoV2(m,decoded.entries))});
+ await management.getByRole("button",{name:"Potvrdit import",exact:true}).click();
+ await expect(page.locator(".training-tile").filter({hasText:name})).toHaveCount(1);
+}
 async function openPortableManagement(page:Page){
  await page.getByRole("button",{name:"Trénink",exact:true}).click();
  const management=page.locator("details.training-management");
  if(!(await management.evaluate((e:HTMLDetailsElement)=>e.open)))await management.locator(":scope > summary").click();
- return page.locator("section.panel").filter({has:page.getByRole("heading",{name:"Přenosné plány FITKO 2.0",exact:true})}).filter({has:page.getByLabel("Importovat balíček (.fitko)",{exact:true})}).last();
+ return page.locator("section.panel").filter({has:page.getByRole("heading",{name:"Tréninkové plány",exact:true})}).filter({has:page.getByLabel("Importovat balíček (.fitko)",{exact:true})}).last();
 }
 test("portable plan import, revision, export, offline resume, completion and full backup round trip",async({app,page,context})=>{
  test.setTimeout(120000);
@@ -995,7 +635,7 @@ test("interrupted restore is detected after restart and recovery is available fr
  await importPortable(page,management);
  await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toHaveCount(1);
  // Model the durable boundary after the portable transaction, before legacy storage is replaced.
- await page.evaluate(async()=>{const r=indexedDB.open("fitko-portable-packages",3);const db=await new Promise<IDBDatabase>((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(["packages","runs","recovery"],"readwrite"),p=tx.objectStore("packages"),q=p.getAll();q.onsuccess=()=>{tx.objectStore("recovery").put({packages:q.result,runs:[],data:{workouts:[],sessions:[],measurements:[],events:[],health:[],nutrition:[]},createdAt:Date.now()},"previous");tx.objectStore("recovery").put(true,"pending");p.clear();};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);});}finally{db.close();}});
+ await page.evaluate(async()=>{const r=indexedDB.open("fitko-portable-packages",3);const db=await new Promise<IDBDatabase>((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(["packages","runs","recovery"],"readwrite"),p=tx.objectStore("packages"),q=p.getAll();q.onsuccess=()=>{tx.objectStore("recovery").put({packages:q.result,runs:[],data:{planFormat:2,workouts:[],sessions:[],measurements:[],events:[],health:[],nutrition:[]},createdAt:Date.now()},"previous");tx.objectStore("recovery").put(true,"pending");p.clear();};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);});}finally{db.close();}});
  await page.reload();
  await page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true}).click();
  await expect(page.getByText(/Předchozí obnova mohla být přerušena/)).toBeVisible();
@@ -1012,55 +652,37 @@ test("interrupted restore is detected after restart and recovery is available fr
  await expect(page.getByRole("button",{name:"Zkontrolovat obnovu zálohy",exact:true})).toHaveCount(0);
 });
 
- test("built-in strength plan can be converted into a portable archive with actual technique media",async({app,page})=>{
- test.setTimeout(90000);
- await openControlled(page,app.url);
- const management=await openPortableManagement(page);
- await management.getByText("Převést původní plán do FITKO 2.0",{exact:true}).click();
- await management.getByRole("button",{name:/^Trénink A.*vytvořit kopii$/}).first().click();
- await expect(management.getByText(/^Převedeno: Trénink A/)).toBeVisible({timeout:45000});
- const copied=management.locator(".portable-plan-entry").filter({hasText:/^Trénink A/});
- await expect(copied.locator(":scope > summary")).toContainText("· pravidelný");
- await copied.locator(":scope > summary").click();
- const event=page.waitForEvent("download");
- await copied.getByRole("button",{name:"Exportovat plán",exact:true}).click();
- const decoded=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));
- expect(decoded.manifest.plan.scheduleMode).toBe("regular");
- expect(decoded.manifest.exercises.length).toBeGreaterThan(0);
- expect(decoded.manifest.assets.some((a:{role:string})=>a.role==="technique")).toBe(true);
- expect(decoded.manifest.plan.variants[0].blocks.length).toBeGreaterThan(0);
- });
+ test("existing strength plan migrates into a FITKO archive with actual technique media",async({app,page})=>{
+ test.setTimeout(180000);
+ await page.addInitScript(()=>{if(localStorage.getItem("fitko-data-v1"))return;localStorage.setItem("fitko-data-v1",JSON.stringify({workouts:[{id:"A",name:"Trénink A",regular:true,exercises:[{id:"bench-one",name:"Bench press",exerciseId:"bench",sets:2,reps:"8–12"}]}],sessions:[],events:[],measurements:[],health:[],nutrition:[]}));});
+ await openControlled(page,app.url);const management=await openPortableManagement(page);
+ const migrated=management.locator(".portable-plan-entry").filter({hasText:"Trénink A"});await expect(migrated.locator(":scope > summary")).toContainText("· pravidelný",{timeout:150000});await migrated.locator(":scope > summary").click();
+ const event=page.waitForEvent("download");await migrated.getByRole("button",{name:"Exportovat plán",exact:true}).click();
+ const d=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));expect(d.manifest.exercises.length).toBeGreaterThan(0);expect(d.manifest.assets.some((x:{role:string})=>x.role==="technique")).toBe(true);
+});
 
 test("create a new portable plan without importing and cancel an unsaved draft",async({app,page})=>{
  await openControlled(page,app.url);
  const management=await openPortableManagement(page);
- await management.getByRole("button",{name:"Nový plán FITKO 2.0",exact:true}).click();
+ await management.getByRole("button",{name:"Nový plán",exact:true}).click();
  await expect(page.getByRole("heading",{name:"Nový přenosný plán",exact:true})).toBeVisible();
  await page.getByLabel("Název",{exact:true}).fill("Vlastní plán E2E");
  await page.getByRole("button",{name:"Uložit plán",exact:true}).click();
  await expect(page.locator(".training-tile").filter({hasText:"Vlastní plán E2E"})).toHaveCount(1);
  const management2=await openPortableManagement(page);
- await management2.getByRole("button",{name:"Nový plán FITKO 2.0",exact:true}).click();
+ await management2.getByRole("button",{name:"Nový plán",exact:true}).click();
  await expect(page.getByRole("heading",{name:"Nový přenosný plán",exact:true})).toBeVisible();
  page.once("dialog",d=>d.accept());
  await page.getByRole("button",{name:"Zrušit",exact:true}).click();
  await expect(page.locator(".training-tile").filter({hasText:"Nový trénink"})).toHaveCount(0);
 });
 
-test("legacy strength export uses the universal archive and old JSON import uses the same management control",async({app,page})=>{
- test.setTimeout(90000);
- await openControlled(page,app.url);
- const management=await openPortableManagement(page);
- const legacy=page.locator(".plan-card").filter({has:page.getByRole("heading",{name:/^Trénink A/})});
- const event=page.waitForEvent("download");
- await legacy.getByRole("button",{name:"Exportovat plán",exact:true}).click();
- const decoded=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));
- expect(decoded.manifest.plan.scheduleMode).toBe("regular");
- expect(decoded.manifest.assets.some((a:{role:string})=>a.role==="technique")).toBe(true);
+test("obsolete standalone JSON plans are rejected without changing local plans",async({app,page})=>{
+ await openControlled(page,app.url);const management=await openPortableManagement(page);
  const old={format:"fitko-plan",version:1,type:"timed",plan:{id:"old-test",name:"Starší plán E2E",kind:"mobility",steps:[{title:"Zklidnění",instruction:"Klidně dýchej",seconds:30,phase:"work"}]}};
  await management.getByLabel("Importovat balíček (.fitko)",{exact:true}).setInputFiles({name:"old.fitko",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(old))});
- await management.getByRole("button",{name:"Potvrdit import",exact:true}).click();
- await expect(page.locator(".training-tile").filter({hasText:"Starší plán E2E"})).toHaveCount(1);
+ await expect(management.getByRole("button",{name:"Potvrdit import",exact:true})).toHaveCount(0);
+ await expect(page.locator(".training-tile")).toHaveCount(0);
 });
 
 test("recurring portable workout starts from calendar and completes exactly one occurrence",async({app,page})=>{
@@ -1132,60 +754,51 @@ test("audited exercise guide keeps instructions and shows nonblocking consultati
  await expect(card.getByText("Správnost provedení tohoto cviku je vhodné konzultovat s odborníkem.",{exact:true})).toBeVisible();
  await expect(card.getByRole("list",{name:"Fáze pohybu",exact:true})).toBeVisible();
  await expect(card.locator(".technique-frame")).toHaveCount(0);
- await page.getByRole("button",{name:"Trénink",exact:true}).click();
- await expect(page.locator(".training-tile").filter({hasText:/Trénink A/})).toBeEnabled();
+ await importNamedPlan(page,"Test bezpečnostního upozornění",["Základní varianta"]);
+ await expect(page.locator(".training-tile").filter({hasText:"Test bezpečnostního upozornění"})).toBeEnabled();
 });
 
 test("selecting Footwork Reset never silently resumes BH Reset; cancellation preserves the draft",async({app,page})=>{
  await openControlled(page,app.url);
- await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await importNamedPlan(page,"BH Reset",["15 min","5 min"]);
+ await importNamedPlan(page,"Footwork Reset",["20 min","5 min"]);
  await page.getByRole("button",{name:"BH Reset",exact:true}).click();
- await page.getByRole("button",{name:/BH Reset · 5 min/}).click();
+ await page.getByRole("button",{name:"5 min",exact:true}).click();
  await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
- await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Zpět (uloženo)",exact:true}).click();
  await page.getByRole("button",{name:"Footwork Reset",exact:true}).click();
  let dialogMessage="";
  page.once("dialog",d=>{dialogMessage=d.message();return d.dismiss();});
- await page.getByRole("button",{name:/Footwork Reset · 5 min/}).click();
- await expect(page.locator(".toast")).toContainText("Rozpracovaný trénink zůstává uložený. Pokračovat můžeš z Tréninku.");
- expect(dialogMessage).toContain("BH Reset · 5 min");
- expect(dialogMessage).toContain("Footwork Reset · 5 min");
- await page.getByRole("button",{name:/Pokračovat v tréninku/}).first().click();
+ await page.getByRole("button",{name:"5 min",exact:true}).click();
+ await expect(page.locator(".toast")).toContainText("Rozpracovaný trénink zůstává uložený.");
+ expect(dialogMessage).toContain("BH Reset · 5 min");expect(dialogMessage).toContain("Footwork Reset · 5 min");
+ await page.getByRole("button",{name:"Pokračovat v přenosném tréninku",exact:true}).click();
  await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
- await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await page.getByRole("button",{name:"Zpět (uloženo)",exact:true}).click();
  await page.getByRole("button",{name:"Footwork Reset",exact:true}).click();
- page.on("dialog",d=>d.accept());
- await page.getByRole("button",{name:/Footwork Reset · 5 min/}).click();
+ page.once("dialog",d=>d.accept());await page.getByRole("button",{name:"5 min",exact:true}).click();
  await expect(page.getByRole("heading",{name:"Footwork Reset · 5 min",exact:true})).toBeVisible();
- await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toHaveCount(0);
- await page.reload();
+ await page.reload();await page.getByRole("button",{name:"Pokračovat v přenosném tréninku",exact:true}).click();
  await expect(page.getByRole("heading",{name:"Footwork Reset · 5 min",exact:true})).toBeVisible();
 });
 test("browser back closes a variant picker then returns to Today without leaving Fitko",async({app,page})=>{
- await openControlled(page,app.url);
- await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await openControlled(page,app.url);await importNamedPlan(page,"Footwork Reset",["20 min","5 min"]);
  await page.getByRole("button",{name:"Footwork Reset",exact:true}).click();
- await expect(page.getByRole("button",{name:/Footwork Reset · 5 min/})).toBeVisible();
- await page.evaluate(()=>history.back());
- await expect(page.getByRole("button",{name:/Footwork Reset · 5 min/})).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"5 min",exact:true})).toBeVisible();
+ await page.evaluate(()=>history.back());await expect(page.getByRole("button",{name:"5 min",exact:true})).toHaveCount(0);
  await expect(page.getByRole("button",{name:"Trénink",exact:true})).toHaveAttribute("aria-current","page");
- await page.evaluate(()=>history.back());
- await expect(page.getByRole("button",{name:"Dnes",exact:true})).toHaveAttribute("aria-current","page");
- await page.evaluate(()=>history.back());
- await expect(page.getByRole("button",{name:"Dnes",exact:true})).toHaveAttribute("aria-current","page");
+ await page.evaluate(()=>history.back());await expect(page.getByRole("button",{name:"Dnes",exact:true})).toHaveAttribute("aria-current","page");
+ await page.evaluate(()=>history.back());await expect(page.getByRole("button",{name:"Dnes",exact:true})).toHaveAttribute("aria-current","page");
 });
-test("browser back pauses a running timed workout and preserves it for resume",async({app,page})=>{
- await openControlled(page,app.url);
- await page.getByRole("button",{name:"Trénink",exact:true}).click();
- await page.getByRole("button",{name:"BH Reset",exact:true}).click();
- await page.getByRole("button",{name:/BH Reset · 5 min/}).click();
+test("migrated timed variant pauses on Back and preserves the exact selected variant",async({app,page})=>{
+ await openControlled(page,app.url);await importNamedPlan(page,"BH Reset",["15 min","5 min"]);
+ await page.getByRole("button",{name:"BH Reset",exact:true}).click();await page.getByRole("button",{name:"5 min",exact:true}).click();
+ await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
  await page.getByRole("button",{name:"Spustit časovač",exact:true}).click();
  await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toBeVisible();
- await page.evaluate(()=>history.back());
- await expect(page.getByRole("button",{name:"Trénink",exact:true})).toHaveAttribute("aria-current","page");
- await page.getByRole("button",{name:/Pokračovat v tréninku/}).first().click();
+ await page.evaluate(()=>history.back());await page.getByRole("button",{name:"Pokračovat v přenosném tréninku",exact:true}).click();
  await expect(page.getByRole("heading",{name:"BH Reset · 5 min",exact:true})).toBeVisible();
- await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Spustit časovač",exact:true})).toBeEnabled();
 });
 
 test("browser back pauses a portable timer before returning to the launcher",async({app,page})=>{
@@ -1201,4 +814,40 @@ test("browser back pauses a portable timer before returning to the launcher",asy
  await expect(page.getByRole("heading",{name:"Testovací interval",exact:true})).toBeVisible();
  await expect(page.getByRole("button",{name:"Spustit časovač",exact:true})).toBeEnabled();
  await expect(page.getByRole("button",{name:"Pozastavit",exact:true})).toHaveCount(0);
+});
+
+test("fresh installation contains no seeded plans and persists the new format marker",async({app,page})=>{
+ await openControlled(page,app.url);
+ await expect(page.getByRole("button",{name:"Dnes",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"BH Reset",exact:true})).toHaveCount(0);
+ await expect(page.getByRole("heading",{name:"Footwork Reset",exact:true})).toHaveCount(0);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.getByText("Zatím nemáš žádný tréninkový plán.",{exact:false})).toBeVisible();
+ await expect(page.locator(".training-tile")).toHaveCount(0);
+ const data=await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!));
+ expect(data.planFormat).toBe(2);expect(data.workouts).toEqual([]);expect(data.timedPlans).toEqual([]);
+ await page.reload();
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile")).toHaveCount(0);
+});
+test("existing local installation converts personal plans and calendar links exactly once",async({app,page})=>{
+ test.setTimeout(180000);
+ await page.addInitScript(()=>{if(localStorage.getItem("fitko-data-v1")!==null)return;localStorage.setItem("fitko-data-v1",JSON.stringify({
+  schemaVersion:1,workouts:[{id:"personal",name:"Můj místní plán",regular:true,exercises:[{id:"custom",name:"Vlastní cvik",sets:2,reps:"10"}]}],
+  timedPlans:[{id:"personal-interval",name:"Můj interval",kind:"mobility",steps:[{title:"Cvik",seconds:20,phase:"work",instruction:"Pohyb"}]}],
+  sessions:[],measurements:[],health:[],nutrition:[],events:[{id:"ev",title:"Můj plán v kalendáři",date:"2026-12-15",kind:"strength",workoutId:"personal",durationMin:20,intensity:"moderate",recurrence:"none",note:""}],
+  draft:null,timedDraft:null
+ }));});
+ await openControlled(page,app.url);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click({timeout:150000});
+ await expect(page.locator(".training-tile").filter({hasText:"Můj místní plán"})).toHaveCount(1);
+ await expect(page.locator(".training-tile").filter({hasText:"Můj interval"})).toHaveCount(1);
+ await expect(page.locator(".training-tile").filter({hasText:"BH Reset"})).toHaveCount(1);
+ await expect(page.locator(".training-tile").filter({hasText:"Footwork Reset"})).toHaveCount(1);
+ const first=await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!));
+ expect(first.planFormat).toBe(2);expect(first.workouts).toEqual([]);expect(first.timedPlans).toEqual([]);expect(first.events[0].id).toBe("ev");expect(first.events[0].workoutId).toBeUndefined();expect(first.events[0].portablePlan).toBeTruthy();
+ const n=await page.locator(".training-tile").count();
+ await page.reload();await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile")).toHaveCount(n);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!).events[0].portablePlan)).toEqual(first.events[0].portablePlan);
 });

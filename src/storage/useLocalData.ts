@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { initial } from "../data/initial";
+import { emptyInstallation as initial } from "./localPlanBootstrap";
 import { migrateLegacyDraft, validateData } from "../dataValidation.js";
 import type { Data } from "../domain/data";
 import { today } from "../domain/date";
@@ -22,6 +22,7 @@ function read(): LocalState {
     raw = localStorage.getItem(key);
     const data =
       raw === null ? initial : validateData(JSON.parse(raw), initial);
+    if(data.planFormat===2)return {data,raw};
     const legacyDraftRaw = localStorage.getItem(legacyDraftKey);
     if (legacyDraftRaw === null) return { data, raw };
     try {
@@ -109,7 +110,8 @@ export function useLocalData() {
       if (latest.issue && !latest.legacyDraftRaw && !replacement) return false;
       const updated = update(latest.data);
       if (!replacement && updated === latest.data) return false;
-      const data = { ...updated, schemaVersion: 1 as const };
+      if(updated.planFormat!==2)throw Error("Nelze obnovit neověřený formát místních plánů.");
+      const data = validateData({...updated,schemaVersion:1},initial);
       if (data.draft === undefined) data.draft = null;
       const raw = JSON.stringify(data);
       const previousRecovery = replacement

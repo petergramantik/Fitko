@@ -168,6 +168,7 @@ export type Data = {
   nutrition: NutritionDay[];
   bodyEntries?: BodyEntry[];
   schemaVersion?: 1;
+  planFormat?: 2;
   draft?: Draft | null;
   timedDraft?: TimedDraft | null;
   timedPlans?: TimedPlan[];
