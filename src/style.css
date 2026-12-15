@@ -470,16 +470,15 @@ textarea.field {
   cursor: pointer;
 }
 .toast {
-  position: fixed;
-  z-index: 3;
-  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 10px);
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
+  margin: 0 0 12px;
   display: flex;
   align-items: center;
   gap: 6px;
-  max-width: calc(100% - 24px);
-  width: max-content;
+  max-width: 100%;
+  width: 100%;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
   padding: 4px 8px 4px 12px;
   background: #29352b;
   border: 1px solid #59685b;
