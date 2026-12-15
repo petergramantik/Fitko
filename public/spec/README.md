@@ -17,7 +17,7 @@ Upstream OpenSet is pinned to commit 2cb460c3c25e8dd380b734155e140a38cc73c727. F
 ## AI workflow
 
 1. Read the catalog and look up matching exercises by movement, equipment and laterality.
-2. Use OpenSet exercise_id references in the workout. If an exercise is missing, supply an OpenSet exercise-library document with the new definition.
+2. Use OpenSet exercise_id references in the workout. If all exercises already exist, reference the published catalog ID and version. If one or more exercises are missing, create a standard OpenSet exercise_library document with a new unique library ID and version. Include both the new definitions and exact copies of all existing catalog definitions used by that workout (also include referenced progression/regression/variation definitions, or omit relationships to missing entries). Reference the new library in the workout. Import the library first. Existing compatible Plus guides are inherited when the canonical exercise ID and movement fingerprint match; a library-specific local Plus selection takes precedence. Do not duplicate or rename existing exercises unnecessarily.
 3. For each requested additional technique guide, look up Plus coverage in the index. Create a separate Plus manifest for the precise exercise and its library ID, version and fingerprint. Do not invent expert verification, sources or media rights.
 4. Use the specified dimensions, execution modes and units. Do not include workout prescriptions in Plus.
 5. Produce OpenSet JSON and optional .fitplus ZIP archives (manifest.json at the root, declared media under assets/). A text-only Plus manifest has assets: [].

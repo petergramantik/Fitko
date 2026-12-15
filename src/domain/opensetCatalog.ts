@@ -1,7 +1,7 @@
 import {validateLibrary,type ExerciseLibrary} from "./opensetValidation.ts";
-import {decodeFitPlus,plusCompatible,type FitPlus,type BaseExercise,type LocalizedText} from "./fitplus.ts";
-export type PlusEntry={path:string;revision:number;review:string;locale:string;legacyId?:string};
-export type CatalogIndex={provenance:{exercises:Record<string,{provider:string;sourceId:string;license:string}>};plus:Record<string,PlusEntry>};
+import {decodeFitPlus,plusCompatible,exerciseFingerprint,type FitPlus,type BaseExercise,type LocalizedText} from "./fitplus.ts";
+export type PlusEntry={path:string;revision:number;review:string;locale:string;legacyId?:string;fingerprint?:string};
+export type CatalogIndex={provenance:{exercises:Record<string,{provider:string;sourceId:string;license:string}>};plus:Record<string,PlusEntry>;fingerprints?:Record<string,string>};
 export type Catalog={library:ExerciseLibrary;index:CatalogIndex};
 export type LoadedPlus={manifest:FitPlus;entries:Map<string,Uint8Array>};
 export function localized(text:LocalizedText|undefined,language="cs"){if(typeof text==="string")return text;if(!text)return "";return text[language]??text[language.split("-")[0]]??text.en??Object.values(text)[0]??"";}
@@ -19,9 +19,18 @@ export async function loadBuiltInPlus(catalog:Catalog,exercise:BaseExercise):Pro
  return plus;
 }
 
+/** A standard library may copy definitions from Fitko for a mixed workout.
+ * Inheritance is safe only when the exact canonical ID and fingerprint match.
+ * The private library remains authoritative and its own selected Plus wins.
+ */
 export async function loadExercisePlus(catalog:Catalog,exercise:BaseExercise):Promise<LoadedPlus|undefined>{
  const {selectedLocalPlus}=await import("./opensetStore.ts");
  const local=await selectedLocalPlus(catalog.library,exercise.id);
  if(local)return decodeFitPlus(local.bytes);
- return loadBuiltInPlus(catalog,exercise);
+ if(catalog.library.id==="fitko-catalog")return loadBuiltInPlus(catalog,exercise);
+ const base=await loadCatalog(),original=base.library.exercises.find(e=>e.id===exercise.id);
+ if(!original||await exerciseFingerprint(original)!==await exerciseFingerprint(exercise))return undefined;
+ const inherited=await selectedLocalPlus(base.library,original.id);
+ if(inherited)return decodeFitPlus(inherited.bytes);
+ return loadBuiltInPlus(base,original);
 }
