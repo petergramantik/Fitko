@@ -2,6 +2,7 @@ import {useEffect,useState} from "react";
 import {getActiveOpenSet,listOpenSetExecutions,listOpenSetWorkouts,type StoredExecution,type StoredWorkout,type ActiveOpenSet} from "./opensetStore.ts";
 import type {Data,OccurrenceRef} from "./data.ts";
 import {occurrenceId,projectCalendar,type Occurrence} from "./calendar.ts";
+import {workoutGroup,recommendDuration,type DailyGroup,type GroupContext} from "./workoutGroups.ts";
 type Doc=Record<string,any>;
 export function workoutKind(w:Doc):Occurrence["kind"]{
  const category=w.app_fitko_category;
@@ -32,12 +33,36 @@ export function projectNative(data:Pick<Data,"events"|"sessions">,native:NativeO
  for(const r of native)if(!represented.has(r.id)&&r.date>=start&&r.date<=end)out.push(r);
  return out.sort((a,b)=>a.date.localeCompare(b.date)||(a.time??"").localeCompare(b.time??"")||a.title.localeCompare(b.title,"cs"));
 }
-export function nativeChoices(plans:StoredWorkout[],runs:StoredExecution[],entries:Occurrence[],date:string){
- const linked=new Set(entries.filter(e=>e.date===date&&e.status!=="cancelled").flatMap(e=>e.event?.openSetWorkoutId?[e.event.openSetWorkoutId]:[])),last=new Map<string,number>(),done=new Set<string>();
- for(const r of runs){last.set(r.planId,Math.max(last.get(r.planId)??0,Date.parse(r.document.completed_at)));if(localDay(r.document.completed_at)===date)done.add(r.planId);}
- const eligible=plans.filter(p=>p.document.app_fitko_schedule==="regular"&&!linked.has(p.id)&&!done.has(p.id)).sort((a,b)=>(last.get(a.id)??0)-(last.get(b.id)??0)||String(a.document.name).localeCompare(String(b.document.name),"cs"));
- let strength=entries.some(e=>e.kind==="strength"&&e.date===date&&e.status!=="cancelled");
- return eligible.flatMap(p=>{const kind=workoutKind(p.document);if(kind==="strength"){if(strength)return [];strength=true;}return [{plan:p,kind}];});
+export type NativeChoice={plan:StoredWorkout;kind:Occurrence["kind"];group?:DailyGroup};
+export function nativeChoices(plans:StoredWorkout[],runs:StoredExecution[],entries:Occurrence[],date:string,context:GroupContext={}):NativeChoice[]{
+ const linked=new Set(entries.filter(e=>e.date===date&&e.status!=="cancelled").flatMap(e=>e.event?.openSetWorkoutId?[e.event.openSetWorkoutId]:[])),last=new Map<string,number>(),done=new Set<string>(),blocked=new Set<string>();
+ const groupOf=(p:StoredWorkout)=>workoutGroup(p.document,workoutKind(p.document));
+ for(const p of plans)if(linked.has(p.id)){const g=groupOf(p);if(g)blocked.add(g.id);}
+ for(const r of runs){
+  last.set(r.planId,Math.max(last.get(r.planId)??0,Date.parse(r.document.completed_at)));
+  if(localDay(r.document.completed_at)===date){
+   done.add(r.planId);
+   const p=plans.find(p=>p.id===r.planId),g=p?groupOf(p):undefined,snapshot=workoutGroup(r.workout,workoutKind(r.workout));
+   if(g)blocked.add(g.id);if(snapshot)blocked.add(snapshot.id);
+  }
+ }
+ const eligible=plans.filter(p=>p.document.app_fitko_schedule==="regular"&&!linked.has(p.id)&&!done.has(p.id)).sort((a,b)=>(last.get(a.id)??0)-(last.get(b.id)??0)||String(a.document.name).localeCompare(String(b.document.name),"cs")||a.id.localeCompare(b.id));
+ let strength=entries.some(e=>e.kind==="strength"&&e.date===date&&e.status!=="cancelled")||runs.some(r=>localDay(r.document.completed_at)===date&&workoutKind(r.workout)==="strength");
+ const grouped=new Map<string,StoredWorkout[]>();
+ for(const p of eligible){const g=groupOf(p);if(g&&workoutKind(p.document)!=="strength"){const list=grouped.get(g.id)??[];list.push(p);grouped.set(g.id,list);}}
+ const out:NativeChoice[]=[],seen=new Set<string>();
+ for(const p of eligible){
+  const kind=workoutKind(p.document);
+  if(kind==="strength"){if(!strength){out.push({plan:p,kind});strength=true;}continue;}
+  const g=groupOf(p);
+  if(!g){out.push({plan:p,kind});continue;}
+  if(seen.has(g.id)||blocked.has(g.id))continue;seen.add(g.id);
+  const rec=recommendDuration(g.area,entries,date,context);if(rec.rest)continue;
+  const options=grouped.get(g.id)!.sort((a,b)=>groupOf(a)!.minutes-groupOf(b)!.minutes||(last.get(a.id)??0)-(last.get(b.id)??0)||a.id.localeCompare(b.id));
+  const plan=rec.short?options[0]:options[options.length-1],chosen=groupOf(plan)!;
+  out.push({plan,kind,group:{id:g.id,label:chosen.label,options,minutes:chosen.minutes,reason:rec.reason+(options.length===1?" · K dispozici je jediná varianta":"")}});
+ }
+ return out;
 }
 export function useOpenSetActivity(){
  const [plans,setPlans]=useState<StoredWorkout[]>([]),[runs,setRuns]=useState<StoredExecution[]>([]),[active,setActive]=useState<ActiveOpenSet>(),[error,setError]=useState(false);
