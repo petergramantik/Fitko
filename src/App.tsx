@@ -1,6 +1,7 @@
 import {openSetRecovery,beginOpenSet,getActiveOpenSet,listOpenSetWorkouts,listOpenSetLibraries,listOpenSetExecutions} from "./domain/opensetStore";
-import {loadCatalog} from "./domain/opensetCatalog";
-import {executionOccurrences,projectNative} from "./domain/opensetActivity";
+import {addDaily} from "./domain/dailyTraining";
+import {localized,loadCatalog} from "./domain/opensetCatalog";
+import {executionOccurrences,projectNative,workoutKind} from "./domain/opensetActivity";
 import { HealthPage } from "./features/health/HealthPage";
 import { ExerciseLibrary } from "./features/library/ExerciseLibrary";
 import { useEffect, useRef, useState } from "react";
@@ -61,6 +62,16 @@ export default function App() {
     if(!latest?.event?.openSetWorkoutId)throw Error("Naplánovaný trénink již není dostupný.");
     await openLocal(latest.event.openSetWorkoutId,latest,choice);
   }catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
+  async function addOnToday(id:string){
+    try{
+      const [plans,runs,catalog,libs]=await Promise.all([listOpenSetWorkouts(),listOpenSetExecutions(),loadCatalog(),listOpenSetLibraries()]);
+      const p=plans.find(p=>p.id===id);if(!p)throw Error("Trénink již není dostupný.");
+      const native=executionOccurrences(runs),kind=workoutKind(p.document),library=[catalog.library,...libs].find(l=>l.id===p.document.library?.id&&l.version===p.document.library?.version);
+      if(runs.some(r=>r.planId===id&&native.some(n=>n.openSetExecutionId===r.id&&n.date===date))){setToast("Tento trénink je dnes již absolvovaný.");return;}
+      const saved=await storage.write(current=>addDaily(current,date,p,kind,localized(p.document.name??p.document.id),projectNative(current,native,date,date,true),plans,q=>workoutKind(q.document),crypto.randomUUID(),library));
+      if(saved)setToast("Trénink přidán na Dnes.");
+    }catch(e){setToast(e instanceof Error?e.message:"Trénink nelze přidat.");}
+  }
   const screenRef=useRef(screen);
   screenRef.current=screen;
   const activityRef=useRef(activity);
@@ -133,7 +144,7 @@ export default function App() {
             openActivity={entry=>navigate("activity",entry)} openProgress={()=>navigate("history")} openHealth={()=>navigate("health")} openCalendar={()=>navigate("calendar")}
           />
         )}
-        {tab === "plan" && <PlanPage startPlan={startLocal} onExit={()=>navigate("today")}/>}
+        {tab === "plan" && <PlanPage startPlan={startLocal} addToday={addOnToday} onExit={()=>navigate("today")}/>}
         {tab === "history" && (
           <ProgressPage data={data} date={date} write={storage.write} onActivity={entry=>navigate("activity",entry)} />
         )}
