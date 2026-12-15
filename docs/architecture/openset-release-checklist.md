@@ -1,7 +1,7 @@
 # OpenSet migration: release gate
 
-This branch is a development candidate, not an instruction to deploy. Before merge:
-- All unit, build, distribution audit and Chromium/WebKit browser tests must pass on the final commit.
+This checklist applies to approved releases. Before merge, review the scope and changes. Before production deployment:
+- All unit, build, distribution audit and Chromium/WebKit browser tests must pass on the exact main commit. The main deployment workflow enforces this gate.
 - Verify catalog build reports 982 exercise records, including all 887 Free Exercise DB records and 67 Plus guides. The count is records, not a claim of unique movements; possible overlapping entries are retained intentionally.
 - Verify the user has exported the full backup from the current production app, including private workout packages. The new app does not import old workout prescriptions or training history automatically.
 - Never commit the owner's backup, plans, body measurements, health, equipment, nutrition or calendar to this public repository.
@@ -18,8 +18,8 @@ Open Více → Nastavení a zálohy and export the complete backup; keep it outs
 
 ## Single validated production artifact
 
-- Pull request to main: `Validate Fitko` runs all existing unit, build, privacy/source audits and Chromium/WebKit regressions. The existing pull request check name remains unchanged.
-- Push to main (including an approved merge), or manual dispatch explicitly on main: `Deploy Fitko to GitHub Pages` is the only production workflow. Its `build` job runs the same complete QA once on the exact release commit, then uploads the already tested `dist` as a Pages artifact. There is no separate duplicate validation workflow for main.
+- Pull request to main: review the changes and obtain owner approval before merging; no automatic duplicate QA. `Validate Fitko` remains available as an optional manually dispatched validation workflow, without deployment. A failed main validation may leave main ahead of production; correct or revert it before deploying.
+- Push to main (including an approved merge), or manual dispatch explicitly on main: `Deploy Fitko to GitHub Pages` is the only production workflow. Its `build` job runs complete QA once on the exact release commit, then uploads the already tested `dist` as a Pages artifact. There is no separate duplicate validation workflow for main.
 - The `deploy` job depends on the successful `build` job and uses its Pages artifact within the same workflow run. It does not check out code, reinstall dependencies or browsers, rebuild or retest. No production deployment on failed or cancelled validation or on other branches.
 - A manual redeployment on main creates a fresh validated artifact. A retry of only the failed deployment job can reuse the successful artifact from the same run if it is still available.
 - Concurrent runs on main retain newest-release cancellation behavior; other branch dispatches cannot share the production concurrency group. Previous workflow runs already started before the change retain their original definitions.
