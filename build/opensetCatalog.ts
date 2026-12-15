@@ -4,7 +4,7 @@ import {exerciseDatabase} from "../src/data/exercises.ts";
 import {pendingGraphicReason,expertConsultationRecommended,expertConsultationNote} from "../src/domain/fitkoImagePolicy.ts";
 import {encodeFitPlus,exerciseFingerprint,type BaseExercise,type FitPlus,type PlusAsset,type PlusLocale} from "../src/domain/fitplus.ts";
 import {sha256} from "../src/domain/mediaArchive.ts";
-import {validateLibrary,type ExerciseLibrary} from "../src/domain/opensetValidation.ts";
+import {validateLibrary,validateOpenSet,compatiblePrescriptionSchema,type ExerciseLibrary} from "../src/domain/opensetValidation.ts";
 const baseFile=new URL("../public/spec/catalog-base.json",import.meta.url);
 const provenanceFile=new URL("../public/spec/catalog-provenance.json",import.meta.url);
 const explicitNative:Record<string,string>={"bench":"bench_press","squat":"back_squat","deadlift":"deadlift","pull-up":"pull_up","row":"barbell_row","db-flat-press":"dumbbell_bench_press","bench-hip-thrust":"hip_thrust","leg-extension":"leg_extension","kb-swing":"kettlebell_swing","floor-push-up":"push_up"};
@@ -66,6 +66,17 @@ export async function buildOpenSetCatalog(){
 export function opensetCatalog():Plugin{return {name:"fitko-openset-catalog",apply:"build",async generateBundle(){
  const result=await buildOpenSetCatalog();
  this.emitFile({type:"asset",fileName:"spec/catalog.json",source:JSON.stringify(result.library)});
+ this.emitFile({type:"asset",fileName:"spec/openset/1.2/fitko-compatible-workout.schema.json",source:JSON.stringify(compatiblePrescriptionSchema(),null,2)});
+ const example=JSON.parse(readFileSync(new URL("../public/spec/examples/workout.json",import.meta.url),"utf8"));
+ validateOpenSet(example);
+ if(example.library.id!==result.library.id||example.library.version!==result.library.version||!result.library.exercises.some(e=>e.id===example.blocks[0].series[0].exercises[0].exercise_id))throw Error("Invalid public workout example");
+ const exercise={id:"example_standing_balance",name:{en:"Standing balance example"},description:{en:"Stand upright near a stable support."},common_dimensions:[["duration"]]};
+ const lib={openset_version:"1.2",type:"exercise_library",id:"example-library",name:"Example only",version:"1.0.0",provider:"Example",license:"MIT",exercises:[exercise]};
+ validateLibrary(lib);
+ const manifest:FitPlus={format:"fitko-plus",version:"1.0.0",id:"example_plus",revision:1,target:{libraryId:lib.id,exerciseId:exercise.id,libraryVersion:lib.version,fingerprint:await exerciseFingerprint(exercise)},author:"Example",license:"MIT",review:{status:"unreviewed"},sources:[],locales:{en:{setup:"Stand near stable support.",safety:["Stop if dizzy or unsteady."]}},assets:[]};
+ await encodeFitPlus(manifest,new Map());
+ this.emitFile({type:"asset",fileName:"spec/examples/new-library.json",source:JSON.stringify(lib,null,2)});
+ this.emitFile({type:"asset",fileName:"spec/examples/new-exercise-plus.json",source:JSON.stringify(manifest,null,2)});
  this.emitFile({type:"asset",fileName:"spec/catalog-index.json",source:JSON.stringify({provenance:result.provenance,plus:result.plusIndex,fingerprints:result.fingerprints},null,2)});
  for(const [fileName,source] of result.packages)this.emitFile({type:"asset",fileName,source});
  console.log("Fitko OpenSet catalog: "+result.library.exercises.length+" records; "+result.packages.size+" Plus packages");

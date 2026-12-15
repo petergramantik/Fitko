@@ -22,7 +22,7 @@ export function nativeProgress(runs:StoredExecution[]){
     perRun.set(k,{exercise:key,metric:m,value:previous?(sum?previous.value+value:lower?Math.min(value,previous.value):Math.max(value,previous.value)):value});
    }
    for(const [d,raw] of Object.entries(set.dimensions??{})){
-    const a=raw as {value?:unknown;unit?:string;completion?:string};if(typeof a.value==="number"&&a.completion!=="not_logged")add(d,a.unit??"",a.value);
+    const a=raw as {value?:unknown;unit?:string;completion?:string};if(typeof a.value==="number")add(d,a.unit??"",a.value);
    }
    const load=set.dimensions?.load,reps=set.dimensions?.reps;
    if(load?.unit==="kg"&&typeof load.value==="number"&&typeof reps?.value==="number")add("volume","kg × op.",load.value*reps.value,true);

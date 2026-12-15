@@ -36,3 +36,10 @@ test("Plus cannot add prescriptions or claim expert verification without metadat
  assert.throws(()=>validatePlus({...p,sets:5}));
  assert.throws(()=>validatePlus({...p,review:{status:"expert"}}));
 });
+
+test("public AI fingerprint helper exactly matches the application for every source record",async()=>{
+ const {exerciseFingerprint:publicFingerprint}=await import("../public/spec/fingerprint.mjs");
+ for(const e of lib.exercises)assert.equal(await publicFingerprint(e),await exerciseFingerprint(e),e.id);
+ const newExercise={id:"new_test",name:{cs:"Nový cvik"},description:{cs:"Příprava",en:"Setup"},equipment:["b","a"],common_dimensions:[["duration","load"],["reps"]]};
+ assert.equal(await publicFingerprint(newExercise),await exerciseFingerprint(newExercise));
+});
