@@ -1,3 +1,4 @@
+import {AppSelectField,useAppConfirm} from "../../components/AppDialog";
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import type { Data, Equipment } from "../../domain/data";
@@ -11,6 +12,7 @@ export function EquipmentPage({
   data: Data;
   write: (update: (data: Data) => Data) => Promise<boolean>;
 }) {
+ const confirmAction=useAppConfirm();
   const [editing, setEditing] = useState<Equipment>();
   const [error, setError] = useState("");
   return (
@@ -90,7 +92,7 @@ export function EquipmentPage({
             </label>
             <label>
               Typ
-              <select
+              <AppSelectField
                 value={editing.kind ?? ""}
                 onChange={(event) =>
                   setEditing({
@@ -106,7 +108,7 @@ export function EquipmentPage({
                     {label}
                   </option>
                 ))}
-              </select>
+              </AppSelectField>
             </label>
             <label>
               Hmotnost kusu v kg
@@ -187,8 +189,8 @@ export function EquipmentPage({
             </button>
             <button
               className="text-button"
-              onClick={() => {
-                if (confirm("Odebrat položku „" + item.name + "“?"))
+              onClick={async () => {
+                if (await confirmAction("Odebrat položku „" + item.name + "“?",{accept:"Odebrat"}))
                   void write((current) =>
                     current.equipment?.includes(item)
                       ? {

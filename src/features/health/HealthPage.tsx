@@ -1,3 +1,4 @@
+import {AppSelectField,AppDateField} from "../../components/AppDialog";
 import { useState } from "react";
 import { validDate } from "../../dataValidation.js";
 import type { BodyArea, Data, HealthStatus } from "../../domain/data";
@@ -32,7 +33,7 @@ export function HealthPage({
         <div className="form-grid">
           <label>
             Typ
-            <select
+            <AppSelectField
               value={hs.kind}
               onChange={(e) =>
                 setHs((v) => ({
@@ -44,12 +45,12 @@ export function HealthPage({
               <option value="illness">Nemoc</option>
               <option value="injury">Zranění</option>
               <option value="limitation">Omezení</option>
-            </select>
+            </AppSelectField>
           </label>
           <label>
             Od data
-            <input
-              type="date"
+            <AppDateField
+              
               value={hs.startDate}
               onChange={(e) =>
                 setHs((v) => ({ ...v, startDate: e.target.value }))
@@ -60,7 +61,7 @@ export function HealthPage({
         {hs.kind !== "illness" && (
           <label className="stack-label">
             Oblast omezení
-            <select
+            <AppSelectField
               value={hs.area}
               onChange={(event) =>
                 setHs((state) => ({
@@ -74,7 +75,7 @@ export function HealthPage({
               <option value="back">Záda</option>
               <option value="lower">Nohy a kyčle</option>
               <option value="other">Jiné</option>
-            </select>
+            </AppSelectField>
           </label>
         )}
         <input

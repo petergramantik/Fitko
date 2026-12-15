@@ -1,3 +1,4 @@
+import {AppSelectField,AppDateField,AppTimeField,useAppConfirm} from "../../components/AppDialog";
 import {useBackStep} from "../../domain/useBackStep";
 import {useState} from "react";
 import {useOpenSetActivity,workoutKind,projectNative} from "../../domain/opensetActivity";
@@ -74,12 +75,13 @@ export function CalendarPage({
   write,
   startNative, initialOccurrence, onBack,
 }: Props) {
+ const confirmAction=useAppConfirm();
   const native=useOpenSetActivity();const {plans:packages,error:packageError}=native;
   const [range, setRange] = useState<string>();
   const [series, setSeries] = useState<SeriesForm>();
   const [single, setSingle] = useState<OccurrenceForm|undefined>(()=>initialOccurrence?occurrenceForm(initialOccurrence,true):undefined);
   const [error, setError] = useState("");
-  useBackStep(!!series||!!single&&!initialOccurrence,()=>{if(confirm("Zahodit neuložené změny aktivity?")){if(series)setSeries(undefined);else setSingle(undefined);}});
+  useBackStep(!!series||!!single&&!initialOccurrence,()=>{void confirmAction("Zahodit neuložené změny aktivity?",{accept:"Zahodit"}).then(ok=>{if(ok){if(series)setSeries(undefined);else setSingle(undefined);}});});
   const start = range && range>date ? range : date;
   const end = addDays(start, 83);
   const entries = projectNative(data,native.occurrences,start,end).filter(e=>e.status==="planned"||e.status==="confirmed");
@@ -215,8 +217,8 @@ export function CalendarPage({
           <div className="form-grid">
             <label>
               Čas začátku{" "}
-              <input
-                type="time"
+              <AppTimeField
+                
                 value={series.time}
                 onChange={(event) =>
                   setSeries({ ...series, time: event.target.value })
@@ -225,7 +227,7 @@ export function CalendarPage({
             </label>
           </div>
           {packageError&&<p role="status">Přenosné plány nelze načíst.</p>}
-          <label className="stack-label">Trénink OpenSet<select aria-label="Trénink OpenSet" value={series.openSetWorkoutId??""} onChange={e=>{const p=packages.find(x=>x.id===e.target.value);if(!p){setSeries({...series,openSetWorkoutId:undefined});return;}const kind=workoutKind(p.document),d=p.document.duration;setSeries({...series,openSetWorkoutId:p.id,kind:series.original?series.kind:kind==="hiit"||kind==="mobility"?"other":kind,title:series.title||String(p.document.name??p.document.id),durationMin:d?.value?String(Math.max(1,Math.ceil(d.value*(d.unit==="h"?60:d.unit==="s"?1/60:1)))):series.durationMin});}}><option value="">Bez tréninkového plánu</option>{series.openSetWorkoutId&&!packages.some(p=>p.id===series.openSetWorkoutId)&&<option value={series.openSetWorkoutId}>Původní plán nedostupný</option>}{packages.map(p=><option key={p.id} value={p.id}>{String(p.document.name??p.document.id)}</option>)}</select></label>
+          <label className="stack-label">Trénink OpenSet<AppSelectField aria-label="Trénink OpenSet" value={series.openSetWorkoutId??""} onChange={e=>{const p=packages.find(x=>x.id===e.target.value);if(!p){setSeries({...series,openSetWorkoutId:undefined});return;}const kind=workoutKind(p.document),d=p.document.duration;setSeries({...series,openSetWorkoutId:p.id,kind:series.original?series.kind:kind==="hiit"||kind==="mobility"?"other":kind,title:series.title||String(p.document.name??p.document.id),durationMin:d?.value?String(Math.max(1,Math.ceil(d.value*(d.unit==="h"?60:d.unit==="s"?1/60:1)))):series.durationMin});}}><option value="">Bez tréninkového plánu</option>{series.openSetWorkoutId&&!packages.some(p=>p.id===series.openSetWorkoutId)&&<option value={series.openSetWorkoutId}>Původní plán nedostupný</option>}{packages.map(p=><option key={p.id} value={p.id}>{String(p.document.name??p.document.id)}</option>)}</AppSelectField></label>
           {series.kind === "football" && (
             <label className="check-label">
               <input
@@ -251,7 +253,7 @@ export function CalendarPage({
           <div className="form-grid">
             <label>
               Typ
-              <select
+              <AppSelectField
                 aria-label="Typ"
                 value={series.kind}
                 disabled={Boolean(series.original)}
@@ -267,12 +269,12 @@ export function CalendarPage({
                     {label}
                   </option>
                 ))}
-              </select>
+              </AppSelectField>
             </label>
             <label>
               První datum
-              <input
-                type="date"
+              <AppDateField
+                
                 required
                 value={series.date}
                 onChange={(event) =>
@@ -295,7 +297,7 @@ export function CalendarPage({
             </label>
             <label>
               Plánovaná intenzita
-              <select
+              <AppSelectField
                 value={series.intensity}
                 onChange={(event) =>
                   setSeries({
@@ -309,11 +311,11 @@ export function CalendarPage({
                     {label}
                   </option>
                 ))}
-              </select>
+              </AppSelectField>
             </label>
             <label>
               Opakování
-              <select aria-label="Opakování"
+              <AppSelectField aria-label="Opakování"
                 value={series.recurrence}
                 onChange={(event) =>
                   setSeries({
@@ -328,13 +330,13 @@ export function CalendarPage({
                     {label}
                   </option>
                 ))}
-              </select>
+              </AppSelectField>
             </label>
             {series.recurrence !== "none" && (
               <label>
                 Poslední datum série
-                <input
-                  type="date"
+                <AppDateField
+                  
                   value={series.endDate}
                   onChange={(event) =>
                     setSeries({ ...series, endDate: event.target.value })
@@ -449,8 +451,8 @@ export function CalendarPage({
         >
           <label className="stack-label">
             Čas začátku
-            <input
-              type="time"
+            <AppTimeField
+              
               value={single.time}
               onChange={(event) =>
                 setSingle({ ...single, time: event.target.value })
@@ -470,9 +472,9 @@ export function CalendarPage({
           <div className="form-grid">
             <label>
               Datum výskytu
-              <input
+              <AppDateField
                 required
-                type="date"
+                
                 value={single.date}
                 onChange={(event) =>
                   setSingle({ ...single, date: event.target.value })
@@ -481,7 +483,7 @@ export function CalendarPage({
             </label>
             <label>
               Stav
-              <select
+              <AppSelectField
                 value={single.status}
                 onChange={(event) =>
                   setSingle({
@@ -495,7 +497,7 @@ export function CalendarPage({
                     {label}
                   </option>
                 ))}
-              </select>
+              </AppSelectField>
             </label>
             <label>
               Plánované minuty
@@ -511,7 +513,7 @@ export function CalendarPage({
             </label>
             <label>
               Plánovaná intenzita
-              <select
+              <AppSelectField
                 value={single.intensity}
                 onChange={(event) =>
                   setSingle({
@@ -525,7 +527,7 @@ export function CalendarPage({
                     {label}
                   </option>
                 ))}
-              </select>
+              </AppSelectField>
             </label>
             {single.status === "completed" && (
               <>
@@ -559,7 +561,7 @@ export function CalendarPage({
                 </label>
                 <label>
                   Skutečná intenzita
-                  <select
+                  <AppSelectField
                     value={single.actualIntensity}
                     onChange={(event) =>
                       setSingle({
@@ -575,7 +577,7 @@ export function CalendarPage({
                         {label}
                       </option>
                     ))}
-                  </select>
+                  </AppSelectField>
                 </label>
               </>
             )}
@@ -606,8 +608,8 @@ export function CalendarPage({
         <div className="form-grid">
           <label>
             Zobrazit od
-            <input
-              type="date"
+            <AppDateField
+              
               value={start}
               onChange={(event) => {
                 if (validDate(event.target.value)) setRange(event.target.value);

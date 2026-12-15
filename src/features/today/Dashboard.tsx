@@ -1,3 +1,4 @@
+import {AppSelectField} from "../../components/AppDialog";
 import {useOpenSetActivity,projectNative,nativeChoices,scheduledDashboardChoices,workoutKind} from "../../domain/opensetActivity";
 import { TrainingIcon } from "../../components/TrainingIcon";
 import { currentHealth } from "../../engine/currentHealth";
@@ -16,6 +17,7 @@ import {expandOpenSet} from "../../domain/opensetEngine";
 import {exerciseTextSections,type ExercisePlanNote} from "../../domain/exerciseText";
 import {dayNumber,fmt} from "../../domain/date";
 import {workoutGroup,type DailyGroup} from "../../domain/workoutGroups";
+import {catalogItems,groupCatalog,defaultFilters} from "../../domain/workoutCatalog";
 import {UserRound,CalendarDays,Star,ArrowLeftRight,ChevronDown,Play,X,Undo2} from "lucide-react";
 import {
   ClipboardCheck,
@@ -118,7 +120,7 @@ function Checkin({
         </label>
         <label>
           Únava
-          <select
+          <AppSelectField
             value={fatigue}
             onChange={(event) => setFatigue(event.target.value)}
           >
@@ -128,11 +130,11 @@ function Checkin({
             <option value="3">3 · střední</option>
             <option value="4">4 · vysoká</option>
             <option value="5">5 · velmi vysoká</option>
-          </select>
+          </AppSelectField>
         </label>
         <label>
           Bolest
-          <select
+          <AppSelectField
             value={pain}
             onChange={(event) => setPain(event.target.value as typeof pain)}
           >
@@ -140,12 +142,12 @@ function Checkin({
             <option value="none">Bez bolesti</option>
             <option value="stable">Přítomná, nezhoršuje se</option>
             <option value="worse">Nová nebo horší</option>
-          </select>
+          </AppSelectField>
         </label>
         {(pain === "stable" || pain === "worse") && (
           <label>
             Oblast bolesti
-            <select
+            <AppSelectField
               value={area}
               onChange={(event) => setArea(event.target.value as typeof area)}
             >
@@ -154,19 +156,19 @@ function Checkin({
               <option value="back">Záda</option>
               <option value="lower">Dolní končetiny</option>
               <option value="other">Jinde</option>
-            </select>
+            </AppSelectField>
           </label>
         )}
         <label>
           Nemoc
-          <select
+          <AppSelectField
             value={illness}
             onChange={(event) => setIllness(event.target.value)}
           >
             <option value="">Neuvedena</option>
             <option value="false">Bez příznaků</option>
             <option value="true">Mám příznaky</option>
-          </select>
+          </AppSelectField>
         </label>
       </div>
       <button className="secondary" type="submit">
@@ -186,7 +188,7 @@ function Trend({trend,reverse=false}:{trend?:number;reverse?:boolean}){return tr
 const equipmentLabels:Record<string,string>={dumbbell:"Jednoručky",bench:"Lavice",barbell:"Velká činka",kettlebell:"Kettlebell",cable:"Kladka",bodyweight:"Vlastní váha",band:"Guma",rack:"Stojan",landmine:"Landmine",none:"Bez vybavení"};
 const equipmentLabel=(exercise:BaseExercise)=>exercise.equipment?.length?exercise.equipment.map(e=>equipmentLabels[e]??e).join(", "):"Bez vybavení";
 const number=(n:number)=>n.toLocaleString("cs-CZ",{maximumFractionDigits:1});
-function BriefExercise({exercise,library,catalog,notes}:{exercise:BaseExercise;library:ExerciseLibrary;catalog?:Catalog;notes:ExercisePlanNote[]}){
+export function BriefExercise({exercise,library,catalog,notes}:{exercise:BaseExercise;library:ExerciseLibrary;catalog?:Catalog;notes:ExercisePlanNote[]}){
  const [guide,setGuide]=useState<PlusLocale>();
  useEffect(()=>{let alive=true;setGuide(undefined);if(catalog){void loadExercisePlus({...catalog,library},exercise).then(plus=>{if(alive&&plus)setGuide(resolvePlusLocale(plus.manifest,"cs"));}).catch(()=>{});}return()=>{alive=false;};},[exercise,library,catalog]);
  const sections=exerciseTextSections(localized(exercise.name),localized(exercise.description),guide,notes);
@@ -233,7 +235,7 @@ export function Dashboard({date,data,write,openActivity,openPlans,startNative,st
  const fatigue=checkin?.fatigue,sleep=checkin?.sleepHours,sleepMinutes=sleep===undefined?undefined:Math.round(sleep*60),fatigueLabel=fatigue===undefined?"Nezadáno":fatigue<=2?"Nízká únava":fatigue===3?"Střední únava":"Vysoká únava";
  const problemKnown=problemTitles.length>0||checkin?.pain==="none"&&checkin?.illness===false;
  const libraryFor=(p:StoredWorkout)=>{try{return catalog?chooseOpenSetLibrary(p.document,libs,catalog.library):undefined}catch{return undefined}};
- const favorites=native.plans.filter(p=>p.favorite===true);
+ const favorites=groupCatalog(catalogItems(native.plans.filter(p=>p.favorite===true),native.runs,data,date,libraryFor),{...defaultFilters,favorite:true},new Set(),{});
  const restricted=health.ill||health.areas.size>0;
  return <section className="page-section dashboard dash-v31">
  <details className={"dash-status "+(health.ill?"critical":caution?"caution":"ok")}><summary>{health.ill?"Nemoc – doporučen odpočinek":health.areas.size?"Zdravotní omezení":recommendation.title==="Doplň denní stav"?"Doplň denní stav":caution?recommendation.title:recommendation.title==="Silový trénink je dnes zaznamenaný"?recommendation.title:"Bez zjištěného omezení"}<ChevronDown size={17}/></summary><p>{recommendation.details}</p>{recommendation.source&&<p><a href={recommendation.source} target="_blank" rel="noreferrer">Zdroj doporučení</a></p>}<button className="text-button" onClick={()=>setCheckOpen(true)}>Doplnit denní stav</button></details>
@@ -250,7 +252,7 @@ export function Dashboard({date,data,write,openActivity,openPlans,startNative,st
  {!native.active&&choices.map(({plan,group})=><WorkoutCard key={date+":"+(group?.id??plan.id+":"+plan.token)} plan={plan} library={libraryFor(plan)} base={catalog?.library} catalog={catalog} heading="PRAVIDELNÝ TRÉNINK" remove={()=>removePlan(plan,true)} disabled={false} restricted={restricted} equipment={data.equipment} group={group} libraryFor={libraryFor} date={date} start={(selected,choice)=>startLocal(selected.id,choice)}/>)}
  {!native.active&&!pending.length&&!groups.length&&!choices.length&&<article className="panel dash-workout"><span className="dash-workout-label">DNEŠNÍ TRÉNINK</span><h2>{health.ill?"Odpočinek":"Volný den"}</h2><p className="muted">Žádný další pravidelný trénink není vybrán.</p><button className="secondary" onClick={openPlans}>Otevřít tréninky</button></article>}
  {daily.dismissed.length>0&&<details className="panel dash-removed"><summary><Undo2 size={17}/><b>Odebrané tréninky ({daily.dismissed.length})</b><ChevronDown size={17}/></summary>{daily.dismissed.map(d=><div className="dash-removed-row" key={d.key}><span>{d.label}</span><button type="button" className="secondary" disabled={!!native.active} onClick={()=>void write(current=>restoreDaily(current,date,d.key))}>Obnovit</button></div>)}</details>}
- <details className="panel dash-favorites"><summary><Star size={19}/><b>Oblíbené tréninky</b><small>{favorites.length}</small><ChevronDown size={17}/></summary>{favorites.length?<div className="dash-favorite-grid">{favorites.map(p=><button key={p.id} disabled={!!native.active} className="dash-favorite" onClick={()=>startLocal(p.id)}><TrainingIcon kind={workoutKind(p.document)} size={28}/><b>{localized(p.document.name??p.document.id)}</b><small>{libraryFor(p)?workoutOverview(p.document,libraryFor(p)!):"Knihovna není dostupná"}</small><small>Spustit <Play size={13}/></small></button>)}</div>:<p className="muted">Označ trénink hvězdičkou v sekci Trénink.</p>}</details>
+ <details className="panel dash-favorites"><summary><Star size={19}/><b>Oblíbené tréninky</b><small>{favorites.length}</small><ChevronDown size={17}/></summary>{favorites.length?<div className="dash-favorite-grid">{favorites.map(g=>{const p=g.selected.plan;return <button key={g.key} disabled={!!native.active} className="dash-favorite" onClick={()=>startLocal(p.id)}><TrainingIcon kind={workoutKind(p.document)} size={28}/><b>{g.label}</b><small>{g.selected.minutes!==undefined?g.selected.minutes+" min · ": ""}{libraryFor(p)?workoutOverview(p.document,libraryFor(p)!):"Knihovna není dostupná"}</small><small>Spustit <Play size={13}/></small></button>;})}</div>:<p className="muted">Označ trénink hvězdičkou v sekci Trénink.</p>}</details>
  <h2 className="dash-week-title">TENTO TÝDEN</h2><div className="dash-week"><button onClick={openProgress}><TrainingIcon kind="strength" size={23}/><b>{week.filter(e=>e.kind==="strength").length}</b><small>Posilovna</small></button><button onClick={openProgress}><TrainingIcon kind="table-tennis" size={23}/><b>{minutes(["table-tennis","match"])}</b><small>Stolní tenis</small></button><button onClick={openProgress}><TrainingIcon kind="hiit" size={23}/><b>{minutes(["hiit","mobility","football"])}</b><small>Kondice / mobilita</small></button></div>
  {completed.length>0&&<details className="panel"><summary>Absolvováno ({completed.length})</summary>{completed.map(e=><p key={e.id}>{e.title} · {activityLabel(e.kind)}</p>)}</details>}
  </section>;

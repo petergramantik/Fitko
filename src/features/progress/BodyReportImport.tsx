@@ -1,3 +1,4 @@
+import {AppDateField,AppTimeField} from "../../components/AppDialog";
 import { useState } from "react";
 import { Upload } from "lucide-react";
 import { validDate } from "../../dataValidation.js";
@@ -231,8 +232,8 @@ export function BodyReportImport({
               <div className="form-grid">
                 <label>
                   Datum měření
-                  <input
-                    type="date"
+                  <AppDateField
+                    
                     required
                     value={report.date ?? ""}
                     onChange={(event) =>
@@ -242,8 +243,8 @@ export function BodyReportImport({
                 </label>
                 <label>
                   Čas měření
-                  <input
-                    type="time"
+                  <AppTimeField
+                    
                     step={report.time?.length === 8 ? "1" : "60"}
                     value={report.time ?? ""}
                     onChange={(event) =>

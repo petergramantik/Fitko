@@ -1,3 +1,4 @@
+import {AppSelectField,AppDateField,useAppConfirm} from "../../components/AppDialog";
 import { useState } from "react";
 import { Download, Trash2 } from "lucide-react";
 import { TrendChart, fmtNumber } from "../../components/TrendChart";
@@ -45,6 +46,7 @@ export function NutritionPage({
   date: string;
   write: (update: (data: Data) => Data) => Promise<boolean>;
 }) {
+ const confirmAction=useAppConfirm();
   const [entry, setEntry] = useState(() =>
     form(
       date,
@@ -118,8 +120,8 @@ export function NutritionPage({
         <div className="form-grid">
           <label>
             Datum
-            <input
-              type="date"
+            <AppDateField
+              
               required
               value={entry.date}
               onChange={(event) => {
@@ -182,7 +184,7 @@ export function NutritionPage({
         <h2>Trend výživy</h2>
         <label className="stack-label">
           Metrika výživy
-          <select
+          <AppSelectField
             aria-label="Metrika výživy"
             value={metric}
             onChange={(event) => setMetric(event.target.value as Metric)}
@@ -192,7 +194,7 @@ export function NutritionPage({
                 {label}
               </option>
             ))}
-          </select>
+          </AppSelectField>
         </label>
         <TrendChart
           points={points}
@@ -274,7 +276,7 @@ export function NutritionPage({
               aria-label="Smazat výživu za den"
               onClick={async () => {
                 if (
-                  confirm("Smazat vybraný záznam výživy?") &&
+                  (await confirmAction("Smazat vybraný záznam výživy?",{accept:"Smazat"})) &&
                   (await write((current) => ({
                     ...current,
                     nutrition: current.nutrition.filter(

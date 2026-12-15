@@ -28,6 +28,8 @@ export function isDailyOccurrenceDismissed(data:Pick<Data,"dailyTraining">,entry
  return entry.status!=="completed"&&dailySelection(data,entry.date).dismissed.some(d=>d.occurrenceIds.includes(entry.id));
 }
 export function plannedMinutes(plan:StoredWorkout,library?:ExerciseLibrary){
+ const manual=plan.document.app_fitko_catalog?.minutes;
+ if(typeof manual==="number"&&Number.isFinite(manual)&&manual>0&&manual<=1440)return {minutes:Math.ceil(manual),estimated:false};
  const d=plan.document.duration;
  const explicit=d&&seconds({type:"fixed",...d});
  if(explicit&&Number.isFinite(explicit))return {minutes:Math.max(1,Math.ceil(explicit/60)),estimated:false};
