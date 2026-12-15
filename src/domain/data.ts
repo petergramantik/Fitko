@@ -159,6 +159,8 @@ export type NutritionDay = {
   source?: string;
   note: string;
 };
+export type DailyTrainingDismissal = {key:string;label:string;occurrenceIds:string[]};
+export type DailyTrainingSelection = {date:string;dismissed:DailyTrainingDismissal[];manualIds:string[]};
 export type Data = {
   workouts: Workout[];
   sessions: Session[];
@@ -175,6 +177,7 @@ export type Data = {
   checkins?: DailyCheckin[];
   equipment?: Equipment[];
   coachAuto?: boolean;
+  dailyTraining?: DailyTrainingSelection[];
 };
 export type Draft = {
   id: string;

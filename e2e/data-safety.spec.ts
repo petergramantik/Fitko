@@ -453,3 +453,105 @@ test("AUTO pauses for full technique, resumes explicitly after reload and record
  const d=b.snapshot.executions[0].document;expect(d.app_fitko_auto).toEqual({activeMs:7000,restMs:2000});expect(d.app_fitko_session_rpe).toBe(4);
  expect(d.set_executions.map((s:any)=>s.dimensions.duration.value)).toEqual([4,3]);expect(d.set_executions[0].rest_actual).toBe(2);
 });
+
+
+test("daily selection removes the whole regular group, survives reload and pins explicitly added duration without duplication",async({app,page})=>{
+ await page.clock.setFixedTime(new Date("2026-12-15T12:00:00+01:00"));await openControlled(page,app.url);
+ const short=await fixture(page,"BH Daily Test 5 min",true),long=await fixture(page,"BH Daily Test 15 min",true);
+ for(const d of [short,long])Object.assign(d,{sports:["table-tennis"],x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
+ await importWorkout(page,short);await importWorkout(page,long);
+ await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"BH Daily Test",exact:true})});
+ await expect(card).toHaveCount(1);const remove=card.getByRole("button",{name:"Odebrat z dnešních tréninků: BH Daily Test"});
+ await expect(card.locator(".dash-workout-topline")).toContainText("PRAVIDELNÝ TRÉNINK");await expect(card.locator("summary").getByRole("button",{name:/Odebrat/})).toHaveCount(0);
+ await remove.click();await expect(card).toHaveCount(0);
+ await page.reload();await expect(page.getByText("Odebrané tréninky (1)",{exact:true})).toBeVisible();await expect(card).toHaveCount(0);
+ await page.locator(".dash-removed summary").click();await page.locator(".dash-removed").getByRole("button",{name:"Obnovit",exact:true}).click();await expect(card).toHaveCount(1);
+ await openTraining(page);const plan=page.locator("article").filter({has:page.getByRole("heading",{name:"BH Daily Test 15 min",exact:true})});
+ await plan.getByRole("button",{name:"Přidat na Dnes",exact:true}).click();await plan.getByRole("button",{name:"Přidat na Dnes",exact:true}).click();
+ await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const pinned=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"BH Daily Test 15 min",exact:true})});
+ await expect(pinned).toHaveCount(1);await expect(pinned.locator(".dash-workout-topline")).toContainText("RUČNĚ PŘIDÁNO");await expect(card).toHaveCount(0);
+ const data=await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!));expect(data.events.filter((e:any)=>e.openSetWorkoutId)).toHaveLength(1);
+ await pinned.getByRole("button",{name:/Odebrat z dnešních tréninků/}).click();await expect(pinned).toHaveCount(0);await expect(card).toHaveCount(0);
+ await page.locator(".dash-removed summary").click();await page.locator(".dash-removed").getByRole("button",{name:"Obnovit",exact:true}).click();await expect(pinned).toHaveCount(1);
+ await page.clock.setFixedTime(new Date("2026-12-16T12:00:00+01:00"));await page.reload();await expect(card).toHaveCount(1);await expect(pinned).toHaveCount(0);
+});
+test("AUTO discard after a recorded interval leaves no execution and can restart from Dnes",async({app,page})=>{
+ test.setTimeout(60000);await openControlled(page,app.url);
+ page.on("dialog",d=>void d.accept());
+ await page.evaluate(()=>localStorage.setItem("fitko-auto-settings-v1",JSON.stringify({prepareSeconds:0,resumeSeconds:0,sound:false,voice:false,vibration:false,wakeLock:false,countdown:false})));
+ const doc=await fixture(page,"AUTO discard test",true);Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
+ const sets=doc.blocks[0].series[0].exercises[0].sets;
+ Object.assign(sets[0],{duration:{type:"fixed",value:1,unit:"s"}});
+ sets.push({dimensions:["duration"],duration:{type:"fixed",value:30,unit:"s"}} as any);
+ await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"AUTO discard test",exact:true})});
+ await card.getByRole("button",{name:"AUTO",exact:true}).click();
+ const player=page.locator(".auto-player");await player.getByRole("button",{name:"Pokračovat v tréninku",exact:true}).click();
+ await expect(player.getByText("Úsek 2 z 2",{exact:true})).toBeVisible({timeout:10000});
+ await player.getByRole("button",{name:"Zrušit trénink bez uložení",exact:true}).click();
+ await expect(player).toHaveCount(0);await expect(card).toHaveCount(1);
+ await card.getByRole("button",{name:"AUTO",exact:true}).click();await expect(player.getByText("Úsek 1 z 2",{exact:true})).toBeVisible();
+ await player.getByRole("button",{name:"Ukončit trénink",exact:true}).click();await expect(player.getByRole("heading",{name:"Trénink dokončen",exact:true})).toBeVisible();
+ await player.getByRole("button",{name:"Zrušit trénink bez uložení",exact:true}).click();await expect(card).toHaveCount(1);
+ const b=await backup(page);expect(b.snapshot.active).toHaveLength(0);expect(b.snapshot.executions).toHaveLength(0);expect(b.snapshot.workouts).toHaveLength(1);
+});
+
+
+test("discard does not persist proposed automatic load progression; successful completion does",async({app,page})=>{
+ test.setTimeout(60000);page.setDefaultTimeout(10000);
+ await page.clock.setFixedTime(new Date("2026-12-15T12:00:00+01:00"));await openControlled(page,app.url);
+ const doc=await fixture(page,"Coach discard test");
+ for(const set of doc.blocks[0].series[0].exercises[0].sets)Object.assign(set,{load:{type:"fixed",value:40,unit:"kg"}});
+ await test.step("Import and commit test plan",async()=>{
+  await importWorkout(page,doc);
+  await expect(page.locator("article").filter({has:page.getByRole("heading",{name:"Coach discard test",exact:true})}).getByRole("button",{name:"Spustit",exact:true})).toBeEnabled();
+ });
+ const snapshot=()=>page.evaluate(async()=>{
+  const db=await new Promise<IDBDatabase>((ok,fail)=>{const r=indexedDB.open("fitko-openset",3);r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error);});
+  try{return await new Promise<{workouts:any[];executions:any[];active:any[]}>((ok,fail)=>{
+   const tx=db.transaction(["workouts","executions","active"],"readonly"),w=tx.objectStore("workouts").getAll(),e=tx.objectStore("executions").getAll(),a=tx.objectStore("active").getAll();
+   tx.oncomplete=()=>ok({workouts:w.result,executions:e.result,active:a.result});tx.onabort=()=>fail(tx.error);tx.onerror=()=>fail(tx.error);
+  });}finally{db.close();}
+ });
+ await test.step("Seed two valid prior performances and enable coach",async()=>{
+  // The separate UI completion tests cover creating history; generate the
+  // same valid execution format here without changing the browser clock mid-run.
+  const {expandOpenSet,recordOpenSet,completeOpenSet}=await import("../src/domain/opensetEngine.ts");
+  const {automaticNativeRevision}=await import("../src/domain/opensetCoach.ts");
+  const plan=(await snapshot()).workouts[0],library=await catalog(page);
+  const runs=["2026-12-13T10:00:00Z","2026-12-14T10:00:00Z"].map((time,i)=>{
+   const id="coach-fixture-"+i,results=expandOpenSet(plan.document,library).map(s=>recordOpenSet(s,{started_at:time,completed_at:time,actuals:{reps:{value:8},load:{value:40,unit:"kg"}},quality:{rir:2,techniqueStable:true}}));
+   return {id,planId:plan.id,workout:plan.document,library,document:completeOpenSet(plan.document,library,results,{id,started_at:time,completed_at:time})};
+  });
+  const data=await page.evaluate(()=>{const data=JSON.parse(localStorage.getItem("fitko-data-v1")!);data.coachAuto=true;data.dailyTraining??=[];data.equipment=[{id:"b",name:"Bar",kind:"bar",kg:20,count:1},{id:"p",name:"Plates",kind:"plate",kg:10,count:2},{id:"p2",name:"Small plates",kind:"plate",kg:1,count:2}];localStorage.setItem("fitko-data-v1",JSON.stringify(data));return data;});
+  expect(automaticNativeRevision(data,plan,runs,"2026-12-15",false).suggestions[0]?.nextKg).toBe(42);
+  await page.evaluate(async runs=>{
+   const db=await new Promise<IDBDatabase>((ok,fail)=>{const r=indexedDB.open("fitko-openset",3);r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error);});
+   try{await new Promise<void>((ok,fail)=>{const tx=db.transaction("executions","readwrite");for(const r of runs)tx.objectStore("executions").add(r);tx.oncomplete=()=>ok();tx.onabort=()=>fail(tx.error);tx.onerror=()=>fail(tx.error);});}finally{db.close();}
+  },runs);
+  await page.reload();await openTraining(page);
+ });
+ await test.step("Discard an automatically revised draft without changing plan",async()=>{
+  await start(page,"Coach discard test");
+  await expect(page.getByLabel(/^load: 42 kg/)).toBeVisible();
+  const during=await snapshot();expect(during.active[0].pendingRevision.document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(42);
+  expect(during.workouts[0].document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(40);
+  page.once("dialog",d=>void d.accept());await page.getByRole("button",{name:"Zrušit trénink",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Zrušit trénink",exact:true})).toHaveCount(0);
+  const before=await snapshot();expect(before.active).toHaveLength(0);expect(before.executions).toHaveLength(2);expect(before.workouts[0].document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(40);
+ });
+ await test.step("Commit the same revision only after completed execution",async()=>{
+  await openTraining(page);await start(page,"Coach discard test");await expect(page.getByLabel(/^load: 42 kg/)).toBeVisible();
+  for(let i=0;i<2;i++){
+   await page.getByLabel(/^reps:/).fill("8");await page.getByLabel(/^load:/).fill("42");
+   await page.getByLabel(/RIR \(opakování/).fill("2");await page.getByLabel("Technika byla stabilní a bez bolesti").check();
+   await page.getByRole("button",{name:"Potvrdit sérii"}).click();
+   await expect(page.getByText((i+1)+" / 2 sérií",{exact:true})).toBeVisible();
+  }
+  await page.getByRole("button",{name:"Dokončit trénink",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"OpenSet tréninky"})).toBeVisible();
+  const after=await snapshot();expect(after.active).toHaveLength(0);expect(after.executions).toHaveLength(3);expect(after.workouts[0].document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(42);
+ });
+});

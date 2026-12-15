@@ -1,6 +1,7 @@
 import {openSetRecovery,beginOpenSet,getActiveOpenSet,listOpenSetWorkouts,listOpenSetLibraries,listOpenSetExecutions} from "./domain/opensetStore";
-import {loadCatalog} from "./domain/opensetCatalog";
-import {executionOccurrences,projectNative} from "./domain/opensetActivity";
+import {addDaily} from "./domain/dailyTraining";
+import {localized,loadCatalog} from "./domain/opensetCatalog";
+import {executionOccurrences,projectNative,workoutKind} from "./domain/opensetActivity";
 import { HealthPage } from "./features/health/HealthPage";
 import { ExerciseLibrary } from "./features/library/ExerciseLibrary";
 import { useEffect, useRef, useState } from "react";
@@ -50,9 +51,9 @@ export default function App() {
     if(!library)throw Error("Knihovna tréninku není dostupná.");
     const expectedRaw=localStorage.getItem("fitko-data-v1");
     // Only allow automation when the current UI data matches the persisted data.
-    let safeAuto=false;try{const persisted=JSON.parse(expectedRaw??"null");safeAuto=!!data.coachAuto&&!storage.issue&&JSON.stringify(persisted)===JSON.stringify(data);}catch{}
+    const safeAuto=!!data.coachAuto&&!storage.issue&&storage.matchesPersisted(expectedRaw);
     const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto&&!exerciseChoice&&choice?.autoPrepareMs===undefined?{data,date,expectedRaw}:undefined,exerciseChoice?{base:c.library,variants:exerciseChoice.variants,equipment:data.equipment}:undefined,choice?.recommendation,choice?.autoPrepareMs);
-    if(!choice&&JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese upravila zátěž podle dvou předchozích tréninků.");
+    if(!choice&&JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese navrhla zátěž pro tento trénink. Do plánu se uloží až po dokončení.");
     resumeLocal();
   }
   const startLocal=async(id:string,choice?:SessionChoice)=>{try{await openLocal(id,undefined,choice);}catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
@@ -61,6 +62,16 @@ export default function App() {
     if(!latest?.event?.openSetWorkoutId)throw Error("Naplánovaný trénink již není dostupný.");
     await openLocal(latest.event.openSetWorkoutId,latest,choice);
   }catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
+  async function addOnToday(id:string){
+    try{
+      const [plans,runs,catalog,libs]=await Promise.all([listOpenSetWorkouts(),listOpenSetExecutions(),loadCatalog(),listOpenSetLibraries()]);
+      const p=plans.find(p=>p.id===id);if(!p)throw Error("Trénink již není dostupný.");
+      const native=executionOccurrences(runs),kind=workoutKind(p.document),library=[catalog.library,...libs].find(l=>l.id===p.document.library?.id&&l.version===p.document.library?.version);
+      if(runs.some(r=>r.planId===id&&native.some(n=>n.openSetExecutionId===r.id&&n.date===date))){setToast("Tento trénink je dnes již absolvovaný.");return;}
+      const saved=await storage.write(current=>addDaily(current,date,p,kind,localized(p.document.name??p.document.id),projectNative(current,native,date,date,true),plans,q=>workoutKind(q.document),crypto.randomUUID(),library));
+      if(saved)setToast("Trénink přidán na Dnes.");
+    }catch(e){setToast(e instanceof Error?e.message:"Trénink nelze přidat.");}
+  }
   const screenRef=useRef(screen);
   screenRef.current=screen;
   const activityRef=useRef(activity);
@@ -124,6 +135,14 @@ export default function App() {
             {storage.issue}
           </p>
         )}
+        {toast && (
+          <div className="toast" role="status">
+            {toast}
+            <button aria-label="Zavřít oznámení" onClick={() => setToast("")}>
+              ×
+            </button>
+          </div>
+        )}
         {tab === "today" && (
           <Dashboard
             date={date}
@@ -133,7 +152,7 @@ export default function App() {
             openActivity={entry=>navigate("activity",entry)} openProgress={()=>navigate("history")} openHealth={()=>navigate("health")} openCalendar={()=>navigate("calendar")}
           />
         )}
-        {tab === "plan" && <PlanPage startPlan={startLocal} onExit={()=>navigate("today")}/>}
+        {tab === "plan" && <PlanPage startPlan={startLocal} addToday={addOnToday} onExit={()=>navigate("today")}/>}
         {tab === "history" && (
           <ProgressPage data={data} date={date} write={storage.write} onActivity={entry=>navigate("activity",entry)} />
         )}
@@ -159,14 +178,7 @@ export default function App() {
         )}
         {tab === "coach" && <LocalCoach data={data} date={date} write={storage.write}/>}
         {tab === "settings" && <LocalSettings storage={storage} date={date}/>}
-        {toast && (
-          <div className="toast" role="status">
-            {toast}
-            <button aria-label="Zavřít oznámení" onClick={() => setToast("")}>
-              ×
-            </button>
-          </div>
-        )}
+
       </main>
       <Navigation tab={tab} navigate={navigate} />
     </div>

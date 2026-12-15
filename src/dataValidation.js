@@ -493,6 +493,16 @@ export function validateData(value, initial) {
   )
     throw Error("Invalid checkins");
 
+  const dailyTraining = value.dailyTraining ?? [];
+  const dailyKey = v => typeof v === "string" && v.length > 0 && v.length <= 2048;
+  const uniqueKeys = v => Array.isArray(v) && v.length <= 4000 && v.every(dailyKey) && new Set(v).size === v.length;
+  if (!Array.isArray(dailyTraining) || dailyTraining.length > 20000 ||
+      !dailyTraining.every(v => object(v) && validDate(v.date) && uniqueKeys(v.manualIds) &&
+        Array.isArray(v.dismissed) && v.dismissed.length <= 4000 &&
+        v.dismissed.every(d => object(d) && dailyKey(d.key) && dailyKey(d.label) && uniqueKeys(d.occurrenceIds)) &&
+        new Set(v.dismissed.map(d => d.key)).size === v.dismissed.length) ||
+      new Set(dailyTraining.map(v => v.date)).size !== dailyTraining.length)
+    throw Error("Invalid daily training selection");
   const notes = (records) =>
     distinctRecords(records).map((v) => ({
       ...v,
@@ -571,6 +581,7 @@ export function validateData(value, initial) {
     nutrition: notes(nutrition),
     bodyEntries: notes(bodyEntries),
     checkins,
+    dailyTraining,
     equipment,
     ...(value.draft !== undefined && {
       draft: value.draft === null ? null : normalizeDraft(value.draft),

@@ -2,6 +2,7 @@ import {useEffect,useState} from "react";
 import {getActiveOpenSet,listOpenSetExecutions,listOpenSetWorkouts,type StoredExecution,type StoredWorkout,type ActiveOpenSet} from "./opensetStore.ts";
 import type {Data,OccurrenceRef} from "./data.ts";
 import {occurrenceId,projectCalendar,type Occurrence} from "./calendar.ts";
+import {isDailyOccurrenceDismissed} from "./dailyTraining.ts";
 import {workoutGroup,recommendDuration,type DailyGroup,type GroupContext} from "./workoutGroups.ts";
 type Doc=Record<string,any>;
 export function workoutKind(w:Doc):Occurrence["kind"]{
@@ -25,14 +26,14 @@ export function executionOccurrences(runs:StoredExecution[]):NativeOccurrence[]{
  return {id:"openset:"+r.id,openSetExecutionId:r.id,ref:r.calendarOccurrence,date,originalDate:date,title:String(r.workout.name??r.workout.id),kind:workoutKind(r.workout),status:"completed",actualDurationMin:Math.round(elapsed/60000*10)/10,...(typeof d.app_fitko_session_rpe==="number"?{actualRpe:d.app_fitko_session_rpe}:{})};
  });
 }
-export function projectNative(data:Pick<Data,"events"|"sessions">,native:NativeOccurrence[],start:string,end:string):NativeOccurrence[]{
+export function projectNative(data:Pick<Data,"events"|"sessions"|"dailyTraining">,native:NativeOccurrence[],start:string,end:string,includeDismissed=false):NativeOccurrence[]{
  const byOccurrence=new Map<string,NativeOccurrence>();
  const oldSessions=new Set(data.sessions.flatMap(s=>s.calendarOccurrence?[occurrenceId(s.calendarOccurrence.eventId,s.calendarOccurrence.originalDate)]:[]));
  const events=data.events.map(e=>{let overrides=e.overrides;for(const run of native){if(run.ref?.eventId!==e.id)continue;const key=occurrenceId(e.id,run.ref.originalDate);if(byOccurrence.has(key)||oldSessions.has(key))continue;byOccurrence.set(key,run);overrides={...overrides,[run.ref.originalDate]:{...overrides?.[run.ref.originalDate],status:"completed",date:run.date,title:overrides?.[run.ref.originalDate]?.title??run.title,actualDurationMin:run.actualDurationMin,actualRpe:run.actualRpe}};}return overrides===e.overrides?e:{...e,overrides};});
  const originals=new Map(data.events.map(e=>[e.id,e])),represented=new Set<string>();
  const out:NativeOccurrence[]=projectCalendar(events,data.sessions,start,end).map(e=>{const run=byOccurrence.get(e.id),event=e.event&&originals.get(e.event.id);if(!run)return {...e,event};represented.add(run.id);return {...e,event,kind:run.kind,openSetExecutionId:run.openSetExecutionId,ref:run.ref};});
  for(const r of native)if(!represented.has(r.id)&&r.date>=start&&r.date<=end)out.push(r);
- return out.sort((a,b)=>a.date.localeCompare(b.date)||(a.time??"").localeCompare(b.time??"")||a.title.localeCompare(b.title,"cs"));
+ return out.map(e=>!includeDismissed&&isDailyOccurrenceDismissed(data,e)?{...e,status:"cancelled" as const}:e).sort((a,b)=>a.date.localeCompare(b.date)||(a.time??"").localeCompare(b.time??"")||a.title.localeCompare(b.title,"cs"));
 }
 export type NativeChoice={plan:StoredWorkout;kind:Occurrence["kind"];group?:DailyGroup};
 export function nativeChoices(plans:StoredWorkout[],runs:StoredExecution[],entries:Occurrence[],date:string,context:GroupContext={}):NativeChoice[]{
@@ -67,7 +68,7 @@ export function nativeChoices(plans:StoredWorkout[],runs:StoredExecution[],entri
 }
 // Calendar-linked plans use the same group rules on Dnes. The calendar
 // itself remains authoritative; do not rewrite or cancel its occurrences.
-export function scheduledDashboardChoices(plans:StoredWorkout[],runs:StoredExecution[],entries:Occurrence[],date:string,context:GroupContext={}){
+export function scheduledDashboardChoices(plans:StoredWorkout[],runs:StoredExecution[],entries:Occurrence[],date:string,context:GroupContext={},manualIds:ReadonlySet<string>=new Set()){
  const byId=new Map(plans.map(p=>[p.id,p]));
  const info=(p:StoredWorkout)=>workoutGroup(p.document,workoutKind(p.document));
  const linkedPlan=(e:Occurrence)=>e.event?.openSetWorkoutId?byId.get(e.event.openSetWorkoutId):undefined;
@@ -75,9 +76,14 @@ export function scheduledDashboardChoices(plans:StoredWorkout[],runs:StoredExecu
  for(const e of entries)if(e.date===date&&e.status==="completed"){const p=linkedPlan(e),g=p&&info(p);if(g)completed.add(g.id);}
  for(const r of runs)if(localDay(r.document.completed_at)===date){const p=byId.get(r.planId),g=p&&info(p),snapshot=workoutGroup(r.workout,workoutKind(r.workout));if(g)completed.add(g.id);if(snapshot)completed.add(snapshot.id);}
  const remaining:Occurrence[]=[],buckets=new Map<string,{plan:StoredWorkout;entry:Occurrence}[]>();
+ const pinnedGroups=new Set<string>();
+ for(const e of entries)if(e.date===date&&["planned","confirmed"].includes(e.status)){const p=linkedPlan(e),g=p&&info(p);if(p&&g&&manualIds.has(p.id))pinnedGroups.add(g.id);}
+ const pinnedSeen=new Set<string>();
  for(const e of entries)if(e.date===date&&["planned","confirmed"].includes(e.status)){
   const p=linkedPlan(e),g=p&&info(p);
+  if(p&&manualIds.has(p.id)){if(!pinnedSeen.has(p.id)){remaining.push(e);pinnedSeen.add(p.id);}continue;}
   if(!p||!g||workoutKind(p.document)==="strength"){remaining.push(e);continue;}
+  if(pinnedGroups.has(g.id))continue;
   if(completed.has(g.id))continue;
   const list=buckets.get(g.id)??[];if(!list.some(x=>x.plan.id===p.id))list.push({plan:p,entry:e});buckets.set(g.id,list);
  }

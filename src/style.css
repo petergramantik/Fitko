@@ -470,16 +470,15 @@ textarea.field {
   cursor: pointer;
 }
 .toast {
-  position: fixed;
-  z-index: 3;
-  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 10px);
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
+  margin: 0 0 12px;
   display: flex;
   align-items: center;
   gap: 6px;
-  max-width: calc(100% - 24px);
-  width: max-content;
+  max-width: 100%;
+  width: 100%;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
   padding: 4px 8px 4px 12px;
   background: #29352b;
   border: 1px solid #59685b;
@@ -881,3 +880,17 @@ textarea.field {
 .auto-modal{position:absolute;inset:0;z-index:2;background:#141b14;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow:auto;display:flex;flex-direction:column;gap:12px}
 .auto-modal>header{display:flex;align-items:center;justify-content:space-between;gap:10px}.auto-modal>header h2{margin:0}.auto-guide-body{line-height:1.5}.auto-guide-body p{white-space:pre-wrap;overflow-wrap:anywhere}
 @media (orientation:landscape) and (max-height:520px){.auto-clock{width:min(32vw,36vh)}.auto-player{gap:7px}.auto-status{margin:0}.auto-player h1{font-size:22px}}
+
+/* V3.2.1 – daily training controls */
+.dash-workout-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.dash-workout-topline .dash-workout-label{flex:1}
+.dash-remove{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;padding:0;background:transparent;color:var(--muted);border:0;box-shadow:none;border-radius:8px}
+.dash-remove:focus-visible{outline:2px solid var(--accent)}
+.dash-removed{padding:12px}
+.dash-removed summary svg:first-child{color:var(--muted)}
+.dash-removed summary b{flex:1;font-size:14px}
+.dash-removed-row{display:flex;align-items:center;gap:10px;padding-top:9px}
+.dash-removed-row>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.dash-removed-row button{min-height:44px;flex-shrink:0}
+.dash-add-today{border-color:var(--accent);color:var(--accent)}
+.auto-cancel{color:#ef6666;align-self:center;min-height:44px}

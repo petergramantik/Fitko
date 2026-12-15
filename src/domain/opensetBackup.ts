@@ -65,7 +65,15 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
   if(x.restUntil!==undefined&&!time(x.restUntil))return fail("Neplatná pauza");
   if(x.restUntil!==undefined&&x.restUntil>b.createdAt){if(!next||!results.length||timer||amrap?.endedAt!==undefined)return fail("Neplatná pauza");const prior=steps[results.length-1],rest=seconds(prior.rest);if(rest===undefined||rest<=0||results.at(-1)?.status==="skipped"||x.restUntil<Date.parse(results.at(-1)!.completed_at)||x.restUntil>b.createdAt+rest*1000+2000)return fail("Neplatná pauza");const remaining=Math.max(0,Math.min(rest*1000,x.restUntil-b.createdAt));if(remaining>0)restUntil=Date.now()+remaining;}
   const auto=x.auto===undefined?undefined:validateAutoState(x.auto,steps,results.length,Date.parse(x.startedAt),b.createdAt);if(auto&&(timer||emom||amrap||restUntil))return fail("Konflikt AUTO časovače");
-  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer,emom,amrap,restUntil,...(auto?{auto}:{})};
+  let pendingRevision:ActiveOpenSet["pendingRevision"];
+  if(x.pendingRevision!==undefined){
+   const p=x.pendingRevision;if(!obj(p)||!id(p.baseToken))return fail("Neplatná rozpracovaná progrese");
+   const revision=validateOpenSet(p.document),saved=workouts.find(w=>w.id===x.planId),rawPlan=s.workouts.find((w:Record<string,any>)=>w.id===x.planId);
+   if(revision.type!=="workout"||revision.id!==workout.id||revision.library?.id!==library.id||revision.library?.version!==library.version)return fail("Neplatná revize plánu");
+   expandOpenSet(revision,library);
+   if(saved&&rawPlan?.token===p.baseToken)pendingRevision={baseToken:saved.token,document:revision};
+  }
+  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer,emom,amrap,restUntil,...(auto?{auto}:{}),...(pendingRevision?{pendingRevision}:{})};
  });
  const archives=new Map<string,Uint8Array>();let total=0;
  if(Object.keys(b.archives).length>1000)fail("Příliš mnoho archivů");
