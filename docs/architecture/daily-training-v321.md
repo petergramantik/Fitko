@@ -6,3 +6,5 @@
 - AUTO → Ukončit trénink zachová výsledky v rozpracovaném souhrnu. Zrušit trénink bez uložení pozastaví přehrávač, vyžádá potvrzení a atomicky odstraní pouze rozpracovaný stav (i ze souhrnu před uložením), bez vytvoření výkonu, návrat na Dnes. Ruční režim používá stejné odstranění a potvrzení.
 - Automatická progrese trenéra se při startu ukládá pouze jako kandidát v rozpracovaném stavu; trvalá změna předpisu se provede až při úspěšném uložení výkonu, ve stejné transakci, pokud původní plán stále odpovídá tokenu. Zrušení zahodí i návrh progrese. Obnova zálohy přemapuje token jen při shodě původní verze; novější změny se nepřepisují.
 - Zálohy obsahují denní výběr ve stávajícím lokálním dokumentu a případný kandidát progrese v rozpracovaném snapshotu. Bez změny verze IndexedDB a bez distribuce soukromých plánů.
+
+- Informační oznámení aplikace jsou součástí toku stránky před ovládacími prvky, nikoli pevně překrývající vrstvou. Zůstanou ručně zavíratelná a nemohou překrýt tlačítka rozpracovaného tréninku.
