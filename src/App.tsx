@@ -53,7 +53,7 @@ export default function App() {
     // Only allow automation when the current UI data matches the persisted data.
     let safeAuto=false;try{const persisted=JSON.parse(expectedRaw??"null");safeAuto=!!data.coachAuto&&!storage.issue&&JSON.stringify(persisted)===JSON.stringify(data);}catch{}
     const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto&&!exerciseChoice&&choice?.autoPrepareMs===undefined?{data,date,expectedRaw}:undefined,exerciseChoice?{base:c.library,variants:exerciseChoice.variants,equipment:data.equipment}:undefined,choice?.recommendation,choice?.autoPrepareMs);
-    if(!choice&&JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese upravila zátěž podle dvou předchozích tréninků.");
+    if(!choice&&JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese navrhla zátěž pro tento trénink. Do plánu se uloží až po dokončení.");
     resumeLocal();
   }
   const startLocal=async(id:string,choice?:SessionChoice)=>{try{await openLocal(id,undefined,choice);}catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
