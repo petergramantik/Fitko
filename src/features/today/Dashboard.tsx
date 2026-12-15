@@ -186,7 +186,7 @@ function Trend({trend,reverse=false}:{trend?:number;reverse?:boolean}){return tr
 const equipmentLabels:Record<string,string>={dumbbell:"Jednoručky",bench:"Lavice",barbell:"Velká činka",kettlebell:"Kettlebell",cable:"Kladka",bodyweight:"Vlastní váha",band:"Guma",rack:"Stojan",landmine:"Landmine",none:"Bez vybavení"};
 const equipmentLabel=(exercise:BaseExercise)=>exercise.equipment?.length?exercise.equipment.map(e=>equipmentLabels[e]??e).join(", "):"Bez vybavení";
 const number=(n:number)=>n.toLocaleString("cs-CZ",{maximumFractionDigits:1});
-function BriefExercise({exercise,library,catalog,notes}:{exercise:BaseExercise;library:ExerciseLibrary;catalog?:Catalog;notes:ExercisePlanNote[]}){
+export function BriefExercise({exercise,library,catalog,notes}:{exercise:BaseExercise;library:ExerciseLibrary;catalog?:Catalog;notes:ExercisePlanNote[]}){
  const [guide,setGuide]=useState<PlusLocale>();
  useEffect(()=>{let alive=true;setGuide(undefined);if(catalog){void loadExercisePlus({...catalog,library},exercise).then(plus=>{if(alive&&plus)setGuide(resolvePlusLocale(plus.manifest,"cs"));}).catch(()=>{});}return()=>{alive=false;};},[exercise,library,catalog]);
  const sections=exerciseTextSections(localized(exercise.name),localized(exercise.description),guide,notes);
