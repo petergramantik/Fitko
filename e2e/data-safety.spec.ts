@@ -217,7 +217,7 @@ test("reads a Czech report image offline, reviews data and builds a deduplicated
   await expect(importer.getByRole("status")).toHaveText(
     "Přidáno 1 · Duplikáty přeskočeny 1",
   );
-  await page.getByRole("button",{name:"Metrika těla",exact:true}).click();await page.getByRole("option",{name:/^Tuk/}).click();
+  await page.getByRole("button",{name:"Metrika těla",exact:true}).click();await page.getByRole("option",{name:"Tělesný tuk (%)",exact:true}).click();
   await expect(page.getByText(/Změna -0,6 p\. b\..*2 měření/)).toBeVisible();
   await page.reload();
   await page.getByRole("button", { name: "Progres", exact: true }).click();
