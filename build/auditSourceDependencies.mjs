@@ -1,6 +1,5 @@
 import {readdirSync,readFileSync,existsSync,statSync} from "node:fs";
 import {resolve,dirname,relative} from "node:path";
-import ts from "typescript";
 const root=process.cwd();
 const ext=["",".ts",".tsx",".js",".mjs",".json","/index.ts","/index.tsx","/index.js"];
 const visited=new Set();
@@ -8,9 +7,11 @@ function visit(file){
  file=resolve(file);if(visited.has(file))return;visited.add(file);
  if(!/\.(?:tsx?|m?js)$/.test(file))return;
  const source=readFileSync(file,"utf8");
- for(const i of ts.preProcessFile(source,true,true).importedFiles){
-  if(!i.fileName.startsWith("."))continue;
-  const target=resolve(dirname(file),i.fileName);
+ // Conservative lexical inventory: overinclude relative strings (including
+ // dynamic imports and comments) rather than risk deleting a used module.
+ // This report is not an automatic deletion mechanism.
+ for(const i of source.matchAll(/["'](\.{1,2}\/[^"'\r\n]+)["']/g)){
+  const target=resolve(dirname(file),i[1]);
   const match=ext.map(e=>target+e).find(p=>existsSync(p)&&statSync(p).isFile());if(match)visit(match);
  }
 }
