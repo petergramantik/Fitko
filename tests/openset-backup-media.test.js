@@ -12,3 +12,10 @@ async function fixture(){const asset={id:"picture",path:"assets/picture.png",mim
 test("native backup deduplicates archives and restores interrupted timer paused",async()=>{const b=await fixture(),raw=await encodeOpenSetBackup(b);assert.equal(Object.keys(JSON.parse(raw).archives).length,1);const restored=await decodeOpenSetBackup(raw,v=>v);assert.deepEqual(restored.data,b.data);assert.equal(restored.snapshot.active[0].timer.remainingMs,5000);assert.equal(restored.snapshot.active[0].timer.deadline,undefined);assert.notEqual(restored.snapshot.workouts[0].token,"old");assert.deepEqual(restored.snapshot.plus[0].bytes,b.snapshot.plus[0].bytes);});
 test("native backup rejects malformed references, duplicate identities and corrupted archive",async()=>{const raw=await encodeOpenSetBackup(await fixture());for(const corrupt of [b=>b.snapshot.workouts.push(b.snapshot.workouts[0]),b=>b.snapshot.libraries=[],b=>b.snapshot.plusSelection[0].packageId="missing",b=>b.archives[Object.keys(b.archives)[0]]="AAAA"]){const b=JSON.parse(raw);corrupt(b);await assert.rejects(decodeOpenSetBackup(JSON.stringify(b),v=>v));}});
 test("Plus archive protects media, malformed ZIP flags and correct/error separation",async()=>{const b=await fixture(),p=b.snapshot.plus[0];assert.deepEqual((await decodeFitPlus(p.bytes)).entries.get("assets/picture.png"),png);const encrypted=p.bytes.slice();encrypted[6]|=1;await assert.rejects(readZip(encrypted));const broken=png.slice();broken[4]^=1;await assert.rejects(encodeFitPlus(p.manifest,new Map([["assets/picture.png",broken]])));const m=structuredClone(p.manifest);m.locales.en.mistakes=[{mistake:"Error",correction:"Correct",illustration:{assetId:"picture",alt:"Incorrect"}}];assert.throws(()=>validatePlus(m));});
+
+test("expired rest from an older active snapshot does not conflict with paused work timer",async()=>{
+ const b=await fixture();b.snapshot.active[0].restUntil=b.createdAt-1000;
+ const restored=await decodeOpenSetBackup(await encodeOpenSetBackup(b),v=>v);
+ assert.equal(restored.snapshot.active[0].restUntil,undefined);
+ assert.equal(restored.snapshot.active[0].timer.remainingMs,5000);
+});

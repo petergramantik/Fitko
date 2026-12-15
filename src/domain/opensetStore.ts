@@ -201,7 +201,8 @@ export async function saveOpenSetTimer(expected:ActiveOpenSet,timer:NativeTimer|
  const next=await changeActive(expected,(tx,current)=>{
   const step=expandOpenSet(current.workout,current.library)[current.results.length],duration=step&&seconds(step.prescription.duration??step.prescription.duration_per_side);
   if(timer&&(!step||timer.key!==step.key||duration===undefined||!Number.isFinite(timer.remainingMs)||timer.remainingMs<0||timer.remainingMs>duration*1000||timer.deadline!==undefined&&(!Number.isFinite(timer.deadline)||timer.deadline>Date.now()+timer.remainingMs+2000)))return invalid("Neplatný časovač");
-  const next={...current,token:uuid(),timer};tx.objectStore("active").put(next);return next;
+  if(current.restUntil!==undefined&&current.restUntil>Date.now())return invalid("Nejprve dokonči odpočinek");
+  const next={...current,token:uuid(),timer,restUntil:undefined};tx.objectStore("active").put(next);return next;
  });notify();return next;
 }
 export async function clearOpenSetRest(expected:ActiveOpenSet){
@@ -213,7 +214,7 @@ export async function startEmomClock(expected:ActiveOpenSet){
   const step=expandOpenSet(current.workout,current.library)[current.results.length];
   if(!step||step.mode!=="EMOM"||step.round!==0)return invalid("Časovač EMOM lze spustit jen na začátku série");
   if(current.emom||current.restUntil!==undefined&&current.restUntil>Date.now())return invalid("Časovač EMOM nelze spustit");
-  const next={...current,token:uuid(),emom:{seriesKey:seriesKey(step),startedAt:Date.now()}};
+  const next={...current,token:uuid(),restUntil:undefined,emom:{seriesKey:seriesKey(step),startedAt:Date.now()}};
   tx.objectStore("active").put(next);return next;
  });notify();return next;
 }
@@ -222,7 +223,7 @@ export async function startAmrapClock(expected:ActiveOpenSet){
  const next=await changeActive(expected,(tx,current)=>{
   const step=expandOpenSet(current.workout,current.library)[current.results.length];
   if(!step||step.mode!=="AMRAP"||step.round!==0||current.amrap||current.restUntil!==undefined&&current.restUntil>Date.now())return invalid("AMRAP nelze spustit");
-  const next={...current,token:uuid(),amrap:{seriesKey:seriesKey(step),startedAt:Date.now()}};
+  const next={...current,token:uuid(),restUntil:undefined,amrap:{seriesKey:seriesKey(step),startedAt:Date.now()}};
   tx.objectStore("active").put(next);return next;
  });notify();return next;
 }
