@@ -1,3 +1,4 @@
+import type {ExercisePlanNote} from "./exerciseText.ts";
 import type {GroupRecommendation} from "./workoutGroups.ts";
 import {bodyTrendSummary} from "./bodyComposition.ts";
 import {dayNumber} from "./date.ts";
@@ -26,14 +27,19 @@ export function measurementAge(date:string,measurementDate?:string){
  return age>30?"bad":age>14?"warn":"neutral";
 }
 export function planRows(doc:Doc,library:ExerciseLibrary,base:ExerciseLibrary,equipment?:Equipment[]){
- const result:{key:string;exercise:ExerciseLibrary["exercises"][number];sets:Doc[];note?:string;alternatives:ExerciseLibrary["exercises"]}[]=[];
+ const result:{key:string;exercise:ExerciseLibrary["exercises"][number];sets:Doc[];note?:string;notes:ExercisePlanNote[];alternatives:ExerciseLibrary["exercises"]}[]=[];
  for(const [bi,b] of doc.blocks.entries())for(const [si,s] of b.series.entries())for(const [ei,e] of s.exercises.entries()){
  const ex=library.exercises.find(x=>x.id===e.exercise_id);if(!ex)continue;
  const canonical=base.exercises.find(x=>x.id===ex.id);
  const compatible=canonical&&exerciseIdentity(canonical)===exerciseIdentity(ex);
  const simple=s.execution_mode==="SEQUENTIAL"&&(!s.rounds||s.rounds.type==="fixed"&&s.rounds.value===1)&&e.sets.every((p:Doc)=>p.dimensions.every((d:string)=>["reps","load"].includes(d))&&p.dimensions.includes("reps"));
  const alternatives=compatible&&simple&&bilateral.has(ex.id)?(equivalents[ex.id]??[]).flatMap(id=>{const target=base.exercises.find(x=>x.id===id),local=library.exercises.find(x=>x.id===id);return target&&available(id,equipment)&&(!local||exerciseIdentity(local)===exerciseIdentity(target))?[local??target]:[]}):[];
- result.push({key:[bi,si,ei].join(":"),exercise:ex,sets:e.sets,note:typeof e.note==="string"?e.note:undefined,alternatives});
+ const notes:ExercisePlanNote[]=[];
+ for(const [label,value] of [["Poznámka k tréninku",doc.note],["Poznámka k bloku",b.note],["Poznámka k sérii",s.note],["Poznámka k cviku",e.note]])if(typeof value==="string"&&value.trim()&&!notes.some(n=>n.text===value))notes.push({label,text:value});
+ const perSet=new Map<string,number[]>();
+ for(const [i,set] of e.sets.entries())if(typeof set.note==="string"&&set.note.trim()&&!notes.some(n=>n.text===set.note)){const indices=perSet.get(set.note)??[];indices.push(i+1);perSet.set(set.note,indices);}
+ for(const [text,indices] of perSet)notes.push({label:"Poznámka – série "+indices.join(", "),text});
+ result.push({key:[bi,si,ei].join(":"),exercise:ex,sets:e.sets,note:typeof e.note==="string"?e.note:undefined,notes,alternatives});
  }return result;
 }
 export function sessionVariant(doc:Doc,library:ExerciseLibrary,base:ExerciseLibrary,variants:VariantSelection,equipment?:Equipment[]){
