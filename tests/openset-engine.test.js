@@ -12,7 +12,7 @@ test("native sequential and circuit order; no Plus dependency",()=>{
  assert.deepEqual(a.slice(0,4).map(x=>x.exercise.id),["bench_press","bench_press","back_squat","back_squat"]);
  assert.deepEqual(b.slice(0,4).map(x=>x.exercise.id),["bench_press","back_squat","bench_press","back_squat"]);
  assert.equal(seconds(a[0].rest),30);
- assert.throws(()=>expandOpenSet(workout("AMRAP"),lib),/nepodporovaný/);
+ assert.throws(()=>expandOpenSet(workout("AMRAP"),lib),/není podporovaný/);
 });
 test("native execution records only actual values and preserves canonical references",()=>{
  const w=workout(),steps=expandOpenSet(w,lib),start="2026-12-15T12:00:00Z",end="2026-12-15T12:10:00Z";

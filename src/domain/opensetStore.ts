@@ -8,10 +8,10 @@ export type StoredExecution={id:string;document:Document;workout:Document};
 export type StoredPlus={id:string;manifest:FitPlus;bytes:Uint8Array;importedAt:number};
 export type ActiveOpenSet={id:"active";token:string;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[]};
 const DB="fitko-openset";
-const stores=["workouts","executions","plus","libraries","active"] as const;
+const stores=["workouts","executions","plus","libraries","active","plusSelection"] as const;
 type Store=typeof stores[number];
 function open():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{
- const r=indexedDB.open(DB,1);
+ const r=indexedDB.open(DB,2);
  r.onupgradeneeded=()=>{for(const name of stores)if(!r.result.objectStoreNames.contains(name))r.result.createObjectStore(name,{keyPath:"id"});};
  r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();resolve(r.result);};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error("Úložiště OpenSet je blokováno"));
 });}
@@ -27,9 +27,10 @@ export async function importOpenSetWorkout(value:unknown,library:ExerciseLibrary
  const document=structuredClone(validateOpenSet(value));
  if(document.type!=="workout")return invalid("Očekáván samostatný workout");
  if(typeof document.id!=="string"||!document.id.trim())document.id=uuid();
- if(!document.library)document.library={id:library.id,version:library.version};
+ document.library={id:document.library?.id??library.id,version:document.library?.version??library.version};
  resolveExerciseReferences(document,library);expandOpenSet(document,library);
  const item:StoredWorkout={id:uuid(),document,importedAt:Date.now(),token:uuid()};
+ await installOpenSetLibrary(library);
  await request("workouts","readwrite",s=>s.add(item));notify();return item;
 }
 export const listOpenSetWorkouts=()=>request<StoredWorkout[]>("workouts","readonly",s=>s.getAll());
@@ -63,7 +64,7 @@ export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary){
  const used=new Set(resolveExerciseReferences(item.document,library).map(e=>e.id));
  // Save only the referenced exercise definitions, without relationships to
  // omitted library entries. A running session never depends on later updates.
- const snapshot={...library,exercises:library.exercises.filter(e=>used.has(e.id))};
+ const snapshot={...library,exercises:library.exercises.filter(e=>used.has(e.id)).map(e=>{const copy={...e} as typeof e & Record<string,any>;for(const k of ["variations","progressions","regressions"])if(Array.isArray(copy[k]))copy[k]=copy[k].filter((id:string)=>used.has(id));return copy;})};
  const active:ActiveOpenSet={id:"active",token:uuid(),workout:structuredClone(item.document),library:structuredClone(snapshot),startedAt:new Date().toISOString(),results:[]};
  const db=await open();try{await new Promise<void>((resolve,reject)=>{
  const tx=db.transaction(["workouts","active"],"readwrite"),q=tx.objectStore("workouts").get(item.id),s=tx.objectStore("active");let failure:unknown;
@@ -92,3 +93,19 @@ export async function finishOpenSet(expected:ActiveOpenSet,feedback?:string){
  });notify();return next;
 }
 export async function cancelOpenSet(expected:ActiveOpenSet){await changeActive(expected,tx=>{tx.objectStore("active").delete("active");});notify();}
+
+export type PlusSelection={id:string;packageId:string};
+const selectionId=(libraryId:string,exerciseId:string)=>JSON.stringify([libraryId,exerciseId]);
+export async function selectLocalPlus(item:StoredPlus,library:ExerciseLibrary){
+ const ex=library.exercises.find(e=>e.id===item.manifest.target.exerciseId);
+ if(!ex||!await plusCompatible(item.manifest,library.id,ex))return invalid("Nekompatibilní rozšíření");
+ await request("plusSelection","readwrite",s=>s.put({id:selectionId(library.id,ex.id),packageId:item.id}));notify();
+}
+export async function selectedLocalPlus(library:ExerciseLibrary,exerciseId:string){
+ const ex=library.exercises.find(e=>e.id===exerciseId);if(!ex)return undefined;
+ const selection=await request<PlusSelection|undefined>("plusSelection","readonly",s=>s.get(selectionId(library.id,exerciseId)));
+ if(!selection)return undefined;
+ const item=await request<StoredPlus|undefined>("plus","readonly",s=>s.get(selection.packageId));
+ if(!item||!await plusCompatible(item.manifest,library.id,ex))return undefined;return item;
+}
+export async function resetPlusSelection(libraryId:string,exerciseId:string){await request("plusSelection","readwrite",s=>s.delete(selectionId(libraryId,exerciseId)));notify();}

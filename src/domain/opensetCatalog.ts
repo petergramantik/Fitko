@@ -18,3 +18,10 @@ export async function loadBuiltInPlus(catalog:Catalog,exercise:BaseExercise):Pro
  if(!await plusCompatible(plus.manifest,catalog.library.id,exercise))throw Error("Plus není kompatibilní s cvikem");
  return plus;
 }
+
+export async function loadExercisePlus(catalog:Catalog,exercise:BaseExercise):Promise<LoadedPlus|undefined>{
+ const {selectedLocalPlus}=await import("./opensetStore.ts");
+ const local=await selectedLocalPlus(catalog.library,exercise.id);
+ if(local)return decodeFitPlus(local.bytes);
+ return loadBuiltInPlus(catalog,exercise);
+}
