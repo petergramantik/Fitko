@@ -1,5 +1,5 @@
 import {validateOpenSet,validateLibrary,resolveExerciseReferences,type ExerciseLibrary} from "./opensetValidation.ts";
-import {expandOpenSet,completeOpenSet,recordOpenSet,type SetResult} from "./opensetEngine.ts";
+import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,type SetResult} from "./opensetEngine.ts";
 import {decodeFitPlus,encodeFitPlus,plusCompatible,type FitPlus} from "./fitplus.ts";
 
 import type {Data,OccurrenceRef} from "./data.ts";
@@ -7,7 +7,8 @@ type Document=Record<string,any>;
 export type StoredWorkout={id:string;document:Document;importedAt:number;token:string};
 export type StoredExecution={id:string;document:Document;workout:Document;library:ExerciseLibrary;planId:string;calendarOccurrence?:OccurrenceRef};
 export type StoredPlus={id:string;manifest:FitPlus;bytes:Uint8Array;importedAt:number};
-export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[]};
+export type NativeTimer={key:string;remainingMs:number;deadline?:number};
+export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[];timer?:NativeTimer;restUntil?:number};
 const DB="fitko-openset";
 const stores=["workouts","executions","plus","libraries","active","plusSelection"] as const;
 type Store=typeof stores[number];
@@ -92,12 +93,13 @@ export async function appendOpenSetResult(expected:ActiveOpenSet,result:SetResul
  const actuals=Object.fromEntries(Object.entries(result.dimensions).map(([k,v])=>[k,{value:v.value,...(v.unit!==undefined?{unit:v.unit}:{})}]));
  const checked=recordOpenSet(step,{actuals,skip:result.status==="skipped",started_at:result.started_at,completed_at:result.completed_at,rpe:result.rpe,rest_actual:result.rest_actual,feedback:result.feedback});
  if(Date.parse(checked.started_at)<Date.parse(current.startedAt))return invalid("Série začíná před tréninkem");
- const next={...current,token:uuid(),results:[...current.results,checked]};tx.objectStore("active").put(next);return next;
+ const rest=seconds(step.rest);
+ const next={...current,token:uuid(),results:[...current.results,checked],timer:undefined,restUntil:checked.status!=="skipped"&&rest&&current.results.length+1<expandOpenSet(current.workout,current.library).length?Date.now()+rest*1000:undefined};tx.objectStore("active").put(next);return next;
  });notify();return next;
 }
-export async function finishOpenSet(expected:ActiveOpenSet,feedback?:string){
+export async function finishOpenSet(expected:ActiveOpenSet,feedback?:string,sessionRpe?:number){
  const next=await changeActive(expected,(tx,current)=>{
- const id=uuid(),document=completeOpenSet(current.workout,current.library,current.results,{id,started_at:current.startedAt,completed_at:new Date().toISOString(),feedback});
+ const id=uuid(),document=completeOpenSet(current.workout,current.library,current.results,{id,started_at:current.startedAt,completed_at:new Date().toISOString(),feedback,sessionRpe});
  const item:StoredExecution={id,document,workout:current.workout,library:current.library,planId:current.planId,calendarOccurrence:current.calendarOccurrence};tx.objectStore("executions").add(item);tx.objectStore("active").delete("active");return item;
  });notify();return next;
 }
@@ -146,3 +148,14 @@ export async function replaceOpenSetSnapshot(next:OpenSetSnapshot,previousData:D
 }
 export async function rollbackOpenSetRestore(){const db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction([...stores,"recovery"],"readwrite"),q=tx.objectStore("recovery").get("pending");let failure:unknown;q.onsuccess=()=>{try{if(!q.result)throw Error("Chybí záchranná kopie");putSnapshot(tx,q.result.snapshot);}catch(e){failure=e;tx.abort();}};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);});}finally{db.close();}notify();}
 export async function acknowledgeOpenSetRestore(){const db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction("recovery","readwrite");tx.objectStore("recovery").delete("pending");tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);});}finally{db.close();}notify();}
+
+export async function saveOpenSetTimer(expected:ActiveOpenSet,timer:NativeTimer|undefined){
+ const next=await changeActive(expected,(tx,current)=>{
+  const step=expandOpenSet(current.workout,current.library)[current.results.length],duration=step&&seconds(step.prescription.duration);
+  if(timer&&(!step||timer.key!==step.key||duration===undefined||!Number.isFinite(timer.remainingMs)||timer.remainingMs<0||timer.remainingMs>duration*1000||timer.deadline!==undefined&&(!Number.isFinite(timer.deadline)||timer.deadline>Date.now()+timer.remainingMs+2000)))return invalid("Neplatný časovač");
+  const next={...current,token:uuid(),timer};tx.objectStore("active").put(next);return next;
+ });notify();return next;
+}
+export async function clearOpenSetRest(expected:ActiveOpenSet){
+ const next=await changeActive(expected,(tx,current)=>{const next={...current,token:uuid(),restUntil:undefined};tx.objectStore("active").put(next);return next;});notify();return next;
+}
