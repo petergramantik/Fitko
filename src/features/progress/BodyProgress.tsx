@@ -1,3 +1,4 @@
+import {AppSelectField,AppDateField,useAppConfirm} from "../../components/AppDialog";
 import { lazy, Suspense, useMemo, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { fmtNumber, TrendChart } from "../../components/TrendChart";
@@ -37,6 +38,7 @@ const fields = Object.keys(measurementFields) as NumericField[];
 const empty = { weight: "", fat: "", muscle: "", waist: "", water: "" };
 
 export function BodyProgress({ data, date, write }: Props) {
+ const confirmAction=useAppConfirm();
   const [values, setValues] = useState(empty);
   const [day, setDay] = useState(date);
   const [note, setNote] = useState("");
@@ -134,8 +136,8 @@ export function BodyProgress({ data, date, write }: Props) {
           <div className="form-grid">
             <label>
               Datum měření
-              <input
-                type="date"
+              <AppDateField
+                
                 required
                 value={day}
                 onChange={(event) => setDay(event.target.value)}
@@ -157,13 +159,13 @@ export function BodyProgress({ data, date, write }: Props) {
             ))}
             <label>
               Jednotka svalů
-              <select
+              <AppSelectField
                 value={unit}
                 onChange={(event) => setUnit(event.target.value as typeof unit)}
               >
                 <option value="percent">%</option>
                 <option value="kg">kg</option>
-              </select>
+              </AppSelectField>
             </label>
           </div>
           <label className="stack-label">
@@ -209,7 +211,7 @@ export function BodyProgress({ data, date, write }: Props) {
       <div className="form-grid body-trend-options">
         <label>
           Metrika těla
-          <select
+          <AppSelectField
             aria-label="Metrika těla"
             value={selection}
             onChange={(event) => setMetric(event.target.value as BodyMetric)}
@@ -219,18 +221,18 @@ export function BodyProgress({ data, date, write }: Props) {
                 {bodyMetrics[key].label} ({bodyMetrics[key].unit})
               </option>
             ))}
-          </select>
+          </AppSelectField>
         </label>
         <label>
           Období trendu
-          <select
+          <AppSelectField
             value={period}
             onChange={(event) => setPeriod(event.target.value)}
           >
             <option value="">Celá historie</option>
             <option value="28">Poslední 4 týdny</option>
             <option value="84">Posledních 12 týdnů</option>
-          </select>
+          </AppSelectField>
         </label>
       </div>
       {current && (
@@ -302,8 +304,8 @@ export function BodyProgress({ data, date, write }: Props) {
                 <button
                   className="icon-button"
                   aria-label="Smazat měření"
-                  onClick={() => {
-                    if (!confirm("Smazat vybrané měření?")) return;
+                  onClick={async () => {
+                    if (!await confirmAction("Smazat vybrané měření?",{accept:"Smazat"})) return;
                     void write((current) =>
                       entry.legacy
                         ? {

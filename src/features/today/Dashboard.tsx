@@ -1,3 +1,4 @@
+import {AppSelectField} from "../../components/AppDialog";
 import {useOpenSetActivity,projectNative,nativeChoices,scheduledDashboardChoices,workoutKind} from "../../domain/opensetActivity";
 import { TrainingIcon } from "../../components/TrainingIcon";
 import { currentHealth } from "../../engine/currentHealth";
@@ -118,7 +119,7 @@ function Checkin({
         </label>
         <label>
           Únava
-          <select
+          <AppSelectField
             value={fatigue}
             onChange={(event) => setFatigue(event.target.value)}
           >
@@ -128,11 +129,11 @@ function Checkin({
             <option value="3">3 · střední</option>
             <option value="4">4 · vysoká</option>
             <option value="5">5 · velmi vysoká</option>
-          </select>
+          </AppSelectField>
         </label>
         <label>
           Bolest
-          <select
+          <AppSelectField
             value={pain}
             onChange={(event) => setPain(event.target.value as typeof pain)}
           >
@@ -140,12 +141,12 @@ function Checkin({
             <option value="none">Bez bolesti</option>
             <option value="stable">Přítomná, nezhoršuje se</option>
             <option value="worse">Nová nebo horší</option>
-          </select>
+          </AppSelectField>
         </label>
         {(pain === "stable" || pain === "worse") && (
           <label>
             Oblast bolesti
-            <select
+            <AppSelectField
               value={area}
               onChange={(event) => setArea(event.target.value as typeof area)}
             >
@@ -154,19 +155,19 @@ function Checkin({
               <option value="back">Záda</option>
               <option value="lower">Dolní končetiny</option>
               <option value="other">Jinde</option>
-            </select>
+            </AppSelectField>
           </label>
         )}
         <label>
           Nemoc
-          <select
+          <AppSelectField
             value={illness}
             onChange={(event) => setIllness(event.target.value)}
           >
             <option value="">Neuvedena</option>
             <option value="false">Bez příznaků</option>
             <option value="true">Mám příznaky</option>
-          </select>
+          </AppSelectField>
         </label>
       </div>
       <button className="secondary" type="submit">

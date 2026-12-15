@@ -1,3 +1,4 @@
+import {useAppConfirm} from "./components/AppDialog";
 import {openSetRecovery,beginOpenSet,getActiveOpenSet,listOpenSetWorkouts,listOpenSetLibraries,listOpenSetExecutions} from "./domain/opensetStore";
 import {addDaily} from "./domain/dailyTraining";
 import {localized,loadCatalog} from "./domain/opensetCatalog";
@@ -28,6 +29,7 @@ import { EquipmentPage } from "./features/equipment/EquipmentPage";
 import { currentHealth } from "./engine/currentHealth";
 import {nearDive} from "./engine/diveSpacing";
 export default function App() {
+ const confirmAction=useAppConfirm();
   const storage = useLocalData();
   const { data } = storage;
   const [interruptedRestore,setInterruptedRestore]=useState(false);
@@ -43,7 +45,7 @@ export default function App() {
     const active=await getActiveOpenSet();
     if(active){if(active.planId===id&&(!entry||active.calendarOccurrence?.eventId===entry.event?.id&&active.calendarOccurrence?.originalDate===entry.originalDate)&&!choice){resumeLocal();return;}throw Error("Nejprve dokonči nebo zruš rozpracovaný trénink.");}
     const warning=health.ill?"Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič.":health.areas.size?"Aktivní zdravotní omezení: vynech bolestivé pohyby.":nearDive(projectCalendar(data.events,data.sessions,addDays(date,-1),addDays(date,1)),date)?"Blízký ponor: intenzivní trénink se nedoporučuje.":undefined;
-    if(warning&&!confirm(warning+" Přesto otevřít plán?"))return;
+    if(warning&&!await confirmAction(warning+" Přesto otevřít plán?",{title:"Zdravotní upozornění",accept:"Přesto otevřít"}))return;
     const exerciseChoice=choice&&Object.keys(choice.variants).length?choice:undefined;
     if(exerciseChoice&&(health.ill||health.areas.size))throw Error("Při zdravotním omezení není automatická nabídka variant dostupná.");
     const c=await loadCatalog(),libs=[c.library,...await listOpenSetLibraries()];
