@@ -255,3 +255,25 @@ test("local Plus can replace and remove a guide without altering the exercise de
  expect((await catalog(page)).exercises.find((e:{id:string})=>e.id==="bench_press")).toEqual(base.exercises.find((e:{id:string})=>e.id==="bench_press"));
  const b=await backup(page);expect(b.snapshot.plus).toHaveLength(0);expect(b.snapshot.plusSelection).toHaveLength(0);
 });
+
+test("AMRAP clock survives reload and finishes without fabricated sets",async({app,page,context})=>{
+ await openControlled(page,app.url);const doc=await fixture(page,"AMRAP test");const s=doc.blocks[0].series[0];s.execution_mode="AMRAP";(s as any).rounds={type:"amrap"};(doc as any).app_fitko_amrap_seconds=120;(doc as any).x_extensions=["app_fitko"];
+ await importWorkout(page,doc);await start(page,"AMRAP test");await page.getByRole("button",{name:"Spustit AMRAP"}).click();await record(page);
+ await expect(page.getByText("1 sérií",{exact:true})).toBeVisible();await context.setOffline(true);await page.reload();await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.getByText("1 sérií",{exact:true})).toBeVisible();await expect(page.getByRole("timer")).toBeVisible();page.once("dialog",d=>d.accept());await page.getByRole("button",{name:"Ukončit AMRAP"}).click();await page.getByRole("button",{name:"Dokončit trénink"}).click();
+ await expect(page.getByRole("heading",{name:"OpenSet tréninky"})).toBeVisible();const b=await backup(page);expect(b.snapshot.active).toHaveLength(0);const d=b.snapshot.executions[0].document;expect(d.set_executions).toHaveLength(1);expect(d.summary.sets_skipped).toBe(0);expect(d.app_fitko_amrap.endedAt).toBeGreaterThanOrEqual(d.app_fitko_amrap.startedAt);
+ page.once("dialog",d=>d.accept());await page.getByLabel("Importovat zálohu OpenSet").setInputFiles({name:"amrap-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(b))});await expect(page.getByText("Záloha obnovena.",{exact:true})).toBeVisible();
+});
+test("EMOM minute boundary survives offline reload",async({app,page,context})=>{
+ await openControlled(page,app.url);const doc=await fixture(page,"EMOM test");const s=doc.blocks[0].series[0];s.execution_mode="EMOM";(s as any).rounds={type:"fixed",value:2};s.exercises[0].sets.splice(1);
+ await importWorkout(page,doc);await start(page,"EMOM test");await page.getByRole("button",{name:"Spustit EMOM"}).click();await record(page);await expect(page.getByRole("heading",{name:"Další minuta EMOM"})).toBeVisible();
+ await context.setOffline(true);await page.reload();await page.getByRole("button",{name:"Trénink",exact:true}).click();await expect(page.getByRole("heading",{name:"Další minuta EMOM"})).toBeVisible();
+ const b=await backup(page);expect(b.snapshot.active[0].results).toHaveLength(1);expect(b.snapshot.active[0].emom.startedAt).toBeGreaterThan(0);
+});
+test("collection import persists all workouts with phase metadata",async({app,page})=>{
+ await openControlled(page,app.url);const first=await fixture(page,"Phase A"),second=await fixture(page,"Phase B");
+ const {openset_version,type,...a}=first;const {openset_version:v,type:t,...b}=second;
+ await importWorkout(page,{openset_version:"1.2",type:"program",id:"test_program",name:"Test program",phases:[{name:"Phase",week_start:1,week_end:2,workouts:[a,b]}]});
+ await expect(page.getByRole("heading",{name:"Phase A",exact:true})).toBeVisible();await expect(page.getByRole("heading",{name:"Phase B",exact:true})).toBeVisible();
+ const saved=await backup(page);expect(saved.snapshot.workouts).toHaveLength(2);expect(saved.snapshot.workouts.every((p:any)=>p.document.app_fitko_collection.phase==="Phase")).toBeTruthy();
+});

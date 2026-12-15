@@ -59,7 +59,9 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
   let amrap:ActiveOpenSet["amrap"];
   if(x.amrap!==undefined){const c=x.amrap,first=steps.find(s=>s.mode==="AMRAP");if(!obj(c)||!first||c.seriesKey!==seriesKey(first)||!time(c.startedAt)||c.startedAt<Date.parse(x.startedAt)||c.startedAt>b.createdAt||c.endedAt!==undefined&&(!time(c.endedAt)||c.endedAt<c.startedAt||c.endedAt>b.createdAt))return fail("Neplatný AMRAP časovač");amrap={seriesKey:c.seriesKey,startedAt:c.startedAt,...(c.endedAt!==undefined?{endedAt:c.endedAt}:{})};if(amrap.endedAt!==undefined)executionSteps(workout,library,results.length,amrap,x.startedAt,new Date(b.createdAt).toISOString());if(results.some((r,i)=>steps[i].mode==="AMRAP"&&(Date.parse(r.started_at)<c.startedAt||Date.parse(r.started_at)>=c.startedAt+first.amrapSeconds!*1000&&r.status!=="skipped"||c.endedAt!==undefined&&Date.parse(r.completed_at)>c.endedAt)))return fail("Výkon mimo AMRAP");}
   else if(results.some((_,i)=>steps[i].mode==="AMRAP"))return fail("Chybí časovač AMRAP");
-  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer,emom,amrap};
+  let restUntil:number|undefined;
+  if(x.restUntil!==undefined){if(!time(x.restUntil)||!next||!results.length||timer||amrap?.endedAt!==undefined)return fail("Neplatná pauza");const prior=steps[results.length-1],rest=seconds(prior.rest);if(rest===undefined||rest<=0||results.at(-1)?.status==="skipped"||x.restUntil<Date.parse(results.at(-1)!.completed_at)||x.restUntil>b.createdAt+rest*1000+2000)return fail("Neplatná pauza");const remaining=Math.max(0,Math.min(rest*1000,x.restUntil-b.createdAt));if(remaining>0)restUntil=Date.now()+remaining;}
+  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer,emom,amrap,restUntil};
  });
  const archives=new Map<string,Uint8Array>();let total=0;
  if(Object.keys(b.archives).length>1000)fail("Příliš mnoho archivů");

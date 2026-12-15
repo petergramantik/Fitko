@@ -128,6 +128,7 @@ export async function appendOpenSetResult(expected:ActiveOpenSet,result:SetResul
  const next=await changeActive(expected,(tx,current)=>{
  const step=expandOpenSet(current.workout,current.library)[current.results.length];
  if(current.amrap?.endedAt!==undefined)return invalid("AMRAP byl ukončen");
+ if(current.restUntil!==undefined&&current.restUntil>Date.now())return invalid("Nejprve dokonči nebo přeskoč odpočinek");
  if(!step||step.key!==result.key)return invalid("Nesprávné pořadí sérií");
  if(step.mode==="EMOM"){const window=emomWindow(step,current.emom,Date.now());if(!window||window.waitMs>0)return invalid("Nejprve spusť příslušnou minutu EMOM");if(Date.parse(result.started_at)<window.startsAt)return invalid("Série začíná před příslušnou minutou EMOM");}
  if(step.mode==="AMRAP"){const clock=current.amrap,window=amrapWindow(step,clock,Date.now());if(!clock||!window||Date.parse(result.started_at)<clock.startedAt||Date.parse(result.started_at)>=window.endsAt&&result.status!=="skipped")return invalid("Výkon mimo čas AMRAP");}
@@ -211,7 +212,7 @@ export async function startEmomClock(expected:ActiveOpenSet){
  const next=await changeActive(expected,(tx,current)=>{
   const step=expandOpenSet(current.workout,current.library)[current.results.length];
   if(!step||step.mode!=="EMOM"||step.round!==0)return invalid("Časovač EMOM lze spustit jen na začátku série");
-  if(current.emom)return invalid("Časovač EMOM již běží");
+  if(current.emom||current.restUntil!==undefined&&current.restUntil>Date.now())return invalid("Časovač EMOM nelze spustit");
   const next={...current,token:uuid(),emom:{seriesKey:seriesKey(step),startedAt:Date.now()}};
   tx.objectStore("active").put(next);return next;
  });notify();return next;
@@ -220,7 +221,7 @@ export async function startEmomClock(expected:ActiveOpenSet){
 export async function startAmrapClock(expected:ActiveOpenSet){
  const next=await changeActive(expected,(tx,current)=>{
   const step=expandOpenSet(current.workout,current.library)[current.results.length];
-  if(!step||step.mode!=="AMRAP"||step.round!==0||current.amrap)return invalid("AMRAP nelze spustit");
+  if(!step||step.mode!=="AMRAP"||step.round!==0||current.amrap||current.restUntil!==undefined&&current.restUntil>Date.now())return invalid("AMRAP nelze spustit");
   const next={...current,token:uuid(),amrap:{seriesKey:seriesKey(step),startedAt:Date.now()}};
   tx.objectStore("active").put(next);return next;
  });notify();return next;

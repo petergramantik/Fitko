@@ -114,6 +114,6 @@ export function amrapWindow(step:SetStep|undefined,clock:AmrapClock|undefined,no
 export function executionSteps(workout:Document,library:ExerciseLibrary,count:number,clock:AmrapClock|undefined,started:string,completed:string){
  const steps=expandOpenSet(workout,library),first=steps.findIndex(s=>s.mode==="AMRAP");
  if(first<0){if(clock!==undefined)fail("Neočekávaný AMRAP časovač");return steps;}
- if(!clock||clock.seriesKey!==seriesKey(steps[first])||!Number.isSafeInteger(clock.startedAt)||!Number.isSafeInteger(clock.endedAt)||clock.startedAt<Date.parse(started)||clock.endedAt!<clock.startedAt||clock.endedAt!>Date.parse(completed)||!Number.isSafeInteger(count)||count<first||count>steps.length)fail("Neukončený nebo neplatný AMRAP");
+ if(!clock||typeof clock!=="object"||Object.keys(clock).some(k=>!["seriesKey","startedAt","endedAt"].includes(k))||clock.seriesKey!==seriesKey(steps[first])||!Number.isSafeInteger(clock.startedAt)||!Number.isSafeInteger(clock.endedAt)||clock.startedAt<Date.parse(started)||clock.endedAt!<clock.startedAt||clock.endedAt!>Date.parse(completed)||!Number.isSafeInteger(count)||count<first||count>steps.length)fail("Neukončený nebo neplatný AMRAP");
  return steps.slice(0,count);
 }
