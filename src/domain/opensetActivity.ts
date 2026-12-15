@@ -64,6 +64,34 @@ export function nativeChoices(plans:StoredWorkout[],runs:StoredExecution[],entri
  }
  return out;
 }
+// Calendar-linked plans use the same group rules on Dnes. The calendar
+// itself remains authoritative; do not rewrite or cancel its occurrences.
+export function scheduledDashboardChoices(plans:StoredWorkout[],runs:StoredExecution[],entries:Occurrence[],date:string,context:GroupContext={}){
+ const byId=new Map(plans.map(p=>[p.id,p]));
+ const info=(p:StoredWorkout)=>workoutGroup(p.document,workoutKind(p.document));
+ const linkedPlan=(e:Occurrence)=>e.event?.openSetWorkoutId?byId.get(e.event.openSetWorkoutId):undefined;
+ const completed=new Set<string>();
+ for(const e of entries)if(e.date===date&&e.status==="completed"){const p=linkedPlan(e),g=p&&info(p);if(g)completed.add(g.id);}
+ for(const r of runs)if(localDay(r.document.completed_at)===date){const p=byId.get(r.planId),g=p&&info(p),snapshot=workoutGroup(r.workout,workoutKind(r.workout));if(g)completed.add(g.id);if(snapshot)completed.add(snapshot.id);}
+ const remaining:Occurrence[]=[],buckets=new Map<string,{plan:StoredWorkout;entry:Occurrence}[]>();
+ for(const e of entries)if(e.date===date&&["planned","confirmed"].includes(e.status)){
+  const p=linkedPlan(e),g=p&&info(p);
+  if(!p||!g||workoutKind(p.document)==="strength"){remaining.push(e);continue;}
+  if(completed.has(g.id))continue;
+  const list=buckets.get(g.id)??[];if(!list.some(x=>x.plan.id===p.id))list.push({plan:p,entry:e});buckets.set(g.id,list);
+ }
+ const groups:{plan:StoredWorkout;group:DailyGroup;links:Map<string,Occurrence>}[]=[];
+ for(const [id,list] of buckets){
+  const first=info(list[0].plan)!,rec=recommendDuration(first.area,entries,date,context);
+  if(rec.rest)continue;
+  // A single explicitly scheduled variant stays scheduled; if multiple variants
+  // are scheduled, select among them and keep the chosen occurrence reference.
+  list.sort((a,b)=>info(a.plan)!.minutes-info(b.plan)!.minutes||a.plan.id.localeCompare(b.plan.id));
+  const plan=(rec.short?list[0]:list[list.length-1]).plan,g=info(plan)!;
+  groups.push({plan,group:{id,label:g.label,options:list.map(x=>x.plan),minutes:g.minutes,reason:rec.reason+(list.length===1?" · Varianta z kalendáře":"")},links:new Map(list.map(x=>[x.plan.id,x.entry]))});
+ }
+ return {remaining,groups};
+}
 export function useOpenSetActivity(){
  const [plans,setPlans]=useState<StoredWorkout[]>([]),[runs,setRuns]=useState<StoredExecution[]>([]),[active,setActive]=useState<ActiveOpenSet>(),[error,setError]=useState(false);
  useEffect(()=>{let mounted=true,seq=0;const refresh=()=>{const n=++seq;void Promise.all([listOpenSetWorkouts(),listOpenSetExecutions(),getActiveOpenSet()]).then(([p,r,a])=>{if(mounted&&n===seq){setPlans(p);setRuns(r);setActive(a);setError(false);}}).catch(()=>{if(mounted&&n===seq)setError(true);});};refresh();window.addEventListener("fitko-openset-changed",refresh);window.addEventListener("focus",refresh);return()=>{mounted=false;window.removeEventListener("fitko-openset-changed",refresh);window.removeEventListener("focus",refresh);};},[]);
