@@ -24,7 +24,7 @@ import { useLocalData } from "./storage/useLocalData";
 import { Dumbbell } from "lucide-react";
 import { EquipmentPage } from "./features/equipment/EquipmentPage";
 import { currentHealth } from "./engine/currentHealth";
-import {nearDive} from "./engine/weekly";
+import {nearDive} from "./engine/diveSpacing";
 import {automaticCoachProgression} from "./domain/localCoachActions";
 export default function App() {
   const storage = useLocalData();

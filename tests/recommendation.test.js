@@ -37,7 +37,7 @@ test("missing data is treated as unknown", () => {
     recommend(data, [], now, { ...checkin, pain: undefined }).planId,
     undefined,
   );
-  assert.match(recommend(data, [], now, checkin).details, /chybí/);
+  assert.match(recommend(data, [], now, checkin).details, /místních plánů/);
 });
 
 test("illness and new pain suppress the workout suggestion", () => {
@@ -64,7 +64,7 @@ test("illness and new pain suppress the workout suggestion", () => {
       now,
       checkin,
     ).planId,
-    "A",
+    undefined,
   );
 });
 
@@ -77,7 +77,7 @@ test("dives and matches use calendar dates while actual RPE uses completed recor
   assert.equal(
     recommend(data, [activity("dive", "2026-11-30", "cancelled")], now, checkin)
       .planId,
-    "A",
+    undefined,
   );
   assert.match(
     recommend(
@@ -104,15 +104,8 @@ test("dives and matches use calendar dates while actual RPE uses completed recor
       now,
       checkin,
     ).planId,
-    "A",
+    undefined,
   );
 });
 
-test("alternates available A/B plans using earlier records", () => {
-  const prior = { ...data, sessions: [{ date: "2026-11-22", workoutId: "A" }] };
-  assert.equal(recommend(prior, [], now, checkin).planId, "B");
-  assert.equal(
-    recommend({ ...prior, workouts: [workouts[0]] }, [], now, checkin).planId,
-    "A",
-  );
-});
+test("generic recommendation never chooses a hardcoded A/B plan",()=>{const prior={...data,sessions:[{date:"2026-11-22",workoutId:"A"}]};assert.equal(recommend(prior,[],now,checkin).planId,undefined);assert.match(recommend(prior,[],now,checkin).details,/místních plánů/);});

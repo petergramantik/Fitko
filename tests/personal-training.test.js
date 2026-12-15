@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { catalogId, exerciseGuideId } from "../src/data/exercises.ts";
-import { initial } from "../src/data/initial.ts";
+import { initial } from "./fixtures/historical-exercises.js";
 import { validateData } from "../src/dataValidation.js";
 import { projectCalendar } from "../src/domain/calendar.ts";
 import { withEquipment } from "../src/domain/equipment.ts";
@@ -98,7 +98,7 @@ test("archiving a model plan preserves its draft, calendar links and legacy hist
       pain: "none",
       illness: false,
     }).planId,
-    "personal",
+    undefined,
   );
   assert.equal(
     archiveModelPlan(reloaded, plan.id, false).workouts[0].archived,
