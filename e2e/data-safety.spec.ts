@@ -504,6 +504,7 @@ test("discard does not persist proposed automatic load progression; successful c
  const doc=await fixture(page,"Coach discard test");
  for(const set of doc.blocks[0].series[0].exercises[0].sets)Object.assign(set,{load:{type:"fixed",value:40,unit:"kg"}});
  await importWorkout(page,doc);
+ await expect(page.locator("article").filter({has:page.getByRole("heading",{name:"Coach discard test",exact:true})}).getByRole("button",{name:"Spustit",exact:true})).toBeEnabled();
  await page.evaluate(()=>{const data=JSON.parse(localStorage.getItem("fitko-data-v1")!);data.coachAuto=true;data.dailyTraining??=[];data.equipment=[{id:"b",name:"Bar",kind:"bar",kg:20,count:1},{id:"p",name:"Plates",kind:"plate",kg:10,count:2},{id:"p2",name:"Small plates",kind:"plate",kg:1,count:2}];localStorage.setItem("fitko-data-v1",JSON.stringify(data));});
  await page.reload();
  const finish=async(kg:number)=>{
@@ -521,7 +522,7 @@ test("discard does not persist proposed automatic load progression; successful c
  await page.clock.setFixedTime(new Date("2026-12-15T12:00:00+01:00"));await page.reload();await openTraining(page);await start(page,"Coach discard test");
  await expect(page.getByLabel(/^load: 42 kg/)).toBeVisible();
  page.on("dialog",d=>void d.accept());await page.getByRole("button",{name:"Zrušit trénink",exact:true}).click();
- await expect(page.getByRole("button",{name:"Dnes",exact:true})).toBeVisible();const before=await backup(page);
+ await expect(page.getByRole("button",{name:"Zrušit trénink",exact:true})).toHaveCount(0);const before=await backup(page);
  expect(before.snapshot.active).toHaveLength(0);expect(before.snapshot.executions).toHaveLength(2);expect(before.snapshot.workouts[0].document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(40);
  await openTraining(page);await start(page,"Coach discard test");await expect(page.getByLabel(/^load: 42 kg/)).toBeVisible();await finish(42);
  const after=await backup(page);expect(after.snapshot.executions).toHaveLength(3);expect(after.snapshot.workouts[0].document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(42);
