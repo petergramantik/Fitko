@@ -3,7 +3,9 @@ import {makeMediaAsset} from "./fitkoMedia.ts";
 
 export type ExerciseDocument={format:"fitko-exercise",version:"1.0.0",locale:string,revision:number,exercise:Manifest,equipment:Manifest[],media:{asset:Manifest;base64:string}[],extensions?:Manifest};
 export type CatalogReference={id:string,catalogId:string};
-export type AuthoringPlan={format:"fitko-authoring-plan",version:"1.0.0",locale:string,plan:Manifest,exercises:({id:string;catalogId:string}|{id:string;definition:ExerciseDocument})[]};
+export type StoredExercise={id:string;importedAt:number;document:ExerciseDocument};
+const validationIcon=()=>Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII="),c=>c.charCodeAt(0));
+export type AuthoringPlan={format:"fitko-authoring-plan",version:"1.0.0",locale:string,plan:Manifest,exercises:({id:string;catalogId:string}|{id:string;localId:string}|{id:string;definition:ExerciseDocument})[]};
 const MiB=1024**2;
 const fail=(message:string):never=>{throw Error("FITKO AI: "+message);};
 const id=(x:unknown):x is string=>typeof x==="string"&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(x);
@@ -33,7 +35,7 @@ async function resolveExercise(value:unknown,iconBytes:Uint8Array){
  await encodeFitkoV2(m,media);
  return {document:value as ExerciseDocument,media};
 }
-export async function validateExerciseDocument(value:unknown,iconBytes:Uint8Array){return (await resolveExercise(value,iconBytes)).document;}
+export async function validateExerciseDocument(value:unknown,iconBytes:Uint8Array=validationIcon()){return (await resolveExercise(value,iconBytes)).document;}
 export async function exerciseFromPackage(archive:Blob,exerciseId:string):Promise<ExerciseDocument>{
  const {manifest:m,entries}=await decodeFitkoV2(new Uint8Array(await archive.arrayBuffer()));
  const exercise=m.exercises.find((e:Manifest)=>e.id===exerciseId);if(!exercise)return fail("Cvik nenalezen");
@@ -42,16 +44,17 @@ export async function exerciseFromPackage(archive:Blob,exerciseId:string):Promis
  const assetIds=new Set([...exercise.technique,...visuals,...errors].map((x:Manifest)=>x.assetId));
  return {format:"fitko-exercise",version:"1.0.0",locale:m.locale,revision:1,exercise:structuredClone(exercise),equipment:m.plan.equipment.filter((e:Manifest)=>exercise.equipment.includes(e.id)),media:m.assets.filter((a:Manifest)=>assetIds.has(a.id)).map((asset:Manifest)=>({asset,base64:base64(entries.get(asset.path)!)})),...(visuals.length||errors.length?{extensions:{...(visuals.length?{"cz.fitko.visual":{version:"1.0.0",items:visuals}}:{}),...(errors.length?{"cz.fitko.legacy":{unpairedErrors:errors}}:{})}}:{})};
 }
-export async function compileAuthoringPlan(value:unknown,resolveCatalog:(catalogId:string)=>Promise<ExerciseDocument>,iconBytes:Uint8Array){
+export async function compileAuthoringPlan(value:unknown,resolveCatalog:(catalogId:string)=>Promise<ExerciseDocument>,iconBytes:Uint8Array,resolveLocal?:(localId:string)=>Promise<ExerciseDocument>){
  inspect(value);
  if(!exact(value,["format","version","locale","plan","exercises"]))return fail("Neplatný dokument plánu");
  checkHeader(value,"fitko-authoring-plan");if(!object(value.plan)||Object.hasOwn(value.plan,"equipment")||Object.hasOwn(value.plan,"iconAssetId")||!Array.isArray(value.exercises)||value.exercises.length>100)return fail("Neplatná struktura plánu");
  const icon=await makeMediaAsset(iconBytes,"image/png","icon","FITKO");const m=manifest(value.locale,structuredClone(value.plan),icon),media=new Map<string,Uint8Array>([[icon.path,iconBytes]]);
  const seen=new Set<string>(),visuals:Manifest[]=[],errors:Manifest[]=[];let total=iconBytes.length;
  for(const ref of value.exercises){
- if(!exact(ref,["id","catalogId","definition"])||!id(ref.id)||seen.has(ref.id)||Object.hasOwn(ref,"catalogId")===Object.hasOwn(ref,"definition"))return fail("Neplatný nebo duplicitní odkaz na cvik");seen.add(ref.id);
+ if(!exact(ref,["id","catalogId","localId","definition"])||!id(ref.id)||seen.has(ref.id)||["catalogId","localId","definition"].filter(k=>Object.hasOwn(ref,k)).length!==1)return fail("Neplatný nebo duplicitní odkaz na cvik");seen.add(ref.id);
  if(Object.hasOwn(ref,"catalogId")&&!id(ref.catalogId))return fail("Neplatné katalogové ID");
- const source=Object.hasOwn(ref,"catalogId")?await resolveCatalog(ref.catalogId):ref.definition;
+ if(Object.hasOwn(ref,"localId")&&(!id(ref.localId)||!resolveLocal))return fail("Neplatný lokální odkaz");
+ const source=Object.hasOwn(ref,"catalogId")?await resolveCatalog(ref.catalogId):Object.hasOwn(ref,"localId")?await resolveLocal!(ref.localId):ref.definition;
  const resolved=await resolveExercise(source,iconBytes),doc=resolved.document,ex=structuredClone(doc.exercise),eq=new Map<string,string>(),assets=new Map<string,string>();
  for(const e of doc.equipment){const next=crypto.randomUUID();eq.set(e.id,next);m.plan.equipment.push({...e,id:next});}
  for(const {asset} of doc.media){const bytes=resolved.media.get(asset.path)!;total+=bytes.length;if(total>48*MiB||m.assets.length>=499)return fail("Příliš velký trénink");const next=crypto.randomUUID(),path="assets/"+next+"."+asset.path.split(".").at(-1);assets.set(asset.id,next);m.assets.push({...asset,id:next,path});media.set(path,bytes);}
