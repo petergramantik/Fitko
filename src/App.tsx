@@ -135,6 +135,14 @@ export default function App() {
             {storage.issue}
           </p>
         )}
+        {toast && (
+          <div className="toast" role="status">
+            {toast}
+            <button aria-label="Zavřít oznámení" onClick={() => setToast("")}>
+              ×
+            </button>
+          </div>
+        )}
         {tab === "today" && (
           <Dashboard
             date={date}
@@ -170,14 +178,7 @@ export default function App() {
         )}
         {tab === "coach" && <LocalCoach data={data} date={date} write={storage.write}/>}
         {tab === "settings" && <LocalSettings storage={storage} date={date}/>}
-        {toast && (
-          <div className="toast" role="status">
-            {toast}
-            <button aria-label="Zavřít oznámení" onClick={() => setToast("")}>
-              ×
-            </button>
-          </div>
-        )}
+
       </main>
       <Navigation tab={tab} navigate={navigate} />
     </div>
