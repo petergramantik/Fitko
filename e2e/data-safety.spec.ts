@@ -434,15 +434,45 @@ test("migration preserves historical exercise snapshots and active confirmed set
 });
 
 test("editing a timed block preserves the previous active archive after reopening Fitko",async({app,page})=>{
- await openControlled(page,app.url);let management=await openPortableManagement(page);await importPortable(page,management);
- await page.locator(".training-tile").filter({hasText:"E2E přenosný plán"}).click();await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
- await page.getByRole("button",{name:"Zpět (uloženo)",exact:true}).click();management=await openPortableManagement(page);
- await management.getByText("E2E přenosný plán · nárazový",{exact:true}).click();await management.getByRole("button",{name:"Upravit plán",exact:true}).click();
- await page.getByText("Krátká varianta",{exact:true}).click();await page.getByLabel("Název úseku",{exact:true}).first().fill("Změněný interval");await page.getByRole("button",{name:"Uložit plán",exact:true}).click();
- await page.reload();await resume(page);await expect(page.getByRole("heading",{name:"Testovací interval",exact:true})).toBeVisible();
- await page.getByRole("button",{name:"Zpět (uloženo)",exact:true}).click();
- management=await openPortableManagement(page);await management.getByText("E2E přenosný plán · nárazový",{exact:true}).click();const event=page.waitForEvent("download");await management.getByRole("button",{name:"Exportovat plán",exact:true}).click();
- const d=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));expect(d.manifest.plan.variants[0].blocks[0].title).toBe("Změněný interval");
+ await test.step("Start the original ten-second interval",async()=>{
+  await openControlled(page,app.url);const management=await openPortableManagement(page);await importPortable(page,management);
+  await page.locator(".training-tile").filter({hasText:"E2E přenosný plán"}).click();
+  await page.getByRole("button",{name:"Zahájit trénink",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Testovací interval",exact:true})).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveText("0:10");
+  await page.getByRole("button",{name:"Zpět (uloženo)",exact:true}).click();
+ });
+ await test.step("Edit both title and duration in the nested block editor",async()=>{
+  const management=await openPortableManagement(page);
+  await management.getByText("E2E přenosný plán · nárazový",{exact:true}).click();
+  await management.getByRole("button",{name:"Upravit plán",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Upravit přenosný plán",exact:true})).toBeVisible();
+  const variant=page.locator("details.panel").filter({has:page.locator("summary").filter({hasText:/^Krátká varianta$/})}).last();
+  await variant.locator(":scope > summary").click();
+  const block=variant.locator("details.panel").filter({has:page.locator("summary").filter({hasText:/^1\. Testovací interval · Čas$/})});
+  await block.locator(":scope > summary").click();
+  await expect(block.getByLabel("Název úseku",{exact:true})).toBeVisible();
+  await block.getByLabel("Název úseku",{exact:true}).fill("Změněný interval");
+  await block.getByLabel("Doba (s)",{exact:true}).fill("25");
+  await page.getByRole("button",{name:"Uložit plán",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Upravit přenosný plán",exact:true})).toHaveCount(0);
+  await expect(page.locator(".training-tile").filter({hasText:"E2E přenosný plán"})).toBeVisible();
+ });
+ await test.step("Reload and verify the immutable active snapshot",async()=>{
+  await page.reload();await resume(page);
+  await expect(page.getByRole("heading",{name:"Testovací interval",exact:true})).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveText("0:10");
+  await page.getByRole("button",{name:"Zpět (uloženo)",exact:true}).click();
+ });
+ await test.step("Export and verify the saved new revision independently",async()=>{
+  const management=await openPortableManagement(page);
+  await management.getByText("E2E přenosný plán · nárazový",{exact:true}).click();
+  const event=page.waitForEvent("download");
+  await management.getByRole("button",{name:"Exportovat plán",exact:true}).click();
+  const d=await decodeFitkoV2(new Uint8Array(await readFile((await (await event).path())!)));
+  expect(d.manifest.revision).toBe(2);
+  expect(d.manifest.plan.variants[0].blocks[0]).toMatchObject({title:"Změněný interval",durationSec:25});
+ });
 });
 
  test("compact launcher exposes both migrated variants and starts the selected one",async({app,page})=>{

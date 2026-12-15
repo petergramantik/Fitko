@@ -45,3 +45,6 @@ Migrovaný aktivní snímek používá stejné ID varianty jako nový lokální 
 
 ## Dvanáctá revize – integrita skupin variant
 Při seskupení variant se stejné technické médium (shodný hash, MIME, role i alt) uloží jednou. Popisky jednotlivých cviků a pořadí zůstávají zachovány. Nový jednotkový test používá skutečné ZIP archivy a ověřuje varianty, odkazy na společnou ilustraci, samostatný archivovaný plán a mapování ID. Kontrola před odstraněním zdroje ověřuje také vazbu aktivního snímku na migrovanou variantu. Opraven poslední nalezený test knihovny, který stále čekal automaticky vytvořený plán A. První běh s aktivním bootstrapem měl 20 úspěšných / 34 neúspěšných scénářů (staré UI a testy); následná sada je dosud v běhu.
+
+## Třináctá revize – poslední neúspěšný E2E scénář
+Běh 49427095836: 118/118 jednotkových testů, build úspěšný, 52/54 prohlížečových scénářů. Dvakrát vypršel stejný test editace časovaného úseku. Editor má dvě úrovně sbalených detailů (varianta a úsek); test otevíral pouze variantu, proto čekal na skrytý vstup. Test nyní otevře i úsek, změří původní 10s čas, upraví název a délku na 25s, ověří dokončené uložení, po restartu ověří nezměněný aktivní snímek a exportem zkontroluje novou revizi i nové hodnoty. Kroky mají samostatné popisky pro diagnostiku. Úspěch opravy zatím není potvrzen, produkční nasazení neprovedeno.
