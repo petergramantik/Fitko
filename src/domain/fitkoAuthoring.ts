@@ -18,7 +18,7 @@ function base64(bytes:Uint8Array){let out="";for(let i=0;i<bytes.length;i+=24576
 function unbase64(s:unknown){if(typeof s!=="string"||!s.length||s.length>40*MiB||s.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))return fail("Neplatná média base64");const result=new Uint8Array(s.length/4*3-(s.endsWith("==")?2:s.endsWith("=")?1:0));let pos=0;for(let i=0;i<s.length;i+=32768){const raw=atob(s.slice(i,i+32768));for(let j=0;j<raw.length;j++)result[pos++]=raw.charCodeAt(j);}return result;}
 function checkHeader(x:Manifest,format:string){if(x.format!==format||x.version!=="1.0.0"||typeof x.locale!=="string"||!/^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$/.test(x.locale))fail("Neznámý formát, verze nebo jazyk");}
 function manifest(locale:string,plan:Manifest,icon:Manifest):Manifest{return {format:"fitko-package",version:"2.0.0",packageId:crypto.randomUUID(),revision:1,locale,requiredFeatures:[],optionalFeatures:[],plan:{...plan,iconAssetId:icon.id,equipment:[]},exercises:[],assets:[icon]};}
-function features(blocks:Manifest[],out:Set<string>){for(const b of blocks){out.add(b.type);if(b.type==="repeat")features(b.blocks,out);}}
+function features(blocks:Manifest[],out:Set<string>){for(const b of blocks){if(!object(b)||typeof b.type!=="string")fail("Neplatný blok");out.add(b.type);if(b.type==="repeat"){if(!Array.isArray(b.blocks))fail("Neplatné opakování");features(b.blocks,out);}}}
 function validateExtensionShape(x:unknown){if(x===undefined)return;if(!exact(x,["cz.fitko.visual","cz.fitko.legacy"]))fail("Nepodporované rozšíření cviku");const e=x as Manifest;if(e["cz.fitko.legacy"]!==undefined&&!exact(e["cz.fitko.legacy"],["unpairedErrors"]))fail("Nepovolená historická data");}
 async function resolveExercise(value:unknown,iconBytes:Uint8Array){
  inspect(value);
@@ -28,7 +28,7 @@ async function resolveExercise(value:unknown,iconBytes:Uint8Array){
  const icon=await makeMediaAsset(iconBytes,"image/png","icon","FITKO");
  const m=manifest(value.locale,{id:"validation",name:"Validation",sport:"general",category:"general",scheduleMode:"one-off",description:"",goals:[],safetyNotes:[],variants:[{id:"v",name:"Validation",blocks:[{id:"b",type:"manual",title:"Validation",phase:"work",exerciseId:value.exercise.id}]}]},icon);
  m.requiredFeatures=["manual"];m.exercises=[value.exercise];m.plan.equipment=value.equipment;
- m.extensions=value.extensions;const media=new Map<string,Uint8Array>([[icon.path,iconBytes]]);let total=iconBytes.length;
+ if(value.extensions!==undefined)m.extensions=value.extensions;const media=new Map<string,Uint8Array>([[icon.path,iconBytes]]);let total=iconBytes.length;
  for(const entry of value.media){if(!exact(entry,["asset","base64"])||!object(entry.asset)||entry.asset.role!=="technique")return fail("Neplatná položka média");const bytes=unbase64(entry.base64);total+=bytes.length;if(total>48*MiB||media.has(entry.asset.path))return fail("Příliš velká nebo duplicitní média");m.assets.push(entry.asset);media.set(entry.asset.path,bytes);}
  await encodeFitkoV2(m,media);
  return {document:value as ExerciseDocument,media};
