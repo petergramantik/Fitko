@@ -1,8 +1,9 @@
+import {validateExerciseDocument,type StoredExercise} from "./fitkoAuthoring.ts";
 import type {Data} from "./data.ts";
 import type {StoredPackage,PortableRun} from "./fitkoV2Store.ts";
 import {decodeFitkoV2,sha256} from "./fitkoV2.ts";
 import {expandProgram} from "./fitkoV2Program.ts";
-export type PortableSnapshot={packages:StoredPackage[];runs:PortableRun[]};
+export type PortableSnapshot={packages:StoredPackage[];runs:PortableRun[];exercises?:StoredExercise[]};
 export type FullSnapshot=PortableSnapshot&{data:Data;createdAt:number};
 const MiB=1024**2;
 export const MAX_BACKUP_FILE=150*MiB;
@@ -18,7 +19,7 @@ export async function encodeFullBackup(snapshot:FullSnapshot){
  async function archive(blob:Blob){const cached=byBlob.get(blob);if(cached)return cached;if(blob.size>50*MiB||!blob.size)fail("Neplatná velikost plánu");const bytes=new Uint8Array(await blob.arrayBuffer());const hash=await sha256(bytes);if(!Object.hasOwn(archives,hash)){total+=bytes.length;if(total>MAX_ARCHIVES)fail("Média přesahují 100 MiB");archives[hash]=toBase64(bytes);}byBlob.set(blob,hash);return hash;}
  const packages=[];for(const p of snapshot.packages)packages.push({id:p.id,importedAt:p.importedAt,...(p.archived?{archived:true}:{}),archive:await archive(p.archive)});
  const runs=[];for(const r of snapshot.runs){const {archive:blob,manifest:_,versionToken:__,...state}=r;runs.push({...state,archive:await archive(blob)});}
- const raw=JSON.stringify({format:"fitko-full-backup",version:1,createdAt:snapshot.createdAt,data:snapshot.data,archives,packages,runs});if(new Blob([raw]).size>MAX_BACKUP_FILE)fail("Soubor je příliš velký");return raw;
+ const raw=JSON.stringify({format:"fitko-full-backup",version:1,createdAt:snapshot.createdAt,data:snapshot.data,archives,packages,runs,...(snapshot.exercises?.length?{exercises:snapshot.exercises}:{})});if(new Blob([raw]).size>MAX_BACKUP_FILE)fail("Soubor je příliš velký");return raw;
 }
 export async function decodeFullBackup(raw:string,validate:(v:unknown)=>Data):Promise<FullSnapshot>{
  if(raw.length>MAX_BACKUP_FILE)fail("Soubor je příliš velký");const root=JSON.parse(raw);
@@ -35,5 +36,8 @@ export async function decodeFullBackup(raw:string,validate:(v:unknown)=>Data):Pr
  let migrationProgress:PortableRun["migrationProgress"];if(r.migrationProgress!==undefined){const p=r.migrationProgress;if(!obj(p)||Object.keys(p).length!==1||(!p.strength&&!p.timed))fail("Neplatný původní průběh");const verified=validate({workouts:[],sessions:[],events:[],measurements:[],health:[],nutrition:[],...(p.strength?{draft:p.strength}:{timedDraft:p.timed})});if(p.strength&&verified.draft)migrationProgress={strength:verified.draft};else if(p.timed&&verified.timedDraft)migrationProgress={timed:verified.timedDraft};else fail("Neplatný původní průběh");}
  const remaining=r.deadline===undefined?r.remaining:Math.min(r.remaining,Math.max(0,Math.ceil((r.deadline-root.createdAt)/1000)));runIds.add(r.id);runs.push({id:r.id,packageId:r.packageId,variantId:r.variantId,...a,createdAt:r.createdAt,index:r.index,remaining,results:r.results,reps:r.reps,weight:r.weight,rir:r.rir,techniqueStable:r.techniqueStable,feedback,durationMin:r.durationMin,calendarOccurrence:r.calendarOccurrence,finishedAt:r.finishedAt,...(migrationProgress?{migrationProgress}:{})});
  }
- if(used.size!==decoded.size)fail("Nedeklarovaný archiv");return {data,createdAt:root.createdAt,packages,runs};
+ if(used.size!==decoded.size)fail("Nedeklarovaný archiv");
+ const exercises:StoredExercise[]=[],ids=new Set<string>();
+ if(root.exercises!==undefined){if(!Array.isArray(root.exercises)||root.exercises.length>500)fail("Neplatná knihovna cviků");for(const x of root.exercises){if(!obj(x)||!safeId(x.id)||ids.has(x.id)||!time(x.importedAt)||Object.keys(x).some(k=>!["id","importedAt","document"].includes(k)))fail("Neplatný záznam cviku");const document=await validateExerciseDocument(x.document);ids.add(x.id);exercises.push({id:x.id,importedAt:x.importedAt,document});}}
+ return {data,createdAt:root.createdAt,packages,runs,...(root.exercises!==undefined?{exercises}:{})};
 }
