@@ -3,7 +3,7 @@ import {ArrowLeft,BookOpen,Pause,Play,RotateCcw,SkipForward,Volume2,Settings,X} 
 import {autoRemaining,isPauseExercise,type AutoAction} from "../../domain/autoEngine";
 import {readAutoSettings,writeAutoSettings,type AutoSettings} from "../../domain/autoSettings";
 import {expandOpenSet,type Actual,type SetStep} from "../../domain/opensetEngine";
-import {cancelOpenSet,finishOpenSet,updateAutoSession,type ActiveOpenSet} from "../../domain/opensetStore";
+import {finishOpenSet,updateAutoSession,type ActiveOpenSet} from "../../domain/opensetStore";
 import {localized,loadExercisePlus,type Catalog,type LoadedPlus} from "../../domain/opensetCatalog";
 import {resolvePlusLocale} from "../../domain/fitplus";
 import {exerciseTextSections} from "../../domain/exerciseText";
@@ -35,7 +35,7 @@ export function AutoPlayer({initial,catalog,onExit,onChange}:{initial:ActiveOpen
  const [running,setRunning]=useState(false),runningRef=useRef(false),busyRef=useRef(false),[busy,setBusy]=useState(false);
  const [guide,setGuide]=useState(false),[settingsOpen,setSettingsOpen]=useState(false),[settings,setSettings]=useState(readAutoSettings),settingsRef=useRef(settings);
  const [error,setError]=useState(""),[note,setNote]=useState(""),[rpe,setRpe]=useState(""),[resume,setResume]=useState(0);
- const resumeRef=useRef(0),last=useRef(0),audio=useRef<AudioContext>(),live=useRef(true);
+ const resumeRef=useRef(0),last=useRef(0),audio=useRef<AudioContext|undefined>(undefined),live=useRef(true);
  const steps=useMemo(()=>expandOpenSet(initial.workout,initial.library),[initial.workout,initial.library]);
  const state=active.auto!,step=steps[active.results.length],rest=state.phase==="rest"||state.phase==="exercise"&&!!step&&isPauseExercise(step),done=state.phase==="done";
  const following=state.phase==="prepare"||state.phase==="rest"?step:steps[active.results.length+1];
@@ -60,7 +60,7 @@ export function AutoPlayer({initial,catalog,onExit,onChange}:{initial:ActiveOpen
   resumeRef.current=count*1000;setResume(count);
   if(!count)announce(current.current);
  }
- useEffect(()=>{live.current=true;return()=>{live.current=false;runningRef.current=false;try{speechSynthesis.cancel();void audio.current?.close();}catch{}};},[]);
+ useEffect(()=>{live.current=true;return()=>{live.current=false;runningRef.current=false;try{speechSynthesis.cancel();void audio.current?.close();audio.current=undefined;}catch{}};},[]);
  useEffect(()=>{
   if(!running)return;
   const interval=window.setInterval(()=>{
