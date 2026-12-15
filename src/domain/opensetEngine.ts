@@ -25,7 +25,8 @@ export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[
    if(out.length>=MAX_STEPS)fail("Příliš dlouhý trénink");
    const e=s.exercises[ei],p=e.sets[ti];const ex=lookup.get(e.exercise_id);
    if(!ex)return fail("Neznámý cvik");
-   if(p.rounds)fail("Kola uvnitř série cviku zatím nejsou podporována");
+   // Set-level rounds are a recorded dimension, not a series repeat count.
+   if(p.rounds?.type==="fixed"&&!positiveInt(p.rounds.value))fail("Neplatný počet kol cviku");
    const ref={block:bi,series:si,exercise:ei,set:ti};
    out.push({key:[bi,si,ei,ti,round].join(":"),ref,round,exercise:ex,prescription:p,rest:p.rest_after??s.rest_after,mode});
   }
@@ -62,6 +63,7 @@ export function recordOpenSet(step:SetStep,input:{started_at:string;completed_at
   const target=step.prescription[name];
   if(a.unit!==target.unit)fail("Neshodná jednotka "+name);
   if(["reps","sides","rounds"].includes(name)&&!Number.isSafeInteger(a.value))fail("Počet musí být celé číslo");
+  if(name==="heart_rate_zone"&&(!Number.isInteger(a.value)||a.value<1||a.value>5))fail("Tepová zóna musí být 1 až 5");
   if(["rpe","rir"].includes(name)&&a.value>10)fail("Hodnota musí být od 0 do 10");
   dimensions[name]={value:a.value,...(a.unit!==undefined?{unit:a.unit}:{}),completion:completion(target,a.value)};
  }

@@ -177,7 +177,7 @@ export async function acknowledgeOpenSetRestore(){const db=await open();try{awai
 
 export async function saveOpenSetTimer(expected:ActiveOpenSet,timer:NativeTimer|undefined){
  const next=await changeActive(expected,(tx,current)=>{
-  const step=expandOpenSet(current.workout,current.library)[current.results.length],duration=step&&seconds(step.prescription.duration);
+  const step=expandOpenSet(current.workout,current.library)[current.results.length],duration=step&&seconds(step.prescription.duration??step.prescription.duration_per_side);
   if(timer&&(!step||timer.key!==step.key||duration===undefined||!Number.isFinite(timer.remainingMs)||timer.remainingMs<0||timer.remainingMs>duration*1000||timer.deadline!==undefined&&(!Number.isFinite(timer.deadline)||timer.deadline>Date.now()+timer.remainingMs+2000)))return invalid("Neplatný časovač");
   const next={...current,token:uuid(),timer};tx.objectStore("active").put(next);return next;
  });notify();return next;

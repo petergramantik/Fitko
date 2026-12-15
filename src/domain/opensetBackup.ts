@@ -53,7 +53,7 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
   if(workout.type!=="workout"||x.id!=="active"||!id(x.planId)||!date(x.startedAt))return fail("Neplatný rozpracovaný trénink");
   const steps=expandOpenSet(workout,library),results=rows(x.results,steps.length).map((r,i)=>checkedResult(steps[i],r));
   if(results.some(r=>Date.parse(r.started_at)<Date.parse(x.startedAt)))return fail("Neplatný čas rozpracovaného tréninku");
-  const next=steps[results.length];let timer:ActiveOpenSet["timer"];if(x.timer!==undefined){const t=x.timer,d=next&&seconds(next.prescription.duration);if(!obj(t)||!next||t.key!==next.key||d===undefined||typeof t.remainingMs!=="number"||!Number.isFinite(t.remainingMs)||t.remainingMs<0||t.remainingMs>d*1000||t.deadline!==undefined&&!time(t.deadline))return fail("Neplatný časovač");timer={key:t.key,remainingMs:t.deadline===undefined?t.remainingMs:Math.max(0,Math.min(t.remainingMs,t.deadline-b.createdAt))};}
+  const next=steps[results.length];let timer:ActiveOpenSet["timer"];if(x.timer!==undefined){const t=x.timer,d=next&&seconds(next.prescription.duration??next.prescription.duration_per_side);if(!obj(t)||!next||t.key!==next.key||d===undefined||typeof t.remainingMs!=="number"||!Number.isFinite(t.remainingMs)||t.remainingMs<0||t.remainingMs>d*1000||t.deadline!==undefined&&!time(t.deadline))return fail("Neplatný časovač");timer={key:t.key,remainingMs:t.deadline===undefined?t.remainingMs:Math.max(0,Math.min(t.remainingMs,t.deadline-b.createdAt))};}
   return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer};
  });
  const archives=new Map<string,Uint8Array>();let total=0;
