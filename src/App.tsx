@@ -25,6 +25,7 @@ import { Dumbbell } from "lucide-react";
 import { EquipmentPage } from "./features/equipment/EquipmentPage";
 import { currentHealth } from "./engine/currentHealth";
 import {nearDive} from "./engine/weekly";
+import {automaticCoachProgression} from "./domain/localCoachActions";
 export default function App() {
   const storage = useLocalData();
   const { data } = storage;
@@ -35,6 +36,7 @@ export default function App() {
   const [screen,setTab]=useState<Tab>("today"),[toast,setToast]=useState("");
   const tab=screen;
   const date=useToday(),health=currentHealth(data,date);
+  useEffect(()=>{if(!data.coachAuto||storage.issue||interruptedRestore)return;let alive=true,running=false;const refresh=()=>{if(running)return;running=true;void automaticCoachProgression(data,date).then(changed=>{if(alive&&changed)setToast("Trenér upravil cílovou zátěž.");}).catch(()=>{}).finally(()=>{running=false;});};refresh();window.addEventListener("focus",refresh);window.addEventListener("fitko-portable-changed",refresh);return()=>{alive=false;window.removeEventListener("focus",refresh);window.removeEventListener("fitko-portable-changed",refresh);};},[data,date,storage.issue,interruptedRestore]);
   const resumeLocal=()=>{setPortableLaunch(n=>n+1);navigate("plan");};
   async function openLocal(packageId:string,variantId:string,entry?:Occurrence){
     const p=await getPackage(packageId);
@@ -154,7 +156,7 @@ export default function App() {
         {tab === "equipment" && (
           <EquipmentPage data={data} write={storage.write} />
         )}
-        {tab === "coach" && <LocalCoach data={data} date={date}/>}
+        {tab === "coach" && <LocalCoach data={data} date={date} write={storage.write}/>}
         {tab === "settings" && <LocalSettings storage={storage} date={date}/>}
         {toast && (
           <div className="toast" role="status">

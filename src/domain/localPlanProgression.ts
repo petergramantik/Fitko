@@ -48,3 +48,17 @@ export function applyLocalProgression(p:StoredPackage,s:LocalProgression):Manife
  if(!block||block.type!=="sets"||block.load?.unit!=="kg-"+s.unit||block.load.value!==s.previousWeight||!Number.isFinite(s.weight)||s.weight<0||s.previousWeight<=0||Math.abs(s.weight-s.previousWeight)/s.previousWeight>0.10000001||(s.unit==="assistance"?s.weight>=s.previousWeight:s.weight<=s.previousWeight))throw Error("Návrh již neodpovídá plánu.");
  block.load={...block.load,value:s.weight};return m;
 }
+
+export function automaticProgressionWeek(data:Data,date:string):string|undefined{
+ if(!data.coachAuto)return;
+ const state=currentHealth(data,date);
+ if(state.ill||state.areas.size||state.checkin?.pain!=="none"||state.checkin.illness!==false||state.checkin.fatigue===undefined||state.checkin.fatigue>=4||state.checkin.sleepHours===undefined||state.checkin.sleepHours<6)return;
+ const weekday=new Date(date+"T12:00:00Z").getUTCDay();
+ return addDays(date,-((weekday+6)%7));
+}
+export function reverseLocalProgression(p:StoredPackage,s:LocalProgression):Manifest{
+ if(p.id!==s.packageId||p.archived||p.manifest.revision!==s.revision+1)throw Error("Plán byl po změně upraven. Původní zátěž nelze bezpečně vrátit.");
+ const m=structuredClone(p.manifest),variant=m.plan.variants.find((v:Manifest)=>v.id===s.variantId),block=variant?.blocks.find((b:Manifest)=>b.id===s.blockId);
+ if(!block||block.type!=="sets"||block.load?.unit!=="kg-"+s.unit||block.load.value!==s.weight)throw Error("Cílová zátěž se mezitím změnila.");
+ block.load={...block.load,value:s.previousWeight};return m;
+}
