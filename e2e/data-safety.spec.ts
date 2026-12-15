@@ -311,3 +311,27 @@ test("approved dashboard tiles, bottom-aligned fatigue, favorites and isolated v
  const saved=await backup(page);expect(saved.snapshot.workouts[0].document.blocks[0].series[0].exercises[0].exercise_id).toBe("bench_press");expect(saved.snapshot.workouts[0].favorite).toBe(true);expect(saved.snapshot.active[0].workout.blocks[0].series[0].exercises[0].exercise_id).toBe("dumbbell_bench_press");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
 });
+
+
+test("duration group recommends once, switches inside card and saves only actual variant",async({app,page})=>{
+ test.setTimeout(60000);
+ await openControlled(page,app.url);
+ const short=await fixture(page,"Testovací technika · 5 min"),long=await fixture(page,"Testovací technika · 15 min");
+ for(const doc of [short,long]){Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular",app_fitko_category:"table-tennis"});doc.blocks[0].series[0].exercises[0].sets.splice(1);}
+ await importWorkout(page,short);await importWorkout(page,long);
+ await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"Testovací technika",exact:true})});
+ await expect(card).toHaveCount(1);await expect(card.locator("summary")).toContainText("5 min · Doporučeno");
+ await card.locator("summary").click();await card.getByRole("button",{name:"15 min",exact:true}).click();
+ await expect(card.locator("summary")).toContainText("15 min · Ručně zvoleno");
+ await card.getByRole("button",{name:"Zahájit trénink"}).click();
+ await expect(page.getByRole("heading",{name:long.name,exact:true})).toBeVisible();
+ await record(page);await page.getByRole("button",{name:"Dokončit trénink"}).click();
+ await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ await expect(card).toHaveCount(0);
+ const saved=await backup(page);
+ expect(saved.snapshot.workouts).toHaveLength(2);expect(saved.snapshot.executions).toHaveLength(1);
+ expect(saved.snapshot.executions[0].workout.id).toBe(long.id);
+ expect(saved.snapshot.executions[0].workout.app_fitko_daily_recommendation).toMatchObject({recommendedWorkoutId:short.id,selectedWorkoutId:long.id});
+ expect(saved.snapshot.workouts.every((p:any)=>!p.document.app_fitko_daily_recommendation)).toBeTruthy();
+});

@@ -43,14 +43,15 @@ export default function App() {
     if(active){if(active.planId===id&&(!entry||active.calendarOccurrence?.eventId===entry.event?.id&&active.calendarOccurrence?.originalDate===entry.originalDate)&&!choice){resumeLocal();return;}throw Error("Nejprve dokonči nebo zruš rozpracovaný trénink.");}
     const warning=health.ill?"Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič.":health.areas.size?"Aktivní zdravotní omezení: vynech bolestivé pohyby.":nearDive(projectCalendar(data.events,data.sessions,addDays(date,-1),addDays(date,1)),date)?"Blízký ponor: intenzivní trénink se nedoporučuje.":undefined;
     if(warning&&!confirm(warning+" Přesto otevřít plán?"))return;
-    if(choice&&(health.ill||health.areas.size))throw Error("Při zdravotním omezení není automatická nabídka variant dostupná.");
+    const exerciseChoice=choice&&Object.keys(choice.variants).length?choice:undefined;
+    if(exerciseChoice&&(health.ill||health.areas.size))throw Error("Při zdravotním omezení není automatická nabídka variant dostupná.");
     const c=await loadCatalog(),libs=[c.library,...await listOpenSetLibraries()];
     const library=libs.find(l=>l.id===p.document.library?.id&&l.version===p.document.library?.version);
     if(!library)throw Error("Knihovna tréninku není dostupná.");
     const expectedRaw=localStorage.getItem("fitko-data-v1");
     // Only allow automation when the current UI data matches the persisted data.
     let safeAuto=false;try{const persisted=JSON.parse(expectedRaw??"null");safeAuto=!!data.coachAuto&&!storage.issue&&JSON.stringify(persisted)===JSON.stringify(data);}catch{}
-    const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto&&!choice?{data,date,expectedRaw}:undefined,choice?{base:c.library,variants:choice.variants,equipment:data.equipment}:undefined);
+    const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto&&!exerciseChoice?{data,date,expectedRaw}:undefined,exerciseChoice?{base:c.library,variants:exerciseChoice.variants,equipment:data.equipment}:undefined,choice?.recommendation);
     if(!choice&&JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese upravila zátěž podle dvou předchozích tréninků.");
     resumeLocal();
   }

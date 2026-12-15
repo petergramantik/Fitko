@@ -3,6 +3,7 @@ import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,emomWindow,seriesKey
 import {decodeFitPlus,encodeFitPlus,plusCompatible,type FitPlus} from "./fitplus.ts";
 
 import {automaticNativeRevision} from "./opensetCoach.ts";
+import type {GroupRecommendation} from "./workoutGroups.ts";
 import {sessionVariant,type VariantSelection} from "./dashboardModel.ts";
 import type {Data,OccurrenceRef,Equipment} from "./data.ts";
 type Document=Record<string,any>;
@@ -90,7 +91,7 @@ export async function removeLocalPlus(id:string){const db=await open();try{await
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}notify();}
 export const getActiveOpenSet=()=>request<ActiveOpenSet|undefined>("active","readonly",s=>s.get("active"));
-export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null},choice?:{base:ExerciseLibrary;variants:VariantSelection;equipment?:Equipment[]}){
+export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null},choice?:{base:ExerciseLibrary;variants:VariantSelection;equipment?:Equipment[]},recommendation?:GroupRecommendation){
  const prepared=choice?sessionVariant(item.document,library,choice.base,choice.variants,choice.equipment):{document:item.document,library};
  expandOpenSet(prepared.document,prepared.library);
  const used=new Set(resolveExerciseReferences(prepared.document,prepared.library).map(e=>e.id));
@@ -113,6 +114,7 @@ export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,ca
       w.put({...item,document,token:uuid()});
      }
     }
+    if(recommendation)document={...document,x_extensions:[...new Set([...(document.x_extensions??[]),"app_fitko"])],app_fitko_daily_recommendation:structuredClone(recommendation)};
     active={id:"active",token:uuid(),planId:item.id,...(calendarOccurrence?{calendarOccurrence}:{}),workout:structuredClone(document),library:structuredClone(snapshot),startedAt:new Date().toISOString(),results:[]};
     s.add(active);
    }catch(e){failure=e;tx.abort();}};
