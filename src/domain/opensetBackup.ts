@@ -34,7 +34,7 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
  function checkedResult(step:ReturnType<typeof expandOpenSet>[number],r:Record<string,any>){
   if(!obj(r.dimensions)||r.key!==step.key||!["skipped","partial","completed"].includes(r.status)||!date(r.started_at)||!date(r.completed_at))return fail("Neplatná série");
   const actuals=Object.fromEntries(Object.entries(r.dimensions).map(([k,v])=>{if(!obj(v))return fail("Neplatná hodnota série");return [k,{value:v.value,...(v.unit!==undefined?{unit:v.unit}:{})}];}));
-  const checked=recordOpenSet(step,{actuals,skip:r.status==="skipped",started_at:r.started_at,completed_at:r.completed_at,rpe:r.rpe,rest_actual:r.rest_actual,feedback:r.feedback});
+  const checked=recordOpenSet(step,{actuals,skip:r.status==="skipped",started_at:r.started_at,completed_at:r.completed_at,rpe:r.rpe,rest_actual:r.rest_actual,feedback:r.feedback,quality:r.quality});
   if(checked.status!==r.status||JSON.stringify(checked.dimensions)!==JSON.stringify(r.dimensions))return fail("Neshoda skutečných hodnot");
   return checked;
  }
@@ -43,7 +43,8 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
   if(document.type!=="workout_execution"||workout.type!=="workout"||!id(x.id)||!id(x.planId)||document.execution_id!==x.id||document.workout_ref.workout_id!==workout.id)return fail("Neplatný výkon");
   const steps=expandOpenSet(workout,library);
   if(document.set_executions.length!==steps.length)return fail("Neshoda počtu sérií");
-  const results:SetResult[]=document.set_executions.map((r:Record<string,any>,i:number)=>{const step=steps[i];if(Object.entries(step.ref).some(([k,v])=>r.set_ref[k]!==v)||r.exercise_id!==step.exercise.id)return fail("Neshoda odkazu na cvik");return checkedResult(step,{...r,key:step.key});});
+  const quality=document.app_fitko_set_quality;if(quality!==undefined&&(!Array.isArray(quality)||quality.length!==steps.length))return fail("Neplatné hodnocení sérií");
+  const results:SetResult[]=document.set_executions.map((r:Record<string,any>,i:number)=>{const step=steps[i];if(Object.entries(step.ref).some(([k,v])=>r.set_ref[k]!==v)||r.exercise_id!==step.exercise.id)return fail("Neshoda odkazu na cvik");return checkedResult(step,{...r,key:step.key,quality:quality?.[i]===null?undefined:quality?.[i]});});
   completeOpenSet(workout,library,results,{id:x.id,started_at:document.started_at,completed_at:document.completed_at,feedback:document.feedback,sessionRpe:document.app_fitko_session_rpe});
   return {id:x.id,document,workout,library,planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence)};
  });keys(executions);

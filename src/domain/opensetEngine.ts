@@ -5,7 +5,8 @@ type Document=Record<string,any>;
 export type SetRef={block:number;series:number;exercise:number;set:number};
 export type SetStep={key:string;ref:SetRef;round:number;exercise:BaseExercise;prescription:Document;rest?:Document;mode:string};
 export type Actual={value:number;unit?:string};
-export type SetResult={key:string;status:"skipped"|"partial"|"completed";started_at:string;completed_at:string;dimensions:Record<string,{value:number;unit?:string;completion:"met"|"partial"|"missed"|"not_logged"}>;rpe?:number;rest_actual?:number;feedback?:string};
+export type SetQuality={rir?:number;techniqueStable?:boolean};
+export type SetResult={quality?:SetQuality;key:string;status:"skipped"|"partial"|"completed";started_at:string;completed_at:string;dimensions:Record<string,{value:number;unit?:string;completion:"met"|"partial"|"missed"|"not_logged"}>;rpe?:number;rest_actual?:number;feedback?:string};
 const fail=(s:string):never=>{throw Error("OpenSet trénink: "+s);};
 const MAX_STEPS=4000;
 const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
@@ -51,7 +52,7 @@ function completion(target:Document,actual:number):"met"|"partial"|"missed"|"not
  return "not_logged"; // AMRAP/max require subjective or contextual evaluation.
 }
 const dates=(start:string,end:string)=>{if(!Number.isFinite(Date.parse(start))||!Number.isFinite(Date.parse(end))||Date.parse(start)>Date.parse(end))fail("Neplatný čas");};
-export function recordOpenSet(step:SetStep,input:{started_at:string;completed_at:string;actuals:Record<string,Actual>;skip?:boolean;rpe?:number;rest_actual?:number;feedback?:string}):SetResult{
+export function recordOpenSet(step:SetStep,input:{started_at:string;completed_at:string;actuals:Record<string,Actual>;skip?:boolean;rpe?:number;rest_actual?:number;feedback?:string;quality?:SetQuality}):SetResult{
  dates(input.started_at,input.completed_at);
  const dimensions:SetResult["dimensions"]={};
  if(input.skip&&Object.keys(input.actuals).length)fail("Přeskočená série nemá skutečné hodnoty");
@@ -66,9 +67,10 @@ export function recordOpenSet(step:SetStep,input:{started_at:string;completed_at
  }
  if(input.rpe!==undefined&&(!finite(input.rpe)||input.rpe<0||input.rpe>10))fail("Neplatné RPE");
  if(input.rest_actual!==undefined&&(!finite(input.rest_actual)||input.rest_actual<0))fail("Neplatný odpočinek");
+ const q=input.quality;if(q!==undefined&&(!q||typeof q!=="object"||Object.keys(q).some(k=>!["rir","techniqueStable"].includes(k))||q.rir!==undefined&&(!Number.isInteger(q.rir)||q.rir<0||q.rir>10)||q.techniqueStable!==undefined&&typeof q.techniqueStable!=="boolean"||input.skip))fail("Neplatné hodnocení techniky nebo RIR");
  const logged=Object.values(dimensions);
  const status=input.skip?"skipped":logged.length===step.prescription.dimensions.length&&logged.every(x=>x.completion==="met")?"completed":"partial";
- return {key:step.key,status,started_at:input.started_at,completed_at:input.completed_at,dimensions,...(input.rpe!==undefined?{rpe:input.rpe}:{}),...(input.rest_actual!==undefined?{rest_actual:input.rest_actual}:{}),...(input.feedback?{feedback:input.feedback}:{})};
+ return {key:step.key,status,...(q&&Object.keys(q).length?{quality:q}:{}),started_at:input.started_at,completed_at:input.completed_at,dimensions,...(input.rpe!==undefined?{rpe:input.rpe}:{}),...(input.rest_actual!==undefined?{rest_actual:input.rest_actual}:{}),...(input.feedback?{feedback:input.feedback}:{})};
 }
 export function completeOpenSet(workout:Document,library:ExerciseLibrary,results:SetResult[],meta:{id:string;started_at:string;completed_at:string;feedback?:string;sessionRpe?:number}){
  dates(meta.started_at,meta.completed_at);
@@ -77,6 +79,6 @@ export function completeOpenSet(workout:Document,library:ExerciseLibrary,results
  const steps=expandOpenSet(workout,library);
  if(results.length!==steps.length||results.some((r,i)=>r.key!==steps[i].key))fail("Neúplný nebo nesprávně seřazený trénink");
  for(const r of results){dates(r.started_at,r.completed_at);if(Date.parse(r.started_at)<Date.parse(meta.started_at)||Date.parse(r.completed_at)>Date.parse(meta.completed_at))fail("Série mimo čas tréninku");}
- const doc={openset_version:"1.2",type:"workout_execution",execution_id:meta.id,workout_ref:{workout_id:workout.id,...(workout.date?{date:workout.date}:{})},started_at:meta.started_at,completed_at:meta.completed_at,set_executions:results.map(({key,...r},i)=>({...r,set_ref:steps[i].ref,exercise_id:steps[i].exercise.id})),summary:{sets_completed:results.filter(r=>r.status==="completed").length,sets_skipped:results.filter(r=>r.status==="skipped").length},...(meta.feedback?{feedback:meta.feedback}:{}),...(meta.sessionRpe!==undefined?{x_extensions:["app_fitko"],app_fitko_session_rpe:meta.sessionRpe}:{})};
+ const doc={openset_version:"1.2",type:"workout_execution",execution_id:meta.id,workout_ref:{workout_id:workout.id,...(workout.date?{date:workout.date}:{})},started_at:meta.started_at,completed_at:meta.completed_at,set_executions:results.map(({key,quality,...r},i)=>({...r,set_ref:steps[i].ref,exercise_id:steps[i].exercise.id})),summary:{sets_completed:results.filter(r=>r.status==="completed").length,sets_skipped:results.filter(r=>r.status==="skipped").length},...(meta.feedback?{feedback:meta.feedback}:{}),...(meta.sessionRpe!==undefined||results.some(r=>r.quality)?{x_extensions:["app_fitko"]}:{}),...(meta.sessionRpe!==undefined?{app_fitko_session_rpe:meta.sessionRpe}:{}),...(results.some(r=>r.quality)?{app_fitko_set_quality:results.map(r=>r.quality??null)}:{})};
  return validateOpenSet(doc);
 }

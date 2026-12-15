@@ -95,7 +95,7 @@ export async function appendOpenSetResult(expected:ActiveOpenSet,result:SetResul
  const step=expandOpenSet(current.workout,current.library)[current.results.length];
  if(!step||step.key!==result.key)return invalid("Nesprávné pořadí sérií");
  const actuals=Object.fromEntries(Object.entries(result.dimensions).map(([k,v])=>[k,{value:v.value,...(v.unit!==undefined?{unit:v.unit}:{})}]));
- const checked=recordOpenSet(step,{actuals,skip:result.status==="skipped",started_at:result.started_at,completed_at:result.completed_at,rpe:result.rpe,rest_actual:result.rest_actual,feedback:result.feedback});
+ const checked=recordOpenSet(step,{actuals,skip:result.status==="skipped",started_at:result.started_at,completed_at:result.completed_at,rpe:result.rpe,rest_actual:result.rest_actual,feedback:result.feedback,quality:result.quality});
  if(Date.parse(checked.started_at)<Date.parse(current.startedAt))return invalid("Série začíná před tréninkem");
  const rest=seconds(step.rest);
  const next={...current,token:uuid(),results:[...current.results,checked],timer:undefined,restUntil:checked.status!=="skipped"&&rest&&current.results.length+1<expandOpenSet(current.workout,current.library).length?Date.now()+rest*1000:undefined};tx.objectStore("active").put(next);return next;
