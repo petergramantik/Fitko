@@ -1,0 +1,23 @@
+# V3.4 – lokalizace knihovny cviků
+
+## Závazný překladatelský standard
+
+Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat jméno, popis a existující aliasy každé položky podle jejího skutečného zdrojového obsahu. Nevymýšlet další fáze, bezpečnostní sliby nebo návody, které v originálu nejsou. Odbornou terminologii vyjádřit srozumitelným českým označením, při prvním použití uvést užitečný odborný ekvivalent v závorce (např. „ohýbání paže v lokti (flexe)“, „svaly zadní strany stehen (hamstringy)“). Nepřekládat stabilní identifikátory a taxonomické kódy; jejich zobrazované názvy lokalizovat samostatným slovníkem. Zachovat význam, jednotky, pořadí instrukcí, dýchání a omezení. Neoznačovat překlad za odborně recenzovaný bez doložené recenze. Problematická místa originálu evidovat odděleně, neopravovat je potichu.
+
+## Zdrojová data a kontrola
+
+- `public/spec/catalog-base.json`: 937 převzatých cviků (50 OpenSet, 887 Free Exercise DB), všechny mají původní anglický název a popis. Build doplní dalších 45 vlastních českých definic, celkem 982 položek.
+- Překladové soubory v `build/localization/cs/` jsou zdrojové vstupy pro generování nativní OpenSet jazykové mapy, nikoli nová databáze nebo nový výměnný formát. Každý překlad je vázán na původní ID a přesný zdrojový text; změna zdroje vyžaduje kontrolu překladu.
+- OpenSet 1.2 podporuje lokalizované name, description a aliases. Při generování zachovat původní anglický text beze změny. Původní české názvy a popisy vlastních cviků zachovat.
+- Finální release až po pokrytí všech 937 převzatých položek a kontrole výsledných 982 cviků; chybějící překlad se nesmí vydávat za hotový.
+
+## Kompatibilita – plán implementace
+
+- Nová revize distribuované knihovny, neboť stejná verze uložené knihovny je v IndexedDB neměnná. Nepřepisovat uložené knihovny ani historii. Pro starší kompatibilní definice doplňovat jazyk při zobrazení podle stejného ID a ověřené identity pohybu; testovat i kopírované cviky v soukromých knihovnách, aktivní trénink a export.
+- Otisk Plus používá primární popis (en před cs); přidání cs ke stávajícímu en nesmí změnit původní anglický text ani otisk. U původně českých cviků neprovádět změnu otisku přidáním nového anglického primárního popisu.
+- Volba jazyka zařízení (BCP 47), lokální ruční volba a deterministický fallback. Vyhledávání napříč všemi dostupnými názvy a aliasy. Plus lokalizace bude sjednocena s volbou jazyka.
+- Přidat testy schématu, zdrojové shody, kompletnosti, otisků a zpětné kompatibility. Před vydáním ověřit offline chování i skutečné UI.
+
+## Stav
+
+První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Zbývá 887 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
