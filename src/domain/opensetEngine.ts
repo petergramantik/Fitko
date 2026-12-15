@@ -11,7 +11,7 @@ const fail=(s:string):never=>{throw Error("OpenSet trénink: "+s);};
 const MAX_STEPS=4000;
 const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
 const positiveInt=(n:unknown):n is number=>finite(n)&&Number.isSafeInteger(n)&&n>0;
-const modeSet=new Set(["SEQUENTIAL","CIRCUIT","SUPERSET","INTERVAL","TABATA","LADDER","CLUSTER","FOR_TIME"]);
+const modeSet=new Set(["SEQUENTIAL","CIRCUIT","SUPERSET","INTERVAL","TABATA","LADDER","CLUSTER","FOR_TIME","EMOM"]);
 export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[]{
  validateOpenSet(workout);resolveExerciseReferences(workout,library);
  const lookup=new Map(library.exercises.map(e=>[e.id,e])),out:SetStep[]=[];
@@ -19,6 +19,7 @@ export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[
   const mode=s.execution_mode;
   // Do not silently flatten time-governed modes with no agreed completion rule.
   if(!modeSet.has(mode))fail("Režim zatím není podporovaný: "+mode);
+  if(mode==="EMOM"&&(!s.rounds||s.rounds.type!=="fixed"))fail("EMOM vyžaduje pevný počet minut");
   if(s.rounds&&s.rounds.type!=="fixed")fail("Počet kol musí být pevný");
   const rounds=s.rounds?.value??1;if(!positiveInt(rounds)||rounds>1000)fail("Neplatný počet kol");
   function add(ei:number,ti:number,round:number){
@@ -27,6 +28,7 @@ export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[
    if(!ex)return fail("Neznámý cvik");
    // Set-level rounds are a recorded dimension, not a series repeat count.
    if(p.rounds?.type==="fixed"&&!positiveInt(p.rounds.value))fail("Neplatný počet kol cviku");
+   if(mode==="EMOM"&&(p.rest_after??s.rest_after)&&seconds(p.rest_after??s.rest_after)!==0)fail("EMOM používá zbytek minuty jako odpočinek; další pauza není podporována");
    const ref={block:bi,series:si,exercise:ei,set:ti};
    out.push({key:[bi,si,ei,ti,round].join(":"),ref,round,exercise:ex,prescription:p,rest:p.rest_after??s.rest_after,mode});
   }
@@ -83,4 +85,12 @@ export function completeOpenSet(workout:Document,library:ExerciseLibrary,results
  for(const r of results){dates(r.started_at,r.completed_at);if(Date.parse(r.started_at)<Date.parse(meta.started_at)||Date.parse(r.completed_at)>Date.parse(meta.completed_at))fail("Série mimo čas tréninku");}
  const doc={openset_version:"1.2",type:"workout_execution",execution_id:meta.id,workout_ref:{workout_id:workout.id,...(workout.date?{date:workout.date}:{})},started_at:meta.started_at,completed_at:meta.completed_at,set_executions:results.map(({key,quality,...r},i)=>({...r,set_ref:steps[i].ref,exercise_id:steps[i].exercise.id})),summary:{sets_completed:results.filter(r=>r.status==="completed").length,sets_skipped:results.filter(r=>r.status==="skipped").length},...(meta.feedback?{feedback:meta.feedback}:{}),...(meta.sessionRpe!==undefined||results.some(r=>r.quality)?{x_extensions:["app_fitko"]}:{}),...(meta.sessionRpe!==undefined?{app_fitko_session_rpe:meta.sessionRpe}:{}),...(results.some(r=>r.quality)?{app_fitko_set_quality:results.map(r=>r.quality??null)}:{})};
  return validateOpenSet(doc);
+}
+
+export type EmomClock={seriesKey:string;startedAt:number};
+export const seriesKey=(step:SetStep)=>[step.ref.block,step.ref.series].join(":");
+export function emomWindow(step:SetStep,clock:EmomClock|undefined,now:number){
+ if(step.mode!=="EMOM"||!clock||clock.seriesKey!==seriesKey(step))return undefined;
+ const startsAt=clock.startedAt+step.round*60000,endsAt=startsAt+60000;
+ return {startsAt,endsAt,waitMs:Math.max(0,startsAt-now),remainingMs:Math.max(0,endsAt-Math.max(now,startsAt)),overrunMs:Math.max(0,now-endsAt)};
 }

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {validateLibrary} from "../src/domain/opensetValidation.ts";
-import {expandOpenSet,recordOpenSet,completeOpenSet,seconds} from "../src/domain/opensetEngine.ts";
+import {expandOpenSet,recordOpenSet,completeOpenSet,seconds,emomWindow,seriesKey} from "../src/domain/opensetEngine.ts";
 const lib=validateLibrary(JSON.parse(readFileSync(new URL("../public/spec/catalog-base.json",import.meta.url),"utf8")));
 const set={dimensions:["reps","load"],reps:{type:"range",min:8,max:12},load:{type:"fixed",value:20,unit:"kg"}};
 const workout=(mode="SEQUENTIAL")=>({openset_version:"1.2",type:"workout",id:"demo",name:"Demo",library:{id:lib.id,version:lib.version},blocks:[{series:[{execution_mode:mode,rounds:{type:"fixed",value:2},rest_after:{type:"fixed",value:30,unit:"s"},exercises:[{exercise_id:"bench_press",sets:[set,set]},{exercise_id:"back_squat",sets:[set,set]}]}]}]});
@@ -26,7 +26,17 @@ test("native execution records only actual values and preserves canonical refere
 });
 
 test("FOR_TIME preserves fixed round order and actual elapsed session time",()=>{
- const w=workout("FOR_TIME"),steps=expandOpenSet(w,lib),start="2026-12-15T12:00:00Z",end="2026-12-15T12:04:00Z";assert.equal(steps.length,8);assert.deepEqual(steps.slice(0,4).map(s=>s.exercise.id),["bench_press","back_squat","bench_press","back_squat"]);const result=completeOpenSet(w,lib,steps.map(s=>recordOpenSet(s,{started_at:start,completed_at:end,actuals:{reps:{value:10},load:{value:20,unit:"kg"}}})),{id:"for_time",started_at:start,completed_at:end});assert.equal(Date.parse(result.completed_at)-Date.parse(result.started_at),240000);assert.throws(()=>expandOpenSet(workout("EMOM"),lib),/není podporovaný/);
+ const w=workout("FOR_TIME"),steps=expandOpenSet(w,lib),start="2026-12-15T12:00:00Z",end="2026-12-15T12:04:00Z";assert.equal(steps.length,8);assert.deepEqual(steps.slice(0,4).map(s=>s.exercise.id),["bench_press","back_squat","bench_press","back_squat"]);const result=completeOpenSet(w,lib,steps.map(s=>recordOpenSet(s,{started_at:start,completed_at:end,actuals:{reps:{value:10},load:{value:20,unit:"kg"}}})),{id:"for_time",started_at:start,completed_at:end});assert.equal(Date.parse(result.completed_at)-Date.parse(result.started_at),240000);assert.throws(()=>expandOpenSet(workout("EMOM"),lib),/další pauza/);
 });
 
 test("rounds within a set are recorded, not silently multiplied",()=>{const w=workout();const p=w.blocks[0].series[0].exercises[0].sets[0];w.blocks[0].series[0].exercises[0].sets[0]={dimensions:["rounds"],rounds:{type:"fixed",value:3}};const steps=expandOpenSet(w,lib);assert.equal(steps.length,8);const t="2026-12-15T12:00:00Z";const result=recordOpenSet(steps[0],{started_at:t,completed_at:t,actuals:{rounds:{value:3}}});assert.equal(result.dimensions.rounds.value,3);assert.equal(result.status,"completed");assert.throws(()=>recordOpenSet(steps[0],{started_at:t,completed_at:t,actuals:{rounds:{value:2.5}}}));});
+
+test("EMOM requires finite rounds and preserves continuous minute boundaries",()=>{
+ const w=workout("EMOM");delete w.blocks[0].series[0].rest_after;const steps=expandOpenSet(w,lib);
+ assert.equal(steps.length,8);const clock={seriesKey:seriesKey(steps[0]),startedAt:100000};
+ assert.equal(emomWindow(steps[0],clock,120000).remainingMs,40000);
+ assert.equal(emomWindow(steps[4],clock,120000).waitMs,40000);
+ assert.equal(emomWindow(steps[4],clock,170000).remainingMs,50000);
+ assert.equal(emomWindow(steps[0],clock,170000).overrunMs,10000);
+ delete w.blocks[0].series[0].rounds;assert.throws(()=>expandOpenSet(w,lib),/pevný počet minut/);
+});

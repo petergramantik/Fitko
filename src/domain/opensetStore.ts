@@ -1,5 +1,5 @@
 import {validateOpenSet,validateLibrary,resolveExerciseReferences,type ExerciseLibrary} from "./opensetValidation.ts";
-import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,type SetResult} from "./opensetEngine.ts";
+import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,emomWindow,seriesKey,type EmomClock,type SetResult} from "./opensetEngine.ts";
 import {decodeFitPlus,encodeFitPlus,plusCompatible,type FitPlus} from "./fitplus.ts";
 
 import {automaticNativeRevision} from "./opensetCoach.ts";
@@ -9,7 +9,7 @@ export type StoredWorkout={id:string;document:Document;importedAt:number;token:s
 export type StoredExecution={id:string;document:Document;workout:Document;library:ExerciseLibrary;planId:string;calendarOccurrence?:OccurrenceRef};
 export type StoredPlus={id:string;manifest:FitPlus;bytes:Uint8Array;importedAt:number};
 export type NativeTimer={key:string;remainingMs:number;deadline?:number};
-export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[];timer?:NativeTimer;restUntil?:number};
+export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[];timer?:NativeTimer;restUntil?:number;emom?:EmomClock};
 const DB="fitko-openset";
 const stores=["workouts","executions","plus","libraries","active","plusSelection"] as const;
 type Store=typeof stores[number];
@@ -128,11 +128,14 @@ export async function appendOpenSetResult(expected:ActiveOpenSet,result:SetResul
  const next=await changeActive(expected,(tx,current)=>{
  const step=expandOpenSet(current.workout,current.library)[current.results.length];
  if(!step||step.key!==result.key)return invalid("Nesprávné pořadí sérií");
+ if(step.mode==="EMOM"){const window=emomWindow(step,current.emom,Date.now());if(!window||window.waitMs>0)return invalid("Nejprve spusť příslušnou minutu EMOM");if(Date.parse(result.started_at)<window.startsAt)return invalid("Série začíná před příslušnou minutou EMOM");}
  const actuals=Object.fromEntries(Object.entries(result.dimensions).map(([k,v])=>[k,{value:v.value,...(v.unit!==undefined?{unit:v.unit}:{})}]));
  const checked=recordOpenSet(step,{actuals,skip:result.status==="skipped",started_at:result.started_at,completed_at:result.completed_at,rpe:result.rpe,rest_actual:result.rest_actual,feedback:result.feedback,quality:result.quality});
  if(Date.parse(checked.started_at)<Date.parse(current.startedAt))return invalid("Série začíná před tréninkem");
- const rest=seconds(step.rest);
- const next={...current,token:uuid(),results:[...current.results,checked],timer:undefined,restUntil:checked.status!=="skipped"&&rest&&current.results.length+1<expandOpenSet(current.workout,current.library).length?Date.now()+rest*1000:undefined};tx.objectStore("active").put(next);return next;
+ const rest=step.mode==="EMOM"?undefined:seconds(step.rest);
+ const following=expandOpenSet(current.workout,current.library)[current.results.length+1];
+ const emom=following?.mode==="EMOM"&&current.emom?.seriesKey===seriesKey(following)?current.emom:undefined;
+ const next={...current,token:uuid(),results:[...current.results,checked],timer:undefined,emom,restUntil:checked.status!=="skipped"&&rest&&current.results.length+1<expandOpenSet(current.workout,current.library).length?Date.now()+rest*1000:undefined};tx.objectStore("active").put(next);return next;
  });notify();return next;
 }
 export async function finishOpenSet(expected:ActiveOpenSet,feedback?:string,sessionRpe?:number){
@@ -200,4 +203,14 @@ export async function saveOpenSetTimer(expected:ActiveOpenSet,timer:NativeTimer|
 }
 export async function clearOpenSetRest(expected:ActiveOpenSet){
  const next=await changeActive(expected,(tx,current)=>{const next={...current,token:uuid(),restUntil:undefined};tx.objectStore("active").put(next);return next;});notify();return next;
+}
+
+export async function startEmomClock(expected:ActiveOpenSet){
+ const next=await changeActive(expected,(tx,current)=>{
+  const step=expandOpenSet(current.workout,current.library)[current.results.length];
+  if(!step||step.mode!=="EMOM"||step.round!==0)return invalid("Časovač EMOM lze spustit jen na začátku série");
+  if(current.emom)return invalid("Časovač EMOM již běží");
+  const next={...current,token:uuid(),emom:{seriesKey:seriesKey(step),startedAt:Date.now()}};
+  tx.objectStore("active").put(next);return next;
+ });notify();return next;
 }

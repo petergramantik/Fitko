@@ -1,7 +1,7 @@
 import type {Data} from "./data.ts";
 import {validateOpenSet,validateLibrary,type ExerciseLibrary} from "./opensetValidation.ts";
 import {decodeFitPlus,plusCompatible} from "./fitplus.ts";
-import {expandOpenSet,recordOpenSet,completeOpenSet,seconds,type SetResult} from "./opensetEngine.ts";
+import {expandOpenSet,recordOpenSet,completeOpenSet,seconds,seriesKey,type SetResult} from "./opensetEngine.ts";
 import type {OpenSetSnapshot,StoredWorkout,StoredExecution,ActiveOpenSet,StoredPlus,PlusSelection} from "./opensetStore.ts";
 import {sha256} from "./mediaArchive.ts";
 const MiB=1024**2;
@@ -54,7 +54,9 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
   const steps=expandOpenSet(workout,library),results=rows(x.results,steps.length).map((r,i)=>checkedResult(steps[i],r));
   if(results.some(r=>Date.parse(r.started_at)<Date.parse(x.startedAt)))return fail("Neplatný čas rozpracovaného tréninku");
   const next=steps[results.length];let timer:ActiveOpenSet["timer"];if(x.timer!==undefined){const t=x.timer,d=next&&seconds(next.prescription.duration??next.prescription.duration_per_side);if(!obj(t)||!next||t.key!==next.key||d===undefined||typeof t.remainingMs!=="number"||!Number.isFinite(t.remainingMs)||t.remainingMs<0||t.remainingMs>d*1000||t.deadline!==undefined&&!time(t.deadline))return fail("Neplatný časovač");timer={key:t.key,remainingMs:t.deadline===undefined?t.remainingMs:Math.max(0,Math.min(t.remainingMs,t.deadline-b.createdAt))};}
-  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer};
+  let emom:ActiveOpenSet["emom"];
+  if(x.emom!==undefined){const c=x.emom;if(!obj(c)||!next||next.mode!=="EMOM"||c.seriesKey!==seriesKey(next)||!time(c.startedAt)||c.startedAt<Date.parse(x.startedAt)||c.startedAt>b.createdAt)return fail("Neplatný časovač EMOM");emom={seriesKey:c.seriesKey,startedAt:c.startedAt};}
+  return {id:"active",token:crypto.randomUUID(),planId:x.planId,calendarOccurrence:calendar(x.calendarOccurrence),workout,library,startedAt:x.startedAt,results,timer,emom};
  });
  const archives=new Map<string,Uint8Array>();let total=0;
  if(Object.keys(b.archives).length>1000)fail("Příliš mnoho archivů");
