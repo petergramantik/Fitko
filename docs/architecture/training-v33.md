@@ -18,3 +18,7 @@ Jednotkové testy klasifikace, sdílení a statického UI pravidla, regresní te
 ## V3.3.1 – mobilní rozložení odebraných tréninků
 
 Karta Dnes: záhlaví Odebrané tréninky sjednocené s Oblíbenými (ikona, název, počet, šipka). Řádky používají grid s pružným názvem a tlačítkem Obnovit s vlastní automatickou šířkou a minimální výškou 44 px; globální 100% šířka sekundárního tlačítka se zde neuplatní. Funkce obnovy, datum a uložená data beze změny. Regrese kontroluje šířku, zalamování, dotykovou plochu a nepřetékání při 320, 360 a 412 px v Chromium i WebKit.
+
+## V3.3.2 – naplánované aktivity a AUTO rozložení
+
+Naplánovaná aktivita bez OpenSet předpisu má modrý (#60A5FA) rámeček, nadpis, ikonu a akci. OpenSet trénink zůstává zelený. AUTO používá dynamickou výšku viewportu, bezpečné okraje, nesmršťující se prvky a kompaktní společný řádek ukončení/zrušení; při nedostatku výšky lze obsah posunout, žádné překrývání. Modal techniky a nastavení je ukotven k viewportu. Akce a jejich datová sémantika beze změny. Testy: skutečné barvy a geometrie/klikatelnost AUTO na 320×568, 360×640, 412×700 a 640×360. Další schválené bloky (V3.4 lokalizace, V3.5 nezávislé Plus moduly, V3.6 obsah) nejsou součástí tohoto vydání.

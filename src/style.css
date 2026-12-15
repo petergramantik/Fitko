@@ -971,3 +971,24 @@ textarea.field {
 .fit-calendar-grid button.selected{border-color:var(--accent);color:var(--accent)}
 .fit-time-options{display:flex;gap:8px}
 .fit-time-options>*{flex:1;min-width:0}
+
+/* V3.3.2: planned activity and AUTO viewport safety. */
+.dash-v31>.daily-activity{--activity:#60a5fa;border-color:var(--activity);padding:13px}
+.dash-v31 .daily-activity-head{gap:8px;margin:6px 0 12px}
+.dash-v31 .daily-activity-head>div{flex:1;min-width:0}
+.dash-v31 .daily-activity-head h2{color:var(--activity);font-size:24px;margin:0 0 4px;overflow-wrap:anywhere}
+.dash-v31 .daily-activity-head svg{color:var(--activity)}
+.dash-v31 .daily-activity .activity-open{width:100%;margin:0;border-color:var(--activity);color:var(--activity)}
+.auto-player{height:100vh;height:100dvh;bottom:auto;min-width:0;max-width:100%;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow-x:hidden;overflow-y:auto;scroll-padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.auto-player>*{flex-shrink:0;min-width:0}
+.auto-clock{flex:0 0 auto;container-type:inline-size;width:min(72vw,330px,44vh);width:min(72vw,330px,clamp(112px,calc(100dvh - 500px),44dvh));max-width:100%;aspect-ratio:1/1}
+.auto-clock strong{font-size:clamp(25px,22cqw,90px)}
+.auto-technique.secondary{margin:0;min-height:44px}
+.auto-controls .auto-play{flex:0 0 72px}
+.auto-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;flex-shrink:0}
+.auto-actions>button{width:100%;min-width:0;min-height:44px;height:auto;margin:0;align-self:stretch;padding:9px 8px;overflow-wrap:anywhere}
+.auto-actions>.auto-cancel:only-child{grid-column:1/-1}
+.auto-modal{position:fixed;inset:0;box-sizing:border-box;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.auto-modal>*{flex-shrink:0;min-width:0}
+@media (max-height:680px){.auto-player{gap:8px}.auto-status{margin:0}.auto-player h1{font-size:clamp(20px,5.5vw,28px)}.auto-next{padding:8px}.auto-controls .auto-play{width:58px;height:58px;flex-basis:58px}}
+@media (orientation:landscape) and (max-height:520px){.auto-clock{width:min(32vw,36dvh,180px)}}
