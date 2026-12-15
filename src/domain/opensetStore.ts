@@ -26,16 +26,34 @@ function guard(tx:IDBTransaction,work:()=>void,failed:(e:unknown)=>void){const q
 function notify(){if(typeof window!=="undefined")window.dispatchEvent(new Event("fitko-openset-changed"));}
 const invalid=(why:string):never=>{throw Error("OpenSet úložiště: "+why);};
 const uuid=()=>crypto.randomUUID();
-export async function importOpenSetWorkout(value:unknown,library:ExerciseLibrary){
- const document=structuredClone(validateOpenSet(value));
- if(document.type!=="workout")return invalid("Očekáván samostatný workout");
- if(typeof document.id!=="string"||!document.id.trim())document.id=uuid();
- document.library={id:document.library?.id??library.id,version:document.library?.version??library.version};
- resolveExerciseReferences(document,library);expandOpenSet(document,library);
- const item:StoredWorkout={id:uuid(),document,importedAt:Date.now(),token:uuid()};
- await installOpenSetLibrary(library);
- await request("workouts","readwrite",s=>s.add(item));notify();return item;
+export async function importOpenSetCollection(items:{document:unknown;library:ExerciseLibrary}[]){
+ if(!items.length||items.length>100)return invalid("Kolekce musí obsahovat 1 až 100 tréninků");
+ const libraries=new Map<string,ExerciseLibrary>();
+ const prepared=items.map(({document:value,library})=>{
+  const document=structuredClone(validateOpenSet(value));
+  if(document.type!=="workout")return invalid("Očekáván samostatný workout");
+  if(typeof document.id!=="string"||!document.id.trim())document.id=uuid();
+  document.library={id:document.library?.id??library.id,version:document.library?.version??library.version};
+  const checked=structuredClone(validateLibrary(library));
+  resolveExerciseReferences(document,checked);expandOpenSet(document,checked);
+  const key=JSON.stringify([checked.id,checked.version]),previous=libraries.get(key);
+  if(previous&&JSON.stringify(previous)!==JSON.stringify(checked))return invalid("Konflikt verzí knihovny");
+  libraries.set(key,checked);
+  return {id:uuid(),document,importedAt:Date.now(),token:uuid()} satisfies StoredWorkout;
+ });
+ const db=await open();try{await new Promise<void>((resolve,reject)=>{
+  const tx=db.transaction(["workouts","libraries","recovery"],"readwrite"),s=tx.objectStore("libraries");let failure:unknown;
+  guard(tx,()=>{let left=libraries.size;
+   for(const [id,library] of libraries){const q=s.get(id);q.onsuccess=()=>{try{
+    if(q.result&&JSON.stringify(q.result.library)!==JSON.stringify(library))throw Error("Stejná verze knihovny má odlišný obsah");
+    if(!q.result)s.add({id,library});
+    if(!--left)for(const p of prepared)tx.objectStore("workouts").add(p);
+   }catch(e){failure=e;tx.abort();}};}
+  },e=>{failure=e;});
+  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
+ });}finally{db.close();}notify();return prepared;
 }
+export async function importOpenSetWorkout(value:unknown,library:ExerciseLibrary){return (await importOpenSetCollection([{document:value,library}]))[0];}
 export const listOpenSetWorkouts=()=>request<StoredWorkout[]>("workouts","readonly",s=>s.getAll());
 export async function removeOpenSetWorkout(id:string){await request("workouts","readwrite",s=>s.delete(id));notify();}
 export const listOpenSetExecutions=()=>request<StoredExecution[]>("executions","readonly",s=>s.getAll());

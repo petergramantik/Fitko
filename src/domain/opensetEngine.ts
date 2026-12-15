@@ -11,7 +11,7 @@ const fail=(s:string):never=>{throw Error("OpenSet trénink: "+s);};
 const MAX_STEPS=4000;
 const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
 const positiveInt=(n:unknown):n is number=>finite(n)&&Number.isSafeInteger(n)&&n>0;
-const modeSet=new Set(["SEQUENTIAL","CIRCUIT","SUPERSET","INTERVAL","TABATA","LADDER","CLUSTER"]);
+const modeSet=new Set(["SEQUENTIAL","CIRCUIT","SUPERSET","INTERVAL","TABATA","LADDER","CLUSTER","FOR_TIME"]);
 export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[]{
  validateOpenSet(workout);resolveExerciseReferences(workout,library);
  const lookup=new Map(library.exercises.map(e=>[e.id,e])),out:SetStep[]=[];
