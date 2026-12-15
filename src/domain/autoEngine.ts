@@ -1,8 +1,8 @@
-import {recordOpenSet,seconds,type Actual,type SetStep,type SetResult} from "./opensetEngine.ts";
+import {recordOpenSet,seconds,type Actual,type SetStep,type SetResult,type SetQuality} from "./opensetEngine.ts";
 
 export type AutoPhase="prepare"|"exercise"|"rest"|"manual"|"done";
 export type AutoState={phase:AutoPhase;remainingMs:number;totalMs:number;startedAt:number;activeMs:number;restMs:number};
-export type AutoAction={type:"tick";ms:number}|{type:"skip"}|{type:"restart"}|{type:"manual";actuals:Record<string,Actual>;skip?:boolean;rpe?:number}|{type:"end"};
+export type AutoAction={type:"tick";ms:number}|{type:"skip"}|{type:"restart"}|{type:"manual";actuals:Record<string,Actual>;skip?:boolean;rpe?:number;quality?:SetQuality}|{type:"end"};
 const validMs=(n:unknown):n is number=>typeof n==="number"&&Number.isSafeInteger(n)&&n>=0;
 const durationMs=(step:SetStep)=>{const s=seconds(step.prescription.duration);return step.prescription.dimensions.length===1&&step.prescription.dimensions[0]==="duration"&&s!==undefined&&s>0?Math.round(s*1000):undefined;};
 export function isPauseExercise(step:SetStep){const name=step.exercise.name,labels=typeof name==="string"?[name]:Object.values(name);return [step.exercise.id,...labels].some(n=>/^(?:pauza|odpočinek|rest|pause|break)$/iu.test(n.trim()));}
@@ -61,7 +61,7 @@ export function advanceAuto(steps:SetStep[],previous:SetResult[],state:AutoState
   s={...s,remainingMs:s.totalMs,startedAt:now};
  }else if(action.type==="manual"){
   if(!step||s.phase!=="manual")throw Error("Tento úsek se nezapisuje ručně.");
-  record(recordOpenSet(step,{actuals:action.actuals,skip:action.skip,rpe:action.rpe,started_at:new Date(s.startedAt).toISOString(),completed_at:new Date(now).toISOString()}));
+  record(recordOpenSet(step,{actuals:action.actuals,skip:action.skip,rpe:action.rpe,quality:action.quality,started_at:new Date(s.startedAt).toISOString(),completed_at:new Date(now).toISOString()}));
  }else if(action.type==="end"){
   if(s.phase==="rest")endRest();
   if(s.phase==="exercise"&&steps[results.length]&&s.remainingMs<s.totalMs)results.push(recordTimed(steps[results.length],s,now,false));
