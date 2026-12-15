@@ -10,3 +10,12 @@ test("retired personal presets and parallel plan modules are absent from applica
   assert.deepEqual(storedSourcePlans(emptyLocalDocument), []);
   assert.deepEqual(storedSourcePlans({ ...emptyLocalDocument, sessions: [{ id: "old" }] }), []);
 });
+
+import { readFileSync } from "node:fs";
+test("retired screen styles stay removed while current library and timer styles remain", () => {
+  const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+  for (const name of ["exercise-log","set-inputs","plan-ex","plan-item","training-set","training-active","rest-display","session-note","plan-exercise","plan-exercise-name","plan-exercise-head","plan-exercise-content","plan-exercise-swap","plan-alternatives","plan-alternative-options","weekly-exercises","timed-plans","timed-player","timed-new","timed-technique","timed-edit-step"]) assert.doesNotMatch(css,new RegExp("\\."+name+"(?![\\w-])"),name);
+  assert.match(css,/\.timed-clock\s*\{/);
+  assert.match(css,/\.library-exercise\[open\] > summary\s*\{/);
+  assert.match(css,/\.timed-moves\s*\{/);
+});
