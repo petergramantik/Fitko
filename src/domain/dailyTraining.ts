@@ -47,7 +47,8 @@ export function addDaily(data:Data,date:string,plan:StoredWorkout,kind:Occurrenc
  const s=dailySelection(data,date),key=dailyCardKey(plan,kind);
  const group=workoutGroup(plan.document,kind);
  const related=(p:StoredWorkout)=>p.id===plan.id||!!group&&workoutGroup(p.document,kindOf(p))?.id===group.id;
- const existing=entries.find(e=>e.date===date&&e.status!=="cancelled"&&e.event?.openSetWorkoutId===plan.id);
+ if(entries.some(e=>e.date===date&&e.status==="completed"&&e.event?.openSetWorkoutId===plan.id))return data;
+ const existing=entries.find(e=>e.date===date&&["planned","confirmed"].includes(e.status)&&e.event?.openSetWorkoutId===plan.id);
  const duration=plannedMinutes(plan,library);
  const event:CalendarEvent={id:eventId,title,kind:kind==="hiit"||kind==="mobility"?"other":kind,date,openSetWorkoutId:plan.id,durationMin:duration.minutes,intensity:"moderate",recurrence:"none",note:duration.estimated?"Ručně přidáno na Dnes. Délka je výchozí odhad (60 min).":"Ručně přidáno na Dnes."};
  const manualIds=[...s.manualIds.filter(id=>!plans.some(p=>p.id===id&&related(p))&&id!==plan.id),plan.id];
