@@ -72,9 +72,9 @@ async function start(page:Page,name:string){await page.locator("article").filter
 async function record(page:Page){await page.getByLabel(/^reps:/).fill("8");await page.getByLabel(/^load:/).fill("20");await page.getByRole("button",{name:"Potvrdit sérii"}).click();}
 async function settings(page:Page){await page.getByRole("button",{name:"Více",exact:true}).click();await page.getByRole("button",{name:"Nastavení a zálohy"}).click();}
 async function backup(page:Page){await settings(page);const event=page.waitForEvent("download");await page.getByRole("button",{name:"Exportovat úplnou zálohu OpenSet"}).click();return JSON.parse((await readFile((await (await event).path())!)).toString());}
-async function library(page:Page){await page.getByRole("button",{name:"Více",exact:true}).click();await page.getByRole("button",{name:"Knihovna cviků"}).click();await expect(page.getByText(/994 z 994 cviků/)).toBeVisible();}
+async function library(page:Page){await page.getByRole("button",{name:"Více",exact:true}).click();await page.getByRole("button",{name:"Knihovna cviků"}).click();await expect(page.getByText(/982 z 982 cviků/)).toBeVisible();}
 test("fresh native installation is empty and catalog includes all source records",async({app,page})=>{
- await openControlled(page,app.url);const c=await catalog(page);expect(c.exercises).toHaveLength(994);expect(c.exercises.filter((e:{id:string})=>e.id.startsWith("fedb_"))).toHaveLength(887);await openTraining(page);await expect(page.getByText("Žádný nový OpenSet trénink.")).toBeVisible();
+ await openControlled(page,app.url);const c=await catalog(page);expect(c.exercises).toHaveLength(982);expect(c.exercises.filter((e:{id:string})=>e.id.startsWith("fedb_"))).toHaveLength(887);await openTraining(page);await expect(page.getByText("Žádný nový OpenSet trénink.")).toBeVisible();
  const data=await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!));expect(data.planFormat).toBe(3);expect(data.workouts).toEqual([]);await library(page);
 });
 test("OpenSet workout survives offline reload and completes exactly once",async({app,page,context})=>{
@@ -276,4 +276,25 @@ test("collection import persists all workouts with phase metadata",async({app,pa
  await importWorkout(page,{openset_version:"1.2",type:"program",id:"test_program",name:"Test program",phases:[{name:"Phase",week_start:1,week_end:2,workouts:[a,b]}]});
  await expect(page.getByRole("heading",{name:"Phase A",exact:true})).toBeVisible();await expect(page.getByRole("heading",{name:"Phase B",exact:true})).toBeVisible();
  const saved=await backup(page);expect(saved.snapshot.workouts).toHaveLength(2);expect(saved.snapshot.workouts.every((p:any)=>p.document.app_fitko_collection.phase==="Phase")).toBeTruthy();
+});
+
+test("reused source exercise retains Czech Plus and actual load in mixed library offline",async({app,page,context})=>{
+ await openControlled(page,app.url);const base=await catalog(page);
+ const exercise=structuredClone(base.exercises.find((e:{id:string})=>e.id==="fedb_one_arm_dumbbell_row"));
+ expect(exercise).toBeTruthy();expect(base.exercises.some((e:{id:string})=>e.id==="fitko_db_row")).toBeFalsy();
+ for(const k of ["progressions","regressions","variations"])delete exercise[k];
+ const mixed={openset_version:"1.2",type:"exercise_library",id:"test_source_reuse",name:"Test source reuse",version:"1.0.0",provider:"Test",license:"Unlicense",exercises:[exercise]};
+ await importWorkout(page,mixed);
+ const doc=await fixture(page,"Source reuse test");doc.library={id:mixed.id,version:mixed.version};
+ Object.assign(doc,{x_extensions:["app_fitko"]});
+ doc.blocks[0].series[0].exercises=[{exercise_id:exercise.id,note:"Synthetic movement instruction",sets:[{dimensions:["reps"],reps:{type:"fixed",value:8},app_fitko_record_load:"per_hand"}]}] as any;
+ await importWorkout(page,doc);await context.setOffline(true);await start(page,"Source reuse test");
+ await expect(page.getByText("Synthetic movement instruction",{exact:true})).toBeVisible();
+ await page.getByText("Technika",{exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Fitko Plus"})).toBeVisible();
+ await expect(page.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem")).toHaveCount(3);
+ await page.getByLabel(/^reps:/).fill("8");await page.getByLabel(/Skutečná zátěž.*kg na jednu činku/).fill("15");
+ await page.getByRole("button",{name:"Potvrdit sérii"}).click();await page.getByRole("button",{name:"Dokončit trénink"}).click();
+ const saved=await backup(page);const result=saved.snapshot.executions[0].document.set_executions[0];
+ expect(result.exercise_id).toBe(exercise.id);expect(result.dimensions.load).toEqual({value:15,unit:"kg",completion:"not_logged"});expect(result.status).toBe("completed");
 });

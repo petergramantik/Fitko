@@ -2,7 +2,7 @@
 
 This branch is a development candidate, not an instruction to deploy. Before merge:
 - All unit, build, distribution audit and Chromium/WebKit browser tests must pass on the final commit.
-- Verify catalog build reports 994 exercise records, including all 887 Free Exercise DB records and 67 Plus guides. The count is records, not a claim of unique movements; possible overlapping entries are retained intentionally.
+- Verify catalog build reports 982 exercise records, including all 887 Free Exercise DB records and 67 Plus guides. The count is records, not a claim of unique movements; possible overlapping entries are retained intentionally.
 - Verify the user has exported the full backup from the current production app, including private workout packages. The new app does not import old workout prescriptions or training history automatically.
 - Never commit the owner's backup, plans, body measurements, health, equipment, nutrition or calendar to this public repository.
 - Review remaining implementation limits in public/spec/README.md. Fixed-round timed modes require explicit prescriptions; AMRAP is bounded and final-series only; programs import as runnable individual workouts, not automatic calendar schedules. AI-authored technique is unreviewed unless documented otherwise. Free Exercise DB images are not distributed.
