@@ -102,3 +102,35 @@ export async function completeLocalPlanMigration(sourceHash:string,draftHash:str
  });}finally{db.close();}
 }
 export const localPlanMigrationSource=()=>run<{raw:string|null;draftRaw:string|null}|undefined>("readonly",s=>s.get("local-plan-migration-source"),"recovery");
+
+export type ProgressionUndo={suggestion:import("./localPlanProgression.ts").LocalProgression;versionToken:string};
+export const lastProgressionUndo=()=>run<ProgressionUndo|undefined>("readonly",s=>s.get("local-coach-undo"),"recovery");
+export const lastAutomaticProgressionWeek=()=>run<string|undefined>("readonly",s=>s.get("local-coach-week"),"recovery");
+/** Compare the plan revision, evidence, active run and weekly throttle in one transaction. */
+export async function commitCoachedPackage(expected:StoredPackage,manifest:Manifest,operation:{suggestion:import("./localPlanProgression.ts").LocalProgression;week?:string;undo?:ProgressionUndo}){
+ const old=await getPackage(expected.id);if(!old||!samePackageVersion(old,expected)||manifest.revision!==expected.manifest.revision)throw Error("Plán byl mezitím změněn.");
+ const entries=(await decodeFitkoV2(new Uint8Array(await old.archive.arrayBuffer()))).entries;
+ const next={...manifest,packageId:old.manifest.packageId,revision:old.manifest.revision+1};
+ const bytes=await encodeFitkoV2(next,entries);
+ const versionToken=crypto.randomUUID(),item={...old,manifest:next,versionToken,archive:bytes};
+ const db=await open();try{await new Promise<void>((resolve,reject)=>{
+  const tx=db.transaction([STORE,"runs","recovery"],"readwrite"),plans=tx.objectStore(STORE),runs=tx.objectStore("runs"),recovery=tx.objectStore("recovery");let failure:unknown;
+  beforeMutation(tx,()=>{
+   const q=plans.get(old.id),a=runs.get("active"),proof=runs.get(operation.suggestion.runId),w=recovery.get("local-coach-week"),u=recovery.get("local-coach-undo");
+   u.onsuccess=()=>{try{
+    if(!samePackageVersion(q.result,expected)||q.result.archived||a.result)throw Error("Plán se změnil nebo je rozpracovaný trénink.");
+    if(operation.undo){
+     if(u.result?.versionToken!==operation.undo.versionToken||expected.versionToken!==operation.undo.versionToken)throw Error("Poslední změnu již nelze vrátit.");
+     recovery.delete("local-coach-undo");
+    }else{
+     if(!proof.result||proof.result.finishedAt===undefined||proof.result.packageId!==expected.id||proof.result.variantId!==operation.suggestion.variantId||proof.result.manifest.revision!==expected.manifest.revision)throw Error("Záznam tréninku již neodpovídá návrhu.");
+     if(operation.week&&w.result===operation.week)throw Error("Automatická progrese již tento týden proběhla.");
+     if(operation.week)recovery.put(operation.week,"local-coach-week");
+     recovery.put({suggestion:operation.suggestion,versionToken},"local-coach-undo");
+    }
+    plans.put(item);
+   }catch(e){failure=e;tx.abort();}};
+  },e=>{failure=e;});
+  tx.oncomplete=()=>{notify();resolve();};tx.onabort=()=>reject(failure??tx.error??Error("Změnu nelze uložit"));tx.onerror=()=>reject(failure??tx.error);
+ });}finally{db.close();}
+}
