@@ -42,3 +42,6 @@ Automatická progrese je opt-in, vyžaduje příznivý explicitní denní stav, 
 
 ## Jedenáctá revize – kontrola identity a rozepsaných sérií
 Migrovaný aktivní snímek používá stejné ID varianty jako nový lokální plán, ale zachovává vlastní archiv (nepředstírá shodu aktuální revize). Další nepotvrzené série načtou své původní hodnoty při přechodu na příslušný krok. Manuální silové bloky vzniklé z nenumerických nebo per-side předpisů umožňují zaznamenat skutečný počet a zátěž i RIR/techniku. Spuštění a nahrazení běhu nyní ověřuje verzi plánu, jeho archivaci a stav běhu v téže IDB transakci. Čeká na integrační validaci.
+
+## Dvanáctá revize – integrita skupin variant
+Při seskupení variant se stejné technické médium (shodný hash, MIME, role i alt) uloží jednou. Popisky jednotlivých cviků a pořadí zůstávají zachovány. Nový jednotkový test používá skutečné ZIP archivy a ověřuje varianty, odkazy na společnou ilustraci, samostatný archivovaný plán a mapování ID. Kontrola před odstraněním zdroje ověřuje také vazbu aktivního snímku na migrovanou variantu. Opraven poslední nalezený test knihovny, který stále čekal automaticky vytvořený plán A. První běh s aktivním bootstrapem měl 20 úspěšných / 34 neúspěšných scénářů (staré UI a testy); následná sada je dosud v běhu.

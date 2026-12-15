@@ -23,18 +23,28 @@ export async function prepareLocalPlanMigration(plans:SourcePlan[],convert:(p:So
   for(const p of group){try{decoded.push(await decodeFitkoV2(new Uint8Array(await (await convert(p)).arrayBuffer())));}catch(e){throw Error("Nelze převést "+p.name+": "+(e instanceof Error?e.message:String(e)));}}
   const manifest:Manifest=structuredClone(decoded[0].manifest),media=new Map<string,Uint8Array>();
   const packageId="migration-"+(await planSourceHash(group)).slice(0,48);
-  const variants:Manifest[]=[];const errors:Manifest[]=[];
+  const variants:Manifest[]=[];const errors:Manifest[]=[];const assetByContent=new Map<string,Manifest>();
   manifest.exercises=[];manifest.assets=[];manifest.plan.equipment=[];manifest.requiredFeatures=[];manifest.optionalFeatures=[];
   for(let i=0;i<group.length;i++){
    const p=group[i],d=decoded[i],v=d.manifest.plan.variants[0];
    if(d.manifest.plan.variants.length!==1)throw Error("Převod jednoho zdrojového plánu musí mít jedinou variantu.");
    const name=group.length>1?p.name.startsWith(p.group+" · ")?p.name.slice((p.group??"").length+3):p.name:v.name;
    variants.push({...v,name});bindings[p.id]={packageId,variantId:v.id};
-   manifest.exercises.push(...d.manifest.exercises);manifest.assets.push(...d.manifest.assets);
+   const assetIds=new Map<string,string>();
+   // The same illustration may occur in multiple variants. Reuse identical media
+   // of the same role without discarding the per-exercise captions or ordering.
+   for(const a of d.manifest.assets){
+    const key=JSON.stringify([a.sha256,a.mime,a.role,a.alt]);
+    const prior=assetByContent.get(key);
+    if(prior){assetIds.set(a.id,prior.id);continue;}
+    const bytes=d.entries.get(a.path);
+    if(!bytes||media.has(a.path))throw Error("Kolize nebo chybějící médium při převodu variant");
+    assetByContent.set(key,a);assetIds.set(a.id,a.id);manifest.assets.push(a);media.set(a.path,bytes);
+   }
+   for(const ex of d.manifest.exercises)manifest.exercises.push({...ex,technique:ex.technique.map((t:Manifest)=>({...t,assetId:assetIds.get(t.assetId)??t.assetId}))});
    manifest.plan.equipment.push(...d.manifest.plan.equipment);
    manifest.requiredFeatures.push(...d.manifest.requiredFeatures);manifest.optionalFeatures.push(...d.manifest.optionalFeatures);
-   errors.push(...(d.manifest.extensions?.["cz.fitko.legacy"]?.unpairedErrors??[]));
-   for(const [path,bytes] of d.entries)if(path!=="manifest.json"){if(media.has(path))throw Error("Kolize médií při převodu variant");media.set(path,bytes);}
+   errors.push(...(d.manifest.extensions?.["cz.fitko.legacy"]?.unpairedErrors??[]).map((x:Manifest)=>({...x,assetId:assetIds.get(x.assetId)??x.assetId})));
   }
   manifest.plan.name=group.length>1?group[0].group!.trim():group[0].name;
   manifest.plan.variants=variants;

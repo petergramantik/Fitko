@@ -57,7 +57,10 @@ export async function migrateInstallation(deps:MigrationDependencies):Promise<"f
  if(source.data.draft||source.data.timedDraft){
   const active=await deps.active(),progress=active?.migrationProgress;
   if(!active||!progress||source.data.draft&&(!("strength" in progress)||progress.strength.id!==source.data.draft.id)||source.data.timedDraft&&(!("timed" in progress)||progress.timed.id!==source.data.timedDraft.id))throw Error("Převedený rozpracovaný trénink chybí.");
-  await decodeFitkoV2(new Uint8Array(await active.archive.arrayBuffer()));
+  const snapshot=await decodeFitkoV2(new Uint8Array(await active.archive.arrayBuffer()));
+  const sourceId=source.data.draft?.workout.id??source.data.timedDraft?.planId;
+  const binding=sourceId&&Object.hasOwn(journal.bindings,sourceId)?journal.bindings[sourceId]:undefined;
+  if(!snapshot.manifest.plan.variants.some((v:Manifest)=>v.id===active.variantId)||binding&&(active.packageId!==binding.packageId||active.variantId!==binding.variantId))throw Error("Převedený rozpracovaný trénink neodpovídá variantě.");
  }
  assertSourceSame(source,deps.read());
  // No await between the compare and the commit. The browser adapter holds the

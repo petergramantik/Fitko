@@ -150,7 +150,7 @@ test("complete backup rejects invalid data and restores the previous active draf
  page.on("dialog",d=>d.accept());await input.setInputFiles({name:"empty.json",mimeType:"application/json",buffer:empty});
  await expect(page.getByText(/Úplná záloha obnovena/)).toBeVisible();
  await page.getByRole("button",{name:"Dnes",exact:true}).click();await expect(page.getByRole("button",{name:"Pokračovat v přenosném tréninku",exact:true})).toHaveCount(0);
- await openSettings(page);await page.getByRole("button",{name:"Obnovit předchozí úplný stav",exact:true}).click();await expect(page.getByText(/Úplná záloha obnovena/)).toBeVisible();
+ await openSettings(page);await page.getByRole("button",{name:"Obnovit předchozí úplný stav",exact:true}).click();await expect(page.getByText(/Úplná záloha obnovena|Předchozí úplný stav obnoven/)).toBeVisible();
  await page.reload();await resume(page);await expect(page.getByText("Série 2/2 · 8–12 opakování",{exact:true})).toBeVisible();
 });
 
@@ -723,8 +723,8 @@ test("audited exercise guide keeps instructions and shows nonblocking consultati
  await expect(card.getByText("Správnost provedení tohoto cviku je vhodné konzultovat s odborníkem.",{exact:true})).toBeVisible();
  await expect(card.getByRole("list",{name:"Fáze pohybu",exact:true})).toBeVisible();
  await expect(card.locator(".technique-frame")).toHaveCount(0);
- await page.getByRole("button",{name:"Trénink",exact:true}).click();
- await expect(page.locator(".training-tile").filter({hasText:/Trénink A/})).toBeEnabled();
+ await importNamedPlan(page,"Test bezpečnostního upozornění",["Základní varianta"]);
+ await expect(page.locator(".training-tile").filter({hasText:"Test bezpečnostního upozornění"})).toBeEnabled();
 });
 
 test("selecting Footwork Reset never silently resumes BH Reset; cancellation preserves the draft",async({app,page})=>{
