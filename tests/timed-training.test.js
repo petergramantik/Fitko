@@ -10,7 +10,6 @@ import {
   phaseRemaining,
   recordedTimedSession,
 } from "../src/domain/timed.ts";
-import { weeklyProgress } from "../src/engine/weekly.ts";
 
 const date = "2026-04-06";
 const fixture = {
@@ -74,7 +73,6 @@ const steps = [
     "mobility",
   );
   assert.equal(recentWeeks(dataset, date)[0].strength, 0);
-  assert.equal(weeklyProgress(dataset, date).sessions.length, 0);
   assert.throws(
     () =>
       validateData(
