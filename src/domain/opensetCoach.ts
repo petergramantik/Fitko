@@ -46,3 +46,19 @@ export function revisedNativeWorkout(p:StoredWorkout,s:NativeSuggestion){
  for(const set of e.sets)set.load.value=s.nextKg;
  return doc;
 }
+
+/** Automatic application is explicitly opt-in and requires two independent,
+ * unchanged, recent performances on different days. Manual suggestions keep
+ * their existing, separately confirmed policy. No changes after today's run. */
+export function automaticNativeRevision(data:Data,plan:StoredWorkout,runs:StoredExecution[],date:string,active:boolean){
+ if(!data.coachAuto||active)return {document:plan.document,suggestions:[] as NativeSuggestion[]};
+ const related=runs.filter(r=>r.planId===plan.id).sort((a,b)=>b.document.completed_at.localeCompare(a.document.completed_at));
+ const [latest,prior]=related;
+ if(!latest||!prior||localDay(latest.document.completed_at)>=date||localDay(latest.document.completed_at)===localDay(prior.document.completed_at))return {document:plan.document,suggestions:[] as NativeSuggestion[]};
+ const suggestions=nativeSuggestions(data,[plan],runs,date,false);
+ const previous=nativeSuggestions(data,[plan],runs.filter(r=>r.id!==latest.id),date,false);
+ const confirmed=suggestions.filter(s=>previous.some(p=>p.block===s.block&&p.series===s.series&&p.exercise===s.exercise&&p.previousKg===s.previousKg&&p.nextKg===s.nextKg)&&plan.document.blocks[s.block].series[s.series].exercises[s.exercise].sets.length>=2);
+ let document=plan.document;
+ for(const s of confirmed)document=revisedNativeWorkout({...plan,document},s);
+ return {document,suggestions:confirmed};
+}

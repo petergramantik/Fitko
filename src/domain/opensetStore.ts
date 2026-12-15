@@ -2,6 +2,7 @@ import {validateOpenSet,validateLibrary,resolveExerciseReferences,type ExerciseL
 import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,type SetResult} from "./opensetEngine.ts";
 import {decodeFitPlus,encodeFitPlus,plusCompatible,type FitPlus} from "./fitplus.ts";
 
+import {automaticNativeRevision} from "./opensetCoach.ts";
 import type {Data,OccurrenceRef} from "./data.ts";
 type Document=Record<string,any>;
 export type StoredWorkout={id:string;document:Document;importedAt:number;token:string};
@@ -88,18 +89,33 @@ export async function removeLocalPlus(id:string){const db=await open();try{await
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}notify();}
 export const getActiveOpenSet=()=>request<ActiveOpenSet|undefined>("active","readonly",s=>s.get("active"));
-export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef){
+export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null}){
  expandOpenSet(item.document,library);
  const used=new Set(resolveExerciseReferences(item.document,library).map(e=>e.id));
- // Save only the referenced exercise definitions, without relationships to
- // omitted library entries. A running session never depends on later updates.
  const snapshot={...library,exercises:library.exercises.filter(e=>used.has(e.id)).map(e=>{const copy={...e} as typeof e & Record<string,any>;for(const k of ["variations","progressions","regressions"])if(Array.isArray(copy[k]))copy[k]=copy[k].filter((id:string)=>used.has(id));return copy;})};
- const active:ActiveOpenSet={id:"active",token:uuid(),planId:item.id,...(calendarOccurrence?{calendarOccurrence}:{}),workout:structuredClone(item.document),library:structuredClone(snapshot),startedAt:new Date().toISOString(),results:[]};
- const db=await open();try{await new Promise<void>((resolve,reject)=>{
- const tx=db.transaction(["workouts","active","recovery"],"readwrite"),s=tx.objectStore("active");let failure:unknown;
- guard(tx,()=>{const q=tx.objectStore("workouts").get(item.id);q.onsuccess=()=>{try{if(q.result?.token!==item.token)throw Error("Trénink se mezitím změnil");s.add(active);}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
+ const db=await open();let active:ActiveOpenSet;
+ try{await new Promise<void>((resolve,reject)=>{
+ const tx=db.transaction(["workouts","active","executions","recovery"],"readwrite"),s=tx.objectStore("active"),w=tx.objectStore("workouts");let failure:unknown;
+ guard(tx,()=>{const q=w.get(item.id);q.onsuccess=()=>{try{
+  if(q.result?.token!==item.token)throw Error("Trénink se mezitím změnil");
+  const existing=s.get("active");existing.onsuccess=()=>{try{
+   if(existing.result)throw Error("Jiný trénink je rozpracován");
+   const runs=tx.objectStore("executions").getAll();runs.onsuccess=()=>{try{
+    let document=item.document;
+    if(automatic?.data.coachAuto&&typeof localStorage!=="undefined"&&localStorage.getItem("fitko-data-v1")===automatic.expectedRaw){
+     const result=automaticNativeRevision(automatic.data,item,runs.result,automatic.date,false);
+     if(result.suggestions.length){
+      document=validateOpenSet(result.document);expandOpenSet(document,library);
+      w.put({...item,document,token:uuid()});
+     }
+    }
+    active={id:"active",token:uuid(),planId:item.id,...(calendarOccurrence?{calendarOccurrence}:{}),workout:structuredClone(document),library:structuredClone(snapshot),startedAt:new Date().toISOString(),results:[]};
+    s.add(active);
+   }catch(e){failure=e;tx.abort();}};
+  }catch(e){failure=e;tx.abort();}};
+ }catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error??Error("Jiný trénink je rozpracován"));tx.onerror=()=>reject(failure??tx.error);
- });}finally{db.close();}notify();return active;
+ });}finally{db.close();}notify();return active!;
 }
 async function changeActive<T>(expected:ActiveOpenSet,work:(tx:IDBTransaction,current:ActiveOpenSet)=>T){
  const db=await open();try{return await new Promise<T>((resolve,reject)=>{

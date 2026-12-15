@@ -44,7 +44,12 @@ export default function App() {
     const c=await loadCatalog(),libs=[c.library,...await listOpenSetLibraries()];
     const library=libs.find(l=>l.id===p.document.library?.id&&l.version===p.document.library?.version);
     if(!library)throw Error("Knihovna tréninku není dostupná.");
-    await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined);resumeLocal();
+    const expectedRaw=localStorage.getItem("fitko-data-v1");
+    // Only allow automation when the current UI data matches the persisted data.
+    let safeAuto=false;try{const persisted=JSON.parse(expectedRaw??"null");safeAuto=!!data.coachAuto&&!storage.issue&&JSON.stringify(persisted)===JSON.stringify(data);}catch{}
+    const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto?{data,date,expectedRaw}:undefined);
+    if(JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese upravila zátěž podle dvou předchozích tréninků.");
+    resumeLocal();
   }
   const startLocal=async(id:string)=>{try{await openLocal(id);}catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
   const startNative=async(entry:Occurrence)=>{try{

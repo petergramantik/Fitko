@@ -38,7 +38,7 @@ Example with Node.js: `import { exerciseFingerprint } from "./fingerprint.mjs";`
 
 ## Optional Fitko execution metadata
 
-For manually confirmed progression, the execution may declare x_extensions: ["app_fitko"] and app_fitko_set_quality: an array aligned with set_executions, with null for unknown quality or an object containing optional integer rir (0–10) and boolean techniqueStable. This metadata never changes the prescribed set and is not required for execution. Unknown or skipped sets are never assumed to have stable technique. A recommendation is restricted to matched unchanged prescriptions, explicitly recorded reserve and stable pain-free technique, available equipment and recovery conditions. No automatic application in this revision.
+For manually confirmed progression, the execution may declare x_extensions: ["app_fitko"] and app_fitko_set_quality: an array aligned with set_executions, with null for unknown quality or an object containing optional integer rir (0–10) and boolean techniqueStable. This metadata never changes the prescribed set and is not required for execution. Unknown or skipped sets are never assumed to have stable technique. A recommendation is restricted to matched unchanged prescriptions, explicitly recorded reserve and stable pain-free technique, available equipment and recovery conditions. Automatic application is optional and disabled by default; it requires two matched recent executions on different days with at least two sets, the same recommended increment, no same-day repeat, and an unchanged prescription. It runs only when starting the next workout and commits the revised plan and active session atomically.
 
 ## Current workout runtime coverage
 
