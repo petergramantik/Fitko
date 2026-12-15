@@ -1,0 +1,46 @@
+import {useEffect,useState} from "react";
+import {getActiveOpenSet,listOpenSetExecutions,listOpenSetWorkouts,type StoredExecution,type StoredWorkout,type ActiveOpenSet} from "./opensetStore.ts";
+import type {Data,OccurrenceRef} from "./data.ts";
+import {occurrenceId,projectCalendar,type Occurrence} from "./calendar.ts";
+type Doc=Record<string,any>;
+export function workoutKind(w:Doc):Occurrence["kind"]{
+ const category=w.app_fitko_category;
+ if(["strength","hiit","mobility","table-tennis","football","dive","other"].includes(category))return category;
+ const tags=[...(w.sports??[]),...(w.tags??[])].map(String).map(s=>s.toLowerCase().replace(/_/g,"-"));
+ if(tags.includes("table-tennis"))return "table-tennis";
+ if(tags.includes("football"))return "football";
+ if(tags.includes("diving")||tags.includes("dive"))return "dive";
+ if(tags.includes("mobility")||tags.includes("stretching"))return "mobility";
+ if(tags.includes("hiit"))return "hiit";
+ if(tags.some(t=>["strength","resistance","powerlifting","bodybuilding"].includes(t)))return "strength";
+ return "other";
+}
+export const localDay=(iso:string)=>{const d=new Date(iso);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");};
+export type NativeOccurrence=Occurrence&{openSetExecutionId?:string;ref?:OccurrenceRef};
+export function executionOccurrences(runs:StoredExecution[]):NativeOccurrence[]{
+ return runs.map(r=>{
+ const d=r.document,date=localDay(d.completed_at);
+ return {id:"openset:"+r.id,openSetExecutionId:r.id,ref:r.calendarOccurrence,date,originalDate:date,title:String(r.workout.name??r.workout.id),kind:workoutKind(r.workout),status:"completed",actualDurationMin:Math.round((Date.parse(d.completed_at)-Date.parse(d.started_at))/60000*10)/10,...(typeof d.app_fitko_session_rpe==="number"?{actualRpe:d.app_fitko_session_rpe}:{})};
+ });
+}
+export function projectNative(data:Pick<Data,"events"|"sessions">,native:NativeOccurrence[],start:string,end:string):NativeOccurrence[]{
+ const byOccurrence=new Map<string,NativeOccurrence>();
+ const oldSessions=new Set(data.sessions.flatMap(s=>s.calendarOccurrence?[occurrenceId(s.calendarOccurrence.eventId,s.calendarOccurrence.originalDate)]:[]));
+ const events=data.events.map(e=>{let overrides=e.overrides;for(const run of native){if(run.ref?.eventId!==e.id)continue;const key=occurrenceId(e.id,run.ref.originalDate);if(byOccurrence.has(key)||oldSessions.has(key))continue;byOccurrence.set(key,run);overrides={...overrides,[run.ref.originalDate]:{...overrides?.[run.ref.originalDate],status:"completed",date:run.date,title:overrides?.[run.ref.originalDate]?.title??run.title,actualDurationMin:run.actualDurationMin,actualRpe:run.actualRpe}};}return overrides===e.overrides?e:{...e,overrides};});
+ const originals=new Map(data.events.map(e=>[e.id,e])),represented=new Set<string>();
+ const out:NativeOccurrence[]=projectCalendar(events,data.sessions,start,end).map(e=>{const run=byOccurrence.get(e.id),event=e.event&&originals.get(e.event.id);if(!run)return {...e,event};represented.add(run.id);return {...e,event,kind:run.kind,openSetExecutionId:run.openSetExecutionId,ref:run.ref};});
+ for(const r of native)if(!represented.has(r.id)&&r.date>=start&&r.date<=end)out.push(r);
+ return out.sort((a,b)=>a.date.localeCompare(b.date)||(a.time??"").localeCompare(b.time??"")||a.title.localeCompare(b.title,"cs"));
+}
+export function nativeChoices(plans:StoredWorkout[],runs:StoredExecution[],entries:Occurrence[],date:string){
+ const linked=new Set(entries.filter(e=>e.date===date&&e.status!=="cancelled").flatMap(e=>e.event?.openSetWorkoutId?[e.event.openSetWorkoutId]:[])),last=new Map<string,number>(),done=new Set<string>();
+ for(const r of runs){last.set(r.planId,Math.max(last.get(r.planId)??0,Date.parse(r.document.completed_at)));if(localDay(r.document.completed_at)===date)done.add(r.planId);}
+ const eligible=plans.filter(p=>p.document.app_fitko_schedule==="regular"&&!linked.has(p.id)&&!done.has(p.id)).sort((a,b)=>(last.get(a.id)??0)-(last.get(b.id)??0)||String(a.document.name).localeCompare(String(b.document.name),"cs"));
+ let strength=entries.some(e=>e.kind==="strength"&&e.date===date&&e.status!=="cancelled");
+ return eligible.flatMap(p=>{const kind=workoutKind(p.document);if(kind==="strength"){if(strength)return [];strength=true;}return [{plan:p,kind}];});
+}
+export function useOpenSetActivity(){
+ const [plans,setPlans]=useState<StoredWorkout[]>([]),[runs,setRuns]=useState<StoredExecution[]>([]),[active,setActive]=useState<ActiveOpenSet>(),[error,setError]=useState(false);
+ useEffect(()=>{let mounted=true,seq=0;const refresh=()=>{const n=++seq;void Promise.all([listOpenSetWorkouts(),listOpenSetExecutions(),getActiveOpenSet()]).then(([p,r,a])=>{if(mounted&&n===seq){setPlans(p);setRuns(r);setActive(a);setError(false);}}).catch(()=>{if(mounted&&n===seq)setError(true);});};refresh();window.addEventListener("fitko-openset-changed",refresh);window.addEventListener("focus",refresh);return()=>{mounted=false;window.removeEventListener("fitko-openset-changed",refresh);window.removeEventListener("focus",refresh);};},[]);
+ return {plans,runs,active,error,occurrences:executionOccurrences(runs)};
+}

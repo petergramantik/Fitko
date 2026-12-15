@@ -1,7 +1,4 @@
-import {projectWithPortable} from "../../domain/fitkoActivity";
-import {useLocalPlans} from "../../domain/useLocalPlans";
-import {localPlanChoices} from "../../domain/localPlanRecommendations";
-import {usePortableActivity} from "../../domain/usePortableActivity";
+import {useOpenSetActivity,projectNative,nativeChoices} from "../../domain/opensetActivity";
 import { TrainingIcon } from "../../components/TrainingIcon";
 import { currentHealth } from "../../engine/currentHealth";
 import { useState } from "react";
@@ -23,8 +20,8 @@ type Props = {
   write: (update: (current: Data) => Data) => Promise<boolean>;
   openActivity:(entry:Occurrence)=>void;
   openPlans:()=>void;
-  startPortable:(entry:Occurrence)=>void;
-  startLocal:(packageId:string,variantId:string)=>void;
+  startNative:(entry:Occurrence)=>void;
+  startLocal:(id:string)=>void;
 };
 
 function Checkin({
@@ -168,15 +165,14 @@ function Checkin({
   );
 }
 
-export function Dashboard({date,data,write,openActivity,openPlans,startPortable,startLocal}:Props) {
-  const portable=usePortableActivity();
-  const local=useLocalPlans();
-  const entries=projectWithPortable(data,portable.occurrences,addDays(date,-7),addDays(date,14));
+export function Dashboard({date,data,write,openActivity,openPlans,startNative,startLocal}:Props) {
+  const native=useOpenSetActivity();
+  const entries=projectNative(data,native.occurrences,addDays(date,-7),addDays(date,14));
   const checkin=data.checkins?.find(e=>e.date===date);
   const recommendation=recommend(data,entries,date,checkin);
   const health=currentHealth(data,date);
   const caution=!!recommendation.caution || /Ponech rezervu|Zvaž lehčí|Doplň denní stav/.test(recommendation.title);
-  const choices=localPlanChoices(local.plans,portable.runs,entries,date,caution);
+  const choices=nativeChoices(native.plans,native.runs,entries,date);
   const todayEntries=entries.filter(e=>e.date===date&&e.status!=="cancelled");
   const pending=todayEntries.filter(e=>e.status==="planned"||e.status==="confirmed");
   const completed=todayEntries.filter(e=>e.status==="completed");
@@ -187,16 +183,16 @@ export function Dashboard({date,data,write,openActivity,openPlans,startPortable,
       {recommendation.source&&<p><a href={recommendation.source} target="_blank" rel="noreferrer">Zdroj doporučení</a></p>}
       <Checkin key={date} date={date} existing={checkin} write={write}/>
     </details>
-    {portable.error&&<p role="status">Přenosnou historii nelze načíst; doporučení ji nezohledňuje.</p>}{portable.active&&<button className="primary" onClick={openPlans}>Pokračovat v přenosném tréninku</button>}
+    {native.error&&<p role="status">Přenosnou historii nelze načíst; doporučení ji nezohledňuje.</p>}{native.active&&<button className="primary" onClick={openPlans}>Pokračovat v tréninku</button>}
     {pending.map(entry=>{
-      const link=entry.event?.portablePlan;const available=link&&local.plans.some(p=>p.id===link.packageId&&!p.archived&&p.manifest.plan.variants.some((v:{id:string})=>v.id===link.variantId));
+      const link=entry.event?.openSetWorkoutId;const available=link&&native.plans.some(p=>p.id===link);
       return <article className="panel daily-activity" key={entry.id}>
         <div className="daily-activity-head"><TrainingIcon kind={entry.kind}/><div><h2>{entry.title}</h2><small>{[entry.time,entry.plannedDurationMin===undefined?undefined:entry.plannedDurationMin+" min",occurrenceStatuses[entry.status]].filter(Boolean).join(" · ")}</small></div></div>
-        <button className="primary" onClick={()=>available?startPortable(entry):openActivity(entry)}> {available?"Zahájit trénink":"Otevřít aktivitu"}</button>
+        <button className="primary" onClick={()=>available?startNative(entry):openActivity(entry)}> {available?"Zahájit trénink":"Otevřít aktivitu"}</button>
       </article>;
     })}
-    {local.error&&<p role="status">Místní plány nelze načíst.</p>}
-    {choices.map(({plan,kind,variants})=><article key={plan.id} className="panel daily-activity"><div className="daily-activity-head"><TrainingIcon kind={kind}/><div><h2>{plan.manifest.plan.name}</h2><small>{caution?"Zvaž úpravu náročnosti":"Pravidelný místní plán"}</small></div></div>{variants.length===1?<button className="primary" onClick={()=>startLocal(plan.id,variants[0].id)}>Zahájit trénink</button>:<details><summary>Vybrat variantu</summary>{variants.map(v=><button key={v.id} className="secondary" onClick={()=>startLocal(plan.id,v.id)}>{v.name}</button>)}</details>}</article>)}
+    
+    {choices.map(({plan,kind})=><article key={plan.id} className="panel daily-activity"><div className="daily-activity-head"><TrainingIcon kind={kind}/><div><h2>{String(plan.document.name??plan.document.id)}</h2><small>{caution?"Zvaž úpravu náročnosti":"Pravidelný místní plán"}</small></div></div><button className="primary" onClick={()=>startLocal(plan.id)}>Zahájit trénink</button></article>)}
     {completed.length>0&&<details className="panel"><summary>Absolvováno ({completed.length})</summary>{completed.map(e=><p key={e.id}>{e.title} · {activityLabel(e.kind)}</p>)}</details>}
   </section>;
 }
