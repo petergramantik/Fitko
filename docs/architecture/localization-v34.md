@@ -20,10 +20,15 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 40/887 položek (fedb-001.json a fedb-002.json). Zbývá 847 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 65/887 položek (fedb-001.json až fedb-003.json). Zbývá 822 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
 
 ## Zjištěné nejasnosti ve zdroji
 
 - `fedb_band_hip_adductions`: zdrojový název označuje přitahování nohy ke středu těla (addukci), popis však zvedání do strany (abdukci). Rozpor je přiznán v překladu názvu; před odborným schválením vyžaduje kontrolu. 
 - `fedb_aqua_jogging`: odhad energetického výdeje je převzaté tvrzení zdroje, nikoli individuálně ověřený výpočet. 
 - `fedb_axle_deadlift`, `fedb_band_good_morning`, `fedb_band_good_morning_pull_through`: specifické pokyny k postavení zad či umístění gumy u krku vyžadují odbornou revizi před označením za ověřený návod. Překlad nemění původní instrukce. 
+
+- `fedb_barbell_shoulder_press`: zdrojová výchozí poloha si odporuje (nad hlavou versus u ramen); nejasnost označena v překladu.
+- `fedb_barbell_lunge`, `fedb_barbell_squat`: omezení přesahu kolene před špičky je tvrzení původního návodu, nikoli obecné biomechanické pravidlo; vyžaduje odbornou revizi.
+- `fedb_barbell_guillotine_bench_press`: zátěž těsně nad krkem je riziková varianta, vyžaduje odborné posouzení před označením za ověřený návod.
+- `fedb_barbell_full_squat`: výška stojanu nad rameny je převzatý pokyn, který vyžaduje kontrolu.
