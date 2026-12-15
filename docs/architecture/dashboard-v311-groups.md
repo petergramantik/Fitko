@@ -18,3 +18,9 @@
 - Já → datum posledního skutečného tělesného měření (libovolná evidovaná metrika, bez budoucích dat). Vodorovně uprostřed spodní části dlaždice. Stáří 0–14 dní neutrální, 15–30 oranžové, nad 30 červené; bez dat neutrální.
 - Dnešní trénink → každý řádek cviku je samostatné tlačítko akordeonu s `aria-expanded`. Otevřený pouze jeden řádek na kartu, výchozí stav sbalený. Přepnutí délky resetuje výběr; změna cviku obnoví jeho popis bez poznámky původního cviku.
 - Text používá existující definici cviku, případně kompatibilní Fitko Plus (příprava a první fáze) a poznámku k původnímu cviku. Načítá se až při otevření, bez změny uložených dat; bez dostupného Plus zůstane základní popis. Pokud zdroj nemá český text, použije se jeho dostupný jazyk.
+
+## V3.1.3 — úplné instrukce cviků
+
+- Dnes → akordeon načítá kompletní dostupný základní popis, kompatibilní Fitko Plus (všechny fáze, dýchání, kontroly, chyby a nápravy, detaily, bezpečnost a další textové části) a příslušné poznámky plánu včetně sérií. Návod se nezkracuje, média se v tomto textovém náhledu nezobrazují.
+- Duplicity mezi základním popisem, Plus a poznámkami se odstraňují konzervativním porovnáním normalizovaného textu a odvozením názvového prefixu. Delší úplný popis má přednost, odlišné bezpečnostní pokyny zůstávají. Pokyny vázané na jednotlivé série zachovávají jejich označení.
+- Výhradně změna čtecího zobrazení; lokální knihovny, plány, zálohy ani historie se nepřepisují. Bez dostupných instrukcí se zobrazí informace o chybějícím popisu.

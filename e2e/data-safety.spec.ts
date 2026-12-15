@@ -359,3 +359,40 @@ test("dashboard measurement date color and exercise descriptions accordion",asyn
  await expect(toggles.nth(0)).toHaveAttribute("aria-expanded","true");await expect(card.locator(".dash-exercise-description")).not.toContainText("Poznámka pouze k prvnímu cviku");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
 });
+
+
+test("dashboard shows complete exercise instructions without title-prefixed duplicate",async({app,page})=>{
+ await openControlled(page,app.url);
+ const base=await catalog(page),exercise=structuredClone(base.exercises.find((e:{id:string})=>e.id==="bench_press"));
+ for(const k of ["progressions","regressions","variations"])delete exercise[k];
+ exercise.id="test_complete_instruction";exercise.name={cs:"Testovací pohyb"};exercise.description={cs:"Začni v klidné poloze. Dokonči celý pohyb bez spěchu."};
+ const lib={openset_version:"1.2",type:"exercise_library",id:"test_instruction_library",name:"Test instruction library",version:"1.0.0",provider:"Test",license:"MIT",exercises:[exercise]};
+ await importWorkout(page,lib);
+ const doc=await fixture(page,"Complete guide test");doc.library={id:lib.id,version:lib.version};Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
+ const row=doc.blocks[0].series[0].exercises[0];row.exercise_id=exercise.id;Object.assign(row,{note:"Testovací pohyb — "+exercise.description.cs});Object.assign(row.sets[0],{note:"Samostatný pokyn pro první sérii."});
+ await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"Complete guide test",exact:true})});
+ await card.locator("summary").click();await card.locator(".dash-exercise-toggle").click();
+ const desc=card.locator(".dash-exercise-description");
+ await expect(desc.getByText(exercise.description.cs,{exact:true})).toHaveCount(1);
+ await expect(desc).not.toContainText("Testovací pohyb —");
+ await expect(desc).toContainText("Samostatný pokyn pro první sérii.");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
+});
+test("dashboard renders all existing Plus movement phases, not just the first",async({app,page})=>{
+ await openControlled(page,app.url);
+ const doc=await fixture(page,"Full Plus test");Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
+ await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"Full Plus test",exact:true})});
+ await card.locator("summary").click();await card.locator(".dash-exercise-toggle").click();
+ const desc=card.locator(".dash-exercise-description");
+ await expect(desc.getByText("Příprava",{exact:true})).toBeVisible();
+ await expect(desc.getByText("Dýchání",{exact:true})).toBeVisible();
+ await expect(desc.getByText("Častá chyba a náprava",{exact:true}).first()).toBeVisible();
+ // Check actual source phase titles and text rather than assuming specific wording.
+ const displayed=await desc.locator(".dash-description-section>p").allTextContents();
+ await library(page);await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("bench press");
+ const entry=page.locator("details.library-exercise").filter({has:page.getByText("Bench press",{exact:true})}).first();await entry.locator("summary").click();
+ const phases=entry.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem");await expect(phases).toHaveCount(3);
+ for(const phase of await phases.all()){const instruction=await phase.locator("p").innerText();expect(displayed).toContain(instruction);}
+});

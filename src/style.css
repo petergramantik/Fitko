@@ -842,3 +842,8 @@ textarea.field {
 .dash-exercise-description{background:var(--surface-raised);border-radius:8px;padding:9px 10px;margin:0 0 9px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 .dash-exercise-description p{margin:0}
 .dash-exercise-description p+p{margin-top:7px}
+
+/* V3.1.3 – complete exercise text with legible section structure */
+.dash-description-section+.dash-description-section{margin-top:10px}
+.dash-description-section>b{display:block;color:var(--accent);margin-bottom:3px;font-size:12px}
+.dash-description-section>p{white-space:pre-wrap;overflow-wrap:anywhere}
