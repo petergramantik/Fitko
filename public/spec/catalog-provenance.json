@@ -1,0 +1,6477 @@
+{
+  "version": 1,
+  "sources": {
+    "openset-default": {
+      "commit": "2cb460c3c25e8dd380b734155e140a38cc73c727",
+      "url": "https://github.com/getdiby/OpenSet",
+      "license": "MIT"
+    },
+    "free-exercise-db": {
+      "commit": "1970b4a8326c2e2f65d289aca7f9b7420fddf48e",
+      "url": "https://github.com/yuhonas/free-exercise-db",
+      "license": "Unlicense",
+      "imagesIncluded": false
+    }
+  },
+  "exercises": {
+    "back_squat": {
+      "provider": "openset-default",
+      "sourceId": "back_squat",
+      "license": "MIT"
+    },
+    "front_squat": {
+      "provider": "openset-default",
+      "sourceId": "front_squat",
+      "license": "MIT"
+    },
+    "goblet_squat": {
+      "provider": "openset-default",
+      "sourceId": "goblet_squat",
+      "license": "MIT"
+    },
+    "bodyweight_squat": {
+      "provider": "openset-default",
+      "sourceId": "bodyweight_squat",
+      "license": "MIT"
+    },
+    "leg_press": {
+      "provider": "openset-default",
+      "sourceId": "leg_press",
+      "license": "MIT"
+    },
+    "wall_sit": {
+      "provider": "openset-default",
+      "sourceId": "wall_sit",
+      "license": "MIT"
+    },
+    "deadlift": {
+      "provider": "openset-default",
+      "sourceId": "deadlift",
+      "license": "MIT"
+    },
+    "romanian_deadlift": {
+      "provider": "openset-default",
+      "sourceId": "romanian_deadlift",
+      "license": "MIT"
+    },
+    "hip_thrust": {
+      "provider": "openset-default",
+      "sourceId": "hip_thrust",
+      "license": "MIT"
+    },
+    "kettlebell_swing": {
+      "provider": "openset-default",
+      "sourceId": "kettlebell_swing",
+      "license": "MIT"
+    },
+    "lunge": {
+      "provider": "openset-default",
+      "sourceId": "lunge",
+      "license": "MIT"
+    },
+    "bulgarian_split_squat": {
+      "provider": "openset-default",
+      "sourceId": "bulgarian_split_squat",
+      "license": "MIT"
+    },
+    "step_up": {
+      "provider": "openset-default",
+      "sourceId": "step_up",
+      "license": "MIT"
+    },
+    "calf_raise": {
+      "provider": "openset-default",
+      "sourceId": "calf_raise",
+      "license": "MIT"
+    },
+    "bench_press": {
+      "provider": "openset-default",
+      "sourceId": "bench_press",
+      "license": "MIT"
+    },
+    "incline_bench_press": {
+      "provider": "openset-default",
+      "sourceId": "incline_bench_press",
+      "license": "MIT"
+    },
+    "dumbbell_bench_press": {
+      "provider": "openset-default",
+      "sourceId": "dumbbell_bench_press",
+      "license": "MIT"
+    },
+    "push_up": {
+      "provider": "openset-default",
+      "sourceId": "push_up",
+      "license": "MIT"
+    },
+    "dip": {
+      "provider": "openset-default",
+      "sourceId": "dip",
+      "license": "MIT"
+    },
+    "overhead_press": {
+      "provider": "openset-default",
+      "sourceId": "overhead_press",
+      "license": "MIT"
+    },
+    "lateral_raise": {
+      "provider": "openset-default",
+      "sourceId": "lateral_raise",
+      "license": "MIT"
+    },
+    "pull_up": {
+      "provider": "openset-default",
+      "sourceId": "pull_up",
+      "license": "MIT"
+    },
+    "chin_up": {
+      "provider": "openset-default",
+      "sourceId": "chin_up",
+      "license": "MIT"
+    },
+    "lat_pulldown": {
+      "provider": "openset-default",
+      "sourceId": "lat_pulldown",
+      "license": "MIT"
+    },
+    "barbell_row": {
+      "provider": "openset-default",
+      "sourceId": "barbell_row",
+      "license": "MIT"
+    },
+    "dumbbell_row": {
+      "provider": "openset-default",
+      "sourceId": "dumbbell_row",
+      "license": "MIT"
+    },
+    "seated_row": {
+      "provider": "openset-default",
+      "sourceId": "seated_row",
+      "license": "MIT"
+    },
+    "inverted_row": {
+      "provider": "openset-default",
+      "sourceId": "inverted_row",
+      "license": "MIT"
+    },
+    "bicep_curl": {
+      "provider": "openset-default",
+      "sourceId": "bicep_curl",
+      "license": "MIT"
+    },
+    "tricep_pushdown": {
+      "provider": "openset-default",
+      "sourceId": "tricep_pushdown",
+      "license": "MIT"
+    },
+    "tricep_extension": {
+      "provider": "openset-default",
+      "sourceId": "tricep_extension",
+      "license": "MIT"
+    },
+    "leg_curl": {
+      "provider": "openset-default",
+      "sourceId": "leg_curl",
+      "license": "MIT"
+    },
+    "leg_extension": {
+      "provider": "openset-default",
+      "sourceId": "leg_extension",
+      "license": "MIT"
+    },
+    "plank": {
+      "provider": "openset-default",
+      "sourceId": "plank",
+      "license": "MIT"
+    },
+    "side_plank": {
+      "provider": "openset-default",
+      "sourceId": "side_plank",
+      "license": "MIT"
+    },
+    "crunch": {
+      "provider": "openset-default",
+      "sourceId": "crunch",
+      "license": "MIT"
+    },
+    "sit_up": {
+      "provider": "openset-default",
+      "sourceId": "sit_up",
+      "license": "MIT"
+    },
+    "leg_raise": {
+      "provider": "openset-default",
+      "sourceId": "leg_raise",
+      "license": "MIT"
+    },
+    "farmer_carry": {
+      "provider": "openset-default",
+      "sourceId": "farmer_carry",
+      "license": "MIT"
+    },
+    "sled_push": {
+      "provider": "openset-default",
+      "sourceId": "sled_push",
+      "license": "MIT"
+    },
+    "box_jump": {
+      "provider": "openset-default",
+      "sourceId": "box_jump",
+      "license": "MIT"
+    },
+    "burpee": {
+      "provider": "openset-default",
+      "sourceId": "burpee",
+      "license": "MIT"
+    },
+    "run": {
+      "provider": "openset-default",
+      "sourceId": "run",
+      "license": "MIT"
+    },
+    "sprint": {
+      "provider": "openset-default",
+      "sourceId": "sprint",
+      "license": "MIT"
+    },
+    "treadmill": {
+      "provider": "openset-default",
+      "sourceId": "treadmill",
+      "license": "MIT"
+    },
+    "rowing_machine": {
+      "provider": "openset-default",
+      "sourceId": "rowing_machine",
+      "license": "MIT"
+    },
+    "stationary_bike": {
+      "provider": "openset-default",
+      "sourceId": "stationary_bike",
+      "license": "MIT"
+    },
+    "jump_rope": {
+      "provider": "openset-default",
+      "sourceId": "jump_rope",
+      "license": "MIT"
+    },
+    "swimming": {
+      "provider": "openset-default",
+      "sourceId": "swimming",
+      "license": "MIT"
+    },
+    "elliptical": {
+      "provider": "openset-default",
+      "sourceId": "elliptical",
+      "license": "MIT"
+    },
+    "fedb_3_4_sit_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "3_4_Sit-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_90_90_hamstring": {
+      "provider": "free-exercise-db",
+      "sourceId": "90_90_Hamstring",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "push"
+    },
+    "fedb_ab_crunch_machine": {
+      "provider": "free-exercise-db",
+      "sourceId": "Ab_Crunch_Machine",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_ab_roller": {
+      "provider": "free-exercise-db",
+      "sourceId": "Ab_Roller",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_adductor": {
+      "provider": "free-exercise-db",
+      "sourceId": "Adductor",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_adductor_groin": {
+      "provider": "free-exercise-db",
+      "sourceId": "Adductor_Groin",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_advanced_kettlebell_windmill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Advanced_Kettlebell_Windmill",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_air_bike": {
+      "provider": "free-exercise-db",
+      "sourceId": "Air_Bike",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_all_fours_quad_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "All_Fours_Quad_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_alternate_hammer_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternate_Hammer_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_alternate_heel_touchers": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternate_Heel_Touchers",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_alternate_incline_dumbbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternate_Incline_Dumbbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_alternate_leg_diagonal_bound": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternate_Leg_Diagonal_Bound",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_alternating_cable_shoulder_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternating_Cable_Shoulder_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_alternating_deltoid_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternating_Deltoid_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_alternating_floor_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternating_Floor_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_alternating_hang_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternating_Hang_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_alternating_kettlebell_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternating_Kettlebell_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_alternating_kettlebell_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternating_Kettlebell_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_alternating_renegade_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Alternating_Renegade_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_ankle_circles": {
+      "provider": "free-exercise-db",
+      "sourceId": "Ankle_Circles",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_ankle_on_the_knee": {
+      "provider": "free-exercise-db",
+      "sourceId": "Ankle_On_The_Knee",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_anterior_tibialis_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Anterior_Tibialis-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_anti_gravity_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Anti-Gravity_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_aqua_jogging": {
+      "provider": "free-exercise-db",
+      "sourceId": "Aqua_Jogging",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_arm_circles": {
+      "provider": "free-exercise-db",
+      "sourceId": "Arm_Circles",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "push"
+    },
+    "fedb_arnold_dumbbell_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Arnold_Dumbbell_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_around_the_worlds": {
+      "provider": "free-exercise-db",
+      "sourceId": "Around_The_Worlds",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_atlas_stone_trainer": {
+      "provider": "free-exercise-db",
+      "sourceId": "Atlas_Stone_Trainer",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_atlas_stones": {
+      "provider": "free-exercise-db",
+      "sourceId": "Atlas_Stones",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_axle_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Axle_Deadlift",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_back_flyes_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Back_Flyes_-_With_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_backward_drag": {
+      "provider": "free-exercise-db",
+      "sourceId": "Backward_Drag",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_backward_medicine_ball_throw": {
+      "provider": "free-exercise-db",
+      "sourceId": "Backward_Medicine_Ball_Throw",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_balance_board": {
+      "provider": "free-exercise-db",
+      "sourceId": "Balance_Board",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "static"
+    },
+    "fedb_ball_leg_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Ball_Leg_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_band_assisted_pull_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Band_Assisted_Pull-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_band_good_morning": {
+      "provider": "free-exercise-db",
+      "sourceId": "Band_Good_Morning",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_band_good_morning_pull_through": {
+      "provider": "free-exercise-db",
+      "sourceId": "Band_Good_Morning_Pull_Through",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_band_hip_adductions": {
+      "provider": "free-exercise-db",
+      "sourceId": "Band_Hip_Adductions",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_band_pull_apart": {
+      "provider": "free-exercise-db",
+      "sourceId": "Band_Pull_Apart",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_band_skull_crusher": {
+      "provider": "free-exercise-db",
+      "sourceId": "Band_Skull_Crusher",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_ab_rollout": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Ab_Rollout",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_ab_rollout_on_knees": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Ab_Rollout_-_On_Knees",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_bench_press_medium_grip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Bench_Press_-_Medium_Grip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_curls_lying_against_an_incline": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Curls_Lying_Against_An_Incline",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Deadlift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_full_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Full_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_glute_bridge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Glute_Bridge",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_barbell_guillotine_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Guillotine_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_hack_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Hack_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_hip_thrust": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Hip_Thrust",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_barbell_incline_bench_press_medium_grip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_incline_shoulder_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Incline_Shoulder_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_lunge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Lunge",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_rear_delt_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Rear_Delt_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_rollout_from_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Rollout_from_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_seated_calf_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Seated_Calf_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_shoulder_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Shoulder_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_shrug": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Shrug",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_shrug_behind_the_back": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Shrug_Behind_The_Back",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_side_bend": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Side_Bend",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_barbell_side_split_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Side_Split_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_squat_to_a_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Squat_To_A_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_step_ups": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Step_Ups",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_barbell_walking_lunge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Barbell_Walking_Lunge",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_battling_ropes": {
+      "provider": "free-exercise-db",
+      "sourceId": "Battling_Ropes",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_bear_crawl_sled_drags": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bear_Crawl_Sled_Drags",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "push"
+    },
+    "fedb_behind_head_chest_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Behind_Head_Chest_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_bench_dips": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bench_Dips",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_bench_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bench_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_bench_press_powerlifting": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bench_Press_-_Powerlifting",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_bench_press_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bench_Press_-_With_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_bench_press_with_chains": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bench_Press_with_Chains",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_bench_sprint": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bench_Sprint",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_bent_arm_barbell_pullover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent-Arm_Barbell_Pullover",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bent_arm_dumbbell_pullover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent-Arm_Dumbbell_Pullover",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_bent_knee_hip_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent-Knee_Hip_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bent_over_barbell_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent_Over_Barbell_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bent_over_dumbbell_rear_delt_raise_with_head_on_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bent_over_low_pulley_side_lateral": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent_Over_Low-Pulley_Side_Lateral",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bent_over_one_arm_long_bar_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent_Over_One-Arm_Long_Bar_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bent_over_two_arm_long_bar_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent_Over_Two-Arm_Long_Bar_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bent_over_two_dumbbell_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent_Over_Two-Dumbbell_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bent_over_two_dumbbell_row_with_palms_in": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bent_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bent_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bicycling": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bicycling",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_bicycling_stationary": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bicycling_Stationary",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_board_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Board_Press",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_body_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Body-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_body_tricep_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Body_Tricep_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_bodyweight_flyes": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bodyweight_Flyes",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_bodyweight_mid_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bodyweight_Mid_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bodyweight_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bodyweight_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_bodyweight_walking_lunge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bodyweight_Walking_Lunge",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_bosu_ball_cable_crunch_with_side_bends": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bosu_Ball_Cable_Crunch_With_Side_Bends",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bottoms_up_clean_from_the_hang_position": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bottoms-Up_Clean_From_The_Hang_Position",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_bottoms_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bottoms_Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_box_jump_multiple_response": {
+      "provider": "free-exercise-db",
+      "sourceId": "Box_Jump_Multiple_Response",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_box_skip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Box_Skip",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_box_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Box_Squat",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_box_squat_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Box_Squat_with_Bands",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_box_squat_with_chains": {
+      "provider": "free-exercise-db",
+      "sourceId": "Box_Squat_with_Chains",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_brachialis_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Brachialis-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_bradford_rocky_presses": {
+      "provider": "free-exercise-db",
+      "sourceId": "Bradford_Rocky_Presses",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_burpees": {
+      "provider": "free-exercise-db",
+      "sourceId": "Burpees",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_butt_ups": {
+      "provider": "free-exercise-db",
+      "sourceId": "Butt-Ups",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_butt_lift_bridge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Butt_Lift_Bridge",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_butterfly": {
+      "provider": "free-exercise-db",
+      "sourceId": "Butterfly",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_chest_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Chest_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_cable_crossover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Crossover",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_cable_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_deadlifts": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Deadlifts",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_hammer_curls_rope_attachment": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Hammer_Curls_-_Rope_Attachment",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_hip_adduction": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Hip_Adduction",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_incline_pushdown": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Incline_Pushdown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_incline_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Incline_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_cable_internal_rotation": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Internal_Rotation",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_iron_cross": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Iron_Cross",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_cable_judo_flip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Judo_Flip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_lying_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Lying_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_cable_one_arm_tricep_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_One_Arm_Tricep_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_cable_preacher_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Preacher_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_rear_delt_fly": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Rear_Delt_Fly",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_reverse_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Reverse_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_rope_overhead_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Rope_Overhead_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_cable_rope_rear_delt_rows": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Rope_Rear-Delt_Rows",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_russian_twists": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Russian_Twists",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_seated_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Seated_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_seated_lateral_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Seated_Lateral_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_shoulder_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Shoulder_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_cable_shrugs": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Shrugs",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cable_wrist_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cable_Wrist_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_calf_machine_shoulder_shrug": {
+      "provider": "free-exercise-db",
+      "sourceId": "Calf-Machine_Shoulder_Shrug",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_calf_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Calf_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_calf_press_on_the_leg_press_machine": {
+      "provider": "free-exercise-db",
+      "sourceId": "Calf_Press_On_The_Leg_Press_Machine",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_calf_raise_on_a_dumbbell": {
+      "provider": "free-exercise-db",
+      "sourceId": "Calf_Raise_On_A_Dumbbell",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_calf_raises_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Calf_Raises_-_With_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_calf_stretch_elbows_against_wall": {
+      "provider": "free-exercise-db",
+      "sourceId": "Calf_Stretch_Elbows_Against_Wall",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_calf_stretch_hands_against_wall": {
+      "provider": "free-exercise-db",
+      "sourceId": "Calf_Stretch_Hands_Against_Wall",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_calves_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Calves-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_car_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Car_Deadlift",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_car_drivers": {
+      "provider": "free-exercise-db",
+      "sourceId": "Car_Drivers",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_carioca_quick_step": {
+      "provider": "free-exercise-db",
+      "sourceId": "Carioca_Quick_Step",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_cat_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cat_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_catch_and_overhead_throw": {
+      "provider": "free-exercise-db",
+      "sourceId": "Catch_and_Overhead_Throw",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_chain_handle_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chain_Handle_Extension",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_chain_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chain_Press",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_chair_leg_extended_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chair_Leg_Extended_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_chair_lower_back_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chair_Lower_Back_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_chair_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chair_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_chair_upper_body_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chair_Upper_Body_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_chest_and_front_of_shoulder_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chest_And_Front_Of_Shoulder_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_chest_push_from_3_point_stance": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chest_Push_from_3_point_stance",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_chest_push_multiple_response": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chest_Push_multiple_response",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_chest_push_single_response": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chest_Push_single_response",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_chest_push_with_run_release": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chest_Push_with_Run_Release",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_chest_stretch_on_stability_ball": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chest_Stretch_on_Stability_Ball",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_childs_pose": {
+      "provider": "free-exercise-db",
+      "sourceId": "Childs_Pose",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_chin_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chin-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_chin_to_chest_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Chin_To_Chest_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_circus_bell": {
+      "provider": "free-exercise-db",
+      "sourceId": "Circus_Bell",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "push"
+    },
+    "fedb_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Clean",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_clean_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Clean_Deadlift",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_clean_pull": {
+      "provider": "free-exercise-db",
+      "sourceId": "Clean_Pull",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_clean_shrug": {
+      "provider": "free-exercise-db",
+      "sourceId": "Clean_Shrug",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_clean_and_jerk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Clean_and_Jerk",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_clean_and_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Clean_and_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_clean_from_blocks": {
+      "provider": "free-exercise-db",
+      "sourceId": "Clean_from_Blocks",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_clock_push_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Clock_Push-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_close_grip_barbell_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Close-Grip_Barbell_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_close_grip_dumbbell_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Close-Grip_Dumbbell_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_close_grip_ez_bar_curl_with_band": {
+      "provider": "free-exercise-db",
+      "sourceId": "Close-Grip_EZ-Bar_Curl_with_Band",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_close_grip_ez_bar_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Close-Grip_EZ-Bar_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_close_grip_ez_bar_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Close-Grip_EZ_Bar_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_close_grip_front_lat_pulldown": {
+      "provider": "free-exercise-db",
+      "sourceId": "Close-Grip_Front_Lat_Pulldown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_close_grip_push_up_off_of_a_dumbbell": {
+      "provider": "free-exercise-db",
+      "sourceId": "Close-Grip_Push-Up_off_of_a_Dumbbell",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_close_grip_standing_barbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Close-Grip_Standing_Barbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cocoons": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cocoons",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_conans_wheel": {
+      "provider": "free-exercise-db",
+      "sourceId": "Conans_Wheel",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "static"
+    },
+    "fedb_concentration_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Concentration_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cross_body_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cross-Body_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cross_body_hammer_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cross_Body_Hammer_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cross_over_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cross_Over_-_With_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_crossover_reverse_lunge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Crossover_Reverse_Lunge",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_crucifix": {
+      "provider": "free-exercise-db",
+      "sourceId": "Crucifix",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "static"
+    },
+    "fedb_crunch_hands_overhead": {
+      "provider": "free-exercise-db",
+      "sourceId": "Crunch_-_Hands_Overhead",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_crunch_legs_on_exercise_ball": {
+      "provider": "free-exercise-db",
+      "sourceId": "Crunch_-_Legs_On_Exercise_Ball",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_crunches": {
+      "provider": "free-exercise-db",
+      "sourceId": "Crunches",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_cuban_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Cuban_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dancers_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dancers_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_dead_bug": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dead_Bug",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_deadlift_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Deadlift_with_Bands",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_deadlift_with_chains": {
+      "provider": "free-exercise-db",
+      "sourceId": "Deadlift_with_Chains",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_decline_barbell_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Barbell_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_decline_close_grip_bench_to_skull_crusher": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Close-Grip_Bench_To_Skull_Crusher",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_decline_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_decline_dumbbell_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Dumbbell_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_decline_dumbbell_flyes": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Dumbbell_Flyes",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_decline_dumbbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Dumbbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_decline_ez_bar_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_EZ_Bar_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_decline_oblique_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Oblique_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_decline_push_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Push-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_decline_reverse_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Reverse_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_decline_smith_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Decline_Smith_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_deficit_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Deficit_Deadlift",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_depth_jump_leap": {
+      "provider": "free-exercise-db",
+      "sourceId": "Depth_Jump_Leap",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_dip_machine": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dip_Machine",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dips_chest_version": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dips_-_Chest_Version",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dips_triceps_version": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dips_-_Triceps_Version",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_donkey_calf_raises": {
+      "provider": "free-exercise-db",
+      "sourceId": "Donkey_Calf_Raises",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_double_kettlebell_alternating_hang_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Double_Kettlebell_Alternating_Hang_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_double_kettlebell_jerk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Double_Kettlebell_Jerk",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_double_kettlebell_push_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Double_Kettlebell_Push_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_double_kettlebell_snatch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Double_Kettlebell_Snatch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_double_kettlebell_windmill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Double_Kettlebell_Windmill",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_double_leg_butt_kick": {
+      "provider": "free-exercise-db",
+      "sourceId": "Double_Leg_Butt_Kick",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_downward_facing_balance": {
+      "provider": "free-exercise-db",
+      "sourceId": "Downward_Facing_Balance",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "static"
+    },
+    "fedb_drag_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Drag_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_drop_push": {
+      "provider": "free-exercise-db",
+      "sourceId": "Drop_Push",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_dumbbell_alternate_bicep_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Alternate_Bicep_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_bench_press_with_neutral_grip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Bench_Press_with_Neutral_Grip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_bicep_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Bicep_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_floor_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Floor_Press",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_dumbbell_flyes": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Flyes",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_incline_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Incline_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_incline_shoulder_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Incline_Shoulder_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_lunges": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Lunges",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_lying_one_arm_rear_lateral_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_lying_pronation": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Lying_Pronation",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_lying_rear_lateral_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Lying_Rear_Lateral_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_lying_supination": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Lying_Supination",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_one_arm_shoulder_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_One-Arm_Shoulder_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_one_arm_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_One-Arm_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_one_arm_upright_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_One-Arm_Upright_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_prone_incline_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Prone_Incline_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_rear_lunge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Rear_Lunge",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_scaption": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Scaption",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_seated_box_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Seated_Box_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_dumbbell_seated_one_leg_calf_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Seated_One-Leg_Calf_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_shoulder_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Shoulder_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_shrug": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Shrug",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_side_bend": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Side_Bend",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_dumbbell_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_squat_to_a_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Squat_To_A_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_step_ups": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Step_Ups",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dumbbell_tricep_extension_pronated_grip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dumbbell_Tricep_Extension_-Pronated_Grip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_dynamic_back_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dynamic_Back_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_dynamic_chest_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Dynamic_Chest_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_ez_bar_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "EZ-Bar_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_ez_bar_skullcrusher": {
+      "provider": "free-exercise-db",
+      "sourceId": "EZ-Bar_Skullcrusher",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_elbow_circles": {
+      "provider": "free-exercise-db",
+      "sourceId": "Elbow_Circles",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_elbow_to_knee": {
+      "provider": "free-exercise-db",
+      "sourceId": "Elbow_to_Knee",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_elbows_back": {
+      "provider": "free-exercise-db",
+      "sourceId": "Elbows_Back",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_elevated_back_lunge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Elevated_Back_Lunge",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_elevated_cable_rows": {
+      "provider": "free-exercise-db",
+      "sourceId": "Elevated_Cable_Rows",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_elliptical_trainer": {
+      "provider": "free-exercise-db",
+      "sourceId": "Elliptical_Trainer",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_exercise_ball_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Exercise_Ball_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_exercise_ball_pull_in": {
+      "provider": "free-exercise-db",
+      "sourceId": "Exercise_Ball_Pull-In",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_extended_range_one_arm_kettlebell_floor_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Extended_Range_One-Arm_Kettlebell_Floor_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_external_rotation": {
+      "provider": "free-exercise-db",
+      "sourceId": "External_Rotation",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_external_rotation_with_band": {
+      "provider": "free-exercise-db",
+      "sourceId": "External_Rotation_with_Band",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_external_rotation_with_cable": {
+      "provider": "free-exercise-db",
+      "sourceId": "External_Rotation_with_Cable",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_face_pull": {
+      "provider": "free-exercise-db",
+      "sourceId": "Face_Pull",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_fan_bike": {
+      "provider": "free-exercise-db",
+      "sourceId": "Fan_Bike",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_farmers_walk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Farmers_Walk",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "static"
+    },
+    "fedb_fast_skipping": {
+      "provider": "free-exercise-db",
+      "sourceId": "Fast_Skipping",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_finger_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Finger_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_flat_bench_cable_flyes": {
+      "provider": "free-exercise-db",
+      "sourceId": "Flat_Bench_Cable_Flyes",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_flat_bench_leg_pull_in": {
+      "provider": "free-exercise-db",
+      "sourceId": "Flat_Bench_Leg_Pull-In",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_flat_bench_lying_leg_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Flat_Bench_Lying_Leg_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_flexor_incline_dumbbell_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Flexor_Incline_Dumbbell_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_floor_glute_ham_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Floor_Glute-Ham_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_floor_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Floor_Press",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_floor_press_with_chains": {
+      "provider": "free-exercise-db",
+      "sourceId": "Floor_Press_with_Chains",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_flutter_kicks": {
+      "provider": "free-exercise-db",
+      "sourceId": "Flutter_Kicks",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_foot_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Foot-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_forward_drag_with_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Forward_Drag_with_Press",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "push"
+    },
+    "fedb_frankenstein_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Frankenstein_Squat",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_freehand_jump_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Freehand_Jump_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_frog_hops": {
+      "provider": "free-exercise-db",
+      "sourceId": "Frog_Hops",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "push"
+    },
+    "fedb_frog_sit_ups": {
+      "provider": "free-exercise-db",
+      "sourceId": "Frog_Sit-Ups",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_front_barbell_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Barbell_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_front_barbell_squat_to_a_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Barbell_Squat_To_A_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_front_box_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Box_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_front_cable_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Cable_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_front_cone_hops_or_hurdle_hops": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Cone_Hops_or_hurdle_hops",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_front_dumbbell_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Dumbbell_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_front_incline_dumbbell_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Incline_Dumbbell_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_front_leg_raises": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Leg_Raises",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_front_plate_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Plate_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_front_raise_and_pullover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Raise_And_Pullover",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_front_squat_clean_grip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Squat_Clean_Grip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_front_squats_with_two_kettlebells": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Squats_With_Two_Kettlebells",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_front_two_dumbbell_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Front_Two-Dumbbell_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_full_range_of_motion_lat_pulldown": {
+      "provider": "free-exercise-db",
+      "sourceId": "Full_Range-Of-Motion_Lat_Pulldown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_gironda_sternum_chins": {
+      "provider": "free-exercise-db",
+      "sourceId": "Gironda_Sternum_Chins",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_glute_ham_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Glute_Ham_Raise",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_glute_kickback": {
+      "provider": "free-exercise-db",
+      "sourceId": "Glute_Kickback",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_goblet_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Goblet_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_good_morning": {
+      "provider": "free-exercise-db",
+      "sourceId": "Good_Morning",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_good_morning_off_pins": {
+      "provider": "free-exercise-db",
+      "sourceId": "Good_Morning_off_Pins",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_gorilla_chin_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Gorilla_Chin_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_groin_and_back_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Groin_and_Back_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_groiners": {
+      "provider": "free-exercise-db",
+      "sourceId": "Groiners",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_hack_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hack_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_hammer_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hammer_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_hammer_grip_incline_db_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hammer_Grip_Incline_DB_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_hamstring_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hamstring-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_hamstring_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hamstring_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_handstand_push_ups": {
+      "provider": "free-exercise-db",
+      "sourceId": "Handstand_Push-Ups",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_hang_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hang_Clean",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_hang_clean_below_the_knees": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hang_Clean_-_Below_the_Knees",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_hang_snatch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hang_Snatch",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_hang_snatch_below_knees": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hang_Snatch_-_Below_Knees",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_hanging_bar_good_morning": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hanging_Bar_Good_Morning",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_hanging_leg_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hanging_Leg_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_hanging_pike": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hanging_Pike",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_heaving_snatch_balance": {
+      "provider": "free-exercise-db",
+      "sourceId": "Heaving_Snatch_Balance",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_heavy_bag_thrust": {
+      "provider": "free-exercise-db",
+      "sourceId": "Heavy_Bag_Thrust",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_high_cable_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "High_Cable_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_hip_circles_prone": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hip_Circles_prone",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_hip_extension_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hip_Extension_with_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_hip_flexion_with_band": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hip_Flexion_with_Band",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_hip_lift_with_band": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hip_Lift_with_Band",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_hug_a_ball": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hug_A_Ball",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_hug_knees_to_chest": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hug_Knees_To_Chest",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_hurdle_hops": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hurdle_Hops",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_hyperextensions_back_extensions": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hyperextensions_Back_Extensions",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_hyperextensions_with_no_hyperextension_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Hyperextensions_With_No_Hyperextension_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_it_band_and_glute_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "IT_Band_and_Glute_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_iliotibial_tract_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Iliotibial_Tract-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_inchworm": {
+      "provider": "free-exercise-db",
+      "sourceId": "Inchworm",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "push"
+    },
+    "fedb_incline_barbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Barbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_bench_pull": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Bench_Pull",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_incline_cable_chest_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Cable_Chest_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_cable_flye": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Cable_Flye",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_dumbbell_bench_with_palms_facing_in": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Dumbbell_Bench_With_Palms_Facing_In",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_dumbbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Dumbbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_incline_dumbbell_flyes": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Dumbbell_Flyes",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_dumbbell_flyes_with_a_twist": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Dumbbell_Flyes_-_With_A_Twist",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_dumbbell_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Dumbbell_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_hammer_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Hammer_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_incline_inner_biceps_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Inner_Biceps_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_incline_push_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Push-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_push_up_close_grip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Close-Grip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_push_up_depth_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Depth_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_incline_push_up_medium": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Medium",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_push_up_reverse_grip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Reverse_Grip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_incline_push_up_wide": {
+      "provider": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Wide",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_intermediate_groin_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Intermediate_Groin_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_intermediate_hip_flexor_and_quad_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Intermediate_Hip_Flexor_and_Quad_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_internal_rotation_with_band": {
+      "provider": "free-exercise-db",
+      "sourceId": "Internal_Rotation_with_Band",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_inverted_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Inverted_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_inverted_row_with_straps": {
+      "provider": "free-exercise-db",
+      "sourceId": "Inverted_Row_with_Straps",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_iron_cross": {
+      "provider": "free-exercise-db",
+      "sourceId": "Iron_Cross",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_iron_crosses_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Iron_Crosses_stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_isometric_chest_squeezes": {
+      "provider": "free-exercise-db",
+      "sourceId": "Isometric_Chest_Squeezes",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "static"
+    },
+    "fedb_isometric_neck_exercise_front_and_back": {
+      "provider": "free-exercise-db",
+      "sourceId": "Isometric_Neck_Exercise_-_Front_And_Back",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "static"
+    },
+    "fedb_isometric_neck_exercise_sides": {
+      "provider": "free-exercise-db",
+      "sourceId": "Isometric_Neck_Exercise_-_Sides",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "static"
+    },
+    "fedb_isometric_wipers": {
+      "provider": "free-exercise-db",
+      "sourceId": "Isometric_Wipers",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_jm_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "JM_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_jackknife_sit_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Jackknife_Sit-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_janda_sit_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Janda_Sit-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_jefferson_squats": {
+      "provider": "free-exercise-db",
+      "sourceId": "Jefferson_Squats",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_jerk_balance": {
+      "provider": "free-exercise-db",
+      "sourceId": "Jerk_Balance",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_jerk_dip_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Jerk_Dip_Squat",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_jogging_treadmill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Jogging_Treadmill",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_jumping_jacks": {
+      "provider": "free-exercise-db",
+      "sourceId": "Jumping_Jacks",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_keg_load": {
+      "provider": "free-exercise-db",
+      "sourceId": "Keg_Load",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_kettlebell_arnold_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Arnold_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_dead_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Dead_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kettlebell_figure_8": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Figure_8",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kettlebell_halo": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Halo",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_halo_with_overhead_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Halo_With_Overhead_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_hang_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Hang_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kettlebell_one_legged_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_One-Legged_Deadlift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kettlebell_overhead_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Overhead_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_pass_between_the_legs": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Pass_Between_The_Legs",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kettlebell_pirate_ships": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Pirate_Ships",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_pistol_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Pistol_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_seated_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Seated_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_seesaw_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Seesaw_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_sumo_high_pull": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Sumo_High_Pull",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kettlebell_thruster": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Thruster",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_turkish_get_up_lunge_style": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Turkish_Get-Up_Lunge_style",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_turkish_get_up_squat_style": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Turkish_Get-Up_Squat_style",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kettlebell_windmill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kettlebell_Windmill",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kickboard_swimming": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kickboard_Swimming",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_kipping_muscle_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kipping_Muscle_Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_knee_across_the_body": {
+      "provider": "free-exercise-db",
+      "sourceId": "Knee_Across_The_Body",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_knee_circles": {
+      "provider": "free-exercise-db",
+      "sourceId": "Knee_Circles",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_knee_hip_raise_on_parallel_bars": {
+      "provider": "free-exercise-db",
+      "sourceId": "Knee_Hip_Raise_On_Parallel_Bars",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_knee_tuck_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Knee_Tuck_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_kneeling_arm_drill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kneeling_Arm_Drill",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_kneeling_cable_crunch_with_alternating_oblique_twists": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kneeling_cable_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kneeling_Cable_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_kneeling_forearm_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kneeling_Forearm_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_kneeling_high_pulley_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kneeling_High_Pulley_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kneeling_hip_flexor": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kneeling_Hip_Flexor",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_kneeling_jump_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kneeling_Jump_Squat",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_kneeling_single_arm_high_pulley_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kneeling_Single-Arm_High_Pulley_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_kneeling_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Kneeling_Squat",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_landmine_180s": {
+      "provider": "free-exercise-db",
+      "sourceId": "Landmine_180s",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_landmine_linear_jammer": {
+      "provider": "free-exercise-db",
+      "sourceId": "Landmine_Linear_Jammer",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_lateral_bound": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lateral_Bound",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_lateral_box_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lateral_Box_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_lateral_cone_hops": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lateral_Cone_Hops",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_lateral_raise_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lateral_Raise_-_With_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_latissimus_dorsi_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Latissimus_Dorsi-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_leg_over_floor_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leg-Over_Floor_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_leg_up_hamstring_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leg-Up_Hamstring_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "push"
+    },
+    "fedb_leg_extensions": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leg_Extensions",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_leg_lift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leg_Lift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_leg_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leg_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_leg_pull_in": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leg_Pull-In",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_leverage_chest_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leverage_Chest_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_leverage_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leverage_Deadlift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_leverage_decline_chest_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leverage_Decline_Chest_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_leverage_high_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leverage_High_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_leverage_incline_chest_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leverage_Incline_Chest_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_leverage_iso_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leverage_Iso_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_leverage_shoulder_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leverage_Shoulder_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_leverage_shrug": {
+      "provider": "free-exercise-db",
+      "sourceId": "Leverage_Shrug",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_linear_3_part_start_technique": {
+      "provider": "free-exercise-db",
+      "sourceId": "Linear_3-Part_Start_Technique",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_linear_acceleration_wall_drill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Linear_Acceleration_Wall_Drill",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_linear_depth_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Linear_Depth_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_log_lift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Log_Lift",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "push"
+    },
+    "fedb_london_bridges": {
+      "provider": "free-exercise-db",
+      "sourceId": "London_Bridges",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_looking_at_ceiling": {
+      "provider": "free-exercise-db",
+      "sourceId": "Looking_At_Ceiling",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_low_cable_crossover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Low_Cable_Crossover",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_low_cable_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Low_Cable_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_low_pulley_row_to_neck": {
+      "provider": "free-exercise-db",
+      "sourceId": "Low_Pulley_Row_To_Neck",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lower_back_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lower_Back-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_lower_back_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lower_Back_Curl",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_lunge_pass_through": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lunge_Pass_Through",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_lunge_sprint": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lunge_Sprint",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_lying_bent_leg_groin": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Bent_Leg_Groin",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_lying_cable_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Cable_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_cambered_barbell_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Cambered_Barbell_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_close_grip_bar_curl_on_high_pulley": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Close-Grip_Bar_Curl_On_High_Pulley",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_close_grip_barbell_triceps_extension_behind_the_head": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_lying_close_grip_barbell_triceps_press_to_chin": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_lying_crossover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Crossover",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_lying_dumbbell_tricep_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Dumbbell_Tricep_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_lying_face_down_plate_neck_resistance": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Face_Down_Plate_Neck_Resistance",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_face_up_plate_neck_resistance": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Face_Up_Plate_Neck_Resistance",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_glute": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Glute",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_lying_hamstring": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Hamstring",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_lying_high_bench_barbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_High_Bench_Barbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_leg_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Leg_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_machine_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Machine_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_lying_one_arm_lateral_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_One-Arm_Lateral_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_prone_quadriceps": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Prone_Quadriceps",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_lying_rear_delt_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Rear_Delt_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_supine_dumbbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Supine_Dumbbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_t_bar_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_T-Bar_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_lying_triceps_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Lying_Triceps_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_machine_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Machine_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_machine_bicep_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Machine_Bicep_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_machine_preacher_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Machine_Preacher_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_machine_shoulder_military_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Machine_Shoulder_Military_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_machine_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Machine_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_medicine_ball_chest_pass": {
+      "provider": "free-exercise-db",
+      "sourceId": "Medicine_Ball_Chest_Pass",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_medicine_ball_full_twist": {
+      "provider": "free-exercise-db",
+      "sourceId": "Medicine_Ball_Full_Twist",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_medicine_ball_scoop_throw": {
+      "provider": "free-exercise-db",
+      "sourceId": "Medicine_Ball_Scoop_Throw",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_middle_back_shrug": {
+      "provider": "free-exercise-db",
+      "sourceId": "Middle_Back_Shrug",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_middle_back_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Middle_Back_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_mixed_grip_chin": {
+      "provider": "free-exercise-db",
+      "sourceId": "Mixed_Grip_Chin",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_monster_walk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Monster_Walk",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_mountain_climbers": {
+      "provider": "free-exercise-db",
+      "sourceId": "Mountain_Climbers",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_moving_claw_series": {
+      "provider": "free-exercise-db",
+      "sourceId": "Moving_Claw_Series",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_muscle_snatch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Muscle_Snatch",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_muscle_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Muscle_Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_narrow_stance_hack_squats": {
+      "provider": "free-exercise-db",
+      "sourceId": "Narrow_Stance_Hack_Squats",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_narrow_stance_leg_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Narrow_Stance_Leg_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_narrow_stance_squats": {
+      "provider": "free-exercise-db",
+      "sourceId": "Narrow_Stance_Squats",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_natural_glute_ham_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Natural_Glute_Ham_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_neck_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Neck-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_neck_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Neck_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_oblique_crunches": {
+      "provider": "free-exercise-db",
+      "sourceId": "Oblique_Crunches",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_oblique_crunches_on_the_floor": {
+      "provider": "free-exercise-db",
+      "sourceId": "Oblique_Crunches_-_On_The_Floor",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_olympic_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Olympic_Squat",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_on_your_back_quad_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "On-Your-Back_Quad_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_on_your_side_quad_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "On_Your_Side_Quad_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_one_arm_dumbbell_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Dumbbell_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_flat_bench_dumbbell_flye": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Flat_Bench_Dumbbell_Flye",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_high_pulley_cable_side_bends": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_High-Pulley_Cable_Side_Bends",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_incline_lateral_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Incline_Lateral_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_kettlebell_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_kettlebell_clean_and_jerk": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Clean_and_Jerk",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_kettlebell_floor_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Floor_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_kettlebell_jerk": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Jerk",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_kettlebell_military_press_to_the_side": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Military_Press_To_The_Side",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_kettlebell_para_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Para_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_kettlebell_push_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Push_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_kettlebell_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_kettlebell_snatch": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Snatch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_kettlebell_split_jerk": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Split_Jerk",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_kettlebell_split_snatch": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Split_Snatch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_kettlebell_swings": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Swings",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_long_bar_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Long_Bar_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_medicine_ball_slam": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Medicine_Ball_Slam",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_open_palm_kettlebell_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Open_Palm_Kettlebell_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_overhead_kettlebell_squats": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Overhead_Kettlebell_Squats",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_side_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Side_Deadlift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_side_laterals": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Arm_Side_Laterals",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_legged_cable_kickback": {
+      "provider": "free-exercise-db",
+      "sourceId": "One-Legged_Cable_Kickback",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_against_wall": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Arm_Against_Wall",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_one_arm_chin_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Arm_Chin-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_dumbbell_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Arm_Dumbbell_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_dumbbell_preacher_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Arm_Dumbbell_Preacher_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_floor_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Arm_Floor_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_lat_pulldown": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Arm_Lat_Pulldown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_one_arm_pronated_dumbbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Arm_Pronated_Dumbbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_arm_supinated_dumbbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Arm_Supinated_Dumbbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_one_half_locust": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Half_Locust",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_one_handed_hang": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Handed_Hang",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_one_knee_to_chest": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Knee_To_Chest",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_one_leg_barbell_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "One_Leg_Barbell_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_open_palm_kettlebell_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Open_Palm_Kettlebell_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_otis_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Otis-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_overhead_cable_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Overhead_Cable_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_overhead_lat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Overhead_Lat",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_overhead_slam": {
+      "provider": "free-exercise-db",
+      "sourceId": "Overhead_Slam",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_overhead_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Overhead_Squat",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_overhead_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Overhead_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_overhead_triceps": {
+      "provider": "free-exercise-db",
+      "sourceId": "Overhead_Triceps",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_pallof_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Pallof_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_pallof_press_with_rotation": {
+      "provider": "free-exercise-db",
+      "sourceId": "Pallof_Press_With_Rotation",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_palms_down_dumbbell_wrist_curl_over_a_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_palms_down_wrist_curl_over_a_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Palms-Down_Wrist_Curl_Over_A_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_palms_up_barbell_wrist_curl_over_a_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_palms_up_dumbbell_wrist_curl_over_a_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_parallel_bar_dip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Parallel_Bar_Dip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_pelvic_tilt_into_bridge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Pelvic_Tilt_Into_Bridge",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_peroneals_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Peroneals-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_peroneals_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Peroneals_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_physioball_hip_bridge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Physioball_Hip_Bridge",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_pin_presses": {
+      "provider": "free-exercise-db",
+      "sourceId": "Pin_Presses",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_piriformis_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Piriformis-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_plank": {
+      "provider": "free-exercise-db",
+      "sourceId": "Plank",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "static"
+    },
+    "fedb_plate_pinch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Plate_Pinch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "static"
+    },
+    "fedb_plate_twist": {
+      "provider": "free-exercise-db",
+      "sourceId": "Plate_Twist",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_platform_hamstring_slides": {
+      "provider": "free-exercise-db",
+      "sourceId": "Platform_Hamstring_Slides",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_plie_dumbbell_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Plie_Dumbbell_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_plyo_kettlebell_pushups": {
+      "provider": "free-exercise-db",
+      "sourceId": "Plyo_Kettlebell_Pushups",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_plyo_push_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Plyo_Push-up",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_posterior_tibialis_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Posterior_Tibialis_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_power_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Power_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_power_clean_from_blocks": {
+      "provider": "free-exercise-db",
+      "sourceId": "Power_Clean_from_Blocks",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_power_jerk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Power_Jerk",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_power_partials": {
+      "provider": "free-exercise-db",
+      "sourceId": "Power_Partials",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_power_snatch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Power_Snatch",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_power_snatch_from_blocks": {
+      "provider": "free-exercise-db",
+      "sourceId": "Power_Snatch_from_Blocks",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_power_stairs": {
+      "provider": "free-exercise-db",
+      "sourceId": "Power_Stairs",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_preacher_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Preacher_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_preacher_hammer_dumbbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Preacher_Hammer_Dumbbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_press_sit_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Press_Sit-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_prone_manual_hamstring": {
+      "provider": "free-exercise-db",
+      "sourceId": "Prone_Manual_Hamstring",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "static"
+    },
+    "fedb_prowler_sprint": {
+      "provider": "free-exercise-db",
+      "sourceId": "Prowler_Sprint",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_pull_through": {
+      "provider": "free-exercise-db",
+      "sourceId": "Pull_Through",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_pullups": {
+      "provider": "free-exercise-db",
+      "sourceId": "Pullups",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_push_up_wide": {
+      "provider": "free-exercise-db",
+      "sourceId": "Push-Up_Wide",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_push_ups_close_triceps_position": {
+      "provider": "free-exercise-db",
+      "sourceId": "Push-Ups_-_Close_Triceps_Position",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_push_ups_with_feet_elevated": {
+      "provider": "free-exercise-db",
+      "sourceId": "Push-Ups_With_Feet_Elevated",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_push_ups_with_feet_on_an_exercise_ball": {
+      "provider": "free-exercise-db",
+      "sourceId": "Push-Ups_With_Feet_On_An_Exercise_Ball",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_push_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Push_Press",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_push_press_behind_the_neck": {
+      "provider": "free-exercise-db",
+      "sourceId": "Push_Press_-_Behind_the_Neck",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_push_up_to_side_plank": {
+      "provider": "free-exercise-db",
+      "sourceId": "Push_Up_to_Side_Plank",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_pushups": {
+      "provider": "free-exercise-db",
+      "sourceId": "Pushups",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_pushups_close_and_wide_hand_positions": {
+      "provider": "free-exercise-db",
+      "sourceId": "Pushups_Close_and_Wide_Hand_Positions",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_pyramid": {
+      "provider": "free-exercise-db",
+      "sourceId": "Pyramid",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_quad_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Quad_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_quadriceps_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Quadriceps-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_quick_leap": {
+      "provider": "free-exercise-db",
+      "sourceId": "Quick_Leap",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_rack_delivery": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rack_Delivery",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_rack_pull_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rack_Pull_with_Bands",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_rack_pulls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rack_Pulls",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_rear_leg_raises": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rear_Leg_Raises",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "push"
+    },
+    "fedb_recumbent_bike": {
+      "provider": "free-exercise-db",
+      "sourceId": "Recumbent_Bike",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_return_push_from_stance": {
+      "provider": "free-exercise-db",
+      "sourceId": "Return_Push_from_Stance",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_reverse_band_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Band_Bench_Press",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_reverse_band_box_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Band_Box_Squat",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_reverse_band_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Band_Deadlift",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_reverse_band_power_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Band_Power_Squat",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_reverse_band_sumo_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Band_Sumo_Deadlift",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_reverse_barbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Barbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_barbell_preacher_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Barbell_Preacher_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_cable_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Cable_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_flyes": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Flyes",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_flyes_with_external_rotation": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Flyes_With_External_Rotation",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_grip_bent_over_rows": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Grip_Bent-Over_Rows",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_grip_triceps_pushdown": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Grip_Triceps_Pushdown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_reverse_hyperextension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Hyperextension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_machine_flyes": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Machine_Flyes",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_plate_curls": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Plate_Curls",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_reverse_triceps_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Reverse_Triceps_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_rhomboids_smr": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rhomboids-SMR",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_rickshaw_carry": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rickshaw_Carry",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "static"
+    },
+    "fedb_rickshaw_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rickshaw_Deadlift",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_ring_dips": {
+      "provider": "free-exercise-db",
+      "sourceId": "Ring_Dips",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_rocket_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rocket_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_rocking_standing_calf_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rocking_Standing_Calf_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_rocky_pull_ups_pulldowns": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rocky_Pull-Ups_Pulldowns",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_romanian_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Romanian_Deadlift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_romanian_deadlift_from_deficit": {
+      "provider": "free-exercise-db",
+      "sourceId": "Romanian_Deadlift_from_Deficit",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_rope_climb": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rope_Climb",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_rope_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rope_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_rope_jumping": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rope_Jumping",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_rope_straight_arm_pulldown": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rope_Straight-Arm_Pulldown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_round_the_world_shoulder_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Round_The_World_Shoulder_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_rowing_on_water": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rowing_On_Water",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "pull"
+    },
+    "fedb_rowing_stationary": {
+      "provider": "free-exercise-db",
+      "sourceId": "Rowing_Stationary",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "pull"
+    },
+    "fedb_runners_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Runners_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_running_treadmill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Running_Treadmill",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_russian_twist": {
+      "provider": "free-exercise-db",
+      "sourceId": "Russian_Twist",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_sandbag_load": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sandbag_Load",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_scapular_pull_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Scapular_Pull-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_scissor_kick": {
+      "provider": "free-exercise-db",
+      "sourceId": "Scissor_Kick",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_scissors_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Scissors_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_seated_band_hamstring_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Band_Hamstring_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_barbell_military_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Barbell_Military_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_seated_barbell_twist": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Barbell_Twist",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_bent_over_one_arm_dumbbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_seated_bent_over_rear_delt_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Bent-Over_Rear_Delt_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_bent_over_two_arm_dumbbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_seated_biceps": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Biceps",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_seated_cable_rows": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Cable_Rows",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_cable_shoulder_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Cable_Shoulder_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_seated_calf_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Calf_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_seated_calf_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Calf_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_seated_close_grip_concentration_barbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Close-Grip_Concentration_Barbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_dumbbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Dumbbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_dumbbell_inner_biceps_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Dumbbell_Inner_Biceps_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_dumbbell_palms_down_wrist_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Dumbbell_Palms-Down_Wrist_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_dumbbell_palms_up_wrist_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Dumbbell_Palms-Up_Wrist_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_dumbbell_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Dumbbell_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_seated_flat_bench_leg_pull_in": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Flat_Bench_Leg_Pull-In",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_floor_hamstring_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Floor_Hamstring_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_seated_front_deltoid": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Front_Deltoid",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_seated_glute": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Glute",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_seated_good_mornings": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Good_Mornings",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_seated_hamstring": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Hamstring",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_seated_hamstring_and_calf_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Hamstring_and_Calf_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_seated_head_harness_neck_resistance": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Head_Harness_Neck_Resistance",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_leg_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Leg_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_leg_tucks": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Leg_Tucks",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_one_arm_dumbbell_palms_down_wrist_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_one_arm_dumbbell_palms_up_wrist_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_one_arm_cable_pulley_rows": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_One-arm_Cable_Pulley_Rows",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_overhead_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Overhead_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_seated_palm_up_barbell_wrist_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Palm-Up_Barbell_Wrist_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_palms_down_barbell_wrist_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Palms-Down_Barbell_Wrist_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_seated_side_lateral_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Side_Lateral_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_seated_triceps_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Triceps_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_seated_two_arm_palms_up_low_pulley_wrist_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_see_saw_press_alternating_side_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "See-Saw_Press_Alternating_Side_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_shadow_boxing": {
+      "provider": "free-exercise-db",
+      "sourceId": "Shadow_Boxing",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_shotgun_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Shotgun_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_shoulder_circles": {
+      "provider": "free-exercise-db",
+      "sourceId": "Shoulder_Circles",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_shoulder_press_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Shoulder_Press_-_With_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_shoulder_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Shoulder_Raise",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_shoulder_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Shoulder_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_side_lying_floor_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side-Lying_Floor_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_side_bridge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Bridge",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "static"
+    },
+    "fedb_side_hop_sprint": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Hop-Sprint",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_side_jackknife": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Jackknife",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_side_lateral_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Lateral_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_side_laterals_to_front_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Laterals_to_Front_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_side_leg_raises": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Leg_Raises",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_side_lying_groin_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Lying_Groin_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_side_neck_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Neck_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_side_standing_long_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Standing_Long_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_side_to_side_chins": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_To_Side_Chins",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_side_wrist_pull": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_Wrist_Pull",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_side_to_side_box_shuffle": {
+      "provider": "free-exercise-db",
+      "sourceId": "Side_to_Side_Box_Shuffle",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_single_arm_cable_crossover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single-Arm_Cable_Crossover",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_single_arm_linear_jammer": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single-Arm_Linear_Jammer",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_single_arm_push_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single-Arm_Push-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_single_cone_sprint_drill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single-Cone_Sprint_Drill",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_single_leg_high_box_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single-Leg_High_Box_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_single_leg_hop_progression": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single-Leg_Hop_Progression",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_single_leg_lateral_hop": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single-Leg_Lateral_Hop",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_single_leg_leg_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single-Leg_Leg_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_single_leg_stride_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single-Leg_Stride_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_single_dumbbell_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single_Dumbbell_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_single_leg_butt_kick": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single_Leg_Butt_Kick",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_single_leg_glute_bridge": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single_Leg_Glute_Bridge",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_single_leg_push_off": {
+      "provider": "free-exercise-db",
+      "sourceId": "Single_Leg_Push-off",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_sit_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sit-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_sit_squats": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sit_Squats",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "push"
+    },
+    "fedb_skating": {
+      "provider": "free-exercise-db",
+      "sourceId": "Skating",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_sled_drag_harness": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sled_Drag_-_Harness",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "push"
+    },
+    "fedb_sled_overhead_backward_walk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sled_Overhead_Backward_Walk",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_sled_overhead_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sled_Overhead_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_sled_push": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sled_Push",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "push"
+    },
+    "fedb_sled_reverse_flye": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sled_Reverse_Flye",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_sled_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sled_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_sledgehammer_swings": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sledgehammer_Swings",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_smith_incline_shoulder_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Incline_Shoulder_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_behind_the_back_shrug": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Behind_the_Back_Shrug",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_smith_machine_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_bent_over_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Bent_Over_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_smith_machine_calf_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Calf_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_close_grip_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Close-Grip_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_decline_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Decline_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_hang_power_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Hang_Power_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_smith_machine_hip_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Hip_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_smith_machine_incline_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Incline_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_leg_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Leg_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_one_arm_upright_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_One-Arm_Upright_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_smith_machine_overhead_shoulder_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Overhead_Shoulder_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_pistol_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Pistol_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_reverse_calf_raises": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Reverse_Calf_Raises",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_smith_machine_stiff_legged_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Stiff-Legged_Deadlift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_smith_machine_upright_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Machine_Upright_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_smith_single_leg_split_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Smith_Single-Leg_Split_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_snatch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Snatch",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_snatch_balance": {
+      "provider": "free-exercise-db",
+      "sourceId": "Snatch_Balance",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_snatch_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Snatch_Deadlift",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_snatch_pull": {
+      "provider": "free-exercise-db",
+      "sourceId": "Snatch_Pull",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_snatch_shrug": {
+      "provider": "free-exercise-db",
+      "sourceId": "Snatch_Shrug",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_snatch_from_blocks": {
+      "provider": "free-exercise-db",
+      "sourceId": "Snatch_from_Blocks",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_speed_band_overhead_triceps": {
+      "provider": "free-exercise-db",
+      "sourceId": "Speed_Band_Overhead_Triceps",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_speed_box_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Speed_Box_Squat",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_speed_squats": {
+      "provider": "free-exercise-db",
+      "sourceId": "Speed_Squats",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_spell_caster": {
+      "provider": "free-exercise-db",
+      "sourceId": "Spell_Caster",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_spider_crawl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Spider_Crawl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_spider_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Spider_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_spinal_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Spinal_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_split_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Split_Clean",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_split_jerk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Split_Jerk",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "push"
+    },
+    "fedb_split_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Split_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_split_snatch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Split_Snatch",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_split_squat_with_dumbbells": {
+      "provider": "free-exercise-db",
+      "sourceId": "Split_Squat_with_Dumbbells",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_split_squats": {
+      "provider": "free-exercise-db",
+      "sourceId": "Split_Squats",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "push"
+    },
+    "fedb_squat_jerk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Squat_Jerk",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_squat_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Squat_with_Bands",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_squat_with_chains": {
+      "provider": "free-exercise-db",
+      "sourceId": "Squat_with_Chains",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "push"
+    },
+    "fedb_squat_with_plate_movers": {
+      "provider": "free-exercise-db",
+      "sourceId": "Squat_with_Plate_Movers",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_squats_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Squats_-_With_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_stairmaster": {
+      "provider": "free-exercise-db",
+      "sourceId": "Stairmaster",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_standing_alternating_dumbbell_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Alternating_Dumbbell_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_barbell_calf_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Barbell_Calf_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_barbell_press_behind_neck": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Barbell_Press_Behind_Neck",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_bent_over_one_arm_dumbbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_bent_over_two_arm_dumbbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_biceps_cable_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Biceps_Cable_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_biceps_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Biceps_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_standing_bradford_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Bradford_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_cable_chest_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Cable_Chest_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_cable_lift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Cable_Lift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_cable_wood_chop": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Cable_Wood_Chop",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_calf_raises": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Calf_Raises",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_concentration_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Concentration_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_dumbbell_calf_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Calf_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_dumbbell_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_dumbbell_reverse_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Reverse_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_dumbbell_straight_arm_front_delt_raise_above_head": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_dumbbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_dumbbell_upright_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Upright_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_elevated_quad_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Elevated_Quad_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_standing_front_barbell_raise_over_head": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Front_Barbell_Raise_Over_Head",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_gastrocnemius_calf_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Gastrocnemius_Calf_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_standing_hamstring_and_calf_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Hamstring_and_Calf_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_standing_hip_circles": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Hip_Circles",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_standing_hip_flexors": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Hip_Flexors",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_standing_inner_biceps_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Inner-Biceps_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_lateral_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Lateral_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_standing_leg_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Leg_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_long_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Long_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_standing_low_pulley_deltoid_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Low-Pulley_Deltoid_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_low_pulley_one_arm_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Low-Pulley_One-Arm_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_military_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Military_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_olympic_plate_hand_squeeze": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Olympic_Plate_Hand_Squeeze",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "static"
+    },
+    "fedb_standing_one_arm_cable_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_One-Arm_Cable_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_one_arm_dumbbell_curl_over_incline_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_one_arm_dumbbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_One-Arm_Dumbbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_overhead_barbell_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Overhead_Barbell_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_palm_in_one_arm_dumbbell_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Palm-In_One-Arm_Dumbbell_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_palms_in_dumbbell_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Palms-In_Dumbbell_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_palms_up_barbell_behind_the_back_wrist_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_pelvic_tilt": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Pelvic_Tilt",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_standing_rope_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Rope_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_standing_soleus_and_achilles_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Soleus_And_Achilles_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_standing_toe_touches": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Toe_Touches",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_standing_towel_triceps_extension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Towel_Triceps_Extension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_standing_two_arm_overhead_throw": {
+      "provider": "free-exercise-db",
+      "sourceId": "Standing_Two-Arm_Overhead_Throw",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_star_jump": {
+      "provider": "free-exercise-db",
+      "sourceId": "Star_Jump",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_step_up_with_knee_raise": {
+      "provider": "free-exercise-db",
+      "sourceId": "Step-up_with_Knee_Raise",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_step_mill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Step_Mill",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_stiff_legged_barbell_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Stiff-Legged_Barbell_Deadlift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_stiff_legged_dumbbell_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Stiff-Legged_Dumbbell_Deadlift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_stiff_leg_barbell_good_morning": {
+      "provider": "free-exercise-db",
+      "sourceId": "Stiff_Leg_Barbell_Good_Morning",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_stomach_vacuum": {
+      "provider": "free-exercise-db",
+      "sourceId": "Stomach_Vacuum",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_straight_arm_dumbbell_pullover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Straight-Arm_Dumbbell_Pullover",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_straight_arm_pulldown": {
+      "provider": "free-exercise-db",
+      "sourceId": "Straight-Arm_Pulldown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_straight_bar_bench_mid_rows": {
+      "provider": "free-exercise-db",
+      "sourceId": "Straight_Bar_Bench_Mid_Rows",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_straight_raises_on_incline_bench": {
+      "provider": "free-exercise-db",
+      "sourceId": "Straight_Raises_on_Incline_Bench",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_stride_jump_crossover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Stride_Jump_Crossover",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_sumo_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sumo_Deadlift",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_sumo_deadlift_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sumo_Deadlift_with_Bands",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_sumo_deadlift_with_chains": {
+      "provider": "free-exercise-db",
+      "sourceId": "Sumo_Deadlift_with_Chains",
+      "license": "Unlicense",
+      "category": "powerlifting",
+      "force": "pull"
+    },
+    "fedb_superman": {
+      "provider": "free-exercise-db",
+      "sourceId": "Superman",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_supine_chest_throw": {
+      "provider": "free-exercise-db",
+      "sourceId": "Supine_Chest_Throw",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "push"
+    },
+    "fedb_supine_one_arm_overhead_throw": {
+      "provider": "free-exercise-db",
+      "sourceId": "Supine_One-Arm_Overhead_Throw",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_supine_two_arm_overhead_throw": {
+      "provider": "free-exercise-db",
+      "sourceId": "Supine_Two-Arm_Overhead_Throw",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_suspended_fallout": {
+      "provider": "free-exercise-db",
+      "sourceId": "Suspended_Fallout",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_suspended_push_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Suspended_Push-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_suspended_reverse_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Suspended_Reverse_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_suspended_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Suspended_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_suspended_split_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Suspended_Split_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_svend_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Svend_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_swimming_backstroke": {
+      "provider": "free-exercise-db",
+      "sourceId": "Swimming_Backstroke",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "pull"
+    },
+    "fedb_swimming_breaststroke": {
+      "provider": "free-exercise-db",
+      "sourceId": "Swimming_Breaststroke",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "pull"
+    },
+    "fedb_swimming_butterfly": {
+      "provider": "free-exercise-db",
+      "sourceId": "Swimming_Butterfly",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "pull"
+    },
+    "fedb_swimming_freestyle": {
+      "provider": "free-exercise-db",
+      "sourceId": "Swimming_Freestyle",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "pull"
+    },
+    "fedb_t_bar_row_with_handle": {
+      "provider": "free-exercise-db",
+      "sourceId": "T-Bar_Row_with_Handle",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_tate_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Tate_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_the_straddle": {
+      "provider": "free-exercise-db",
+      "sourceId": "The_Straddle",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_thigh_abductor": {
+      "provider": "free-exercise-db",
+      "sourceId": "Thigh_Abductor",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_thigh_adductor": {
+      "provider": "free-exercise-db",
+      "sourceId": "Thigh_Adductor",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_tire_flip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Tire_Flip",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "pull"
+    },
+    "fedb_toe_touchers": {
+      "provider": "free-exercise-db",
+      "sourceId": "Toe_Touchers",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_torso_rotation": {
+      "provider": "free-exercise-db",
+      "sourceId": "Torso_Rotation",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_trail_running_walking": {
+      "provider": "free-exercise-db",
+      "sourceId": "Trail_Running_Walking",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_trap_bar_deadlift": {
+      "provider": "free-exercise-db",
+      "sourceId": "Trap_Bar_Deadlift",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_tricep_dumbbell_kickback": {
+      "provider": "free-exercise-db",
+      "sourceId": "Tricep_Dumbbell_Kickback",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_tricep_side_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Tricep_Side_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_triceps_overhead_extension_with_rope": {
+      "provider": "free-exercise-db",
+      "sourceId": "Triceps_Overhead_Extension_with_Rope",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_triceps_pushdown": {
+      "provider": "free-exercise-db",
+      "sourceId": "Triceps_Pushdown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_triceps_pushdown_rope_attachment": {
+      "provider": "free-exercise-db",
+      "sourceId": "Triceps_Pushdown_-_Rope_Attachment",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_triceps_pushdown_v_bar_attachment": {
+      "provider": "free-exercise-db",
+      "sourceId": "Triceps_Pushdown_-_V-Bar_Attachment",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_triceps_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Triceps_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_tuck_crunch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Tuck_Crunch",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_two_arm_dumbbell_preacher_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Two-Arm_Dumbbell_Preacher_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_two_arm_kettlebell_clean": {
+      "provider": "free-exercise-db",
+      "sourceId": "Two-Arm_Kettlebell_Clean",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_two_arm_kettlebell_jerk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Two-Arm_Kettlebell_Jerk",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_two_arm_kettlebell_military_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Two-Arm_Kettlebell_Military_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_two_arm_kettlebell_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Two-Arm_Kettlebell_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_underhand_cable_pulldowns": {
+      "provider": "free-exercise-db",
+      "sourceId": "Underhand_Cable_Pulldowns",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_upper_back_leg_grab": {
+      "provider": "free-exercise-db",
+      "sourceId": "Upper_Back-Leg_Grab",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_upper_back_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Upper_Back_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_upright_barbell_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Upright_Barbell_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_upright_cable_row": {
+      "provider": "free-exercise-db",
+      "sourceId": "Upright_Cable_Row",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_upright_row_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Upright_Row_-_With_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_upward_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Upward_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_v_bar_pulldown": {
+      "provider": "free-exercise-db",
+      "sourceId": "V-Bar_Pulldown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_v_bar_pullup": {
+      "provider": "free-exercise-db",
+      "sourceId": "V-Bar_Pullup",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_vertical_swing": {
+      "provider": "free-exercise-db",
+      "sourceId": "Vertical_Swing",
+      "license": "Unlicense",
+      "category": "plyometrics",
+      "force": "pull"
+    },
+    "fedb_walking_treadmill": {
+      "provider": "free-exercise-db",
+      "sourceId": "Walking_Treadmill",
+      "license": "Unlicense",
+      "category": "cardio",
+      "force": "push"
+    },
+    "fedb_weighted_ball_hyperextension": {
+      "provider": "free-exercise-db",
+      "sourceId": "Weighted_Ball_Hyperextension",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_weighted_ball_side_bend": {
+      "provider": "free-exercise-db",
+      "sourceId": "Weighted_Ball_Side_Bend",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_weighted_bench_dip": {
+      "provider": "free-exercise-db",
+      "sourceId": "Weighted_Bench_Dip",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_weighted_crunches": {
+      "provider": "free-exercise-db",
+      "sourceId": "Weighted_Crunches",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_weighted_jump_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Weighted_Jump_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_weighted_pull_ups": {
+      "provider": "free-exercise-db",
+      "sourceId": "Weighted_Pull_Ups",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_weighted_sissy_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Weighted_Sissy_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_weighted_sit_ups_with_bands": {
+      "provider": "free-exercise-db",
+      "sourceId": "Weighted_Sit-Ups_-_With_Bands",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_weighted_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Weighted_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_wide_grip_barbell_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wide-Grip_Barbell_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_wide_grip_decline_barbell_bench_press": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wide-Grip_Decline_Barbell_Bench_Press",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_wide_grip_decline_barbell_pullover": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wide-Grip_Decline_Barbell_Pullover",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_wide_grip_lat_pulldown": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wide-Grip_Lat_Pulldown",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_wide_grip_pulldown_behind_the_neck": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wide-Grip_Pulldown_Behind_The_Neck",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_wide_grip_rear_pull_up": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wide-Grip_Rear_Pull-Up",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_wide_grip_standing_barbell_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wide-Grip_Standing_Barbell_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_wide_stance_barbell_squat": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wide_Stance_Barbell_Squat",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_wide_stance_stiff_legs": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wide_Stance_Stiff_Legs",
+      "license": "Unlicense",
+      "category": "olympic weightlifting",
+      "force": "pull"
+    },
+    "fedb_wind_sprints": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wind_Sprints",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_windmills": {
+      "provider": "free-exercise-db",
+      "sourceId": "Windmills",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_worlds_greatest_stretch": {
+      "provider": "free-exercise-db",
+      "sourceId": "Worlds_Greatest_Stretch",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "static"
+    },
+    "fedb_wrist_circles": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wrist_Circles",
+      "license": "Unlicense",
+      "category": "stretching",
+      "force": "pull"
+    },
+    "fedb_wrist_roller": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wrist_Roller",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_wrist_rotations_with_straight_bar": {
+      "provider": "free-exercise-db",
+      "sourceId": "Wrist_Rotations_with_Straight_Bar",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_yoke_walk": {
+      "provider": "free-exercise-db",
+      "sourceId": "Yoke_Walk",
+      "license": "Unlicense",
+      "category": "strongman",
+      "force": "static"
+    },
+    "fedb_zercher_squats": {
+      "provider": "free-exercise-db",
+      "sourceId": "Zercher_Squats",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "push"
+    },
+    "fedb_zottman_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Zottman_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    },
+    "fedb_zottman_preacher_curl": {
+      "provider": "free-exercise-db",
+      "sourceId": "Zottman_Preacher_Curl",
+      "license": "Unlicense",
+      "category": "strength",
+      "force": "pull"
+    }
+  }
+}
