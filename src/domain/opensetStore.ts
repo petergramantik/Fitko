@@ -4,7 +4,7 @@ import {decodeFitPlus,encodeFitPlus,plusCompatible,type FitPlus} from "./fitplus
 
 import {automaticNativeRevision} from "./opensetCoach.ts";
 import {sessionVariant,type VariantSelection} from "./dashboardModel.ts";
-import type {Data,OccurrenceRef} from "./data.ts";
+import type {Data,OccurrenceRef,Equipment} from "./data.ts";
 type Document=Record<string,any>;
 export type StoredWorkout={id:string;document:Document;importedAt:number;token:string;favorite?:boolean};
 export type StoredExecution={id:string;document:Document;workout:Document;library:ExerciseLibrary;planId:string;calendarOccurrence?:OccurrenceRef};
@@ -90,8 +90,8 @@ export async function removeLocalPlus(id:string){const db=await open();try{await
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}notify();}
 export const getActiveOpenSet=()=>request<ActiveOpenSet|undefined>("active","readonly",s=>s.get("active"));
-export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null},choice?:{base:ExerciseLibrary;variants:VariantSelection}){
- const prepared=choice?sessionVariant(item.document,library,choice.base,choice.variants):{document:item.document,library};
+export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null},choice?:{base:ExerciseLibrary;variants:VariantSelection;equipment?:Equipment[]}){
+ const prepared=choice?sessionVariant(item.document,library,choice.base,choice.variants,choice.equipment):{document:item.document,library};
  expandOpenSet(prepared.document,prepared.library);
  const used=new Set(resolveExerciseReferences(prepared.document,prepared.library).map(e=>e.id));
  library=prepared.library;
