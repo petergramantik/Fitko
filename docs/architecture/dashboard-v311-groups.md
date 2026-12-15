@@ -12,3 +12,9 @@
 
 - Lokalizované názvy bez klíče `cs` nebo `en` se čtou stejně jako zobrazený název; neplatná starší metadata dovolují odvození z názvu.
 - Dnes seskupuje také varianty navázané na kalendář. Při výběru se předá reference skutečně zvolené aktivity. Jedna explicitně naplánovaná varianta se nemění; při více variantách se doporučí jedna. Dokončení potlačí doporučení ostatních členů skupiny pro daný den, ale nemění kalendářové záznamy.
+
+## V3.1.2 — detaily Dnes
+
+- Já → datum posledního skutečného tělesného měření (libovolná evidovaná metrika, bez budoucích dat). Vodorovně uprostřed spodní části dlaždice. Stáří 0–14 dní neutrální, 15–30 oranžové, nad 30 červené; bez dat neutrální.
+- Dnešní trénink → každý řádek cviku je samostatné tlačítko akordeonu s `aria-expanded`. Otevřený pouze jeden řádek na kartu, výchozí stav sbalený. Přepnutí délky resetuje výběr; změna cviku obnoví jeho popis bez poznámky původního cviku.
+- Text používá existující definici cviku, případně kompatibilní Fitko Plus (příprava a první fáze) a poznámku k původnímu cviku. Načítá se až při otevření, bez změny uložených dat; bez dostupného Plus zůstane základní popis. Pokud zdroj nemá český text, použije se jeho dostupný jazyk.

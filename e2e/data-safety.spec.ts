@@ -335,3 +335,27 @@ test("duration group recommends once, switches inside card and saves only actual
  expect(saved.snapshot.executions[0].workout.app_fitko_daily_recommendation).toMatchObject({recommendedWorkoutId:short.id,selectedWorkoutId:long.id});
  expect(saved.snapshot.workouts.every((p:any)=>!p.document.app_fitko_daily_recommendation)).toBeTruthy();
 });
+
+
+test("dashboard measurement date color and exercise descriptions accordion",async({app,page})=>{
+ await page.clock.setFixedTime(new Date("2026-12-15T12:00:00+01:00"));
+ await openControlled(page,app.url);
+ await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem("fitko-data-v1")!);d.bodyEntries=[{id:"old",date:"2026-11-30",weight:79,note:""}];localStorage.setItem("fitko-data-v1",JSON.stringify(d));});
+ await page.reload();
+ const age=page.locator(".dash-measurement-date");await expect(age).toHaveClass(/warn/);await expect(age).toHaveCSS("text-align","center");
+ const doc=await fixture(page,"Accordion test");Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
+ const first=doc.blocks[0].series[0].exercises[0];Object.assign(first,{note:"Poznámka pouze k prvnímu cviku"});
+ doc.blocks[0].series[0].exercises.push({...structuredClone(first),exercise_id:"back_squat",note:"Poznámka pouze ke druhému cviku"} as any);
+ await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"Accordion test",exact:true})});
+ await card.locator("summary").click();const toggles=card.locator(".dash-exercise-toggle");
+ await expect(toggles).toHaveCount(2);await expect(card.locator(".dash-exercise-description")).toHaveCount(0);
+ await toggles.nth(0).click();await expect(toggles.nth(0)).toHaveAttribute("aria-expanded","true");
+ await expect(card.locator(".dash-exercise-description")).toContainText("Poznámka pouze k prvnímu cviku");
+ await toggles.nth(1).click();await expect(toggles.nth(0)).toHaveAttribute("aria-expanded","false");
+ await expect(card.locator(".dash-exercise-description")).toHaveCount(1);await expect(card.locator(".dash-exercise-description")).toContainText("Poznámka pouze ke druhému cviku");
+ await toggles.nth(1).click();await expect(card.locator(".dash-exercise-description")).toHaveCount(0);
+ await toggles.nth(0).click();await card.getByLabel("Varianta cviku 1").selectOption("dumbbell_bench_press");
+ await expect(toggles.nth(0)).toHaveAttribute("aria-expanded","true");await expect(card.locator(".dash-exercise-description")).not.toContainText("Poznámka pouze k prvnímu cviku");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
+});
