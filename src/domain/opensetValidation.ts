@@ -40,6 +40,7 @@ export function validateOpenSet(value:unknown):Document{
   const workouts:Document[]=doc.type==="workout"?[doc]:doc.type==="program"?doc.phases.flatMap((p:Document)=>p.workouts):doc.workouts;
   if(doc.type==="workout_library"&&new Set(workouts.map(w=>w.id)).size!==workouts.length)return bad("Duplicitní ID tréninku v knihovně");
   for(const w of workouts)for(const block of w.blocks)for(const series of block.series)for(const ex of series.exercises)for(const set of ex.sets){
+   if(set.app_fitko_record_load!==undefined&&(!["total","per_hand"].includes(set.app_fitko_record_load)||set.dimensions.includes("load")))return bad("Neplatný režim nepředepsané zátěže");
    const dims=new Set(set.dimensions);for(const d of dims)if(typeof d!=="string"||!Object.hasOwn(set,d))return bad("Chybí předepsaná dimenze "+String(d));
    for(const [a,b] of vocabulary.dimension_conflicts)if(dims.has(a)&&dims.has(b))return bad("Konflikt dimenzí "+a+" a "+b);
    for(const [d,rule] of Object.entries(vocabulary.dimensions)){

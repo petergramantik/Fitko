@@ -3,7 +3,7 @@ import type {BaseExercise} from "./fitplus.ts";
 
 type Document=Record<string,any>;
 export type SetRef={block:number;series:number;exercise:number;set:number};
-export type SetStep={key:string;ref:SetRef;round:number;exercise:BaseExercise;prescription:Document;rest?:Document;mode:string;amrapSeconds?:number};
+export type SetStep={key:string;ref:SetRef;round:number;exercise:BaseExercise;prescription:Document;rest?:Document;mode:string;amrapSeconds?:number;instruction?:string;exerciseTitle?:string};
 export type Actual={value:number;unit?:string};
 export type SetQuality={rir?:number;techniqueStable?:boolean};
 export type SetResult={quality?:SetQuality;key:string;status:"skipped"|"partial"|"completed";started_at:string;completed_at:string;dimensions:Record<string,{value:number;unit?:string;completion:"met"|"partial"|"missed"|"not_logged"}>;rpe?:number;rest_actual?:number;feedback?:string};
@@ -39,7 +39,8 @@ export function expandOpenSet(workout:Document,library:ExerciseLibrary):SetStep[
    if(p.rounds?.type==="fixed"&&!positiveInt(p.rounds.value))fail("Neplatný počet kol cviku");
    if(mode==="EMOM"&&(p.rest_after??s.rest_after)&&seconds(p.rest_after??s.rest_after)!==0)fail("EMOM používá zbytek minuty jako odpočinek; další pauza není podporována");
    const ref={block:bi,series:si,exercise:ei,set:ti};
-   out.push({key:[bi,si,ei,ti,round].join(":"),ref,round,exercise:ex,prescription:p,rest:p.rest_after??s.rest_after,mode,...(amrapSeconds!==undefined?{amrapSeconds}:{})});
+   const instruction=[workout.note,b.note,s.note,e.note,p.note].filter((x):x is string=>typeof x==="string"&&x.trim().length>0);
+   out.push({key:[bi,si,ei,ti,round].join(":"),ref,round,exercise:ex,prescription:p,rest:p.rest_after??s.rest_after,mode,instruction:[...new Set(instruction)].join("\n"),...(amrapSeconds!==undefined?{amrapSeconds}:{})});
   }
   for(let round=0;round<rounds;round++){
    if(mode==="SEQUENTIAL"||mode==="LADDER"||mode==="CLUSTER"){
@@ -69,6 +70,10 @@ export function recordOpenSet(step:SetStep,input:{started_at:string;completed_at
  const dimensions:SetResult["dimensions"]={};
  if(input.skip&&Object.keys(input.actuals).length)fail("Přeskočená série nemá skutečné hodnoty");
  for(const [name,a] of Object.entries(input.actuals)){
+  if(name==="load"&&!step.prescription.dimensions.includes("load")&&["total","per_hand"].includes(step.prescription.app_fitko_record_load)){
+   if(!finite(a.value)||a.value<0||a.unit!=="kg")fail("Neplatná skutečná zátěž v kg");
+   dimensions.load={value:a.value,unit:"kg",completion:"not_logged"};continue;
+  }
   if(!step.prescription.dimensions.includes(name)||!Object.hasOwn(step.prescription,name))fail("Nepředepsaná dimenze "+name);
   if(!finite(a.value)||a.value<0)fail("Neplatná hodnota "+name);
   const target=step.prescription[name];
@@ -81,7 +86,7 @@ export function recordOpenSet(step:SetStep,input:{started_at:string;completed_at
  if(input.rpe!==undefined&&(!finite(input.rpe)||input.rpe<0||input.rpe>10))fail("Neplatné RPE");
  if(input.rest_actual!==undefined&&(!finite(input.rest_actual)||input.rest_actual<0))fail("Neplatný odpočinek");
  const q=input.quality;if(q!==undefined&&(!q||typeof q!=="object"||Object.keys(q).some(k=>!["rir","techniqueStable"].includes(k))||q.rir!==undefined&&(!Number.isInteger(q.rir)||q.rir<0||q.rir>10)||q.techniqueStable!==undefined&&typeof q.techniqueStable!=="boolean"||input.skip))fail("Neplatné hodnocení techniky nebo RIR");
- const logged=Object.values(dimensions);
+ const logged=Object.entries(dimensions).filter(([key])=>step.prescription.dimensions.includes(key)).map(([,value])=>value);
  const status=input.skip?"skipped":logged.length===step.prescription.dimensions.length&&logged.every(x=>x.completion==="met")?"completed":"partial";
  return {key:step.key,status,...(q&&Object.keys(q).length?{quality:q}:{}),started_at:input.started_at,completed_at:input.completed_at,dimensions,...(input.rpe!==undefined?{rpe:input.rpe}:{}),...(input.rest_actual!==undefined?{rest_actual:input.rest_actual}:{}),...(input.feedback?{feedback:input.feedback}:{})};
 }

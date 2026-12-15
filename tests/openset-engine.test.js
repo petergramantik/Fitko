@@ -52,3 +52,5 @@ test("AMRAP closes with only actual recorded sets and preserves time budget",()=
  assert.equal(doc.set_executions.length,3);assert.equal(doc.summary.sets_skipped,0);assert.deepEqual(doc.app_fitko_amrap,clock);
  delete w.app_fitko_amrap_seconds;assert.throws(()=>expandOpenSet(w,lib),/časový limit/);
 });
+
+test("actual-only load is optional, respects units, and preserves prescribed completion",()=>{const w=workout();const e=w.blocks[0].series[0].exercises[0];e.note="Instruction";e.sets=[{dimensions:["reps"],reps:{type:"fixed",value:8},app_fitko_record_load:"per_hand",note:"Instruction"}];const s=expandOpenSet(w,lib)[0];assert.equal(s.instruction,"Instruction");const t="2026-12-15T12:00:00Z";const r=recordOpenSet(s,{started_at:t,completed_at:t,actuals:{reps:{value:8},load:{value:15,unit:"kg"}}});assert.equal(r.status,"completed");assert.deepEqual(r.dimensions.load,{value:15,unit:"kg",completion:"not_logged"});assert.throws(()=>recordOpenSet(s,{started_at:t,completed_at:t,actuals:{load:{value:15,unit:"lb"}}}));assert.equal(recordOpenSet(s,{started_at:t,completed_at:t,actuals:{reps:{value:8}}}).status,"completed");});
