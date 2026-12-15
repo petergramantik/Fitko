@@ -6,7 +6,7 @@ import {nearDive} from "../engine/diveSpacing.ts";
 import {addDays} from "./date.ts";
 import {projectNative,executionOccurrences,localDay,workoutKind} from "./opensetActivity.ts";
 import {withEquipment} from "./equipment.ts";
-const barbell:Record<string,string>={bench_press:"bench",back_squat:"squat",deadlift:"deadlift",romanian_deadlift:"rdl-barbell",barbell_row:"row"};
+const barbell:Record<string,string>={bench_press:"bench",back_squat:"squat",deadlift:"deadlift",fedb_romanian_deadlift:"rdl-barbell",barbell_row:"row"};
 export type NativeSuggestion={planId:string;token:string;runId:string;block:number;series:number;exercise:number;exerciseName:string;previousKg:number;nextKg:number};
 export function nativeSuggestions(data:Data,plans:StoredWorkout[],runs:StoredExecution[],date:string,active:boolean):NativeSuggestion[]{
  const health=currentHealth(data,date);

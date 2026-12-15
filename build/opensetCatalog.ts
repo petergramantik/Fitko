@@ -7,7 +7,7 @@ import {sha256} from "../src/domain/mediaArchive.ts";
 import {validateLibrary,validateOpenSet,compatiblePrescriptionSchema,type ExerciseLibrary} from "../src/domain/opensetValidation.ts";
 const baseFile=new URL("../public/spec/catalog-base.json",import.meta.url);
 const provenanceFile=new URL("../public/spec/catalog-provenance.json",import.meta.url);
-const explicitNative:Record<string,string>={"bench":"bench_press","squat":"back_squat","deadlift":"deadlift","pull-up":"pull_up","row":"barbell_row","db-flat-press":"dumbbell_bench_press","bench-hip-thrust":"hip_thrust","leg-extension":"leg_extension","kb-swing":"kettlebell_swing","floor-push-up":"push_up"};
+const explicitNative:Record<string,string>={"bench":"bench_press","squat":"back_squat","deadlift":"deadlift","pull-up":"pull_up","row":"barbell_row","db-flat-press":"dumbbell_bench_press","bench-hip-thrust":"hip_thrust","leg-extension":"leg_extension","kb-swing":"kettlebell_swing","floor-push-up":"push_up","db-row":"fedb_one_arm_dumbbell_row","seated-leg-curl":"fedb_seated_leg_curl","band-external-rotation":"fedb_external_rotation_with_band","db-incline-press":"fedb_incline_dumbbell_press","lat":"lat_pulldown","rdl-db":"romanian_deadlift","rdl-barbell":"fedb_romanian_deadlift","trx-row":"inverted_row","floor-glute-bridge":"fedb_butt_lift_bridge","jumping-jack":"fedb_jumping_jacks","kb-snatch":"fedb_one_arm_kettlebell_snatch","half-kneeling-hip-flexor":"fedb_kneeling_hip_flexor"};
 const license="LicenseRef-Fitko-Unspecified";
 export async function buildOpenSetCatalog(){
  const library=JSON.parse(readFileSync(baseFile,"utf8")) as ExerciseLibrary;
@@ -35,7 +35,7 @@ export async function buildOpenSetCatalog(){
   const e=exerciseDatabase[oldId],t=e.technique!,base=byId.get(id)!;
   // Preserve the detailed technique separately. The source does not establish
   // credentialed expert review or a new redistribution license.
-  const content:PlusLocale={setup:t.setup,phases:t.phases.map(([title,instruction])=>({title,instruction})),breathing:t.breathing,checkpoints:[t.check],mistakes:t.errors.map(([mistake,correction])=>({mistake,correction})),safety:[t.safety,...(expertConsultationRecommended(oldId)?[expertConsultationNote]:[])],details:[{title:"Zapojené svaly",instruction:e.muscles},{title:"Vybavení",instruction:e.equipment}]};
+  const content:PlusLocale={setup:t.setup,phases:t.phases.map(([title,instruction])=>({title,instruction})),breathing:t.breathing,checkpoints:[t.check],mistakes:t.errors.map(([mistake,correction])=>({mistake,correction})),safety:[t.safety,...(expertConsultationRecommended(oldId)?[expertConsultationNote]:[])],details:[{title:"Varianta v návodu",instruction:e.name},{title:"Zapojené svaly",instruction:e.muscles},{title:"Vybavení",instruction:e.equipment}]};
   const media=new Map<string,Uint8Array>(),assets:PlusAsset[]=[];
   async function add(name:string,alt:string,dimensions?:{width:number;height:number}){
    if(!/^[a-z0-9-]+$/.test(name))throw Error("Invalid source asset "+name);

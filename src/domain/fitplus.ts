@@ -65,10 +65,11 @@ export function validatePlus(value:unknown):FitPlus{
 }
 const utf8=new TextEncoder();
 function primaryText(x:LocalizedText|undefined){if(typeof x==="string")return x;return x?.en??x?.cs??(x?Object.keys(x).sort().map(k=>x[k])[0]:undefined);}
-export async function exerciseFingerprint(ex:BaseExercise){
+export function exerciseIdentity(ex:BaseExercise){
  const sorted=(x:string[]|undefined)=>[...(x??[])].sort();
- return sha256(utf8.encode(JSON.stringify({id:ex.id,description:primaryText(ex.description)??"",equipment:sorted(ex.equipment),category:ex.category??"",laterality:ex.laterality??"",mechanic:ex.mechanic??"",target_muscles:sorted(ex.target_muscles),synergist_muscles:sorted(ex.synergist_muscles),dimensions:ex.common_dimensions.map(x=>[...x].sort().join(",")).sort()})));
+ return JSON.stringify({id:ex.id,description:primaryText(ex.description)??"",equipment:sorted(ex.equipment),category:ex.category??"",laterality:ex.laterality??"",mechanic:ex.mechanic??"",target_muscles:sorted(ex.target_muscles),synergist_muscles:sorted(ex.synergist_muscles),dimensions:ex.common_dimensions.map(x=>[...x].sort().join(",")).sort()});
 }
+export async function exerciseFingerprint(ex:BaseExercise){return sha256(utf8.encode(exerciseIdentity(ex)));}
 export async function plusCompatible(plus:FitPlus,libraryId:string,exercise:BaseExercise){return plus.target.libraryId===libraryId&&plus.target.exerciseId===exercise.id&&plus.target.fingerprint===await exerciseFingerprint(exercise);}
 export function resolvePlusLocale(plus:FitPlus,locale:string){const entries=Object.entries(plus.locales);const find=(key:string)=>entries.find(([k])=>k.toLowerCase()===key.toLowerCase())?.[1];return find(locale)??find(locale.split("-")[0])??find("en")??entries.sort(([a],[b])=>a.localeCompare(b))[0]?.[1];}
 export async function decodeFitPlus(bytes:Uint8Array){

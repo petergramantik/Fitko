@@ -1,3 +1,4 @@
+import {exerciseIdentity} from "./fitplus.ts";
 import type {StoredExecution} from "./opensetStore.ts";
 import type {Point} from "./progress.ts";
 import {localDay} from "./opensetActivity.ts";
@@ -13,7 +14,7 @@ export function nativeProgress(runs:StoredExecution[]){
   for(const set of run.document.set_executions??[]){
    if(set.status==="skipped"||!set.exercise_id)continue;
    const ex=run.library.exercises.find(e=>e.id===set.exercise_id);if(!ex)continue;
-   const key=JSON.stringify([run.library.id,ex.id,ex.description,ex.equipment,ex.common_dimensions]),group=result.get(key)??{name:name(ex.name,ex.id),metrics:[]};result.set(key,group);
+   const key=exerciseIdentity(ex),group=result.get(key)??{name:name(ex.name,ex.id),metrics:[]};result.set(key,group);
    function add(dimension:string,unit:string,value:number,sum=false){
     if(!Number.isFinite(value)||value<0)return;
     const metricKey=JSON.stringify([dimension,unit]),lower=dimension==="pace";

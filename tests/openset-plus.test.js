@@ -43,3 +43,22 @@ test("public AI fingerprint helper exactly matches the application for every sou
  const newExercise={id:"new_test",name:{cs:"Nový cvik"},description:{cs:"Příprava",en:"Setup"},equipment:["b","a"],common_dimensions:[["duration","load"],["reps"]]};
  assert.equal(await publicFingerprint(newExercise),await exerciseFingerprint(newExercise));
 });
+
+test("reviewed Fitko aliases reuse upstream identities and retarget all Plus content",async()=>{
+ const {buildOpenSetCatalog}=await import("../build/opensetCatalog.ts");
+ const result=await buildOpenSetCatalog();
+ const mapping={"db-row":"fedb_one_arm_dumbbell_row","seated-leg-curl":"fedb_seated_leg_curl","band-external-rotation":"fedb_external_rotation_with_band","db-incline-press":"fedb_incline_dumbbell_press","lat":"lat_pulldown","rdl-db":"romanian_deadlift","rdl-barbell":"fedb_romanian_deadlift","trx-row":"inverted_row","floor-glute-bridge":"fedb_butt_lift_bridge","jumping-jack":"fedb_jumping_jacks","kb-snatch":"fedb_one_arm_kettlebell_snatch","half-kneeling-hip-flexor":"fedb_kneeling_hip_flexor"};
+ assert.equal(result.library.exercises.length,982);
+ assert.equal(result.packages.size,67);
+ for(const [old,id] of Object.entries(mapping)){
+  const source=lib.exercises.find(e=>e.id===id),base=result.library.exercises.find(e=>e.id===id);
+  assert.ok(source&&base,old);
+  assert.equal(await exerciseFingerprint(source),await exerciseFingerprint(base),id);
+  assert.ok(!result.library.exercises.some(e=>e.id==="fitko_"+old.replace(/-/g,"_")),old);
+  const pkg=await decodeFitPlus(result.packages.get("spec/plus/"+id+".fitplus"));
+  assert.equal(pkg.manifest.target.exerciseId,id);
+  assert.equal(await plusCompatible(pkg.manifest,result.library.id,base),true);
+  assert.ok(pkg.manifest.locales.cs.setup&&pkg.manifest.locales.cs.phases.length>=3,old);
+  assert.equal(result.plusIndex[id].legacyId,old);
+ }
+});
