@@ -13,7 +13,7 @@ type Ask=(message:string,options?:{title?:string;accept?:string;danger?:boolean}
 const ConfirmContext=createContext<Ask|undefined>(undefined);
 export function useAppConfirm(){const ask=useContext(ConfirmContext);if(!ask)throw Error("Chybí AppDialogProvider");return ask;}
 export function AppDialogProvider({children}:{children:ReactNode}){
- const [request,setRequest]=useState<Request>(),pending=useRef<Request>();
+ const [request,setRequest]=useState<Request>(),pending=useRef<Request|undefined>(undefined);
  const ask=useCallback<Ask>((message,options={})=>new Promise(resolve=>{if(pending.current){resolve(false);return;}const r={message,title:options.title??"Potvrdit akci",accept:options.accept??"Potvrdit",danger:options.danger??true,resolve};pending.current=r;setRequest(r);}),[]);
  const finish=(answer:boolean)=>{const r=pending.current;pending.current=undefined;setRequest(undefined);r?.resolve(answer);};
  useEffect(()=>()=>{pending.current?.resolve(false);pending.current=undefined;},[]);
