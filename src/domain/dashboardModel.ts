@@ -1,5 +1,6 @@
 import type {GroupRecommendation} from "./workoutGroups.ts";
 import {bodyTrendSummary} from "./bodyComposition.ts";
+import {dayNumber} from "./date.ts";
 import {expandOpenSet} from "./opensetEngine.ts";
 import {exerciseIdentity} from "./fitplus.ts";
 import type {ExerciseLibrary} from "./opensetValidation.ts";
@@ -16,17 +17,23 @@ export function dashboardBody(data:Data,date:string){
  const series=bodyTrendSummary(data,date).series;
  const item=(key:string)=>{const s=series.find(t=>t.key===key);if(!s)return undefined;const prior=s.points.at(-2),delta=prior?Number(s.latest.value.toFixed(1))-Number(prior.value.toFixed(1)):undefined;return {value:s.latest.value,unit:s.unit,date:s.latest.date,trend:delta===undefined?undefined:Math.sign(delta)};};
  const kg=item("muscleKg"),percent=item("musclePercent");
- return {weight:item("weight"),fat:item("fat"),muscle:kg&&(!percent||kg.date>=percent.date)?kg:percent};
+ const measurementDate=series.map(s=>s.latest.date).sort().at(-1);
+ return {weight:item("weight"),fat:item("fat"),muscle:kg&&(!percent||kg.date>=percent.date)?kg:percent,measurementDate};
+}
+export function measurementAge(date:string,measurementDate?:string){
+ if(!measurementDate)return "neutral";
+ const age=dayNumber(date)-dayNumber(measurementDate);
+ return age>30?"bad":age>14?"warn":"neutral";
 }
 export function planRows(doc:Doc,library:ExerciseLibrary,base:ExerciseLibrary,equipment?:Equipment[]){
- const result:{key:string;exercise:ExerciseLibrary["exercises"][number];sets:Doc[];alternatives:ExerciseLibrary["exercises"]}[]=[];
+ const result:{key:string;exercise:ExerciseLibrary["exercises"][number];sets:Doc[];note?:string;alternatives:ExerciseLibrary["exercises"]}[]=[];
  for(const [bi,b] of doc.blocks.entries())for(const [si,s] of b.series.entries())for(const [ei,e] of s.exercises.entries()){
  const ex=library.exercises.find(x=>x.id===e.exercise_id);if(!ex)continue;
  const canonical=base.exercises.find(x=>x.id===ex.id);
  const compatible=canonical&&exerciseIdentity(canonical)===exerciseIdentity(ex);
  const simple=s.execution_mode==="SEQUENTIAL"&&(!s.rounds||s.rounds.type==="fixed"&&s.rounds.value===1)&&e.sets.every((p:Doc)=>p.dimensions.every((d:string)=>["reps","load"].includes(d))&&p.dimensions.includes("reps"));
  const alternatives=compatible&&simple&&bilateral.has(ex.id)?(equivalents[ex.id]??[]).flatMap(id=>{const target=base.exercises.find(x=>x.id===id),local=library.exercises.find(x=>x.id===id);return target&&available(id,equipment)&&(!local||exerciseIdentity(local)===exerciseIdentity(target))?[local??target]:[]}):[];
- result.push({key:[bi,si,ei].join(":"),exercise:ex,sets:e.sets,alternatives});
+ result.push({key:[bi,si,ei].join(":"),exercise:ex,sets:e.sets,note:typeof e.note==="string"?e.note:undefined,alternatives});
  }return result;
 }
 export function sessionVariant(doc:Doc,library:ExerciseLibrary,base:ExerciseLibrary,variants:VariantSelection,equipment?:Equipment[]){
