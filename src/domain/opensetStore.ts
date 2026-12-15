@@ -3,9 +3,10 @@ import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,emomWindow,seriesKey
 import {decodeFitPlus,encodeFitPlus,plusCompatible,type FitPlus} from "./fitplus.ts";
 
 import {automaticNativeRevision} from "./opensetCoach.ts";
+import {sessionVariant,type VariantSelection} from "./dashboardModel.ts";
 import type {Data,OccurrenceRef} from "./data.ts";
 type Document=Record<string,any>;
-export type StoredWorkout={id:string;document:Document;importedAt:number;token:string};
+export type StoredWorkout={id:string;document:Document;importedAt:number;token:string;favorite?:boolean};
 export type StoredExecution={id:string;document:Document;workout:Document;library:ExerciseLibrary;planId:string;calendarOccurrence?:OccurrenceRef};
 export type StoredPlus={id:string;manifest:FitPlus;bytes:Uint8Array;importedAt:number};
 export type NativeTimer={key:string;remainingMs:number;deadline?:number};
@@ -89,9 +90,11 @@ export async function removeLocalPlus(id:string){const db=await open();try{await
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}notify();}
 export const getActiveOpenSet=()=>request<ActiveOpenSet|undefined>("active","readonly",s=>s.get("active"));
-export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null}){
- expandOpenSet(item.document,library);
- const used=new Set(resolveExerciseReferences(item.document,library).map(e=>e.id));
+export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null},choice?:{base:ExerciseLibrary;variants:VariantSelection}){
+ const prepared=choice?sessionVariant(item.document,library,choice.base,choice.variants):{document:item.document,library};
+ expandOpenSet(prepared.document,prepared.library);
+ const used=new Set(resolveExerciseReferences(prepared.document,prepared.library).map(e=>e.id));
+ library=prepared.library;
  const snapshot={...library,exercises:library.exercises.filter(e=>used.has(e.id)).map(e=>{const copy={...e} as typeof e & Record<string,any>;for(const k of ["variations","progressions","regressions"])if(Array.isArray(copy[k]))copy[k]=copy[k].filter((id:string)=>used.has(id));return copy;})};
  const db=await open();let active:ActiveOpenSet;
  try{await new Promise<void>((resolve,reject)=>{
@@ -101,8 +104,9 @@ export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,ca
   const existing=s.get("active");existing.onsuccess=()=>{try{
    if(existing.result)throw Error("Jiný trénink je rozpracován");
    const runs=tx.objectStore("executions").getAll();runs.onsuccess=()=>{try{
-    let document=item.document;
-    if(automatic?.data.coachAuto&&typeof localStorage!=="undefined"&&localStorage.getItem("fitko-data-v1")===automatic.expectedRaw){
+    if(calendarOccurrence&&runs.result.some((run:StoredExecution)=>run.calendarOccurrence?.eventId===calendarOccurrence.eventId&&run.calendarOccurrence.originalDate===calendarOccurrence.originalDate))throw Error("Tato aktivita již byla dokončena");
+    let document=prepared.document;
+    if(!choice&&automatic?.data.coachAuto&&typeof localStorage!=="undefined"&&localStorage.getItem("fitko-data-v1")===automatic.expectedRaw){
      const result=automaticNativeRevision(automatic.data,item,runs.result,automatic.date,false);
      if(result.suggestions.length){
       document=validateOpenSet(result.document);expandOpenSet(document,library);
@@ -179,6 +183,7 @@ export async function updateOpenSetWorkout(expected:StoredWorkout,value:unknown,
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}notify();return next;
 }
+export async function toggleOpenSetFavorite(expected:StoredWorkout){const db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction(["workouts","recovery"],"readwrite"),s=tx.objectStore("workouts");let failure:unknown;guard(tx,()=>{const q=s.get(expected.id);q.onsuccess=()=>{try{if(q.result?.token!==expected.token)throw Error("Trénink se mezitím změnil");s.put({...q.result,favorite:!q.result.favorite,token:uuid()});}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);});}finally{db.close();}notify();}
 export async function deleteOpenSetExecution(id:string){await request("executions","readwrite",s=>s.delete(id));notify();}
 export type OpenSetSnapshot={workouts:StoredWorkout[];executions:StoredExecution[];plus:StoredPlus[];libraries:{id:string;library:ExerciseLibrary}[];active:ActiveOpenSet[];plusSelection:PlusSelection[]};
 export type Recovery={snapshot:OpenSetSnapshot;data:Data;createdAt:number};

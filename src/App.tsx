@@ -21,7 +21,8 @@ import { addDays } from "./domain/date";
 import { LocalCoach } from "./features/coach/LocalCoach";
 import { LocalSettings } from "./features/settings/LocalSettings";
 import { useLocalData } from "./storage/useLocalData";
-import { Dumbbell } from "lucide-react";
+import { Dumbbell,Bell,Plus } from "lucide-react";
+import type {SessionChoice} from "./domain/dashboardModel";
 import { EquipmentPage } from "./features/equipment/EquipmentPage";
 import { currentHealth } from "./engine/currentHealth";
 import {nearDive} from "./engine/diveSpacing";
@@ -32,30 +33,32 @@ export default function App() {
   useEffect(()=>{let alive=true;const refresh=()=>void openSetRecovery().then(v=>{if(alive)setInterruptedRestore(!!v);}).catch(()=>{});refresh();window.addEventListener('fitko-openset-changed',refresh);window.addEventListener('focus',refresh);return()=>{alive=false;window.removeEventListener('fitko-openset-changed',refresh);window.removeEventListener('focus',refresh);};},[]);
   const [activity,setActivity]=useState<Occurrence>();
   const [screen,setTab]=useState<Tab>("today"),[toast,setToast]=useState("");
-  const tab=screen;
+  const tab=screen;const [quick,setQuick]=useState(false);const labels:Record<Tab,string>={today:"Dnes",plan:"Trénink",calendar:"Kalendář",history:"Progres",more:"Více",activity:"Aktivita",health:"Zdraví",nutrition:"Výživa",library:"Knihovna",equipment:"Vybavení",coach:"Trenér",settings:"Nastavení"};
   const date=useToday(),health=currentHealth(data,date);
   const resumeLocal=()=>navigate("plan");
-  async function openLocal(id:string,entry?:Occurrence){
+  async function openLocal(id:string,entry?:Occurrence,choice?:SessionChoice){
     const p=(await listOpenSetWorkouts()).find(x=>x.id===id);if(!p)throw Error("Trénink není dostupný.");
+    if(choice&&choice.token!==p.token)throw Error("Trénink se změnil, znovu zvol varianty.");
     const active=await getActiveOpenSet();
-    if(active){if(active.planId===id){resumeLocal();return;}throw Error("Nejprve dokonči nebo zruš rozpracovaný trénink.");}
+    if(active){if(active.planId===id&&(!entry||active.calendarOccurrence?.eventId===entry.event?.id&&active.calendarOccurrence?.originalDate===entry.originalDate)&&!choice){resumeLocal();return;}throw Error("Nejprve dokonči nebo zruš rozpracovaný trénink.");}
     const warning=health.ill?"Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič.":health.areas.size?"Aktivní zdravotní omezení: vynech bolestivé pohyby.":nearDive(projectCalendar(data.events,data.sessions,addDays(date,-1),addDays(date,1)),date)?"Blízký ponor: intenzivní trénink se nedoporučuje.":undefined;
     if(warning&&!confirm(warning+" Přesto otevřít plán?"))return;
+    if(choice&&(health.ill||health.areas.size))throw Error("Při zdravotním omezení není automatická nabídka variant dostupná.");
     const c=await loadCatalog(),libs=[c.library,...await listOpenSetLibraries()];
     const library=libs.find(l=>l.id===p.document.library?.id&&l.version===p.document.library?.version);
     if(!library)throw Error("Knihovna tréninku není dostupná.");
     const expectedRaw=localStorage.getItem("fitko-data-v1");
     // Only allow automation when the current UI data matches the persisted data.
     let safeAuto=false;try{const persisted=JSON.parse(expectedRaw??"null");safeAuto=!!data.coachAuto&&!storage.issue&&JSON.stringify(persisted)===JSON.stringify(data);}catch{}
-    const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto?{data,date,expectedRaw}:undefined);
-    if(JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese upravila zátěž podle dvou předchozích tréninků.");
+    const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto&&!choice?{data,date,expectedRaw}:undefined,choice?{base:c.library,variants:choice.variants}:undefined);
+    if(!choice&&JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese upravila zátěž podle dvou předchozích tréninků.");
     resumeLocal();
   }
-  const startLocal=async(id:string)=>{try{await openLocal(id);}catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
-  const startNative=async(entry:Occurrence)=>{try{
+  const startLocal=async(id:string,choice?:SessionChoice)=>{try{await openLocal(id,undefined,choice);}catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
+  const startNative=async(entry:Occurrence,choice?:SessionChoice)=>{try{
     const latest=projectNative(data,executionOccurrences(await listOpenSetExecutions()),date,date).find(e=>e.id===entry.id&&["planned","confirmed"].includes(e.status));
     if(!latest?.event?.openSetWorkoutId)throw Error("Naplánovaný trénink již není dostupný.");
-    await openLocal(latest.event.openSetWorkoutId,latest);
+    await openLocal(latest.event.openSetWorkoutId,latest,choice);
   }catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
   const screenRef=useRef(screen);
   screenRef.current=screen;
@@ -65,7 +68,7 @@ export default function App() {
   const applyScreen=(next:Tab,entry?:Occurrence)=>{
     screenRef.current=next;
     if(next==="activity"&&entry){activityRef.current=entry;setActivity(entry);}
-    setTab(next);window.scrollTo(0,0);
+    setTab(next);setQuick(false);window.scrollTo(0,0);
   };
   const navState=(next:Tab,entry?:Occurrence)=>({fitkoNav:navKey.current,screen:next,...(next==="activity"&&entry?{activity:entry}:{})});
   const navigate = (next: Tab,entry?:Occurrence) => {
@@ -108,12 +111,12 @@ export default function App() {
           <Dumbbell size={20} />
         </div>
         <div>
-          <div className="brand">Fitko</div>
+          <div className="brand">Fitko · {labels[tab]}</div>
         </div>
-        <span className="local-pill">Data v zařízení</span>
+        <div className="dash-header-actions"><button className="icon-button" aria-label="Denní stav a upozornění" onClick={()=>{navigate("today");requestAnimationFrame(()=>{const el=document.querySelector<HTMLDetailsElement>(".dash-status");if(el){el.open=true;el.scrollIntoView({block:"start"});}});}}><Bell size={20}/></button><button className="icon-button dash-add" aria-label="Rychlé přidání" aria-expanded={quick} onClick={()=>setQuick(v=>!v)}><Plus size={22}/></button></div>
       </header>
       <main id="main">
-        <AppUpdateNotice />
+        <AppUpdateNotice />{quick&&<div className="panel dash-quick"><h2>Rychlé přidání</h2><button className="secondary" onClick={()=>navigate("plan")}>Trénink</button><button className="secondary" onClick={()=>navigate("history")}>Měření těla</button><button className="secondary" onClick={()=>navigate("calendar")}>Aktivita</button><button className="secondary" onClick={()=>navigate("health")}>Zdravotní záznam</button></div>}
         {interruptedRestore&&tab!=="settings"&&<aside className="panel" role="alert"><p>Předchozí úplná obnova mohla být přerušena. Zkontroluj stav dat, než budeš pokračovat.</p><button className="secondary" onClick={()=>navigate("settings")}>Zkontrolovat obnovu zálohy</button></aside>}
         {storage.issue && (
           <p className="panel" role="alert">
@@ -126,7 +129,7 @@ export default function App() {
             data={data}
             write={storage.write}
             openPlans={resumeLocal} startNative={startNative} startLocal={startLocal}
-            openActivity={entry=>navigate("activity",entry)}
+            openActivity={entry=>navigate("activity",entry)} openProgress={()=>navigate("history")} openHealth={()=>navigate("health")} openCalendar={()=>navigate("calendar")}
           />
         )}
         {tab === "plan" && <PlanPage startPlan={startLocal}/>}

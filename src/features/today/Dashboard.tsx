@@ -1,7 +1,14 @@
-import {useOpenSetActivity,projectNative,nativeChoices} from "../../domain/opensetActivity";
+import {useOpenSetActivity,projectNative,nativeChoices,workoutKind} from "../../domain/opensetActivity";
 import { TrainingIcon } from "../../components/TrainingIcon";
 import { currentHealth } from "../../engine/currentHealth";
-import { useState } from "react";
+import { useEffect,useState } from "react";
+import {loadCatalog,localized,type Catalog} from "../../domain/opensetCatalog";
+import {listOpenSetLibraries,type StoredWorkout} from "../../domain/opensetStore";
+import {chooseOpenSetLibrary} from "../../domain/opensetCollections";
+import {dashboardBody,planRows,type SessionChoice,type VariantSelection} from "../../domain/dashboardModel";
+import type {ExerciseLibrary} from "../../domain/opensetValidation";
+import {dayNumber,fmt} from "../../domain/date";
+import {UserRound,CalendarDays,Star,ArrowLeftRight,ChevronDown,Play} from "lucide-react";
 import {
   ClipboardCheck,
 } from "lucide-react";
@@ -20,8 +27,9 @@ type Props = {
   write: (update: (current: Data) => Data) => Promise<boolean>;
   openActivity:(entry:Occurrence)=>void;
   openPlans:()=>void;
-  startNative:(entry:Occurrence)=>void;
-  startLocal:(id:string)=>void;
+  startNative:(entry:Occurrence,choice?:SessionChoice)=>void;
+  startLocal:(id:string,choice?:SessionChoice)=>void;
+  openProgress:()=>void;openHealth:()=>void;openCalendar:()=>void;
 };
 
 function Checkin({
@@ -165,34 +173,49 @@ function Checkin({
   );
 }
 
-export function Dashboard({date,data,write,openActivity,openPlans,startNative,startLocal}:Props) {
-  const native=useOpenSetActivity();
-  const entries=projectNative(data,native.occurrences,addDays(date,-7),addDays(date,14));
-  const checkin=data.checkins?.find(e=>e.date===date);
-  const recommendation=recommend(data,entries,date,checkin);
-  const health=currentHealth(data,date);
-  const caution=!!recommendation.caution || /Ponech rezervu|Zvaž lehčí|Doplň denní stav/.test(recommendation.title);
-  const choices=nativeChoices(native.plans,native.runs,entries,date);
-  const todayEntries=entries.filter(e=>e.date===date&&e.status!=="cancelled");
-  const pending=todayEntries.filter(e=>e.status==="planned"||e.status==="confirmed");
-  const completed=todayEntries.filter(e=>e.status==="completed");
-  return <section className="page-section dashboard">
-    <details className={"panel daily-status "+(caution?"status-caution":"status-ok")}>
-      <summary>{health.ill?"Nemoc – doporučen odpočinek":health.areas.size?"Zdravotní omezení":recommendation.title==="Doplň denní stav"?"Doplň denní stav":caution?"Ponech rezervu":"Bez omezení"}</summary>
-      <p><b>{recommendation.title}</b></p><p>{recommendation.details}</p>
-      {recommendation.source&&<p><a href={recommendation.source} target="_blank" rel="noreferrer">Zdroj doporučení</a></p>}
-      <Checkin key={date} date={date} existing={checkin} write={write}/>
-    </details>
-    {native.error&&<p role="status">Přenosnou historii nelze načíst; doporučení ji nezohledňuje.</p>}{native.active&&<button className="primary" onClick={openPlans}>Pokračovat v tréninku</button>}
-    {pending.map(entry=>{
-      const link=entry.event?.openSetWorkoutId;const available=link&&native.plans.some(p=>p.id===link);
-      return <article className="panel daily-activity" key={entry.id}>
-        <div className="daily-activity-head"><TrainingIcon kind={entry.kind}/><div><h2>{entry.title}</h2><small>{[entry.time,entry.plannedDurationMin===undefined?undefined:entry.plannedDurationMin+" min",occurrenceStatuses[entry.status]].filter(Boolean).join(" · ")}</small></div></div>
-        <button className="primary" onClick={()=>available?startNative(entry):openActivity(entry)}> {available?"Zahájit trénink":"Otevřít aktivitu"}</button>
-      </article>;
-    })}
-    
-    {choices.map(({plan,kind})=><article key={plan.id} className="panel daily-activity"><div className="daily-activity-head"><TrainingIcon kind={kind}/><div><h2>{String(plan.document.name??plan.document.id)}</h2><small>{caution?"Zvaž úpravu náročnosti":"Pravidelný místní plán"}</small></div></div><button className="primary" onClick={()=>startLocal(plan.id)}>Zahájit trénink</button></article>)}
-    {completed.length>0&&<details className="panel"><summary>Absolvováno ({completed.length})</summary>{completed.map(e=><p key={e.id}>{e.title} · {activityLabel(e.kind)}</p>)}</details>}
-  </section>;
+
+function Trend({trend,reverse=false}:{trend?:number;reverse?:boolean}){return trend===undefined?null:<span className={"dash-trend "+(trend===0?"neutral":(reverse?trend>0:trend<0)?"good":"bad")} aria-label={trend>0?"Stoupá":trend<0?"Klesá":"Beze změny"}>{trend>0?"↑":trend<0?"↓":"–"}</span>}
+const number=(n:number)=>n.toLocaleString("cs-CZ",{maximumFractionDigits:1});
+function WorkoutCard({plan,library,base,heading,disabled,restricted,start}:{plan:StoredWorkout;library?:ExerciseLibrary;base?:ExerciseLibrary;heading:string;disabled:boolean;restricted:boolean;start:(choice?:SessionChoice)=>void}){
+ const [variants,setVariants]=useState<VariantSelection>({});
+ const rows=library&&base?planRows(plan.document,library,base):[];
+ const count=rows.reduce((n,r)=>n+r.sets.length,0);
+ const complex=plan.document.blocks.some((b:any)=>b.series.some((s:any)=>s.rounds||s.execution_mode==="AMRAP"));
+ return <article className="panel dash-workout"><details><summary><span className="dash-workout-label">{heading}</span><div className="dash-workout-head"><div><h2>{localized(plan.document.name??plan.document.id)}</h2><small>{rows.length?rows.length+" položek"+(!complex?" · "+count+" sérií / úseků":""):"Načítání cviků…"}</small></div><TrainingIcon kind={workoutKind(plan.document)} size={35}/><ChevronDown size={18}/></div></summary>
+ <div className="dash-exercises">{rows.map((r,i)=>{const selected=r.alternatives.find(a=>a.id===variants[r.key])??r.exercise;const changed=selected.id!==r.exercise.id;const first=r.sets[0],p=first?.reps??first?.duration??first?.duration_per_side;const prescription=p?(p.type==="range"?p.min+"–"+p.max:p.value??p.type)+(p.unit?" "+p.unit:""):"";const uniform=r.sets.every(s=>JSON.stringify(s)===JSON.stringify(first));return <div className="dash-exercise" key={r.key}><small>{i+1}.</small><div><b className={changed?"dash-changed":undefined}>{localized(selected.name)}</b><small>{r.sets.length} × {uniform?prescription:"různé cíle"}{changed?" · zátěž zadáš ručně":""}</small></div>{!restricted&&r.alternatives.length>0&&<label className="dash-variant"><ArrowLeftRight size={17} aria-hidden="true"/><select aria-label={"Varianta cviku "+(i+1)} value={variants[r.key]??""} onChange={e=>{const value=e.target.value;setVariants(v=>{const next={...v};if(value)next[r.key]=value;else delete next[r.key];return next;});}}><option value="">{localized(r.exercise.name)} (výchozí)</option>{r.alternatives.map(a=><option key={a.id} value={a.id}>{localized(a.name)} · {a.equipment?.join(", ")||"bez vybavení"}</option>)}</select></label>}</div>})}
+ {Object.keys(variants).length>0&&<><p className="muted">Varianty platí jen pro tento trénink. Ověř dostupné vybavení a vhodnost pohybu.</p><button className="text-button" onClick={()=>setVariants({})}>Obnovit výchozí cviky</button></>}</div></details><button className="primary" disabled={disabled||!library||restricted&&Object.keys(variants).length>0} onClick={()=>start(Object.keys(variants).length?{token:plan.token,variants}:undefined)}><Play size={17}/> Zahájit trénink</button></article>;
+}
+export function Dashboard({date,data,write,openActivity,openPlans,startNative,startLocal,openProgress,openHealth,openCalendar}:Props) {
+ const native=useOpenSetActivity(),[catalog,setCatalog]=useState<Catalog>(),[libs,setLibs]=useState<ExerciseLibrary[]>([]),[loadError,setLoadError]=useState(false),[checkOpen,setCheckOpen]=useState(false);
+ useEffect(()=>{let alive=true,seq=0;const refresh=()=>{const n=++seq;void Promise.all([loadCatalog(),listOpenSetLibraries()]).then(([c,l])=>{if(alive&&n===seq){setCatalog(c);setLibs([c.library,...l]);setLoadError(false);}}).catch(()=>{if(alive&&n===seq)setLoadError(true);});};refresh();window.addEventListener("fitko-openset-changed",refresh);return()=>{alive=false;window.removeEventListener("fitko-openset-changed",refresh);};},[]);
+ const entries=projectNative(data,native.occurrences,addDays(date,-7),addDays(date,366));
+ const checkin=data.checkins?.find(e=>e.date===date),recommendation=recommend(data,entries,date,checkin),health=currentHealth(data,date);
+ const caution=!!recommendation.caution||/Ponech rezervu|Zvaž lehčí|Doplň denní stav/.test(recommendation.title);
+ const choices=nativeChoices(native.plans,native.runs,entries,date),todayEntries=entries.filter(e=>e.date===date&&e.status!=="cancelled"),pending=todayEntries.filter(e=>e.status==="planned"||e.status==="confirmed"),completed=todayEntries.filter(e=>e.status==="completed");
+ const body=dashboardBody(data,date),problemTitles=[...new Set([...(health.ill?["Nemoc"]:[]),...data.health.filter(h=>h.active&&h.startDate<=date&&(!h.endDate||h.endDate>=date)&&h.kind!=="illness").map(h=>h.title),...(checkin?.pain==="stable"||checkin?.pain==="worse"?[{shoulder:"Rameno",back:"Záda",lower:"Dolní končetiny",other:"Bolest"}[checkin.painArea??"other"]]:[])])];
+ const nextSport=entries.find(e=>e.date>=date&&["planned","confirmed"].includes(e.status)&&["table-tennis","match","football","dive","other"].includes(e.kind));
+ const weekStart=addDays(date,-(((dayNumber(date)+3)%7+7)%7)),week=entries.filter(e=>e.status==="completed"&&e.date>=weekStart&&e.date<=date);
+ const minutes=(k:string[])=>{const measured=week.filter(e=>k.includes(e.kind)&&e.actualDurationMin!==undefined);return measured.length?number(measured.reduce((n,e)=>n+(e.actualDurationMin??0),0))+" min":"—";};
+ const fatigue=checkin?.fatigue,sleep=checkin?.sleepHours,sleepMinutes=sleep===undefined?undefined:Math.round(sleep*60),fatigueLabel=fatigue===undefined?"Nezadáno":fatigue<=2?"Nízká únava":fatigue===3?"Střední únava":"Vysoká únava";
+ const problemKnown=problemTitles.length>0||checkin?.pain==="none"&&checkin?.illness===false;
+ const libraryFor=(p:StoredWorkout)=>{try{return catalog?chooseOpenSetLibrary(p.document,libs,catalog.library):undefined}catch{return undefined}};
+ const favorites=native.plans.filter(p=>p.favorite===true);
+ const restricted=health.ill||health.areas.size>0;
+ return <section className="page-section dashboard dash-v31">
+ <details className={"dash-status "+(health.ill?"critical":caution?"caution":"ok")}><summary>{health.ill?"Nemoc – doporučen odpočinek":health.areas.size?"Zdravotní omezení":recommendation.title==="Doplň denní stav"?"Doplň denní stav":caution?recommendation.title:recommendation.title==="Silový trénink je dnes zaznamenaný"?recommendation.title:"Bez zjištěného omezení"}<ChevronDown size={17}/></summary><p>{recommendation.details}</p>{recommendation.source&&<p><a href={recommendation.source} target="_blank" rel="noreferrer">Zdroj doporučení</a></p>}<button className="text-button" onClick={()=>setCheckOpen(true)}>Doplnit denní stav</button></details>
+ <div className="dash-tiles">
+ <button className="dash-tile" onClick={openProgress}><span className="dash-tile-heading">Já <UserRound size={15}/></span><span className="dash-weight">{body.weight?number(body.weight.value):"—"} <small>kg</small><Trend trend={body.weight?.trend}/></span><span className="dash-metric"><small>Tuk</small><span>{body.fat?number(body.fat.value)+" "+body.fat.unit:"—"} <Trend trend={body.fat?.trend}/></span></span><span className="dash-metric"><small>Svaly</small><span>{body.muscle?number(body.muscle.value)+" "+body.muscle.unit:"—"} <Trend reverse trend={body.muscle?.trend}/></span></span><small>{body.weight?"Měření "+fmt(body.weight.date):"Bez měření"}</small></button>
+ <button className="dash-tile" onClick={()=>setCheckOpen(v=>!v)}><span className="dash-tile-heading">Spánek<span className={"dash-dot "+(sleep===undefined||fatigue===undefined?"neutral":sleep<6||fatigue>=4?"bad":fatigue===3?"warn":"good")}/></span><span className="dash-weight">{sleepMinutes===undefined?"—":Math.floor(sleepMinutes/60)+" h "+sleepMinutes%60+" m"}</span><span className="dash-fatigue"><span className="dash-metric"><small>Únava</small><b>{fatigue===undefined?"—":fatigue+"/5"}</b></span><span className="dash-fatigue-bar">{[1,2,3,4,5].map(n=><i key={n} className={fatigue!==undefined&&n<=fatigue?fatigue<=2?"good":fatigue===3?"warn":"bad":""}/>)}</span><small>{fatigueLabel}</small></span></button>
+ <button className="dash-tile" onClick={openHealth}><span className="dash-tile-heading">Problémy<span className={"dash-dot "+(health.ill?"bad":problemTitles.length?"warn":problemKnown?"good":"neutral")}/></span><b className="dash-tile-value">{problemTitles.length?problemTitles.length===1?problemTitles[0]:problemTitles.length+" problémy":problemKnown?"Žádné":"Nezadáno"}</b><small>{problemTitles.length>1?problemTitles.join(" · "):problemTitles.length?"Aktivní omezení":problemKnown?"Bez omezení":"Doplň denní stav"}</small></button>
+ <button className="dash-tile" onClick={openCalendar}><span className="dash-tile-heading">Další sport <CalendarDays size={15}/></span><b className="dash-tile-value">{nextSport?activityLabel(nextSport.kind):"Nic v plánu"}</b><small>{nextSport?[nextSport.date===date?"Dnes":nextSport.date===addDays(date,1)?"Zítra":fmt(nextSport.date),nextSport.time,nextSport.plannedDurationMin===undefined?undefined:nextSport.plannedDurationMin+" min"].filter(Boolean).join(" · "):"Kalendář"}</small></button></div>
+ {checkOpen&&<Checkin key={date} date={date} existing={checkin} write={write}/>}
+ {(native.error||loadError)&&<p role="status">Některá místní data nelze načíst. Otevři Trénink nebo zkontroluj zálohy.</p>}
+ {native.active&&<article className="panel dash-workout"><span className="dash-workout-label">ROZPRACOVANÝ TRÉNINK</span><h2>{localized(native.active.workout.name??native.active.workout.id)}</h2><p>{native.active.results.length} zaznamenaných sérií / úseků</p><button className="primary" onClick={openPlans}>Pokračovat v tréninku</button></article>}
+ {!native.active&&pending.map(entry=>{const p=native.plans.find(p=>p.id===entry.event?.openSetWorkoutId);return p?<WorkoutCard key={entry.id+":"+p.token} plan={p} library={libraryFor(p)} base={catalog?.library} heading="DNEŠNÍ TRÉNINK" disabled={false} restricted={restricted} start={choice=>startNative(entry,choice)}/>:<article className="panel daily-activity" key={entry.id}><div className="daily-activity-head"><TrainingIcon kind={entry.kind}/><div><h2>{entry.title}</h2><small>{[entry.time,entry.plannedDurationMin===undefined?undefined:entry.plannedDurationMin+" min",occurrenceStatuses[entry.status]].filter(Boolean).join(" · ")}</small></div></div><button className="primary" onClick={()=>openActivity(entry)}>Otevřít aktivitu</button></article>})}
+ {!native.active&&choices.map(({plan})=><WorkoutCard key={plan.id+":"+plan.token} plan={plan} library={libraryFor(plan)} base={catalog?.library} heading="DNEŠNÍ TRÉNINK" disabled={false} restricted={restricted} start={choice=>startLocal(plan.id,choice)}/>)}
+ {!native.active&&!pending.length&&!choices.length&&<article className="panel dash-workout"><span className="dash-workout-label">DNEŠNÍ TRÉNINK</span><h2>{health.ill?"Odpočinek":"Volný den"}</h2><p className="muted">Žádný další pravidelný trénink není vybrán.</p><button className="secondary" onClick={openPlans}>Otevřít tréninky</button></article>}
+ <details className="panel dash-favorites"><summary><Star size={19}/><b>Oblíbené tréninky</b><small>{favorites.length}</small><ChevronDown size={17}/></summary>{favorites.length?<div className="dash-favorite-grid">{favorites.map(p=><button key={p.id} disabled={!!native.active} className="dash-favorite" onClick={()=>startLocal(p.id)}><TrainingIcon kind={workoutKind(p.document)} size={28}/><b>{localized(p.document.name??p.document.id)}</b><small>Spustit <Play size={13}/></small></button>)}</div>:<p className="muted">Označ trénink hvězdičkou v sekci Trénink.</p>}</details>
+ <h2 className="dash-week-title">TENTO TÝDEN</h2><div className="dash-week"><button onClick={openProgress}><TrainingIcon kind="strength" size={23}/><b>{week.filter(e=>e.kind==="strength").length}</b><small>Posilovna</small></button><button onClick={openProgress}><TrainingIcon kind="table-tennis" size={23}/><b>{minutes(["table-tennis","match"])}</b><small>Stolní tenis</small></button><button onClick={openProgress}><TrainingIcon kind="hiit" size={23}/><b>{minutes(["hiit","mobility","football"])}</b><small>Kondice / mobilita</small></button></div>
+ {completed.length>0&&<details className="panel"><summary>Absolvováno ({completed.length})</summary>{completed.map(e=><p key={e.id}>{e.title} · {activityLabel(e.kind)}</p>)}</details>}
+ </section>;
 }

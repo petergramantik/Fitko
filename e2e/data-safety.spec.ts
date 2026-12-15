@@ -298,3 +298,16 @@ test("reused source exercise retains Czech Plus and actual load in mixed library
  const saved=await backup(page);const result=saved.snapshot.executions[0].document.set_executions[0];
  expect(result.exercise_id).toBe(exercise.id);expect(result.dimensions.load).toEqual({value:15,unit:"kg",completion:"not_logged"});expect(result.status).toBe("completed");
 });
+
+test("approved dashboard tiles, bottom-aligned fatigue, favorites and isolated variant",async({app,page})=>{
+ await openControlled(page,app.url);const doc=await fixture(page,"Dashboard test");Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
+ await importWorkout(page,doc);await page.getByRole("button",{name:"Přidat do oblíbených"}).click();
+ await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ await expect(page.locator(".dash-tiles .dash-tile")).toHaveCount(4);await expect(page.locator(".dash-weight").first()).toContainText("—");
+ await expect(page.locator(".dash-favorites summary")).toContainText("1");await page.locator(".dash-favorites summary").click();await expect(page.locator(".dash-favorite")).toContainText("Dashboard test");
+ await page.locator(".dash-workout summary").click();await page.getByLabel("Varianta cviku 1").selectOption("dumbbell_bench_press");await expect(page.locator(".dash-changed")).toBeVisible();
+ await page.getByRole("button",{name:"Zahájit trénink"}).click();await expect(page.getByRole("heading",{name:"Tlaky s jednoručkami na rovné lavici"})).toBeVisible();
+ await expect(page.getByLabel(/^load:/)).toHaveCount(0);await expect(page.getByLabel(/Skutečná zátěž/)).toHaveValue("");
+ const saved=await backup(page);expect(saved.snapshot.workouts[0].document.blocks[0].series[0].exercises[0].exercise_id).toBe("bench_press");expect(saved.snapshot.workouts[0].favorite).toBe(true);expect(saved.snapshot.active[0].workout.blocks[0].series[0].exercises[0].exercise_id).toBe("dumbbell_bench_press");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
+});
