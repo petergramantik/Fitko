@@ -20,4 +20,10 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. První dávka Free Exercise DB: 15/887 položek (fedb-001.json). Zbývá 872 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 40/887 položek (fedb-001.json a fedb-002.json). Zbývá 847 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+
+## Zjištěné nejasnosti ve zdroji
+
+- `fedb_band_hip_adductions`: zdrojový název označuje přitahování nohy ke středu těla (addukci), popis však zvedání do strany (abdukci). Rozpor je přiznán v překladu názvu; před odborným schválením vyžaduje kontrolu. 
+- `fedb_aqua_jogging`: odhad energetického výdeje je převzaté tvrzení zdroje, nikoli individuálně ověřený výpočet. 
+- `fedb_axle_deadlift`, `fedb_band_good_morning`, `fedb_band_good_morning_pull_through`: specifické pokyny k postavení zad či umístění gumy u krku vyžadují odbornou revizi před označením za ověřený návod. Překlad nemění původní instrukce. 
