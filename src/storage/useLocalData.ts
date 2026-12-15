@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { emptyInstallation as initial } from "./localPlanBootstrap";
+import { emptyNativeInstallation as initial } from "./nativeLocalBootstrap";
 import { validateData } from "../dataValidation.js";
 import type { Data } from "../domain/data";
 
@@ -19,7 +19,7 @@ function read(): LocalState {
     raw = localStorage.getItem(key);
     const data =
       raw === null ? initial : validateData(JSON.parse(raw), initial);
-    if(data.planFormat!==2)throw Error("Local document is not current");
+    if(data.planFormat!==3)throw Error("Local document is not current");
     return {data,raw};
   } catch {
     return {
@@ -86,7 +86,7 @@ export function useLocalData() {
       if (latest.issue && !replacement) return false;
       const updated = update(latest.data);
       if (!replacement && updated === latest.data) return false;
-      if(updated.planFormat!==2)throw Error("Nelze obnovit neověřený formát místních plánů.");
+      if(updated.planFormat!==3)throw Error("Nelze obnovit neověřený formát místních plánů.");
       const data = validateData({...updated,schemaVersion:1},initial);
       if (data.draft === undefined) data.draft = null;
       const raw = JSON.stringify(data);

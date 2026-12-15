@@ -1,0 +1,44 @@
+{
+  "openset_version": "1.2",
+  "type": "workout",
+  "id": "example_generic_strength",
+  "name": "Example only (not a personal plan)",
+  "library": {
+    "id": "fitko-catalog",
+    "version": "0.2.0"
+  },
+  "sports": [
+    "strength"
+  ],
+  "blocks": [
+    {
+      "series": [
+        {
+          "execution_mode": "SEQUENTIAL",
+          "exercises": [
+            {
+              "exercise_id": "bodyweight_squat",
+              "sets": [
+                {
+                  "dimensions": [
+                    "reps"
+                  ],
+                  "reps": {
+                    "type": "range",
+                    "min": 8,
+                    "max": 12
+                  },
+                  "rest_after": {
+                    "type": "fixed",
+                    "value": 60,
+                    "unit": "s"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,796 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openset.dev/schema/v1/openset.schema.json",
+  "title": "OpenSet Training Document",
+  "description": "An open, sport-agnostic standard for representing structured training workouts and programs as machine-readable data.",
+
+  "oneOf": [
+    { "$ref": "#/$defs/WorkoutDocument" },
+    { "$ref": "#/$defs/ProgramDocument" }
+  ],
+
+  "$defs": {
+
+    "Workout": {
+      "type": "object",
+      "required": ["blocks"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "sports": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" },
+        "library": { "$ref": "#/$defs/LibraryRef" },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced", "elite"] },
+        "duration": { "$ref": "#/$defs/DurationValue" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional tags for filtering and discovery"
+        },
+        "metadata": { "$ref": "#/$defs/DocumentMetadata" },
+        "media": { "$ref": "#/$defs/Media" },
+        "blocks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Block" },
+          "minItems": 1
+        }
+      },
+      "patternProperties": {
+        "^x_": {},
+        "^app_": {},
+        "^[a-z]+_[a-z]+_": {}
+      },
+      "additionalProperties": false
+    },
+
+    "WorkoutDocument": {
+      "allOf": [
+        { "$ref": "#/$defs/Workout" },
+        {
+          "type": "object",
+          "required": ["openset_version", "type", "blocks"],
+          "properties": {
+            "openset_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+            "type": { "type": "string", "const": "workout" },
+            "x_extensions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Declared extension namespaces used in this document"
+            }
+          }
+        }
+      ]
+    },
+
+    "ProgramDocument": {
+      "type": "object",
+      "required": ["openset_version", "type", "name", "phases"],
+      "properties": {
+        "openset_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+        "type": { "type": "string", "const": "program" },
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "sports": { "type": "array", "items": { "type": "string" } },
+        "duration": { "$ref": "#/$defs/DurationValue" },
+        "x_extensions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Declared extension namespaces used in this document"
+        },
+        "phases": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Phase" },
+          "minItems": 1
+        },
+        "metadata": { "$ref": "#/$defs/DocumentMetadata" },
+        "media": { "$ref": "#/$defs/Media" }
+      },
+      "patternProperties": {
+        "^x_": {},
+        "^app_": {},
+        "^[a-z]+_[a-z]+_": {}
+      },
+      "additionalProperties": false
+    },
+
+    "Phase": {
+      "type": "object",
+      "required": ["name", "workouts"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "week_start": { "type": "integer", "minimum": 1 },
+        "week_end": { "type": "integer", "minimum": 1 },
+        "goal": { "type": "string" },
+        "workouts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Workout" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "LibraryRef": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "DocumentMetadata": {
+      "type": "object",
+      "properties": {
+        "version": { "type": "string" },
+        "author": { "type": "string" },
+        "provider": { "type": "string" },
+        "license": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+
+    "Media": {
+      "type": "object",
+      "properties": {
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url", "label"],
+            "properties": {
+              "url": { "type": "string", "format": "uri" },
+              "label": { "type": "string" },
+              "language": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url", "label"],
+            "properties": {
+              "url": { "type": "string", "format": "uri" },
+              "label": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "animations": {
+          "type": "array",
+          "description": "Looping figure animations demonstrating the movement",
+          "items": {
+            "type": "object",
+            "required": ["url", "label"],
+            "properties": {
+              "url": { "type": "string", "format": "uri" },
+              "label": { "type": "string" },
+              "format": { "type": "string", "description": "Container of the loop, e.g. apng, webp, gif, webm" },
+              "fps": { "type": "number", "exclusiveMinimum": 0 },
+              "loop": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Block": {
+      "type": "object",
+      "required": ["series"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "note": { "type": "string" },
+        "series": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Series" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Series": {
+      "type": "object",
+      "required": ["execution_mode", "exercises"],
+      "properties": {
+        "id": { "type": "string" },
+        "execution_mode": {
+          "type": "string",
+          "enum": [
+            "SEQUENTIAL", "CIRCUIT", "SUPERSET",
+            "AMRAP", "FOR_TIME", "INTERVAL",
+            "TABATA", "EMOM", "LADDER", "CLUSTER"
+          ]
+        },
+        "rounds": { "$ref": "#/$defs/RoundsValueObject" },
+        "rest_after": { "$ref": "#/$defs/RestAfterValueObject" },
+        "note": { "type": "string" },
+        "exercises": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Exercise" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Exercise": {
+      "type": "object",
+      "required": ["sets"],
+      "oneOf": [
+        { "required": ["exercise_id"] },
+        { "required": ["name"] }
+      ],
+      "properties": {
+        "exercise_id": { "type": "string" },
+        "name": { "type": "string" },
+        "group": { "type": "string" },
+        "note": { "type": "string" },
+        "sets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Set" },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Set": {
+      "type": "object",
+      "required": ["dimensions"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "reps", "sides", "rounds", "load", "duration",
+              "duration_per_side", "rest_between_sides", "tempo",
+              "distance", "height", "incline", "pace", "speed",
+              "power", "heart_rate", "heart_rate_zone", "rpe", "rir",
+              "velocity", "calories", "cadence", "resistance"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "reps": { "$ref": "#/$defs/RepsValueObject" },
+        "sides": { "$ref": "#/$defs/SidesValueObject" },
+        "rounds": { "$ref": "#/$defs/RoundsValueObject" },
+        "load": { "$ref": "#/$defs/LoadValueObject" },
+        "duration": { "$ref": "#/$defs/DurationValueObject" },
+        "duration_per_side": { "$ref": "#/$defs/DurationPerSideValueObject" },
+        "rest_between_sides": { "$ref": "#/$defs/RestBetweenSidesValueObject" },
+        "rest_after": { "$ref": "#/$defs/RestAfterValueObject" },
+        "tempo": { "$ref": "#/$defs/TempoValueObject" },
+        "distance": { "$ref": "#/$defs/DistanceValueObject" },
+        "height": { "$ref": "#/$defs/HeightValueObject" },
+        "incline": { "$ref": "#/$defs/InclineValueObject" },
+        "pace": { "$ref": "#/$defs/PaceValueObject" },
+        "speed": { "$ref": "#/$defs/SpeedValueObject" },
+        "power": { "$ref": "#/$defs/PowerValueObject" },
+        "heart_rate": { "$ref": "#/$defs/HeartRateValueObject" },
+        "heart_rate_zone": { "$ref": "#/$defs/HeartRateZoneValueObject" },
+        "rpe": { "$ref": "#/$defs/RpeValueObject" },
+        "rir": { "$ref": "#/$defs/RirValueObject" },
+        "velocity": { "$ref": "#/$defs/VelocityValueObject" },
+        "calories": { "$ref": "#/$defs/CaloriesValueObject" },
+        "cadence": { "$ref": "#/$defs/CadenceValueObject" },
+        "resistance": { "$ref": "#/$defs/ResistanceValueObject" },
+        "note": { "type": "string" }
+      },
+      "patternProperties": {
+        "^x_": { "description": "Generic extension dimension" },
+        "^app_": { "description": "App-specific extension dimension" },
+        "^[a-z]+_[a-z]+_": { "description": "Reverse-DNS extension dimension" }
+      },
+      "additionalProperties": true
+    },
+
+    "DurationUnit": { "type": "string", "enum": ["s", "min", "h", "day", "week"] },
+
+    "DurationValue": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": "integer", "minimum": 1 },
+        "unit": { "$ref": "#/$defs/DurationUnit" }
+      },
+      "additionalProperties": false
+    },
+
+    "LoadUnit": { "type": "string", "enum": ["kg", "lb", "%1RM", "%BW"] },
+    "TimeUnit": { "type": "string", "enum": ["s", "min", "h"] },
+    "DistanceUnit": { "type": "string", "enum": ["m", "km", "mi", "ft", "yd"] },
+    "HeightUnit": { "type": "string", "enum": ["cm", "in"] },
+    "InclineUnit": { "type": "string", "enum": ["%"] },
+    "PaceUnit": { "type": "string", "enum": ["min/km", "min/mi"] },
+    "SpeedUnit": { "type": "string", "enum": ["km/h", "mph"] },
+    "PowerUnit": { "type": "string", "enum": ["W", "%FTP"] },
+    "HeartRateUnit": { "type": "string", "enum": ["bpm"] },
+    "VelocityUnit": { "type": "string", "enum": ["m/s"] },
+    "CaloriesUnit": { "type": "string", "enum": ["kcal"] },
+    "CadenceUnit": { "type": "string", "enum": ["rpm", "spm"] },
+    "ResistanceUnit": { "type": "string", "enum": ["level", "%"] },
+
+    "ValueObject": {
+      "oneOf": [
+        { "$ref": "#/$defs/FixedValue" },
+        { "$ref": "#/$defs/RangeValue" },
+        { "$ref": "#/$defs/MinValue" },
+        { "$ref": "#/$defs/AmrapValue" },
+        { "$ref": "#/$defs/MaxValue" },
+        { "$ref": "#/$defs/AnyValue" }
+      ]
+    },
+
+    "FixedValue": {
+      "type": "object",
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "type": "string", "const": "fixed" },
+        "value": { "type": "number" },
+        "unit": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "RangeValue": {
+      "type": "object",
+      "required": ["type", "min", "max"],
+      "properties": {
+        "type": { "type": "string", "const": "range" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "unit": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "MinValue": {
+      "type": "object",
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "type": "string", "const": "min" },
+        "value": { "type": "number" },
+        "unit": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "FixedNoUnitValue": {
+      "type": "object",
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "type": "string", "const": "fixed" },
+        "value": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+
+    "RangeNoUnitValue": {
+      "type": "object",
+      "required": ["type", "min", "max"],
+      "properties": {
+        "type": { "type": "string", "const": "range" },
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+
+    "MinNoUnitValue": {
+      "type": "object",
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "type": "string", "const": "min" },
+        "value": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+
+    "FixedWithUnitValue": {
+      "type": "object",
+      "required": ["type", "value", "unit"],
+      "properties": {
+        "type": { "type": "string", "const": "fixed" },
+        "value": { "type": "number" },
+        "unit": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "RangeWithUnitValue": {
+      "type": "object",
+      "required": ["type", "min", "max", "unit"],
+      "properties": {
+        "type": { "type": "string", "const": "range" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "unit": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "MinWithUnitValue": {
+      "type": "object",
+      "required": ["type", "value", "unit"],
+      "properties": {
+        "type": { "type": "string", "const": "min" },
+        "value": { "type": "number" },
+        "unit": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "RepsValueObject": {
+      "oneOf": [
+        { "$ref": "#/$defs/FixedNoUnitValue" },
+        { "$ref": "#/$defs/RangeNoUnitValue" },
+        { "$ref": "#/$defs/MinNoUnitValue" },
+        { "$ref": "#/$defs/AmrapValue" }
+      ]
+    },
+
+    "SidesValueObject": {
+      "oneOf": [
+        { "$ref": "#/$defs/FixedNoUnitValue" }
+      ]
+    },
+
+    "RoundsValueObject": {
+      "oneOf": [
+        { "$ref": "#/$defs/FixedNoUnitValue" },
+        { "$ref": "#/$defs/AmrapValue" }
+      ]
+    },
+
+    "LoadValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/LoadUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/LoadUnit" } } }
+          ]
+        },
+        { "$ref": "#/$defs/MaxValue" }
+      ]
+    },
+
+    "DurationValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/TimeUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/TimeUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/MinWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/TimeUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "DurationPerSideValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/TimeUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/TimeUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "RestBetweenSidesValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/TimeUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "RestAfterValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/TimeUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/TimeUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "TempoValueObject": {
+      "oneOf": [
+        { "$ref": "#/$defs/FixedNoUnitValue" }
+      ]
+    },
+
+    "DistanceValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/DistanceUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/DistanceUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/MinWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/DistanceUnit" } } }
+          ]
+        },
+        { "$ref": "#/$defs/AmrapValue" }
+      ]
+    },
+
+    "HeightValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/HeightUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/HeightUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "InclineValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/InclineUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/InclineUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "PaceValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/PaceUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/PaceUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "SpeedValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/SpeedUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/SpeedUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "PowerValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/PowerUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/PowerUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "HeartRateValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/HeartRateUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/HeartRateUnit" } } }
+          ]
+        },
+        { "$ref": "#/$defs/MaxValue" }
+      ]
+    },
+
+    "HeartRateZoneValueObject": {
+      "oneOf": [
+        { "$ref": "#/$defs/FixedNoUnitValue" },
+        { "$ref": "#/$defs/RangeNoUnitValue" }
+      ]
+    },
+
+    "RpeValueObject": {
+      "oneOf": [
+        { "$ref": "#/$defs/FixedNoUnitValue" },
+        { "$ref": "#/$defs/RangeNoUnitValue" },
+        { "$ref": "#/$defs/MaxValue" }
+      ]
+    },
+
+    "RirValueObject": {
+      "oneOf": [
+        { "$ref": "#/$defs/FixedNoUnitValue" },
+        { "$ref": "#/$defs/RangeNoUnitValue" },
+        { "$ref": "#/$defs/MaxValue" }
+      ]
+    },
+
+    "VelocityValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/VelocityUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/VelocityUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "CaloriesValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/CaloriesUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/MinWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/CaloriesUnit" } } }
+          ]
+        },
+        { "$ref": "#/$defs/AmrapValue" }
+      ]
+    },
+
+    "CadenceValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/CadenceUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/CadenceUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "ResistanceValueObject": {
+      "oneOf": [
+        {
+          "allOf": [
+            { "$ref": "#/$defs/FixedWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/ResistanceUnit" } } }
+          ]
+        },
+        {
+          "allOf": [
+            { "$ref": "#/$defs/RangeWithUnitValue" },
+            { "properties": { "unit": { "$ref": "#/$defs/ResistanceUnit" } } }
+          ]
+        }
+      ]
+    },
+
+    "AmrapValue": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "const": "amrap" }
+      },
+      "additionalProperties": false
+    },
+
+    "MaxValue": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "const": "max" }
+      },
+      "additionalProperties": false
+    },
+
+    "AnyValue": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "const": "any" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

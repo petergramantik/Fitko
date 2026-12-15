@@ -27,6 +27,8 @@ jobs:
         run: npm run build
       - name: Audit distributed application for retired personal plans
         run: node build/auditDistribution.mjs
+      - name: Inventory unused production source
+        run: node build/auditSourceDependencies.mjs
       - name: Install browser engines
         run: npx playwright install --with-deps --only-shell chromium webkit
       - name: Test data safety in browsers

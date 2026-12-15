@@ -1,9 +1,6 @@
 import {useBackStep} from "../../domain/useBackStep";
 import {useState} from "react";
-import {useLocalPlans} from "../../domain/useLocalPlans";
-import {portableKind,projectWithPortable} from "../../domain/fitkoActivity";
-import {usePortableActivity} from "../../domain/usePortableActivity";
-import type {Manifest} from "../../domain/fitkoV2";
+import {useOpenSetActivity,workoutKind,projectNative} from "../../domain/opensetActivity";
 import { CalendarDays, Plus } from "lucide-react";
 import { validDate } from "../../dataValidation.js";
 import { addDays, fmt, uid } from "../../domain/date";
@@ -27,7 +24,7 @@ type Props = {
   data: Data;
   date: string;
   write: (update: (data: Data) => Data) => Promise<boolean>;
-  startPortable?:(entry:Occurrence)=>void;
+  startNative?:(entry:Occurrence)=>void;
   initialOccurrence?:Occurrence;
   onBack?:()=>void;
 };
@@ -36,7 +33,7 @@ type SeriesForm = {
   title: string;
   date: string;
   time: string;
-  portablePlan?:CalendarEvent["portablePlan"];
+  openSetWorkoutId?:string;
   skipMatchDays: boolean;
   durationMin: string;
   kind: CalendarEvent["kind"];
@@ -75,9 +72,9 @@ export function CalendarPage({
   data,
   date,
   write,
-  startPortable, initialOccurrence, onBack,
+  startNative, initialOccurrence, onBack,
 }: Props) {
-  const portable=usePortableActivity();const {plans:packages,error:packageError}=useLocalPlans();
+  const native=useOpenSetActivity();const {plans:packages,error:packageError}=native;
   const [range, setRange] = useState<string>();
   const [series, setSeries] = useState<SeriesForm>();
   const [single, setSingle] = useState<OccurrenceForm|undefined>(()=>initialOccurrence?occurrenceForm(initialOccurrence,true):undefined);
@@ -85,7 +82,7 @@ export function CalendarPage({
   useBackStep(!!series||!!single&&!initialOccurrence,()=>{if(confirm("Zahodit neuložené změny aktivity?")){if(series)setSeries(undefined);else setSingle(undefined);}});
   const start = range && range>date ? range : date;
   const end = addDays(start, 83);
-  const entries = projectWithPortable(data,portable.occurrences,start,end).filter(e=>e.status==="planned"||e.status==="confirmed");
+  const entries = projectNative(data,native.occurrences,start,end).filter(e=>e.status==="planned"||e.status==="confirmed");
   const openSeries = (event?: CalendarEvent) => {
     setError("");
     setSeries(
@@ -95,7 +92,7 @@ export function CalendarPage({
             title: event.title,
             date: event.date,
             time: event.time ?? "",
-            portablePlan:event.portablePlan,
+            openSetWorkoutId:event.openSetWorkoutId,
             skipMatchDays: event.skipMatchDays ?? false,
             kind: event.kind,
             durationMin: String(event.durationMin),
@@ -157,7 +154,8 @@ export function CalendarPage({
                 date: series.date,
                 time: series.time || undefined,
                 workoutId:undefined,
-                portablePlan:series.portablePlan,
+                portablePlan:undefined,
+                openSetWorkoutId:series.openSetWorkoutId,
                 skipMatchDays:
                   series.kind === "football" && series.skipMatchDays
                     ? true
@@ -180,6 +178,7 @@ export function CalendarPage({
                   ...Object.entries(overrides)
                     .filter(([, value]) => value.status === "completed")
                     .map(([key]) => key),
+                  ...native.runs.filter(run=>run.calendarOccurrence?.eventId===previous.id).map(run=>run.calendarOccurrence!.originalDate),
                   ...current.sessions
                     .filter(
                       (session) =>
@@ -226,7 +225,7 @@ export function CalendarPage({
             </label>
           </div>
           {packageError&&<p role="status">Přenosné plány nelze načíst.</p>}
-          <label className="stack-label">Přenosný trénink FITKO 2.0<select aria-label="Přenosný trénink FITKO 2.0" value={series.portablePlan?JSON.stringify([series.portablePlan.packageId,series.portablePlan.variantId]):""} onChange={e=>{if(!e.target.value){setSeries({...series,portablePlan:undefined});return;}const [packageId,variantId]=JSON.parse(e.target.value);const p=packages.find(x=>x.id===packageId),v=p?.manifest.plan.variants.find((x:Manifest)=>x.id===variantId);if(!p||!v)return;const kind=portableKind(p.manifest);setSeries({...series,portablePlan:{packageId,variantId},kind:series.original?series.kind:kind==="hiit"||kind==="mobility"?"other":kind,title:series.title||p.manifest.plan.name+" · "+v.name,durationMin:v.estimatedDurationSec?String(Math.ceil(v.estimatedDurationSec/60)):series.durationMin});}}><option value="">Bez přenosného plánu</option>{series.portablePlan&&!packages.some(p=>p.id===series.portablePlan?.packageId&&p.manifest.plan.variants.some((v:Manifest)=>v.id===series.portablePlan?.variantId))&&<option value={JSON.stringify([series.portablePlan.packageId,series.portablePlan.variantId])}>Původní varianta nedostupná</option>}{packages.filter(p=>!p.archived||p.id===series.portablePlan?.packageId).flatMap(p=>p.manifest.plan.variants.map((v:Manifest)=><option key={p.id+":"+v.id} value={JSON.stringify([p.id,v.id])}>{p.manifest.plan.name} · {v.name}{p.archived?" · v archivu":""}</option>))}</select></label>
+          <label className="stack-label">Trénink OpenSet<select aria-label="Trénink OpenSet" value={series.openSetWorkoutId??""} onChange={e=>{const p=packages.find(x=>x.id===e.target.value);if(!p){setSeries({...series,openSetWorkoutId:undefined});return;}const kind=workoutKind(p.document),d=p.document.duration;setSeries({...series,openSetWorkoutId:p.id,kind:series.original?series.kind:kind==="hiit"||kind==="mobility"?"other":kind,title:series.title||String(p.document.name??p.document.id),durationMin:d?.value?String(Math.max(1,Math.ceil(d.value*(d.unit==="h"?60:d.unit==="s"?1/60:1)))):series.durationMin});}}><option value="">Bez tréninkového plánu</option>{series.openSetWorkoutId&&!packages.some(p=>p.id===series.openSetWorkoutId)&&<option value={series.openSetWorkoutId}>Původní plán nedostupný</option>}{packages.map(p=><option key={p.id} value={p.id}>{String(p.document.name??p.document.id)}</option>)}</select></label>
           {series.kind === "football" && (
             <label className="check-label">
               <input
@@ -664,7 +663,7 @@ export function CalendarPage({
             </div>
             {entry.event && (
               <div className="calendar-actions">
-                {entry.event.portablePlan&&entry.date===date&&startPortable&&packages.some(p=>p.id===entry.event?.portablePlan?.packageId&&!p.archived&&p.manifest.plan.variants.some((v:Manifest)=>v.id===entry.event?.portablePlan?.variantId))&&<button className="text-button" onClick={()=>startPortable(entry)}>Zahájit přenosný trénink</button>}
+                {entry.event.openSetWorkoutId&&entry.date===date&&startNative&&packages.some(p=>p.id===entry.event?.openSetWorkoutId)&&<button className="text-button" onClick={()=>startNative(entry)}>Zahájit trénink</button>}
                 {!entry.session && (
                   <button
                     className="text-button"

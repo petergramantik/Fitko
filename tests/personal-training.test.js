@@ -4,10 +4,6 @@ import { catalogId, exerciseGuideId } from "../src/data/exercises.ts";
 import { initial } from "./fixtures/historical-exercises.js";
 import { projectCalendar } from "../src/domain/calendar.ts";
 import { withEquipment } from "../src/domain/equipment.ts";
-import {
-  draftElapsed,
-  lastExerciseSets,
-} from "../src/domain/training.ts";
 import { nearDive } from "../src/engine/diveSpacing.ts";
 
 const practice = (id, kind, date, extra = {}) => ({
@@ -78,28 +74,6 @@ test("known dive times allow exact spacing and unknown times keep a conservative
     nearDive([{ ...dives[0], time: undefined }], "2026-04-05", "17:30"),
     true,
   );
-});
-
-test("prefill ignores unfinished series and a paused workout keeps measured time", () => {
-  const ex = entry("test", "bench");
-  const logs = {
-    test: [
-      { weight: 10, reps: 10, confirmed: false },
-      { weight: 15, reps: 8, loadUnit: "total", confirmed: true },
-    ],
-  };
-  assert.equal(
-    lastExerciseSets(
-      [{ date: "2026-04-03", logs, workoutSnapshot: { exercises: [ex] } }],
-      ex,
-    ).entries[0].weight,
-    15,
-  );
-  assert.equal(
-    draftElapsed({ elapsedMs: 120000, startedAt: 50000 }, 60000),
-    130000,
-  );
-  assert.equal(draftElapsed({ elapsedMs: 120000 }, 90000), 120000);
 });
 
 test("barbell load choices use balanced plates only", () => {

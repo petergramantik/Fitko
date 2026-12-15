@@ -276,14 +276,14 @@ export function validateData(value, initial) {
     throw Error("Invalid data");
   if (value.schemaVersion !== undefined && value.schemaVersion !== 1)
     throw Error("Unsupported schema");
-  if(value.planFormat!==undefined&&value.planFormat!==2)throw Error("Unsupported plan format");
-  if(value.planFormat===2&&(value.workouts?.length||value.timedPlans?.length||value.draft||value.timedDraft||value.events?.some(e=>e?.workoutId)))throw Error("Mixed plan formats");
+  if(value.planFormat!==undefined&&![2,3].includes(value.planFormat))throw Error("Unsupported plan format");
+  if([2,3].includes(value.planFormat)&&(value.workouts?.length||value.timedPlans?.length||value.draft||value.timedDraft||value.events?.some(e=>e?.workoutId)))throw Error("Mixed plan formats");
   for (const key of collections) {
     if (value[key] !== undefined && !Array.isArray(value[key]))
       throw Error("Invalid " + key);
   }
 
-  const workouts = (value.workouts ?? (value.planFormat===2?[]:initial.workouts)).map(workout);
+  const workouts = (value.workouts ?? ([2,3].includes(value.planFormat)?[]:initial.workouts)).map(workout);
   if (new Set(workouts.map((w) => w.id)).size !== workouts.length)
     throw Error("Duplicate workout IDs");
   const rawSessions = value.sessions ?? [];
@@ -354,6 +354,7 @@ export function validateData(value, initial) {
         optional(v.time, validTime) &&
         optionalText(v.workoutId) &&
         optional(v.portablePlan, p => object(p) && text(p.packageId) && text(p.variantId) && !v.workoutId) &&
+        optional(v.openSetWorkoutId, p=>nonempty(p)&&!v.portablePlan&&!v.workoutId) &&
         optional(v.skipMatchDays, (value) => typeof value === "boolean") &&
         Number.isFinite(v.durationMin) &&
         v.durationMin > 0 &&
@@ -559,7 +560,7 @@ export function validateData(value, initial) {
     planFormat:value.planFormat,
     schemaVersion: 1,
     workouts,
-    ...(value.planFormat===2?{timedPlans:[],draft:null,timedDraft:null}:{}),
+    ...([2,3].includes(value.planFormat)?{timedPlans:[],draft:null,timedDraft:null}:{}),
     sessions: distinctRecords(sessions),
     measurements: notes(measurements),
     events: notes(events),

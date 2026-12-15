@@ -1,0 +1,40 @@
+import {useState} from "react";
+import {localized} from "../../domain/opensetCatalog";
+import {validateOpenSet,type ExerciseLibrary} from "../../domain/opensetValidation";
+import {expandOpenSet} from "../../domain/opensetEngine";
+type Doc=Record<string,any>;
+type Row={exercise:string;sets:string;mode:"reps"|"duration"|"distance";min:string;max:string;load:string;rest:string};
+const blank=():Row=>({exercise:"",sets:"3",mode:"reps",min:"8",max:"12",load:"",rest:"60"});
+export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:Doc;library:ExerciseLibrary;onSave:(d:Doc)=>Promise<void>;onCancel:()=>void;busy:boolean}){
+ const [raw,setRaw]=useState(initial?JSON.stringify(initial,null,2):""),[advanced,setAdvanced]=useState(!!initial),[name,setName]=useState(""),[category,setCategory]=useState("strength"),[schedule,setSchedule]=useState("one-off"),[rows,setRows]=useState<Row[]>([blank()]),[error,setError]=useState("");
+ const [query,setQuery]=useState("");
+ const exercises=library.exercises.filter(e=>[localized(e.name),localized(e.name,"en"),e.id].join(" ").toLowerCase().includes(query.toLowerCase()));
+ function edit(i:number,patch:Partial<Row>){setRows(rs=>rs.map((r,j)=>i===j?{...r,...patch}:r));}
+ function make():Doc{
+  if(!name.trim())throw Error("Vyplň název tréninku");
+  const sets=rows.map(r=>{
+   if(!library.exercises.some(e=>e.id===r.exercise))throw Error("Vyber cvik");
+   const n=Number(r.sets),min=Number(r.min),max=r.max.trim()?Number(r.max):min,rest=Number(r.rest);
+   if(!Number.isSafeInteger(n)||n<1||n>100||!r.min.trim()||!Number.isFinite(min)||min<=0||!Number.isFinite(max)||max<min||!Number.isFinite(rest)||rest<0||r.mode==="reps"&&(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)))throw Error("Zkontroluj počet sérií, cílové hodnoty a pauzu");
+   const unit=r.mode==="duration"?"s":r.mode==="distance"?"m":undefined;
+   const target=min===max?{type:"fixed",value:min,...(unit?{unit}:{})}:{type:"range",min,max,...(unit?{unit}:{})};
+   const p:Doc={dimensions:[r.mode],[r.mode]:target,rest_after:{type:"fixed",value:rest,unit:"s"}};
+   if(r.load.trim()){const load=Number(r.load);if(!Number.isFinite(load)||load<0)throw Error("Neplatná zátěž");p.dimensions.push("load");p.load={type:"fixed",value:load,unit:"kg"};}
+   return {exercise_id:r.exercise,sets:Array.from({length:n},()=>structuredClone(p))};
+  });
+  return {openset_version:"1.2",type:"workout",id:crypto.randomUUID(),name:name.trim(),library:{id:library.id,version:library.version},x_extensions:["app_fitko"],app_fitko_category:category,app_fitko_schedule:schedule,blocks:[{series:[{execution_mode:"SEQUENTIAL",exercises:sets}]}]};
+ }
+ async function save(){setError("");try{const d=validateOpenSet(advanced?JSON.parse(raw):make());if(d.type!=="workout")throw Error("Očekáván workout");if(initial&&d.id!==initial.id)throw Error("ID existujícího tréninku se nesmí změnit");expandOpenSet(d,library);await onSave(d);}catch(e){setError(e instanceof Error?e.message:String(e));}}
+ return <section className="panel"><h2>{initial?"Upravit trénink":"Nový OpenSet trénink"}</h2>{error&&<p role="alert">{error}</p>}
+ {!initial&&<label className="check-label"><input type="checkbox" checked={advanced} onChange={e=>{if(e.target.checked&&!raw){try{setRaw(JSON.stringify(make(),null,2));}catch{setRaw("");}}setAdvanced(e.target.checked);}}/> Přímá editace OpenSet JSON</label>}
+ {advanced?<label className="stack-label">OpenSet JSON<textarea rows={20} value={raw} onChange={e=>setRaw(e.target.value)}/></label>:<>
+ <label className="stack-label">Název<input value={name} onChange={e=>setName(e.target.value)}/></label><label>Kategorie<select value={category} onChange={e=>setCategory(e.target.value)}>{[["strength","Posilování"],["mobility","Mobilita"],["hiit","HIIT"],["table-tennis","Stolní tenis"],["other","Ostatní"]].map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label><label>Zařazení<select value={schedule} onChange={e=>setSchedule(e.target.value)}><option value="one-off">Nárazový</option><option value="regular">Pravidelný</option></select></label>
+ <label>Filtrovat cviky<input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+ {rows.map((r,i)=><div key={i} className="personal-slot"><h3>Cvik {i+1}</h3><select aria-label={"Cvik "+(i+1)} value={r.exercise} onChange={e=>edit(i,{exercise:e.target.value})}><option value="">Vyber cvik</option>{library.exercises.filter(e=>e.id===r.exercise||exercises.includes(e)).map(e=><option key={e.id} value={e.id}>{localized(e.name)}</option>)}</select>
+ <label>Počet sérií<input type="number" min="1" value={r.sets} onChange={e=>edit(i,{sets:e.target.value})}/></label>
+ <label>Typ<select value={r.mode} onChange={e=>edit(i,{mode:e.target.value as Row["mode"],min:e.target.value==="reps"?"8":"30",max:e.target.value==="reps"?"12":""})}><option value="reps">Opakování</option><option value="duration">Čas (s)</option><option value="distance">Vzdálenost (m)</option></select></label>
+ <label>Cíl / minimum<input type="number" min="0" value={r.min} onChange={e=>edit(i,{min:e.target.value})}/></label><label>Maximum (volitelné)<input type="number" min="0" value={r.max} onChange={e=>edit(i,{max:e.target.value})}/></label><label>Zátěž (kg, volitelné)<input type="number" min="0" step="any" value={r.load} onChange={e=>edit(i,{load:e.target.value})}/></label><label>Pauza (s)<input type="number" min="0" value={r.rest} onChange={e=>edit(i,{rest:e.target.value})}/></label>
+ <button disabled={rows.length===1} onClick={()=>setRows(rs=>rs.filter((_,j)=>i!==j))}>Odstranit cvik</button></div>)}
+ <button onClick={()=>setRows(rs=>[...rs,blank()])}>Přidat cvik</button></>}
+ <button className="primary" disabled={busy} onClick={()=>void save()}>Uložit trénink</button><button disabled={busy} onClick={onCancel}>Zrušit</button></section>;
+}

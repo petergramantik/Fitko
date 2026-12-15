@@ -127,6 +127,7 @@ export type CalendarEvent = {
   time?: string;
   workoutId?: string;
   portablePlan?: {packageId:string;variantId:string};
+  openSetWorkoutId?:string;
   skipMatchDays?: boolean;
   durationMin: number;
   intensity: "low" | "moderate" | "high";
@@ -167,7 +168,7 @@ export type Data = {
   nutrition: NutritionDay[];
   bodyEntries?: BodyEntry[];
   schemaVersion?: 1;
-  planFormat?: 2;
+  planFormat?: 2 | 3;
   draft?: Draft | null;
   timedDraft?: TimedDraft | null;
   timedPlans?: TimedPlan[];

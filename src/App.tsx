@@ -1,6 +1,6 @@
-import {activeRun,beginRun,getPackage,listRuns,pendingFullRestore} from "./domain/fitkoV2Store";
-import {portableOccurrences,projectWithPortable} from "./domain/fitkoActivity";
-import type {Manifest} from "./domain/fitkoV2";
+import {openSetRecovery,beginOpenSet,getActiveOpenSet,listOpenSetWorkouts,listOpenSetLibraries,listOpenSetExecutions} from "./domain/opensetStore";
+import {loadCatalog} from "./domain/opensetCatalog";
+import {executionOccurrences,projectNative} from "./domain/opensetActivity";
 import { HealthPage } from "./features/health/HealthPage";
 import { ExerciseLibrary } from "./features/library/ExerciseLibrary";
 import { useEffect, useRef, useState } from "react";
@@ -25,41 +25,38 @@ import { Dumbbell } from "lucide-react";
 import { EquipmentPage } from "./features/equipment/EquipmentPage";
 import { currentHealth } from "./engine/currentHealth";
 import {nearDive} from "./engine/diveSpacing";
-import {automaticCoachProgression} from "./domain/localCoachActions";
 export default function App() {
   const storage = useLocalData();
   const { data } = storage;
   const [interruptedRestore,setInterruptedRestore]=useState(false);
-  useEffect(()=>{let alive=true;const refresh=()=>void pendingFullRestore().then(v=>{if(alive)setInterruptedRestore(v);}).catch(()=>{});refresh();window.addEventListener('fitko-portable-changed',refresh);window.addEventListener('focus',refresh);return()=>{alive=false;window.removeEventListener('fitko-portable-changed',refresh);window.removeEventListener('focus',refresh);};},[]);
+  useEffect(()=>{let alive=true;const refresh=()=>void openSetRecovery().then(v=>{if(alive)setInterruptedRestore(!!v);}).catch(()=>{});refresh();window.addEventListener('fitko-openset-changed',refresh);window.addEventListener('focus',refresh);return()=>{alive=false;window.removeEventListener('fitko-openset-changed',refresh);window.removeEventListener('focus',refresh);};},[]);
   const [activity,setActivity]=useState<Occurrence>();
-  const [portableLaunch,setPortableLaunch]=useState(0);
   const [screen,setTab]=useState<Tab>("today"),[toast,setToast]=useState("");
   const tab=screen;
   const date=useToday(),health=currentHealth(data,date);
-  useEffect(()=>{if(!data.coachAuto||storage.issue||interruptedRestore)return;let alive=true,running=false;const refresh=()=>{if(running)return;running=true;void automaticCoachProgression(data,date).then(changed=>{if(alive&&changed)setToast("Trenér upravil cílovou zátěž.");}).catch(()=>{}).finally(()=>{running=false;});};refresh();window.addEventListener("focus",refresh);window.addEventListener("fitko-portable-changed",refresh);return()=>{alive=false;window.removeEventListener("focus",refresh);window.removeEventListener("fitko-portable-changed",refresh);};},[data,date,storage.issue,interruptedRestore]);
-  const resumeLocal=()=>{setPortableLaunch(n=>n+1);navigate("plan");};
-  async function openLocal(packageId:string,variantId:string,entry?:Occurrence){
-    const p=await getPackage(packageId);
-    if(!p||p.archived||!p.manifest.plan.variants.some((v:Manifest)=>v.id===variantId))throw Error("Vybraný plán nebo varianta není dostupná.");
-    const occurrence=entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined;
-    const active=await activeRun();
-    if(active){
-      if(active.packageId===packageId&&active.variantId===variantId&&JSON.stringify(active.calendarOccurrence??null)===JSON.stringify(occurrence??null)){resumeLocal();return;}
-      const old=active.manifest.plan.name+" · "+(active.manifest.plan.variants.find((v:Manifest)=>v.id===active.variantId)?.name??"");
-      const next=p.manifest.plan.name+" · "+p.manifest.plan.variants.find((v:Manifest)=>v.id===variantId)?.name;
-      if(!confirm("Nahradit rozpracovaný trénink "+old+" tréninkem "+next+"? Rozpracovaný průběh bude zrušen.")){setToast("Rozpracovaný trénink zůstává uložený.");return;}
-    }
+  const resumeLocal=()=>navigate("plan");
+  async function openLocal(id:string,entry?:Occurrence){
+    const p=(await listOpenSetWorkouts()).find(x=>x.id===id);if(!p)throw Error("Trénink není dostupný.");
+    const active=await getActiveOpenSet();
+    if(active){if(active.planId===id){resumeLocal();return;}throw Error("Nejprve dokonči nebo zruš rozpracovaný trénink.");}
     const warning=health.ill?"Při nemoci se trénink nedoporučuje. Při horečce, bolesti na hrudi nebo dušnosti necvič.":health.areas.size?"Aktivní zdravotní omezení: vynech bolestivé pohyby.":nearDive(projectCalendar(data.events,data.sessions,addDays(date,-1),addDays(date,1)),date)?"Blízký ponor: intenzivní trénink se nedoporučuje.":undefined;
     if(warning&&!confirm(warning+" Přesto otevřít plán?"))return;
-    await beginRun(p,variantId,occurrence,active);resumeLocal();
+    const c=await loadCatalog(),libs=[c.library,...await listOpenSetLibraries()];
+    const library=libs.find(l=>l.id===p.document.library?.id&&l.version===p.document.library?.version);
+    if(!library)throw Error("Knihovna tréninku není dostupná.");
+    const expectedRaw=localStorage.getItem("fitko-data-v1");
+    // Only allow automation when the current UI data matches the persisted data.
+    let safeAuto=false;try{const persisted=JSON.parse(expectedRaw??"null");safeAuto=!!data.coachAuto&&!storage.issue&&JSON.stringify(persisted)===JSON.stringify(data);}catch{}
+    const opened=await beginOpenSet(p,library,entry?.event?{eventId:entry.event.id,originalDate:entry.originalDate}:undefined,safeAuto?{data,date,expectedRaw}:undefined);
+    if(JSON.stringify(opened.workout)!==JSON.stringify(p.document))setToast("Automatická progrese upravila zátěž podle dvou předchozích tréninků.");
+    resumeLocal();
   }
-  const startLocal=async(packageId:string,variantId:string)=>{try{await openLocal(packageId,variantId);}catch(e){setToast(e instanceof Error?e.message:"Plán nelze otevřít.");}};
-  const startPortable=async(entry:Occurrence)=>{try{
-    const entries=projectWithPortable(data,portableOccurrences(await listRuns()),date,date);
-    const latest=entries.find(e=>e.id===entry.id&&["planned","confirmed"].includes(e.status));
-    const ref=latest?.event?.portablePlan;if(!ref||!latest?.event)throw Error("Naplánovaný trénink již není dostupný.");
-    await openLocal(ref.packageId,ref.variantId,latest);
-  }catch(e){setToast(e instanceof Error?e.message:"Plán nelze otevřít.");}};
+  const startLocal=async(id:string)=>{try{await openLocal(id);}catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
+  const startNative=async(entry:Occurrence)=>{try{
+    const latest=projectNative(data,executionOccurrences(await listOpenSetExecutions()),date,date).find(e=>e.id===entry.id&&["planned","confirmed"].includes(e.status));
+    if(!latest?.event?.openSetWorkoutId)throw Error("Naplánovaný trénink již není dostupný.");
+    await openLocal(latest.event.openSetWorkoutId,latest);
+  }catch(e){setToast(e instanceof Error?e.message:"Trénink nelze otevřít.");}};
   const screenRef=useRef(screen);
   screenRef.current=screen;
   const activityRef=useRef(activity);
@@ -128,21 +125,21 @@ export default function App() {
             date={date}
             data={data}
             write={storage.write}
-            openPlans={resumeLocal} startPortable={startPortable} startLocal={startLocal}
+            openPlans={resumeLocal} startNative={startNative} startLocal={startLocal}
             openActivity={entry=>navigate("activity",entry)}
           />
         )}
-        {tab === "plan" && <PlanPage portableLaunch={portableLaunch} consumePortableLaunch={()=>setPortableLaunch(0)} startPlan={startLocal}/>}
+        {tab === "plan" && <PlanPage startPlan={startLocal}/>}
         {tab === "history" && (
           <ProgressPage data={data} date={date} write={storage.write} onActivity={entry=>navigate("activity",entry)} />
         )}
-        {tab === "activity" && activity && <CalendarPage key={activity.id} data={data} date={date} write={storage.write} startPortable={startPortable} initialOccurrence={activity} onBack={()=>navigate(activity.date<date?"history":"today")}/>}
+        {tab === "activity" && activity && <CalendarPage key={activity.id} data={data} date={date} write={storage.write} startNative={startNative} initialOccurrence={activity} onBack={()=>navigate(activity.date<date?"history":"today")}/>}
         {tab === "calendar" && (
           <CalendarPage
             data={data}
             date={date}
             write={storage.write}
-            startPortable={startPortable}
+            startNative={startNative}
           />
         )}
         {tab === "health" && (
