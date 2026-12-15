@@ -506,6 +506,17 @@ test("AUTO discard after a recorded interval leaves no execution and can restart
  await player.getByRole("button",{name:"Zrušit trénink bez uložení",exact:true}).click();await confirmApp(page,"Zrušit trénink");
  await expect(player).toHaveCount(0);await expect(card).toHaveCount(1);
  await card.getByRole("button",{name:"AUTO",exact:true}).click();await expect(player.getByText("Úsek 1 z 2",{exact:true})).toBeVisible();
+ const originalViewport=page.viewportSize()!;
+ for(const [width,height] of [[320,568],[360,640],[412,700],[640,360]]){
+   await page.setViewportSize({width,height});
+   for(const action of ["Ukončit trénink","Zrušit trénink bez uložení"]){
+     const button=player.getByRole("button",{name:action,exact:true});
+     await button.scrollIntoViewIfNeeded();
+     const m=await button.evaluate(el=>{const b=el.getBoundingClientRect(),p=el.closest(".auto-player")!,clock=p.querySelector(".auto-clock")!.getBoundingClientRect(),other=p.querySelector(el.classList.contains("auto-end")?".auto-cancel":".auto-end")!.getBoundingClientRect(),hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return {width:b.width,height:b.height,top:b.top,bottom:b.bottom,left:b.left,right:b.right,clockBottom:clock.bottom,overlap:Math.min(b.right,other.right)-Math.max(b.left,other.left)>1&&Math.min(b.bottom,other.bottom)-Math.max(b.top,other.top)>1,hit:!!hit&&el.contains(hit),scrollWidth:p.scrollWidth,clientWidth:p.clientWidth};});
+     expect(m.height).toBeGreaterThanOrEqual(44);expect(m.top).toBeGreaterThanOrEqual(-1);expect(m.bottom).toBeLessThanOrEqual(height+1);expect(m.left).toBeGreaterThanOrEqual(0);expect(m.right).toBeLessThanOrEqual(width+1);expect(m.clockBottom).toBeLessThanOrEqual(m.top+1);expect(m.overlap).toBe(false);expect(m.hit).toBe(true);expect(m.scrollWidth).toBeLessThanOrEqual(m.clientWidth+1);
+   }
+ }
+ await page.setViewportSize(originalViewport);
  await player.getByRole("button",{name:"Ukončit trénink",exact:true}).click();await confirmApp(page,"Ukončit trénink");await expect(player.getByRole("heading",{name:"Trénink dokončen",exact:true})).toBeVisible();
  await player.getByRole("button",{name:"Zrušit trénink bez uložení",exact:true}).click();await confirmApp(page,"Zrušit trénink");await expect(card).toHaveCount(1);
  const b=await backup(page);expect(b.snapshot.active).toHaveLength(0);expect(b.snapshot.executions).toHaveLength(0);expect(b.snapshot.workouts).toHaveLength(1);
@@ -611,4 +622,14 @@ test("calendar and destructive confirmation stay inside Fitko UI and Back closes
  await page.goBack();await expect(page.getByRole("dialog")).toBeVisible();await page.getByRole("dialog").getByRole("button",{name:"Zpět",exact:true}).click();await expect(page.getByRole("heading",{name:"Nová aktivita"})).toBeVisible();
  await page.goBack();await confirmApp(page,"Zahodit");await expect(page.getByRole("heading",{name:"Kalendář",exact:true})).toBeVisible();
  expect(await page.locator('select,input[type="date"],input[type="time"]').count()).toBe(0);
+});
+
+
+test("planned activity uses blue styling without changing the workout accent",async({app,page})=>{
+ await page.clock.setFixedTime(new Date("2026-12-15T12:00:00+01:00"));await openControlled(page,app.url);
+ await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem("fitko-data-v1")!);d.events.push({id:"blue_activity",title:"Stolní tenis – trénink",kind:"table-tennis",date:"2026-12-15",time:"18:00",durationMin:120,intensity:"moderate",recurrence:"none",note:""});localStorage.setItem("fitko-data-v1",JSON.stringify(d));});
+ await page.reload();const activity=page.locator(".daily-activity").filter({has:page.getByRole("heading",{name:"Stolní tenis – trénink",exact:true})});await expect(activity).toBeVisible();
+ const colors=await activity.evaluate(el=>({border:getComputedStyle(el).borderTopColor,title:getComputedStyle(el.querySelector("h2")!).color,icon:getComputedStyle(el.querySelector(".daily-activity-head svg")!).color}));expect(colors).toEqual({border:"rgb(96, 165, 250)",title:"rgb(96, 165, 250)",icon:"rgb(96, 165, 250)"});
+ const doc=await fixture(page,"Green training",true);Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const training=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"Green training",exact:true})});await expect(training).toBeVisible();expect(await training.evaluate(el=>getComputedStyle(el).borderTopColor)).toBe("rgb(163, 230, 53)");
 });
