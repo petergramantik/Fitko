@@ -298,3 +298,21 @@ test("reused source exercise retains Czech Plus and actual load in mixed library
  const saved=await backup(page);const result=saved.snapshot.executions[0].document.set_executions[0];
  expect(result.exercise_id).toBe(exercise.id);expect(result.dimensions.load).toEqual({value:15,unit:"kg",completion:"not_logged"});expect(result.status).toBe("completed");
 });
+
+test("mobile launcher separates regular and one-off plans with direct start",async({app,page})=>{
+ await openControlled(page,app.url);const regular=await fixture(page,"Regular UI"),oneOff=await fixture(page,"One-off UI");
+ Object.assign(regular,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});Object.assign(oneOff,{x_extensions:["app_fitko"],app_fitko_schedule:"one-off"});
+ await importWorkout(page,regular);await importWorkout(page,oneOff);
+ const groups=page.locator(".native-plan-group");await expect(groups.nth(0).getByRole("heading",{name:"Regular UI",exact:true})).toBeVisible();await expect(groups.nth(1).getByRole("heading",{name:"One-off UI",exact:true})).toBeVisible();
+ await start(page,"Regular UI");await expect(page.getByRole("progressbar",{name:"Průběh tréninku"})).toBeVisible();
+ await expect(page.getByLabel(/^reps:/)).toHaveValue("");await page.getByRole("button",{name:"Použít cíl"}).first().click();await expect(page.getByLabel(/^reps:/)).toHaveValue("8");
+ await page.getByLabel(/^load:/).fill("20");await page.getByRole("button",{name:"Potvrdit sérii"}).click();await expect(page.getByText("1 / 2 sérií")).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
+});
+test("confirming a timed set records measured duration without inventing target",async({app,page})=>{
+ await openControlled(page,app.url);await importWorkout(page,await fixture(page,"Measured timer",true));await start(page,"Measured timer");
+ await page.getByRole("button",{name:"Spustit časovač"}).click();await page.getByRole("button",{name:"Pozastavit"}).click();await expect(page.getByLabel(/^duration:/)).toHaveValue("");
+ await page.getByRole("button",{name:"Potvrdit sérii"}).click();await page.getByRole("button",{name:"Dokončit trénink"}).click();
+ const saved=await backup(page),value=saved.snapshot.executions[0].document.set_executions[0].dimensions.duration;
+ expect(value.unit).toBe("s");expect(value.value).toBeGreaterThanOrEqual(0);expect(value.value).toBeLessThan(10);
+});
