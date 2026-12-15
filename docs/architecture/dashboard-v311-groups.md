@@ -7,3 +7,8 @@
 - Dokončení jedné varianty potlačí doporučení ostatních variant skupiny pro daný den. Explicitní kalendářové záznamy se nemění. Oblíbené a ruční spuštění z knihovny zůstávají dostupné.
 - Záloha → zachovává OpenSet dokumenty a snapshoty bez změny schématu IndexedDB. Distribuce neobsahuje soukromé plány.
 - Budoucí vazby: samostatná evidence lokální svalové únavy; přesnější zátěžové profily a skupiny v kalendáři. Prahy doporučení jsou konzervativní aplikační heuristika, nikoli klinický model.
+
+## Oprava V3.1.1 – obě cesty dashboardu
+
+- Lokalizované názvy bez klíče `cs` nebo `en` se čtou stejně jako zobrazený název; neplatná starší metadata dovolují odvození z názvu.
+- Dnes seskupuje také varianty navázané na kalendář. Při výběru se předá reference skutečně zvolené aktivity. Jedna explicitně naplánovaná varianta se nemění; při více variantách se doporučí jedna. Dokončení potlačí doporučení ostatních členů skupiny pro daný den, ale nemění kalendářové záznamy.
