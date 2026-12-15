@@ -39,8 +39,8 @@ export function exerciseTextSections(name:string,description:string|undefined,gu
  // it contains an additional instruction; do not strip isolated overlapping words.
  const unique=clean.filter((n,i)=>!clean.some((other,j)=>i!==j&&n.label===other.label&&contains(other.text,n.text)&&(!contains(n.text,other.text)||j<i)));
  const visibleNotes=unique.filter(n=>!contains(guideText,n.text)&&!sections.some(s=>contains(s.text,n.text))&&!(base&&contains(base,n.text)));
- const showBase=!!base&&!contains(guideText,base)&&!sections.some(s=>contains(s.text,base))&&!visibleNotes.some(n=>contains(n.text,base));
+ const showBase=!!base&&!contains(guideText,base)&&!sections.some(s=>contains(s.text,base))&&!visibleNotes.some(n=>!n.label.startsWith("Poznámka – série ")&&contains(n.text,base));
  if(showBase)sections.unshift({label:sections.length?"Základní popis":undefined,text:base});
- for(const n of visibleNotes)sections.push({label:!sections.length?undefined:n.label,text:n.text});
+ for(const n of visibleNotes)sections.push({label:!sections.length&&n.label==="Poznámka k cviku"?undefined:n.label,text:n.text});
  return sections;
 }
