@@ -449,7 +449,8 @@ test("editing a timed block preserves the previous active archive after reopenin
   await expect(page.getByRole("heading",{name:"Upravit přenosný plán",exact:true})).toBeVisible();
   const variant=page.locator("details.panel").filter({has:page.locator("summary").filter({hasText:/^Krátká varianta$/})}).last();
   await variant.locator(":scope > summary").click();
-  const block=variant.locator("details.panel").filter({has:page.locator("summary").filter({hasText:/^1\. Testovací interval · Čas$/})});
+  const block=variant.locator("details.panel").first();
+  await expect(block.locator(":scope > summary")).toHaveText("1. Testovací interval · Čas");
   await block.locator(":scope > summary").click();
   await expect(block.getByLabel("Název úseku",{exact:true})).toBeVisible();
   await block.getByLabel("Název úseku",{exact:true}).fill("Změněný interval");
