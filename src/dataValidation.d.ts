@@ -8,4 +8,3 @@ export function migrateLegacyDraft(
 ): Draft;
 export function validDate(value: unknown): value is string;
 
-export function validateSharedPlan(value: unknown): import("./domain/sharedPlan").SharedPlan;

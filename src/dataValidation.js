@@ -526,22 +526,7 @@ export function validateData(value, initial) {
     new Set(equipment.map((item) => item.id)).size !== equipment.length
   )
     throw Error("Invalid equipment");
-  const planRevisions = value.planRevisions ?? [];
-  if (!Array.isArray(planRevisions)) throw Error("Invalid plan revisions");
-  const revisions = planRevisions.map((revision) => {
-    if (!object(revision)) throw Error("Invalid plan revision");
-    const previous = workout(revision.previous);
-    const next = workout(revision.next);
-    if (previous.id !== next.id) throw Error("Invalid plan revision");
-    return { previous, next };
-  });
-  const setupIds = value.setupIds ?? [];
-  if (!Array.isArray(setupIds) || !setupIds.every(text))
-    throw Error("Invalid setup IDs");
-  if (
-    !optional(value.coachAuto, (v) => typeof v === "boolean") ||
-    !optional(value.lastAutoWeek, validDate)
-  )
+  if (!optional(value.coachAuto, (v) => typeof v === "boolean"))
     throw Error("Invalid coach settings");
   if (
     value.timedDraft !== undefined &&
@@ -566,26 +551,15 @@ export function validateData(value, initial) {
         value.timedPlans.length)
   )
     throw Error("Invalid timed plans");
-  const variantPicks = value.variantPicks ?? [];
-  if (
-    !Array.isArray(variantPicks) ||
-    !variantPicks.every(
-      (pick) =>
-        object(pick) &&
-        text(pick.planId) &&
-        text(pick.position) &&
-        text(pick.key) &&
-        optional(pick.week, validDate),
-    )
-  )
-    throw Error("Invalid variant preferences");
+  // Retired plan settings are neither active prescriptions nor historical sessions.
+  // Accept older backups, but never write these obsolete keys into current documents.
+  const {planRevisions, variantPicks, setupIds, lastAutoWeek, ...retained} = {...initial, ...value};
   return {
-    ...initial,
-    ...value,
+    ...retained,
     planFormat:value.planFormat,
     schemaVersion: 1,
     workouts,
-    ...(value.planFormat===2?{timedPlans:[],draft:null,timedDraft:null,planRevisions:[],variantPicks:[]}:{}),
+    ...(value.planFormat===2?{timedPlans:[],draft:null,timedDraft:null}:{}),
     sessions: distinctRecords(sessions),
     measurements: notes(measurements),
     events: notes(events),
@@ -597,22 +571,10 @@ export function validateData(value, initial) {
     bodyEntries: notes(bodyEntries),
     checkins,
     equipment,
-    planRevisions: revisions,
-    variantPicks,
-    setupIds,
     ...(value.draft !== undefined && {
       draft: value.draft === null ? null : normalizeDraft(value.draft),
     }),
   };
-}
-
-export function validateSharedPlan(value) {
-  if (!object(value)||value.format!=="fitko-plan"||value.version!==1||!object(value.plan)) throw Error("Neplatný formát plánu");
-  const p=value.plan;
-  if(!nonempty(p.name)||!nonempty(p.id)||!validPlanMetadata(p))throw Error("Neplatný plán");
-  if(value.type==="strength"){const w=workout(p);if(!w.exercises.length||w.exercises.length>100||w.exercises.some(e=>!nonempty(e.name)||!nonempty(e.reps)||e.sets>30))throw Error("Neplatné cviky");return {type:"strength",plan:w};}
-  if(value.type==="timed"&&validTimedKind(p.kind)&&validTimedSteps(p.steps))return {type:"timed",plan:p};
-  throw Error("Neplatný typ plánu");
 }
 
 export function validDate(v) {
