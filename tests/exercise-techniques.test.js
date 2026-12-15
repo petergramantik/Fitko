@@ -7,7 +7,7 @@ import {
   exerciseGuideId,
   getExercise,
 } from "../src/data/exercises.ts";
-import { initial } from "../src/data/initial.ts";
+import { initial } from "./fixtures/historical-exercises.js";
 
 test("every exercise in the default plans has a technical card or an explicit choice of verified variants", () => {
   for (const workout of initial.workouts) {

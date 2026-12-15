@@ -8,7 +8,7 @@ import {getProfile} from "../data/exerciseProfiles.ts";
 import {currentHealth} from "../engine/currentHealth.ts";
 import {addDays} from "./date.ts";
 import {projectWithPortable,portableOccurrences} from "./fitkoActivity.ts";
-import {nearDive} from "../engine/weekly.ts";
+import {nearDive} from "../engine/diveSpacing.ts";
 export type LocalProgression={packageId:string;variantId:string;blockId:string;revision:number;planName:string;exerciseName:string;previousWeight:number;weight:number;unit:MeasuredLoadUnit;target:number;runId:string};
 const units=["total","per-hand","assistance","landmine-plates"];
 function localDay(ms:number){const d=new Date(ms);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}

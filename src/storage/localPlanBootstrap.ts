@@ -1,7 +1,6 @@
-import {initial as previousInitial} from "../data/initial";
+import {emptyLocalDocument,storedSourcePlans} from "../domain/localDocument";
 import {validateData,migrateLegacyDraft} from "../dataValidation.js";
 import {today} from "../domain/date";
-import {timedPlans} from "../data/timedRoutines";
 import {migrateLegacyPlan} from "../features/training/legacyMigration";
 import {migrateInstallation,type InstallationSource} from "../domain/localPlanBootstrap";
 import {localPlanMigrationJournal,stageLocalPlanMigration,getPackage,activeRun,completeLocalPlanMigration,pendingFullRestore} from "../domain/fitkoV2Store";
@@ -11,10 +10,10 @@ export const emptyInstallation:Data={planFormat:2,workouts:[],timedPlans:[],sess
 function read():InstallationSource|undefined{
  const raw=localStorage.getItem(KEY),draftRaw=localStorage.getItem(DRAFT_KEY);
  if(raw===null&&draftRaw===null)return undefined;
- const data=raw===null?structuredClone(previousInitial):validateData(JSON.parse(raw),previousInitial);
+ const data=raw===null?structuredClone(emptyLocalDocument):validateData(JSON.parse(raw),emptyLocalDocument);
  if(data.planFormat===2)return {raw,draftRaw,data,plans:[]};
  if(draftRaw!==null&&data.draft===undefined)data.draft=migrateLegacyDraft(JSON.parse(draftRaw),data.workouts,today());
- return {raw,draftRaw,data,plans:[...data.workouts,...timedPlans(data)]};
+ return {raw,draftRaw,data,plans:storedSourcePlans(data)};
 }
 export function bootstrapLocalPlans(){
  const work=async()=>{

@@ -1,18 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { emptyInstallation as initial } from "./localPlanBootstrap";
-import { migrateLegacyDraft, validateData } from "../dataValidation.js";
+import { validateData } from "../dataValidation.js";
 import type { Data } from "../domain/data";
-import { today } from "../domain/date";
 
 const key = "fitko-data-v1";
-const legacyDraftKey = key + "-draft";
 const recoveryKey = key + "-before-import";
 
 type LocalState = {
   data: Data;
   raw: string | null;
   issue?: string;
-  legacyDraftRaw?: string;
 };
 type Update = (data: Data) => Data;
 
@@ -22,28 +19,8 @@ function read(): LocalState {
     raw = localStorage.getItem(key);
     const data =
       raw === null ? initial : validateData(JSON.parse(raw), initial);
-    if(data.planFormat===2)return {data,raw};
-    const legacyDraftRaw = localStorage.getItem(legacyDraftKey);
-    if (legacyDraftRaw === null) return { data, raw };
-    try {
-      const draft = migrateLegacyDraft(
-        JSON.parse(legacyDraftRaw),
-        data.workouts,
-        today(),
-      );
-      return {
-        data: data.draft === undefined ? { ...data, draft } : data,
-        raw,
-      };
-    } catch {
-      return {
-        data,
-        raw,
-        legacyDraftRaw,
-        issue:
-          "Starší rozepsaný trénink nelze přiřadit k plánu. Jeho původní soubor můžeš stáhnout v Nastavení.",
-      };
-    }
+    if(data.planFormat!==2)throw Error("Local document is not current");
+    return {data,raw};
   } catch {
     return {
       data: initial,
@@ -81,8 +58,7 @@ export function useLocalData() {
       if (event.storageArea !== localStorage) return;
       if (
         event.key === null ||
-        event.key === key ||
-        event.key === legacyDraftKey
+        event.key === key
       )
         publish(read());
       if (event.key === null || event.key === recoveryKey) {
@@ -107,7 +83,7 @@ export function useLocalData() {
         );
         return false;
       }
-      if (latest.issue && !latest.legacyDraftRaw && !replacement) return false;
+      if (latest.issue && !replacement) return false;
       const updated = update(latest.data);
       if (!replacement && updated === latest.data) return false;
       if(updated.planFormat!==2)throw Error("Nelze obnovit neověřený formát místních plánů.");
@@ -138,19 +114,7 @@ export function useLocalData() {
         }
         throw error;
       }
-      try {
-        if (!latest.legacyDraftRaw) localStorage.removeItem(legacyDraftKey);
-      } catch {
-        // The embedded draft takes precedence over the legacy key.
-      }
-      publish({
-        data,
-        raw,
-        ...(latest.legacyDraftRaw && {
-          legacyDraftRaw: latest.legacyDraftRaw,
-          issue: latest.issue,
-        }),
-      });
+      publish({data,raw});
       setWriteError("");
       return true;
     }).catch(() => {
@@ -164,8 +128,7 @@ export function useLocalData() {
   return {
     data: state.data,
     issue: writeError || state.issue,
-    raw: state.issue && !state.legacyDraftRaw ? state.raw : null,
-    legacyDraftRaw: state.legacyDraftRaw,
+    raw: state.issue ? state.raw : null,
     recoveryAvailable,
     getRecovery: () => localStorage.getItem(recoveryKey),
     write,

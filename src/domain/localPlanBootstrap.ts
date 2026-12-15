@@ -19,7 +19,7 @@ export function finishPlanMigration(data:Data,journal:LocalPlanMigrationJournal)
  // Deleted source plans may have dangling calendar references; keep the event,
  // date, overrides, and history, but remove a link which was already unusable.
  const events=bound.events.map(event=>{if(!event.workoutId)return event;const {workoutId:_,...rest}=event;return rest;});
- return {...bound,planFormat:2,workouts:[],timedPlans:[],draft:null,timedDraft:null,planRevisions:[],variantPicks:[],events,coachAuto:false};
+ return {...bound,planFormat:2,workouts:[],timedPlans:[],draft:null,timedDraft:null,events,coachAuto:false};
 }
 function assertSourceSame(before:InstallationSource,after:InstallationSource|undefined){
  if(!after||after.raw!==before.raw||after.draftRaw!==before.draftRaw)throw Error("Místní data se během převodu změnila. Zavři ostatní karty a zkus převod znovu.");

@@ -45,7 +45,6 @@ export type Equipment = {
   handSupport?: boolean;
   kg?: number;
 };
-export type PlanRevision = { previous: Workout; next: Workout };
 export type LoadUnit = MeasuredLoadUnit | "bodyweight" | "unmeasured";
 export type SetLog = {
   weight: number;
@@ -174,16 +173,7 @@ export type Data = {
   timedPlans?: TimedPlan[];
   checkins?: DailyCheckin[];
   equipment?: Equipment[];
-  planRevisions?: PlanRevision[];
-  setupIds?: string[];
   coachAuto?: boolean;
-  lastAutoWeek?: string;
-  variantPicks?: {
-    planId: string;
-    position: string;
-    key: string;
-    week?: string;
-  }[];
 };
 export type Draft = {
   id: string;

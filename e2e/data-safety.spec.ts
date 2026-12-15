@@ -842,12 +842,22 @@ test("existing local installation converts personal plans and calendar links exa
  await page.getByRole("button",{name:"Trénink",exact:true}).click({timeout:150000});
  await expect(page.locator(".training-tile").filter({hasText:"Můj místní plán"})).toHaveCount(1);
  await expect(page.locator(".training-tile").filter({hasText:"Můj interval"})).toHaveCount(1);
- await expect(page.locator(".training-tile").filter({hasText:"BH Reset"})).toHaveCount(1);
- await expect(page.locator(".training-tile").filter({hasText:"Footwork Reset"})).toHaveCount(1);
+ await expect(page.locator(".training-tile").filter({hasText:"BH Reset"})).toHaveCount(0);
+ await expect(page.locator(".training-tile").filter({hasText:"Footwork Reset"})).toHaveCount(0);
  const first=await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!));
  expect(first.planFormat).toBe(2);expect(first.workouts).toEqual([]);expect(first.timedPlans).toEqual([]);expect(first.events[0].id).toBe("ev");expect(first.events[0].workoutId).toBeUndefined();expect(first.events[0].portablePlan).toBeTruthy();
  const n=await page.locator(".training-tile").count();
  await page.reload();await page.getByRole("button",{name:"Trénink",exact:true}).click();
  await expect(page.locator(".training-tile")).toHaveCount(n);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!).events[0].portablePlan)).toEqual(first.events[0].portablePlan);
+});
+
+
+test("unmarked personal document without stored plans does not reconstruct any presets",async({app,page})=>{
+ await page.addInitScript(()=>{if(localStorage.getItem("fitko-data-v1")!==null)return;localStorage.setItem("fitko-data-v1",JSON.stringify({schemaVersion:1,sessions:[],events:[],measurements:[],health:[],nutrition:[]}));});
+ await openControlled(page,app.url);
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile")).toHaveCount(0);
+ await page.reload();await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.locator(".training-tile")).toHaveCount(0);
 });

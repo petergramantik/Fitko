@@ -1,9 +1,8 @@
 import type { Occurrence } from "../domain/calendar.ts";
-import { sessionLoad } from "../domain/calendar.ts";
 import type { DailyCheckin, Data } from "../domain/data.ts";
 import { addDays } from "../domain/date.ts";
 import { currentHealth } from "./currentHealth.ts";
-import { nearDive, prepareWorkout, strengthWeek } from "./weekly.ts";
+import { nearDive } from "./diveSpacing.ts";
 
 export const sources = {
   resistance: "https://pubmed.ncbi.nlm.nih.gov/41843416/",
@@ -78,12 +77,6 @@ export function recommend(
       details:
         context +
         " Vynech pohyb, který obtíže zhoršuje, a náročnost uprav ručně.",
-      planId: strengthWeek(data, now).find(
-        (entry) =>
-          entry.day === now &&
-          !entry.blocked &&
-          prepareWorkout(entry.workout, data, now).exercises.length,
-      )?.workout.id,
       caution: true,
       source: checkin?.painArea === "shoulder" ? sources.pain : undefined,
     };
@@ -156,49 +149,5 @@ export function recommend(
       source: sources.resistance,
     };
   }
-  if(data.planFormat===2)return {title:plannedStrength?"Naplánovaný silový trénink":"Denní stav bez zjištěného omezení",details:plannedStrength?"Zohledni skutečnou náročnost naplánované aktivity.":"Vyber ze svých místních plánů nebo naplánuj další aktivitu.",source:sources.resistance};
-  const prior = data.sessions
-    .filter((s) => !s.timedActivity && s.date < now)
-    .sort((a, b) => b.date.localeCompare(a.date));
-  const preferred =
-    prior.find((s) => s.workoutId === "A" || s.workoutId === "B")?.workoutId ===
-    "A"
-      ? "B"
-      : "A";
-  const planned = strengthWeek(data, now);
-  const today = planned.find(
-    (entry) => entry.day === now && entry.assigned?.status !== "completed",
-  );
-  if (planned.length && !today)
-    return {
-      title: "Dnes není silový trénink v týdenním rozvrhu",
-      details: "Termíny osobních sestav najdeš v sekci Trenér.",
-    };
-  if (today)
-    return {
-      title: today.workout.name,
-      details: [today.details, today.caution].filter(Boolean).join(" "),
-      planId: today.workout.id,
-      source: sources.resistance,
-    };
-  const choices = data.workouts.filter(
-    (w) => !w.archived && w.exercises.length,
-  );
-  const plan = choices.find((w) => w.id === preferred) ?? choices[0];
-  if (!plan)
-    return {
-      title: "Připrav silový plán",
-      details: "Pro doporučení silového tréninku přidej plán s cviky.",
-    };
-  const recordedLoad = recent.some((entry) => sessionLoad(entry) !== undefined);
-  return {
-    title: `Zvaž ${plan.name}`,
-    details:
-      (prior.length
-        ? "Návrh zohledňuje denní stav a poslední zaznamenané tréninky A/B."
-        : "Návrh vychází z denního stavu a výchozího plánu.") +
-      (recordedLoad ? "" : " Pro ověření nedávné zátěže chybí délka nebo RPE."),
-    planId: plan.id,
-    source: sources.resistance,
-  };
+  return {title:plannedStrength?"Naplánovaný silový trénink":"Denní stav bez zjištěného omezení",details:plannedStrength?"Zohledni skutečnou náročnost naplánované aktivity.":"Vyber ze svých místních plánů nebo naplánuj další aktivitu.",source:sources.resistance};
 }

@@ -1,7 +1,7 @@
 import {isRegularPlan} from "../../domain/planSchedule";
 import type {Workout,TimedPlan} from "../../domain/data";
 import {getExercise,exerciseGuideId} from "../../data/exercises";
-import {timedStepExerciseId} from "../../data/timedRoutines";
+import {storedTimedExerciseId} from "../../domain/storedTimedExercise";
 import {legacyStrengthBlocks,legacyTimedBlocks,legacyKind} from "../../domain/fitkoLegacy";
 import {pendingGraphicReason,expertConsultationRecommended,expertConsultationNote} from "../../domain/fitkoImagePolicy";
 import {makeMediaAsset} from "../../domain/fitkoMedia";
@@ -45,7 +45,7 @@ export async function migrateLegacyPlan(p:Workout|TimedPlan){
  m.exercises.push(e);return eid;}
  let blocks:Manifest[]=[];
  if(isStrength){for(const ex of p.exercises){const key=exerciseGuideId(ex),cat=getExercise(key),eid=await exercise(key,ex.name,"Původní cíl: "+ex.reps+". "+(cat?.variantPrompt??""));blocks.push(...legacyStrengthBlocks(ex,eid,cat?.repetitionUnit,cat?.defaultLoad,cat?.perSide));}}
- else{const refs:(string|undefined)[]=[];for(const s of p.steps){const key=timedStepExerciseId(s);refs.push(key||s.phase==="work"?await exercise(key,s.title,s.instruction):undefined);}blocks=legacyTimedBlocks(p,refs);}
+ else{const refs:(string|undefined)[]=[];for(const s of p.steps){const key=storedTimedExerciseId(s);refs.push(key||s.phase==="work"?await exercise(key,s.title,s.instruction):undefined);}blocks=legacyTimedBlocks(p,refs);}
  if(!blocks.length)throw Error("Prázdný plán nelze převést");const features=new Set<string>();function walk(bs:Manifest[]){for(const x of bs){features.add(x.type);if(x.type==="repeat")walk(x.blocks);}}walk(blocks);m.requiredFeatures=[...features];m.plan.variants=[{id:id(),name:p.group&&p.name.startsWith(p.group+" · ")?p.name.slice(p.group.length+3):"Základní varianta",...(!isStrength?{estimatedDurationSec:p.steps.reduce((n,s)=>n+s.seconds,0)}:{}),blocks}];
  m=JSON.parse(JSON.stringify(m));return new Blob([Uint8Array.from(await encodeFitkoV2(m,entries))],{type:"application/zip"});
 }
