@@ -12,7 +12,7 @@ export type StoredWorkout={id:string;document:Document;importedAt:number;token:s
 export type StoredExecution={id:string;document:Document;workout:Document;library:ExerciseLibrary;planId:string;calendarOccurrence?:OccurrenceRef};
 export type StoredPlus={id:string;manifest:FitPlus;bytes:Uint8Array;importedAt:number};
 export type NativeTimer={key:string;remainingMs:number;deadline?:number};
-export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[];timer?:NativeTimer;restUntil?:number;emom?:EmomClock;amrap?:AmrapClock;auto?:AutoState};
+export type ActiveOpenSet={id:"active";token:string;planId:string;calendarOccurrence?:OccurrenceRef;workout:Document;library:ExerciseLibrary;startedAt:string;results:SetResult[];timer?:NativeTimer;restUntil?:number;emom?:EmomClock;amrap?:AmrapClock;auto?:AutoState;pendingRevision?:{baseToken:string;document:Document}};
 const DB="fitko-openset";
 const stores=["workouts","executions","plus","libraries","active","plusSelection"] as const;
 type Store=typeof stores[number];
@@ -107,16 +107,16 @@ export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,ca
    if(existing.result)throw Error("Jiný trénink je rozpracován");
    const runs=tx.objectStore("executions").getAll();runs.onsuccess=()=>{try{
     if(calendarOccurrence&&runs.result.some((run:StoredExecution)=>run.calendarOccurrence?.eventId===calendarOccurrence.eventId&&run.calendarOccurrence.originalDate===calendarOccurrence.originalDate))throw Error("Tato aktivita již byla dokončena");
-    let document=prepared.document;
+    let document=prepared.document,pendingRevision:ActiveOpenSet["pendingRevision"];
     if(!choice&&automatic?.data.coachAuto&&typeof localStorage!=="undefined"&&localStorage.getItem("fitko-data-v1")===automatic.expectedRaw){
      const result=automaticNativeRevision(automatic.data,item,runs.result,automatic.date,false);
      if(result.suggestions.length){
       document=validateOpenSet(result.document);expandOpenSet(document,library);
-      w.put({...item,document,token:uuid()});
+      pendingRevision={baseToken:item.token,document:structuredClone(document)};
      }
     }
     if(recommendation)document={...document,x_extensions:[...new Set([...(document.x_extensions??[]),"app_fitko"])],app_fitko_daily_recommendation:structuredClone(recommendation)};
-    active={id:"active",token:uuid(),planId:item.id,...(calendarOccurrence?{calendarOccurrence}:{}),workout:structuredClone(document),library:structuredClone(snapshot),startedAt:new Date().toISOString(),results:[]};
+    active={id:"active",token:uuid(),planId:item.id,...(calendarOccurrence?{calendarOccurrence}:{}),workout:structuredClone(document),library:structuredClone(snapshot),startedAt:new Date().toISOString(),results:[],...(pendingRevision?{pendingRevision}:{})};
     if(autoPrepareMs!==undefined)active.auto=initialAutoState(expandOpenSet(active.workout,active.library),Date.parse(active.startedAt),autoPrepareMs);
     s.add(active);
    }catch(e){failure=e;tx.abort();}};
@@ -125,9 +125,9 @@ export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,ca
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error??Error("Jiný trénink je rozpracován"));tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}notify();return active!;
 }
-async function changeActive<T>(expected:ActiveOpenSet,work:(tx:IDBTransaction,current:ActiveOpenSet)=>T){
+async function changeActive<T>(expected:ActiveOpenSet,work:(tx:IDBTransaction,current:ActiveOpenSet)=>T,includeWorkouts=false){
  const db=await open();try{return await new Promise<T>((resolve,reject)=>{
- const tx=db.transaction(["active","executions","recovery"],"readwrite"),s=tx.objectStore("active");let result:T,failure:unknown;
+ const tx=db.transaction(includeWorkouts?["active","executions","recovery","workouts"]:["active","executions","recovery"],"readwrite"),s=tx.objectStore("active");let result:T,failure:unknown;
  guard(tx,()=>{const q=s.get("active");q.onsuccess=()=>{try{const current=q.result as ActiveOpenSet|undefined;if(!current||current.token!==expected.token)throw Error("Trénink byl změněn v jiné kartě");result=work(tx,current);}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
  tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
  });}finally{db.close();}
@@ -164,8 +164,10 @@ export async function finishOpenSet(expected:ActiveOpenSet,feedback?:string,sess
  const next=await changeActive(expected,(tx,current)=>{
  const id=uuid();let document=completeOpenSet(current.workout,current.library,current.results,{id,started_at:current.startedAt,completed_at:new Date().toISOString(),feedback,sessionRpe,amrap:current.amrap});
  if(current.auto){if(current.auto.phase!=="done")return invalid("AUTO trénink ještě není ukončen");document=validateOpenSet({...document,x_extensions:[...new Set([...(document.x_extensions??[]),"app_fitko"])],app_fitko_auto:{activeMs:current.auto.activeMs,restMs:current.auto.restMs}});}
- const item:StoredExecution={id,document,workout:current.workout,library:current.library,planId:current.planId,calendarOccurrence:current.calendarOccurrence};tx.objectStore("executions").add(item);tx.objectStore("active").delete("active");return item;
- });notify();return next;
+ const item:StoredExecution={id,document,workout:current.workout,library:current.library,planId:current.planId,calendarOccurrence:current.calendarOccurrence};tx.objectStore("executions").add(item);tx.objectStore("active").delete("active");
+ if(current.pendingRevision){const revision=current.pendingRevision,store=tx.objectStore("workouts"),q=store.get(current.planId);q.onsuccess=()=>{try{if(q.result?.token===revision.baseToken)store.put({...q.result,document:revision.document,token:uuid()});}catch{tx.abort();}};}
+ return item;
+ },true);notify();return next;
 }
 export async function cancelOpenSet(expected:ActiveOpenSet){await changeActive(expected,tx=>{tx.objectStore("active").delete("active");});notify();}
 
