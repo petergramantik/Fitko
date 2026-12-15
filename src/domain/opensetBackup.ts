@@ -3,7 +3,7 @@ import {validateOpenSet,validateLibrary,type ExerciseLibrary} from "./opensetVal
 import {decodeFitPlus,plusCompatible} from "./fitplus.ts";
 import {expandOpenSet,recordOpenSet,completeOpenSet,type SetResult} from "./opensetEngine.ts";
 import type {OpenSetSnapshot,StoredWorkout,StoredExecution,ActiveOpenSet,StoredPlus,PlusSelection} from "./opensetStore.ts";
-import {sha256} from "./fitkoV2.ts";
+import {sha256} from "./mediaArchive.ts";
 const MiB=1024**2;
 export const MAX_OPENSET_BACKUP=150*MiB;
 const fail=(s:string):never=>{throw Error("Záloha OpenSet: "+s);};

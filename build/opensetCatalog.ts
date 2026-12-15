@@ -3,7 +3,7 @@ import type {Plugin} from "vite";
 import {exerciseDatabase} from "../src/data/exercises.ts";
 import {pendingGraphicReason,expertConsultationRecommended,expertConsultationNote} from "../src/domain/fitkoImagePolicy.ts";
 import {encodeFitPlus,exerciseFingerprint,type BaseExercise,type FitPlus,type PlusAsset,type PlusLocale} from "../src/domain/fitplus.ts";
-import {sha256} from "../src/domain/fitkoV2.ts";
+import {sha256} from "../src/domain/mediaArchive.ts";
 import {validateLibrary,type ExerciseLibrary} from "../src/domain/opensetValidation.ts";
 const baseFile=new URL("../public/spec/catalog-base.json",import.meta.url);
 const provenanceFile=new URL("../public/spec/catalog-provenance.json",import.meta.url);

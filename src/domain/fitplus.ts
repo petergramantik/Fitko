@@ -1,4 +1,4 @@
-import {crc32,readZip,sha256,validateAssets} from "./fitkoV2.ts";
+import {crc32,readZip,sha256,validateAssets} from "./mediaArchive.ts";
 
 // The archive codec is shared temporarily with the existing transport layer.
 // No FITKO 2 workout schema or prescription is used by Plus.

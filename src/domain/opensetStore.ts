@@ -59,7 +59,11 @@ export async function importLocalPlus(bytes:Uint8Array,library:ExerciseLibrary){
 }
 export async function importTextPlus(value:unknown,library:ExerciseLibrary){return importLocalPlus(await encodeFitPlus(value,new Map()),library);}
 export const listLocalPlus=()=>request<StoredPlus[]>("plus","readonly",s=>s.getAll());
-export async function removeLocalPlus(id:string){await request("plus","readwrite",s=>s.delete(id));notify();}
+export async function removeLocalPlus(id:string){const db=await open();try{await new Promise<void>((resolve,reject)=>{
+ const tx=db.transaction(["plus","plusSelection","recovery"],"readwrite");let failure:unknown;
+ guard(tx,()=>{tx.objectStore("plus").delete(id);const s=tx.objectStore("plusSelection"),q=s.getAll();q.onsuccess=()=>{for(const selection of q.result)if(selection.packageId===id)s.delete(selection.id);};},e=>{failure=e;});
+ tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
+ });}finally{db.close();}notify();}
 export const getActiveOpenSet=()=>request<ActiveOpenSet|undefined>("active","readonly",s=>s.get("active"));
 export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef){
  expandOpenSet(item.document,library);
