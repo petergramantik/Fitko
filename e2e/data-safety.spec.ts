@@ -305,7 +305,7 @@ test("approved dashboard tiles, bottom-aligned fatigue, favorites and isolated v
  await page.getByRole("button",{name:"Dnes",exact:true}).click();
  await expect(page.locator(".dash-tiles .dash-tile")).toHaveCount(4);await expect(page.locator(".dash-weight").first()).toContainText("—");
  await expect(page.locator(".dash-favorites summary")).toContainText("1");await page.locator(".dash-favorites summary").click();await expect(page.locator(".dash-favorite")).toContainText("Dashboard test");
- await page.locator(".dash-workout summary").click();await page.getByLabel("Varianta cviku 1").selectOption("dumbbell_bench_press");await expect(page.locator(".dash-changed")).toBeVisible();
+ await page.locator(".dash-workout summary").click();await page.getByRole("button",{name:"Varianty cviku 1",exact:true}).click();await page.getByRole("group",{name:"Výběr varianty cviku 1"}).getByRole("button",{name:/Tlaky s jednoručkami na rovné lavici/}).click();await expect(page.locator(".dash-changed")).toBeVisible();
  await page.getByRole("button",{name:"Zahájit trénink"}).click();await expect(page.getByRole("heading",{name:"Tlaky s jednoručkami na rovné lavici"})).toBeVisible();
  await expect(page.getByLabel(/^load:/)).toHaveCount(0);await expect(page.getByLabel(/Skutečná zátěž/)).toHaveValue("");
  const saved=await backup(page);expect(saved.snapshot.workouts[0].document.blocks[0].series[0].exercises[0].exercise_id).toBe("bench_press");expect(saved.snapshot.workouts[0].favorite).toBe(true);expect(saved.snapshot.active[0].workout.blocks[0].series[0].exercises[0].exercise_id).toBe("dumbbell_bench_press");
@@ -355,7 +355,7 @@ test("dashboard measurement date color and exercise descriptions accordion",asyn
  await toggles.nth(1).click();await expect(toggles.nth(0)).toHaveAttribute("aria-expanded","false");
  await expect(card.locator(".dash-exercise-description")).toHaveCount(1);await expect(card.locator(".dash-exercise-description")).toContainText("Poznámka pouze ke druhému cviku");
  await toggles.nth(1).click();await expect(card.locator(".dash-exercise-description")).toHaveCount(0);
- await toggles.nth(0).click();await card.getByLabel("Varianta cviku 1").selectOption("dumbbell_bench_press");
+ await toggles.nth(0).click();await card.getByRole("button",{name:"Varianty cviku 1",exact:true}).click();await card.getByRole("group",{name:"Výběr varianty cviku 1"}).getByRole("button",{name:/Tlaky s jednoručkami na rovné lavici/}).click();
  await expect(toggles.nth(0)).toHaveAttribute("aria-expanded","true");await expect(card.locator(".dash-exercise-description")).not.toContainText("Poznámka pouze k prvnímu cviku");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
 });
@@ -395,4 +395,20 @@ test("dashboard renders all existing Plus movement phases, not just the first",a
  const entry=page.locator("details.library-exercise").filter({has:page.getByText("Bench press",{exact:true})}).first();await entry.locator("summary").click();
  const phases=entry.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem");await expect(phases).toHaveCount(3);
  for(const phase of await phases.all()){const instruction=await phase.locator("p").innerText();expect(displayed).toContain(instruction);}
+});
+
+
+test("inline variant menu opens only one row, preserves selection and closes on selection",async({app,page})=>{
+ await openControlled(page,app.url);
+ const doc=await fixture(page,"Inline variant test");Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
+ const first=doc.blocks[0].series[0].exercises[0];doc.blocks[0].series[0].exercises.push({...structuredClone(first),exercise_id:"back_squat"} as any);
+ await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"Inline variant test",exact:true})});await card.locator("summary").click();
+ const one=card.getByRole("button",{name:"Varianty cviku 1",exact:true}),two=card.getByRole("button",{name:"Varianty cviku 2",exact:true});
+ await one.click();await expect(card.locator(".dash-variant-menu")).toHaveCount(1);await expect(card.getByRole("group",{name:"Výběr varianty cviku 1"}).getByRole("button",{name:/Bench press/}).first()).toHaveAttribute("aria-pressed","true");
+ await two.click();await expect(one).toHaveAttribute("aria-expanded","false");await expect(two).toHaveAttribute("aria-expanded","true");
+ await one.click();await card.getByRole("group",{name:"Výběr varianty cviku 1"}).getByRole("button",{name:/Tlaky s jednoručkami na rovné lavici/}).click();
+ await expect(card.locator(".dash-variant-menu")).toHaveCount(0);await expect(card.locator(".dash-changed")).toContainText("Tlaky s jednoručkami na rovné lavici");
+ await one.click();await expect(card.getByRole("group",{name:"Výběr varianty cviku 1"}).getByRole("button",{name:/Tlaky s jednoručkami na rovné lavici/})).toHaveAttribute("aria-pressed","true");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
 });

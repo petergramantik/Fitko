@@ -847,3 +847,15 @@ textarea.field {
 .dash-description-section+.dash-description-section{margin-top:10px}
 .dash-description-section>b{display:block;color:var(--accent);margin-bottom:3px;font-size:12px}
 .dash-description-section>p{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* V3.1.4 — in-app exercise variant menu */
+.dash-variant-button{background:transparent;padding:0;box-shadow:none}
+.dash-variant-button[aria-expanded=true]{border-color:var(--accent);background:#344724}
+.dash-variant-menu{background:var(--surface-raised);border-radius:8px;padding:8px;margin-bottom:9px;display:grid;gap:6px;min-width:0}
+.dash-variant-menu>small{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.dash-variant-option{display:flex;align-items:center;gap:8px;text-align:left;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:8px;white-space:normal;box-shadow:none}
+.dash-variant-option>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.dash-variant-option b,.dash-variant-option small{display:block}
+.dash-variant-option small{font-size:11px;color:var(--muted)}
+.dash-variant-option[aria-pressed=true]{border-color:var(--accent);background:#344724;color:var(--accent)}
+.dash-variant-check{flex-shrink:0;color:var(--accent)}

@@ -24,3 +24,8 @@
 - Dnes → akordeon načítá kompletní dostupný základní popis, kompatibilní Fitko Plus (všechny fáze, dýchání, kontroly, chyby a nápravy, detaily, bezpečnost a další textové části) a příslušné poznámky plánu včetně sérií. Návod se nezkracuje, média se v tomto textovém náhledu nezobrazují.
 - Duplicity mezi základním popisem, Plus a poznámkami se odstraňují konzervativním porovnáním normalizovaného textu a odvozením názvového prefixu. Delší úplný popis má přednost, odlišné bezpečnostní pokyny zůstávají. Pokyny vázané na jednotlivé série zachovávají jejich označení.
 - Výhradně změna čtecího zobrazení; lokální knihovny, plány, zálohy ani historie se nepřepisují. Bez dostupných instrukcí se zobrazí informace o chybějícím popisu.
+
+## V3.1.4 — aplikační menu variant cviků
+
+- Dnes → ikona výměny cviku otevře vlastní nabídku pod řádkem, nikoli systémový select. Výchozí i alternativní cviky, vybavení s českými názvy známých typů a aktuální výběr. Pouze jedna nabídka na kartu; volba ji uzavře, náhled techniky zůstává nezávislý a okamžitě aktualizovaný.
+- Výběr je pouze pro aktuální trénink; omezení a kontrola dostupného vybavení beze změny. Bez migrace dat.
