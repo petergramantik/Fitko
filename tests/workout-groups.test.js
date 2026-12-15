@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {nativeChoices} from "../src/domain/opensetActivity.ts";
+import {nativeChoices,scheduledDashboardChoices} from "../src/domain/opensetActivity.ts";
 import {workoutGroup,recommendDuration} from "../src/domain/workoutGroups.ts";
 const date="2026-12-15", yesterday="2026-12-14";
 const plan=(id,name,kind="table-tennis",extra={})=>({id,token:id,importedAt:0,document:{id,name,app_fitko_category:kind,app_fitko_schedule:"regular",...extra}});
@@ -36,4 +36,27 @@ test("explicit independent grouping and unchanged unrelated workouts",()=>{
  assert.equal(workoutGroup({name:"Regular technique"},"table-tennis"),undefined);
  assert.equal(recommendDuration("upper",[],date,{...context,areas:new Set(["shoulder"])}).rest,true);
  assert.equal(recommendDuration("lower",[],date,{...context,areas:new Set(["shoulder"])}).rest,undefined);
+});
+
+
+test("localized imported titles exactly as displayed are grouped without private plan data",()=>{
+ const imported=[plan("a","Osobní trénink A","strength"),
+ plan("bh15",{"cs-CZ":"BH Reset · 15 min"}),plan("bh5",{"cs-CZ":"BH Reset · 5 min"}),
+ plan("fw20",{"cs-CZ":"Footwork Reset · 20 min"}),plan("fw5",{"cs-CZ":"Footwork Reset · 5 min"})];
+ assert.deepEqual(ids(nativeChoices(imported,[],[],date,{})),["a","bh5","fw5"]);
+ assert.equal(workoutGroup(imported[1].document,"table-tennis").label,"BH Reset");
+ const old={...imported[1].document,app_fitko_variant_group:{legacy:true}};
+ assert.equal(workoutGroup(old,"table-tennis").id,workoutGroup(imported[2].document,"table-tennis").id);
+});
+test("calendar-linked variants have one card per group, correct selected link and no duplicate suggestions",()=>{
+ const scheduled=plans.filter(p=>p.id!=="b").map(p=>({id:"e-"+p.id,date,kind:p.document.app_fitko_category,status:"planned",event:{openSetWorkoutId:p.id}}));
+ const result=scheduledDashboardChoices(plans,[],scheduled,date,{});
+ assert.deepEqual(ids(result.groups),["bh-short","fw-short"]);
+ assert.deepEqual(result.remaining.map(e=>e.id),["e-a"]);
+ assert.equal(result.groups[0].links.get("bh-long").id,"e-bh-long");
+ assert.equal(result.groups[0].group.options.length,2);
+ assert.deepEqual(nativeChoices(plans,[],scheduled,date,{}),[]);
+ const finished=scheduled.map(e=>e.id==="e-bh-short"?{...e,status:"completed"}:e);
+ assert.deepEqual(ids(scheduledDashboardChoices(plans,[],finished,date,{}).groups),["fw-short"]);
+ assert.equal(scheduled.find(e=>e.id==="e-bh-short").status,"planned");
 });
