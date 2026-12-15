@@ -67,14 +67,17 @@ async function openControlled(page: Page, url: string) {
 async function catalog(page:Page){return page.evaluate(async()=>{const r=await fetch("./spec/catalog.json");return r.json();});}
 async function fixture(page:Page,name="Native test",timed=false){const lib=await catalog(page);return {openset_version:"1.2",type:"workout",id:"test_"+name.toLowerCase().replace(/\W/g,"_"),name,library:{id:lib.id,version:lib.version},sports:["strength"],blocks:[{series:[{execution_mode:"SEQUENTIAL",exercises:[{exercise_id:"bench_press",sets:timed?[{dimensions:["duration"],duration:{type:"fixed",value:10,unit:"s"}}]:[{dimensions:["reps","load"],reps:{type:"fixed",value:8},load:{type:"fixed",value:20,unit:"kg"}},{dimensions:["reps","load"],reps:{type:"fixed",value:8},load:{type:"fixed",value:20,unit:"kg"}}]}]}]}]};}
 async function openTraining(page:Page){await page.getByRole("button",{name:"Trénink",exact:true}).click();await expect(page.getByRole("heading",{name:"OpenSet tréninky"})).toBeVisible();}
-async function importWorkout(page:Page,doc:unknown){await openTraining(page);await expect(page.getByLabel("Importovat OpenSet JSON")).toBeEnabled();await page.getByLabel("Importovat OpenSet JSON").setInputFiles({name:"workout.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(doc))});const confirm=page.getByRole("button",{name:"Potvrdit import"});await expect(confirm.or(page.getByRole("alert"))).toBeVisible();await expect(page.getByRole("alert")).toHaveCount(0);await confirm.click();}
-async function start(page:Page,name:string){await page.locator("article").filter({has:page.getByRole("heading",{name,exact:true})}).getByRole("button",{name:"Spustit",exact:true}).click();await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();}
+async function importWorkout(page:Page,doc:unknown){await openTraining(page);await expect(page.getByLabel("Importovat OpenSet JSON")).toBeEnabled();await page.getByLabel("Importovat OpenSet JSON").setInputFiles({name:"workout.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(doc))});const confirm=page.getByRole("button",{name:"Potvrdit import"});await expect(confirm.or(page.getByRole("alert"))).toBeVisible();await expect(page.getByRole("alert")).toHaveCount(0);await confirm.click();await expect(confirm).toHaveCount(0);}
+async function trainingCard(page:Page,name:string){const card=page.locator(".training-catalog-card").filter({has:page.getByRole("heading",{name,exact:true})});await expect(card).toBeVisible();return card;}
+async function expandCard(page:Page,name:string){const card=await trainingCard(page,name);const toggle=card.locator(".training-card-meta");if(await toggle.getAttribute("aria-expanded")!=="true")await toggle.click();return card;}
+async function start(page:Page,name:string){const card=await expandCard(page,name);await card.getByRole("button",{name:"Spustit",exact:true}).click();await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();}
+async function confirmApp(page:Page,action:string){const modal=page.locator(".fit-modal");await expect(modal).toBeVisible();await modal.getByRole("button",{name:action,exact:true}).click();await expect(modal).toHaveCount(0);}
 async function record(page:Page){await page.getByLabel(/^reps:/).fill("8");await page.getByLabel(/^load:/).fill("20");await page.getByRole("button",{name:"Potvrdit sérii"}).click();}
 async function settings(page:Page){await page.getByRole("button",{name:"Více",exact:true}).click();await page.getByRole("button",{name:"Nastavení a zálohy"}).click();}
 async function backup(page:Page){await settings(page);const event=page.waitForEvent("download");await page.getByRole("button",{name:"Exportovat úplnou zálohu OpenSet"}).click();return JSON.parse((await readFile((await (await event).path())!)).toString());}
 async function library(page:Page){await page.getByRole("button",{name:"Více",exact:true}).click();await page.getByRole("button",{name:"Knihovna cviků"}).click();await expect(page.getByText(/982 z 982 cviků/)).toBeVisible();}
 test("fresh native installation is empty and catalog includes all source records",async({app,page})=>{
- await openControlled(page,app.url);const c=await catalog(page);expect(c.exercises).toHaveLength(982);expect(c.exercises.filter((e:{id:string})=>e.id.startsWith("fedb_"))).toHaveLength(887);await openTraining(page);await expect(page.getByText("Žádný nový OpenSet trénink.")).toBeVisible();
+ await openControlled(page,app.url);const c=await catalog(page);expect(c.exercises).toHaveLength(982);expect(c.exercises.filter((e:{id:string})=>e.id.startsWith("fedb_"))).toHaveLength(887);await openTraining(page);await expect(page.getByText("Zatím nemáš žádné tréninky.")).toBeVisible();
  const data=await page.evaluate(()=>JSON.parse(localStorage.getItem("fitko-data-v1")!));expect(data.planFormat).toBe(3);expect(data.workouts).toEqual([]);await library(page);
 });
 test("OpenSet workout survives offline reload and completes exactly once",async({app,page,context})=>{
@@ -96,12 +99,12 @@ test("native backup restore and malformed backup rejection",async({app,page})=>{
  const input=page.getByLabel("Importovat zálohu OpenSet");const bad=structuredClone(b);bad.snapshot.workouts[0].document.blocks=[];
  await input.setInputFiles({name:"invalid.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(bad))});await expect(page.getByRole("status").filter({hasText:/OpenSet:/})).toBeVisible();
  await openTraining(page);await expect(page.getByRole("heading",{name:"Native test"})).toBeVisible();
- await settings(page);page.once("dialog",d=>d.accept());await page.getByLabel("Importovat zálohu OpenSet").setInputFiles({name:"valid.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(b))});await expect(page.getByText("Záloha obnovena.",{exact:true})).toBeVisible();
+ await settings(page);await page.getByLabel("Importovat zálohu OpenSet").setInputFiles({name:"valid.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(b))});await confirmApp(page,"Nahradit data");await expect(page.getByText("Záloha obnovena.",{exact:true})).toBeVisible();
  await openTraining(page);await expect(page.getByRole("heading",{name:"Native test"})).toHaveCount(1);
 });
 test("previous personal data retained, retired plans not silently converted",async({app,page})=>{
  await page.addInitScript(()=>{if(localStorage.getItem("fitko-data-v1"))return;localStorage.setItem("fitko-data-v1",JSON.stringify({planFormat:2,schemaVersion:1,workouts:[],timedPlans:[],sessions:[],measurements:[{id:"m",date:"2026-04-06",weight:80,fat:20,muscle:40,note:""}],health:[],nutrition:[],events:[{id:"e",title:"Old calendar",kind:"strength",date:"2026-12-15",durationMin:20,intensity:"moderate",recurrence:"none",note:"",portablePlan:{packageId:"old",variantId:"v"}}],draft:null,timedDraft:null}));});
- await openControlled(page,app.url);const state=await page.evaluate(()=>({now:JSON.parse(localStorage.getItem("fitko-data-v1")!),old:JSON.parse(localStorage.getItem("fitko-data-v1-before-openset")!)}));expect(state.now.planFormat).toBe(3);expect(state.now.measurements).toEqual(state.old.measurements);expect(state.now.events[0].portablePlan).toBeUndefined();expect(state.old.events[0].portablePlan).toBeTruthy();await openTraining(page);await expect(page.getByText("Žádný nový OpenSet trénink.")).toBeVisible();
+ await openControlled(page,app.url);const state=await page.evaluate(()=>({now:JSON.parse(localStorage.getItem("fitko-data-v1")!),old:JSON.parse(localStorage.getItem("fitko-data-v1-before-openset")!)}));expect(state.now.planFormat).toBe(3);expect(state.now.measurements).toEqual(state.old.measurements);expect(state.now.events[0].portablePlan).toBeUndefined();expect(state.old.events[0].portablePlan).toBeTruthy();await openTraining(page);await expect(page.getByText("Zatím nemáš žádné tréninky.")).toBeVisible();
 });
 
 test("reads a Czech report image offline, reviews data and builds a deduplicated trend", async ({
@@ -214,7 +217,7 @@ test("reads a Czech report image offline, reviews data and builds a deduplicated
   await expect(importer.getByRole("status")).toHaveText(
     "Přidáno 1 · Duplikáty přeskočeny 1",
   );
-  await page.getByLabel("Metrika těla", { exact: true }).selectOption("fat");
+  await page.getByRole("button",{name:"Metrika těla",exact:true}).click();await page.getByRole("option",{name:/^Tuk/}).click();
   await expect(page.getByText(/Změna -0,6 p\. b\..*2 měření/)).toBeVisible();
   await page.reload();
   await page.getByRole("button", { name: "Progres", exact: true }).click();
@@ -249,7 +252,7 @@ test("local Plus can replace and remove a guide without altering the exercise de
  await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("bench press");
  const row=page.locator("details.library-exercise").filter({has:page.getByText("Bench press",{exact:true})}).first();await row.locator("summary").click();
  await expect(row.getByText("Testovací místní Plus návod")).toBeVisible();
- page.once("dialog",d=>d.accept());await page.getByRole("button",{name:"Odstranit",exact:true}).click();
+ await page.getByRole("button",{name:"Odstranit",exact:true}).click();await confirmApp(page,"Odstranit");
  await expect(row.getByText("Testovací místní Plus návod")).toHaveCount(0);
  await expect(row.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem")).toHaveCount(3);
  expect((await catalog(page)).exercises.find((e:{id:string})=>e.id==="bench_press")).toEqual(base.exercises.find((e:{id:string})=>e.id==="bench_press"));
@@ -260,9 +263,9 @@ test("AMRAP clock survives reload and finishes without fabricated sets",async({a
  await openControlled(page,app.url);const doc=await fixture(page,"AMRAP test");const s=doc.blocks[0].series[0];s.execution_mode="AMRAP";(s as any).rounds={type:"amrap"};(doc as any).app_fitko_amrap_seconds=120;(doc as any).x_extensions=["app_fitko"];
  await importWorkout(page,doc);await start(page,"AMRAP test");await page.getByRole("button",{name:"Spustit AMRAP"}).click();await record(page);
  await expect(page.getByText("1 sérií",{exact:true})).toBeVisible();await context.setOffline(true);await page.reload();await page.getByRole("button",{name:"Trénink",exact:true}).click();
- await expect(page.getByText("1 sérií",{exact:true})).toBeVisible();await expect(page.getByRole("timer")).toBeVisible();page.once("dialog",d=>d.accept());await page.getByRole("button",{name:"Ukončit AMRAP"}).click();await page.getByRole("button",{name:"Dokončit trénink"}).click();
+ await expect(page.getByText("1 sérií",{exact:true})).toBeVisible();await expect(page.getByRole("timer")).toBeVisible();await page.getByRole("button",{name:"Ukončit AMRAP"}).click();await confirmApp(page,"Ukončit AMRAP");await page.getByRole("button",{name:"Dokončit trénink"}).click();
  await expect(page.getByRole("heading",{name:"OpenSet tréninky"})).toBeVisible();const b=await backup(page);expect(b.snapshot.active).toHaveLength(0);const d=b.snapshot.executions[0].document;expect(d.set_executions).toHaveLength(1);expect(d.summary.sets_skipped).toBe(0);expect(d.app_fitko_amrap.endedAt).toBeGreaterThanOrEqual(d.app_fitko_amrap.startedAt);
- page.once("dialog",d=>d.accept());await page.getByLabel("Importovat zálohu OpenSet").setInputFiles({name:"amrap-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(b))});await expect(page.getByText("Záloha obnovena.",{exact:true})).toBeVisible();
+ await page.getByLabel("Importovat zálohu OpenSet").setInputFiles({name:"amrap-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(b))});await confirmApp(page,"Nahradit data");await expect(page.getByText("Záloha obnovena.",{exact:true})).toBeVisible();
 });
 test("EMOM minute boundary survives offline reload",async({app,page,context})=>{
  await openControlled(page,app.url);const doc=await fixture(page,"EMOM test");const s=doc.blocks[0].series[0];s.execution_mode="EMOM";(s as any).rounds={type:"fixed",value:2};s.exercises[0].sets.splice(1);
@@ -467,8 +470,8 @@ test("daily selection removes the whole regular group, survives reload and pins 
  await remove.click();await expect(card).toHaveCount(0);
  await page.reload();await expect(page.getByText("Odebrané tréninky (1)",{exact:true})).toBeVisible();await expect(card).toHaveCount(0);
  await page.locator(".dash-removed summary").click();await page.locator(".dash-removed").getByRole("button",{name:"Obnovit",exact:true}).click();await expect(card).toHaveCount(1);
- await openTraining(page);const plan=page.locator("article").filter({has:page.getByRole("heading",{name:"BH Daily Test 15 min",exact:true})});
- await plan.getByRole("button",{name:"Přidat na Dnes",exact:true}).click();await plan.getByRole("button",{name:"Přidat na Dnes",exact:true}).click();
+ await openTraining(page);const plan=await expandCard(page,"BH Daily Test");await plan.getByRole("button",{name:"15 min",exact:true}).click();
+ await plan.getByRole("button",{name:"Přidat na Dnes",exact:true}).click();await plan.getByRole("button",{name:"Již na Dnes",exact:true}).click();
  await page.getByRole("button",{name:"Dnes",exact:true}).click();
  const pinned=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"BH Daily Test 15 min",exact:true})});
  await expect(pinned).toHaveCount(1);await expect(pinned.locator(".dash-workout-topline")).toContainText("RUČNĚ PŘIDÁNO");await expect(card).toHaveCount(0);
@@ -479,7 +482,7 @@ test("daily selection removes the whole regular group, survives reload and pins 
 });
 test("AUTO discard after a recorded interval leaves no execution and can restart from Dnes",async({app,page})=>{
  test.setTimeout(60000);await openControlled(page,app.url);
- page.on("dialog",d=>void d.accept());
+ 
  await page.evaluate(()=>localStorage.setItem("fitko-auto-settings-v1",JSON.stringify({prepareSeconds:0,resumeSeconds:0,sound:false,voice:false,vibration:false,wakeLock:false,countdown:false})));
  const doc=await fixture(page,"AUTO discard test",true);Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
  const sets=doc.blocks[0].series[0].exercises[0].sets;
@@ -490,11 +493,11 @@ test("AUTO discard after a recorded interval leaves no execution and can restart
  await card.getByRole("button",{name:"AUTO",exact:true}).click();
  const player=page.locator(".auto-player");await player.getByRole("button",{name:"Pokračovat v tréninku",exact:true}).click();
  await expect(player.getByText("Úsek 2 z 2",{exact:true})).toBeVisible({timeout:10000});
- await player.getByRole("button",{name:"Zrušit trénink bez uložení",exact:true}).click();
+ await player.getByRole("button",{name:"Zrušit trénink bez uložení",exact:true}).click();await confirmApp(page,"Zrušit trénink");
  await expect(player).toHaveCount(0);await expect(card).toHaveCount(1);
  await card.getByRole("button",{name:"AUTO",exact:true}).click();await expect(player.getByText("Úsek 1 z 2",{exact:true})).toBeVisible();
- await player.getByRole("button",{name:"Ukončit trénink",exact:true}).click();await expect(player.getByRole("heading",{name:"Trénink dokončen",exact:true})).toBeVisible();
- await player.getByRole("button",{name:"Zrušit trénink bez uložení",exact:true}).click();await expect(card).toHaveCount(1);
+ await player.getByRole("button",{name:"Ukončit trénink",exact:true}).click();await confirmApp(page,"Ukončit trénink");await expect(player.getByRole("heading",{name:"Trénink dokončen",exact:true})).toBeVisible();
+ await player.getByRole("button",{name:"Zrušit trénink bez uložení",exact:true}).click();await confirmApp(page,"Zrušit trénink");await expect(card).toHaveCount(1);
  const b=await backup(page);expect(b.snapshot.active).toHaveLength(0);expect(b.snapshot.executions).toHaveLength(0);expect(b.snapshot.workouts).toHaveLength(1);
 });
 
@@ -506,7 +509,7 @@ test("discard does not persist proposed automatic load progression; successful c
  for(const set of doc.blocks[0].series[0].exercises[0].sets)Object.assign(set,{load:{type:"fixed",value:40,unit:"kg"}});
  await test.step("Import and commit test plan",async()=>{
   await importWorkout(page,doc);
-  await expect(page.locator("article").filter({has:page.getByRole("heading",{name:"Coach discard test",exact:true})}).getByRole("button",{name:"Spustit",exact:true})).toBeEnabled();
+  await expect(await trainingCard(page,"Coach discard test")).toBeVisible();
  });
  const snapshot=()=>page.evaluate(async()=>{
   const db=await new Promise<IDBDatabase>((ok,fail)=>{const r=indexedDB.open("fitko-openset",3);r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error);});
@@ -538,7 +541,7 @@ test("discard does not persist proposed automatic load progression; successful c
   await expect(page.getByLabel(/^load: 42 kg/)).toBeVisible();
   const during=await snapshot();expect(during.active[0].pendingRevision.document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(42);
   expect(during.workouts[0].document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(40);
-  page.once("dialog",d=>void d.accept());await page.getByRole("button",{name:"Zrušit trénink",exact:true}).click();
+  await page.getByRole("button",{name:"Zrušit trénink",exact:true}).click();await confirmApp(page,"Zrušit trénink");
   await expect(page.getByRole("button",{name:"Zrušit trénink",exact:true})).toHaveCount(0);
   const before=await snapshot();expect(before.active).toHaveLength(0);expect(before.executions).toHaveLength(2);expect(before.workouts[0].document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(40);
  });
@@ -554,4 +557,48 @@ test("discard does not persist proposed automatic load progression; successful c
   await expect(page.getByRole("heading",{name:"OpenSet tréninky"})).toBeVisible();
   const after=await snapshot();expect(after.active).toHaveLength(0);expect(after.executions).toHaveLength(3);expect(after.workouts[0].document.blocks[0].series[0].exercises[0].sets[0].load.value).toBe(42);
  });
+});
+
+test("compact catalog filters, variant selection, favorite and one-tap today share live data",async({app,page})=>{
+ await page.clock.setFixedTime(new Date("2026-12-15T12:00:00+01:00"));await openControlled(page,app.url);
+ const short=await fixture(page,"BH Catalog 5 min",true),long=await fixture(page,"BH Catalog 15 min",true);
+ for(const d of [short,long])Object.assign(d,{sports:["table-tennis"],x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
+ await importWorkout(page,short);await importWorkout(page,long);await importWorkout(page,await fixture(page,"Catalog strength"));
+ await expect(page.locator(".training-catalog-card")).toHaveCount(2);
+ const row=page.locator(".training-filter-row"),boxes=await row.locator(":scope > *").evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));expect(Math.max(...boxes)-Math.min(...boxes)).toBeLessThan(3);
+ const group=await expandCard(page,"BH Catalog");await group.getByRole("button",{name:"15 min",exact:true}).click();
+ await group.getByRole("button",{name:"Přidat do oblíbených"}).click();await expect(group.getByRole("button",{name:"Odebrat z oblíbených"})).toBeVisible();
+ await row.getByRole("button",{name:"Filtrovat oblíbené"}).click();await expect(page.locator(".training-catalog-card")).toHaveCount(1);
+ await row.getByRole("button",{name:"AUTO",exact:true}).click();await row.getByRole("button",{name:"Sport",exact:true}).click();await page.getByRole("option",{name:"Stolní tenis",exact:true}).click();
+ await expect(group).toBeVisible();await group.getByRole("button",{name:"Přidat na Dnes",exact:true}).click();await expect(group.getByRole("button",{name:"Již na Dnes",exact:true})).toBeVisible();
+ await page.reload();await openTraining(page);await expect(page.locator(".training-catalog-card")).toHaveCount(1);
+ await page.getByRole("button",{name:"Dnes",exact:true}).click();await expect(page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"BH Catalog 15 min",exact:true})})).toHaveCount(1);
+ await page.locator(".dash-favorites summary").click();await expect(page.locator(".dash-favorite")).toContainText("BH Catalog");
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
+});
+
+test("sharing exports only workout definitions, deduplicates import and works without original library",async({app,page})=>{
+ await openControlled(page,app.url);const doc=await fixture(page,"Portable share test",true);await importWorkout(page,doc);
+ const card=await expandCard(page,"Portable share test");await card.getByRole("button",{name:"Sdílet",exact:true}).click();
+ const modal=page.getByRole("dialog",{name:"Sdílet trénink"});await expect(modal).toBeVisible();
+ const download=page.waitForEvent("download");await modal.getByRole("button",{name:/Uložit soubor Fitko/}).click();const payload=JSON.parse((await readFile((await (await download).path())!)).toString());
+ expect(Object.keys(payload).sort()).toEqual(["format","items","version"]);expect(payload.format).toBe("fitko-workouts");expect(payload.items).toHaveLength(1);
+ expect(payload.items[0].library.exercises.length).toBeLessThan((await catalog(page)).exercises.length);expect(payload.items[0].document.blocks).toEqual(doc.blocks);expect(payload.items[0].document.library.id).toBe(payload.items[0].library.id);
+ await modal.getByRole("button",{name:"Zavřít dialog"}).click();
+ const file={name:"share.fitko.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(payload))};await page.getByLabel("Importovat OpenSet JSON").setInputFiles(file);
+ await expect(page.getByText("1 již uložených tréninků bude vynecháno.")).toBeVisible();await expect(page.getByRole("button",{name:"Potvrdit import"})).toBeDisabled();await page.getByRole("button",{name:"Zrušit",exact:true}).click();
+ await card.getByRole("button",{name:"Odstranit",exact:true}).click();await confirmApp(page,"Odstranit");await expect(card).toHaveCount(0);
+ await page.getByLabel("Importovat OpenSet JSON").setInputFiles(file);await page.getByRole("button",{name:"Potvrdit import"}).click();await start(page,"Portable share test");
+ await expect(page.getByRole("heading",{name:"Portable share test",exact:true})).toBeVisible();
+});
+
+test("calendar and destructive confirmation stay inside Fitko UI and Back closes dialog first",async({app,page})=>{
+ await openControlled(page,app.url);page.on("dialog",()=>{throw Error("Unexpected native browser dialog");});
+ await page.getByRole("button",{name:"Kalendář",exact:true}).click();await page.getByRole("button",{name:"Nová aktivita"}).click();
+ await page.getByRole("button",{name:"Otevřít kalendář"}).first().click();await expect(page.getByRole("dialog",{name:"Vybrat datum"})).toBeVisible();
+ await page.goBack();await expect(page.getByRole("dialog",{name:"Vybrat datum"})).toHaveCount(0);await expect(page.getByRole("heading",{name:"Nová aktivita"})).toBeVisible();
+ await page.getByRole("button",{name:"Typ",exact:true}).click();await expect(page.getByRole("listbox",{name:"Typ"})).toBeVisible();await page.keyboard.press("Escape");await expect(page.getByRole("listbox",{name:"Typ"})).toHaveCount(0);
+ await page.goBack();await expect(page.getByRole("dialog")).toBeVisible();await page.getByRole("dialog").getByRole("button",{name:"Zpět",exact:true}).click();await expect(page.getByRole("heading",{name:"Nová aktivita"})).toBeVisible();
+ await page.goBack();await confirmApp(page,"Zahodit");await expect(page.getByRole("heading",{name:"Kalendář",exact:true})).toBeVisible();
+ expect(await page.locator('select,input[type="date"],input[type="time"]').count()).toBe(0);
 });
