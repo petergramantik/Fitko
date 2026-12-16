@@ -20,7 +20,7 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 205/887 položek (fedb-001.json až fedb-008.json). Zbývá 682 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 235/887 položek (fedb-001.json až fedb-009.json). Zbývá 652 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
 
 ## Zjištěné nejasnosti ve zdroji
 
@@ -55,3 +55,8 @@ První dávka: 50/50 původních OpenSet cviků má připravený český název,
 - `fedb_decline_dumbbell_bench_press`: originál předepisuje výdech v obou směrech pohybu; rozpor je označen bez tiché opravy.
 - `fedb_cuban_press`: údaj o rotaci nadloktí o 180° je formulován podle popsané počáteční a koncové polohy předloktí, vyžaduje kontrolu odborníkem.
 - `fedb_close_grip_push_up_off_of_a_dumbbell`, `fedb_decline_close_grip_bench_to_skull_crusher`, `fedb_decline_ez_bar_triceps_extension`: nestabilní opora nebo přiblížení zátěže k hlavě vyžaduje posouzení bezpečnosti.
+
+- `fedb_dumbbell_lying_pronation`: zdrojový název pronace je v rozporu s popsanou vnější rotací v ramenním kloubu; rozdíl je výslovně označen.
+- `fedb_dumbbell_lying_rear_lateral_raise`: zdroj popisuje současné rozpažování oběma pažemi, ale závěrem požaduje vystřídání paží; rozpor je označen.
+- `fedb_dumbbell_lunges`: převzaté tvrzení o přesahu kolen přes špičky není obecné biomechanické pravidlo.
+- `fedb_depth_jump_leap`, `fedb_drop_push`, `fedb_double_kettlebell_jerk`, `fedb_double_kettlebell_snatch`, `fedb_double_kettlebell_windmill`: výbušné a pokročilé cviky vyžadují odborné ověření techniky a bezpečnosti.
