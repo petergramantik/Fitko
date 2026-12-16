@@ -64,6 +64,7 @@
 }
 
 .training-editor-row-fields {
+  grid-template-columns: minmax(0, 1fr);
   padding: 0 10px 10px;
 }
 
@@ -97,6 +98,11 @@
 
 .training-editor-field > input:not([type="checkbox"]) {
   margin: 0;
+}
+
+.training-editor-row-fields .fit-select-trigger span {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .training-editor-field .fit-select-trigger {
