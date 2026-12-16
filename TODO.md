@@ -6,8 +6,8 @@ Produkční commit zveřejňuje [release.json](https://petergramantik.github.io/
 
 Nejdřív doladíme ovládání stávajících funkcí na telefonu. **Dnes** je hotová karta a schválený vzor pro typografii, barvy, ikony, rozestupy a práci s detaily. Pro každou další kartu nejprve předložíme návrh, po schválení jej realizujeme a ověříme.
 
-1. **Trénink** – katalog, filtry, editor plánů, ruční cvičení a režim AUTO. [Návrh úprav](docs/architecture/training-ux.md) čeká na schválení.
-2. **Kalendář** – orientace v týdnu, detail dne, úpravy plánů a odlišení plánovaných a skutečných aktivit.
+1. **Trénink** – hotovo na pracovní větvi. [Katalog, editor, ruční cvičení a AUTO](docs/architecture/training-ux.md) a [srovnání obrazovek](docs/architecture/training-ux-result.pdf).
+2. **Kalendář** – následuje návrh. Orientace v týdnu, detail dne, úpravy plánů a odlišení plánovaných a skutečných aktivit.
 3. **Progres** – čitelnost trendů, výběr období a srozumitelnost osobních rekordů a měření.
 4. **Více** – uspořádání nabídky a snadný návrat k hlavním částem aplikace.
 5. **Knihovna cviků** – vyhledávání, seznam, detail cviku a správa Plus.
