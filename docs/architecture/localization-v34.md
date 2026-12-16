@@ -20,13 +20,13 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-Kontrola převzatých definic potvrzuje 921/937 českých názvů (OpenSet 50/50, Free Exercise DB 871/887) a 916/932 dostupných popisů. Oproti výchozím 325 položkám přibylo 596 názvů a 591 popisů. Zbývá přeložit 16 názvů a 16 dostupných popisů.
+Kontrola převzatých definic potvrzuje 927/937 českých názvů (OpenSet 50/50, Free Exercise DB 877/887) a 922/932 dostupných popisů. Oproti výchozím 325 položkám přibylo 602 názvů a 597 popisů. Zbývá přeložit 10 názvů a 10 dostupných popisů.
 
 Počet 45 vlastních českých definic a očekávaný součet 982 názvů je třeba ověřit při následné integraci sestaveného katalogu. Změny jsou určeny k revizi před integrací. Překlady neprošly doloženou lidskou odbornou recenzí a nepředstavují zdravotní doporučení.
 
 ### Záznamy o kontrole dokončených skupin
 
-[G01](../localization/reviews/G01.md), [G02](../localization/reviews/G02.md), [G03](../localization/reviews/G03.md), [G04](../localization/reviews/G04.md), [G05](../localization/reviews/G05.md), [G06](../localization/reviews/G06.md), [G07](../localization/reviews/G07.md), [G08](../localization/reviews/G08.md), [G09](../localization/reviews/G09.md), [G11](../localization/reviews/G11.md)
+[G01](../localization/reviews/G01.md), [G02](../localization/reviews/G02.md), [G03](../localization/reviews/G03.md), [G04](../localization/reviews/G04.md), [G05](../localization/reviews/G05.md), [G06](../localization/reviews/G06.md), [G07](../localization/reviews/G07.md), [G08](../localization/reviews/G08.md), [G09](../localization/reviews/G09.md), [G11](../localization/reviews/G11.md), [G12](../localization/reviews/G12.md)
 
 ## Předání do Codex Cloud
 
