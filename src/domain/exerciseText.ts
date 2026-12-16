@@ -25,7 +25,7 @@ export function exerciseTextSections(name:string,description:string|undefined,gu
  for(const phase of guide?.phases??[])add(phase.title,phase.instruction);
  add("Dýchání",guide?.breathing);
  for(const cue of guide?.checkpoints??[])add("Kontrola provedení",cue);
- for(const mistake of guide?.mistakes??[])add("Častá chyba a náprava",mistake.mistake+"\n"+mistake.correction);
+ for(const mistake of guide?.mistakes??[])if(mistake.mistake)add("Častá chyba a náprava",mistake.mistake+"\n"+mistake.correction);
  for(const detail of guide?.details??[])add(detail.title,detail.instruction);
  for(const safety of guide?.safety??[])add("Bezpečnost",safety);
  for(const illustration of guide?.illustrations??[])add("Popis ilustrace",illustration.caption);
@@ -34,13 +34,22 @@ export function exerciseTextSections(name:string,description:string|undefined,gu
  if(guide?.muscles?.length)add("Zapojené svaly",guide.muscles.map(m=>m.name+" ("+roles[m.role]+")").join(", "));
  const guideText=sections.map(s=>s.text).join(" ");
  const base=description?.trim()??"";
- const clean=notes.map(n=>({...n,text:withoutTitle(n.text,name)})).filter(n=>n.text);
- // Only a complete containment counts as duplication. Keep the longer note when
- // it contains an additional instruction; do not strip isolated overlapping words.
- const unique=clean.filter((n,i)=>!clean.some((other,j)=>i!==j&&n.label===other.label&&contains(other.text,n.text)&&(!contains(n.text,other.text)||j<i)));
- const visibleNotes=unique.filter(n=>!contains(guideText,n.text)&&!sections.some(s=>contains(s.text,n.text))&&!(base&&contains(base,n.text)));
+ const visibleNotes=distinctNotes(name,base,sections,notes);
  const showBase=!!base&&!contains(guideText,base)&&!sections.some(s=>contains(s.text,base))&&!visibleNotes.some(n=>!n.label.startsWith("Poznámka – série ")&&contains(n.text,base));
  if(showBase)sections.unshift({label:sections.length?"Základní popis":undefined,text:base});
  for(const n of visibleNotes)sections.push({label:!sections.length&&n.label==="Poznámka k cviku"?undefined:n.label,text:n.text});
  return sections;
+}
+
+
+function distinctNotes(name:string,base:string,sections:ExerciseTextSection[],notes:ExercisePlanNote[]){
+ const guideText=sections.map(s=>s.text).join(" ");
+ const clean=notes.map(n=>({...n,text:withoutTitle(n.text,name)})).filter(n=>n.text);
+ // Keep a longer note when it contains an additional instruction.
+ const unique=clean.filter((n,i)=>!clean.some((other,j)=>i!==j&&n.label===other.label&&contains(other.text,n.text)&&(!contains(n.text,other.text)||j<i)));
+ return unique.filter(n=>!contains(guideText,n.text)&&!sections.some(s=>contains(s.text,n.text))&&!(base&&contains(base,n.text)));
+}
+
+export function additionalExerciseNotes(name:string,base:string,technique:PlusLocale|undefined,notes:ExercisePlanNote[]){
+ return distinctNotes(name,base,exerciseTextSections(name,undefined,technique),notes);
 }

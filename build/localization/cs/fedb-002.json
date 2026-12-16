@@ -1,0 +1,207 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "fedb_alternating_floor_press": {
+      "source": {
+        "name": "Alternating Floor Press",
+        "description": "Lie on the floor with two kettlebells next to your shoulders.\nPosition one in place on your chest and then the other, gripping the kettlebells on the handle with the palms facing forward.\nExtend both arms, so that the kettlebells are being held above your chest. Lower one kettlebell, bringing it to your chest and turn the wrist in the direction of the locked out kettlebell.\nRaise the kettlebell and repeat on the opposite side."
+      },
+      "name": "Střídavé tlaky s kettlebellem vleže na zemi",
+      "description": "Lehni si na zem se dvěma kettlebely vedle ramen.\nNejprve umísti jeden kettlebell na hrudník a potom druhý. Uchop je za madla s dlaněmi směřujícími vpřed.\nNatáhni obě paže tak, aby kettlebely byly nad hrudníkem. Jeden spusť k hrudníku a otoč zápěstí směrem k druhému kettlebellu, který stále držíš na natažené paži.\nVytlač kettlebell zpět vzhůru a opakuj na druhou stranu."
+    },
+    "fedb_alternating_hang_clean": {
+      "source": {
+        "name": "Alternating Hang Clean",
+        "description": "Place two kettlebells between your feet. To get in the starting position, push your butt back and look straight ahead.\nClean one kettlebell to your shoulder and hold on to the other kettlebell in a hanging position. Clean the kettlebell to your shoulder by extending through the legs and hips as you pull the kettlebell towards your shoulders. Rotate your wrist as you do so.\nLower the cleaned kettlebell to a hanging position and clean the alternate kettlebell. Repeat."
+      },
+      "name": "Střídavé přemístění kettlebellu z visu k rameni",
+      "description": "Polož dva kettlebely mezi chodidla. Ve výchozí poloze posuň hýždě dozadu a dívej se přímo vpřed.\nPřemísti jeden kettlebell k rameni (clean), druhý drž ve visu. Při přemístění současně narovnávej nohy a kyčle a přitahuj kettlebell k rameni. Během pohybu otoč zápěstí.\nSpusť přemístěný kettlebell zpět do visu a přemísti druhý. Opakuj."
+    },
+    "fedb_alternating_kettlebell_press": {
+      "source": {
+        "name": "Alternating Kettlebell Press",
+        "description": "Clean two kettlebells to your shoulders. Clean the kettlebells to your shoulders by extending through the legs and hips as you pull the kettlebells towards your shoulders. Rotate your wrists as you do so.\nPress one directly overhead by extending through the elbow, turning it so the palm faces forward while holding the other kettlebell stationary .\nLower the pressed kettlebell to the starting position and immediately press with your other arm."
+      },
+      "name": "Střídavé tlaky s kettlebely nad hlavu",
+      "description": "Přemísti oba kettlebely k ramenům (clean). Při přemístění narovnávej nohy a kyčle, přitahuj kettlebely k ramenům a současně otáčej zápěstí.\nJeden kettlebell vytlač přímo nad hlavu narovnáním paže v lokti. Otoč jej tak, aby dlaň směřovala vpřed, zatímco druhý kettlebell drž nehybně u ramene.\nSpusť vytlačený kettlebell do výchozí polohy a ihned proveď tlak druhou paží."
+    },
+    "fedb_alternating_kettlebell_row": {
+      "source": {
+        "name": "Alternating Kettlebell Row",
+        "description": "Place two kettlebells in front of your feet. Bend your knees slightly and push your butt out as much as possible. As you bend over to get into the starting position grab both kettlebells by the handles.\nPull one kettlebell off of the floor while holding on to the other kettlebell. Retract the shoulder blade of the working side, as you flex the elbow, drawing the kettlebell towards your stomach or rib cage.\nLower the kettlebell in the working arm and repeat with your other arm."
+      },
+      "name": "Střídavé přítahy kettlebellů v předklonu",
+      "description": "Polož dva kettlebely před chodidla. Mírně pokrč kolena a vysuň hýždě co nejvíce dozadu. Předkloň se do výchozí polohy a uchop oba kettlebely za madla.\nJeden kettlebell zvedni ze země, zatímco druhý stále drž. Stáhni lopatku pracující strany dozadu (retrakce), pokrč loket a přitahuj kettlebell k břichu nebo hrudnímu koši.\nSpusť kettlebell zpět a opakuj druhou paží."
+    },
+    "fedb_alternating_renegade_row": {
+      "source": {
+        "name": "Alternating Renegade Row",
+        "description": "Place two kettlebells on the floor about shoulder width apart. Position yourself on your toes and your hands as though you were doing a pushup, with the body straight and extended. Use the handles of the kettlebells to support your upper body. You may need to position your feet wide for support.\nPush one kettlebell into the floor and row the other kettlebell, retracting the shoulder blade of the working side as you flex the elbow, pulling it to your side.\nThen lower the kettlebell to the floor and begin the kettlebell in the opposite hand. Repeat for several reps."
+      },
+      "name": "Střídavé přítahy kettlebellů v prkně (renegade row)",
+      "description": "Polož dva kettlebely na zem přibližně na šířku ramen. Zaujmi polohu jako při kliku, s oporou o špičky a ruce a s tělem nataženým v přímce. Horní část těla podepři o madla kettlebellů. Pro lepší stabilitu může být nutné rozkročit nohy více do šířky.\nJedním kettlebellem tlač do země a druhý přitahuj k boku. Stahuj lopatku pracující strany dozadu (retrakce) a současně ohýbej paži v lokti.\nPolož kettlebell zpět na zem a proveď pohyb opačnou paží. Několikrát opakuj."
+    },
+    "fedb_ankle_circles": {
+      "source": {
+        "name": "Ankle Circles",
+        "description": "Use a sturdy object like a squat rack to hold yourself.\nLift the right leg in the air (just around 2 inches from the floor) and perform a circular motion with the big toe. Pretend that you are drawing a big circle with it. Tip: One circle equals 1 repetition. Breathe normally as you perform the movement.\nWhen you are done with the right foot, then repeat with the left leg."
+      },
+      "name": "Kroužení v kotníku",
+      "description": "Přidrž se pevného předmětu, například stojanu na dřepy.\nZvedni pravou nohu asi 5 cm (2 palce) nad zem a palcem u nohy opisuj kruhy. Představ si, že jím kreslíš velký kruh. Jeden kruh se počítá jako jedno opakování. Během pohybu normálně dýchej.\nPo dokončení vystřídej nohy."
+    },
+    "fedb_ankle_on_the_knee": {
+      "source": {
+        "name": "Ankle On The Knee",
+        "description": "From a lying position, bend your knees and keep your feet on the floor.\nPlace your ankle of one foot on your opposite knee.\nGrasp the thigh or knee of the bottom leg and pull both of your legs into the chest. Relax your neck and shoulders. Hold for 10-20 seconds and then switch sides."
+      },
+      "name": "Protažení hýždí vleže s kotníkem na protilehlém koleni",
+      "description": "Lehni si, pokrč kolena a chodidla nech na podlaze.\nPolož kotník jedné nohy na koleno druhé nohy.\nUchop stehno nebo koleno spodní nohy a přitáhni obě nohy k hrudníku. Uvolni krk a ramena. Vydrž 10–20 sekund a vystřídej strany."
+    },
+    "fedb_anterior_tibialis_smr": {
+      "source": {
+        "name": "Anterior Tibialis-SMR",
+        "description": "Begin seated on the ground with your legs bent and your feet on the floor.\nUsing a Muscle Roller or a rolling pin, apply pressure to the muscles on the outside of your shins. Work from just below the knee to above the ankle, pausing at points of tension for 10-30 seconds. Repeat on the other leg."
+      },
+      "name": "Samomasáž přední strany bérce (SMR)",
+      "description": "Posaď se na zem s pokrčenými nohami a chodidly na podlaze.\nMasážním válečkem nebo válečkem na těsto vyvíjej tlak na svaly podél vnější strany holeně, v oblasti předního holenního svalu (m. tibialis anterior). Postupuj od místa těsně pod kolenem až nad kotník a na místech se zvýšeným napětím setrvej 10–30 sekund. Opakuj na druhé noze."
+    },
+    "fedb_anti_gravity_press": {
+      "source": {
+        "name": "Anti-Gravity Press",
+        "description": "Place a bar on the ground behind the head of an incline bench.\nLay on the bench face down. With a pronated grip, pick the barbell up from the floor. Flex the elbows, performing a reverse curl to bring the bar near your chest. This will be your starting position.\nTo begin, press the barbell out in front of your head by extending your elbows. Keep your arms parallel to the ground throughout the movement.\nReturn to the starting position and repeat to complete the set."
+      },
+      "name": "Tlaky velké činky vpřed vleže na šikmé lavici (anti-gravity press)",
+      "description": "Polož osu činky na zem za horní konec šikmé lavice.\nLehni si na lavici břichem dolů. Uchop činku nadhmatem (pronace) a zvedni ji ze země. Ohýbáním paží v loktech jako při bicepsovém zdvihu nadhmatem přibliž činku k hrudníku. To je výchozí poloha.\nNarovnáváním paží v loktech tlač činku vpřed před hlavu. Po celou dobu pohybu drž paže rovnoběžně se zemí.\nVrať se do výchozí polohy a opakuj do dokončení série."
+    },
+    "fedb_aqua_jogging": {
+      "source": {
+        "name": "Aqua Jogging",
+        "description": "Wearing a flotation belt if needed, position yourself upright in deep water so your feet do not touch the bottom. Drive your knees up and pump your arms as if running, without any actual ground contact.\nMaintain an upright posture and a steady cadence, using the water's resistance in place of impact. This makes aqua jogging a popular low-impact option for injury rehabilitation and cross-training.\nA 150 lb person will burn about 300 calories aqua jogging at a moderate effort for 30 minutes, with far less joint stress than running on land."
+      },
+      "name": "Běh v hluboké vodě (aqua jogging)",
+      "description": "Podle potřeby použij nadnášecí pás. V hluboké vodě zaujmi vzpřímenou polohu tak, aby chodidla nedosahovala na dno. Zvedej kolena a pohybuj pažemi jako při běhu, ale bez kontaktu se zemí.\nUdržuj vzpřímené držení těla a pravidelnou frekvenci kroků. Místo dopadů využíváš odpor vody. Běh ve vodě je proto oblíbenou nízkonárazovou aktivitou při rehabilitaci po zranění i jako doplněk jiného sportu.\nPodle původního popisu člověk vážící přibližně 68 kg (150 liber) při 30 minutách středně intenzivního běhu ve vodě vydá asi 300 kcal, při podstatně menším zatížení kloubů než při běhu na souši."
+    },
+    "fedb_arm_circles": {
+      "source": {
+        "name": "Arm Circles",
+        "description": "Stand up and extend your arms straight out by the sides. The arms should be parallel to the floor and perpendicular (90-degree angle) to your torso. This will be your starting position.\nSlowly start to make circles of about 1 foot in diameter with each outstretched arm. Breathe normally as you perform the movement.\nContinue the circular motion of the outstretched arms for about ten seconds. Then reverse the movement, going the opposite direction."
+      },
+      "name": "Kroužení nataženými pažemi",
+      "description": "Postav se a natáhni paže do stran. Paže mají být rovnoběžně s podlahou a svírat s trupem úhel 90°. To je výchozí poloha.\nPomalu opisuj každou nataženou paží kruhy o průměru asi 30 cm (1 stopa). Během pohybu normálně dýchej.\nPokračuj přibližně deset sekund a potom změň směr kroužení."
+    },
+    "fedb_arnold_dumbbell_press": {
+      "source": {
+        "name": "Arnold Dumbbell Press",
+        "description": "Sit on an exercise bench with back support and hold two dumbbells in front of you at about upper chest level with your palms facing your body and your elbows bent. Tip: Your arms should be next to your torso. The starting position should look like the contracted portion of a dumbbell curl.\nNow to perform the movement, raise the dumbbells as you rotate the palms of your hands until they are facing forward.\nContinue lifting the dumbbells until your arms are extended above you in straight arm position. Breathe out as you perform this portion of the movement.\nAfter a second pause at the top, begin to lower the dumbbells to the original position by rotating the palms of your hands towards you. Tip: The left arm will be rotated in a counter clockwise manner while the right one will be rotated clockwise. Breathe in as you perform this portion of the movement.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Arnoldovy tlaky s jednoručkami",
+      "description": "Posaď se na lavici s oporou zad a drž dvě jednoručky před sebou přibližně v úrovni horní části hrudníku. Dlaně směřují k tělu, lokty jsou pokrčené a paže u trupu. Výchozí poloha připomíná horní polohu bicepsového zdvihu s jednoručkami.\nZvedej činky a zároveň otáčej dlaně tak, aby postupně směřovaly vpřed.\nPokračuj, dokud nejsou paže natažené nad hlavou. V této části pohybu vydechuj.\nPo jedné sekundě v horní poloze začni činky spouštět do původní polohy a dlaně otáčej zpět k sobě. Levá paže se otáčí proti směru hodinových ručiček, pravá po směru. Při spouštění se nadechuj.\nProveď doporučený počet opakování."
+    },
+    "fedb_around_the_worlds": {
+      "source": {
+        "name": "Around The Worlds",
+        "description": "Lay down on a flat bench holding a dumbbell in each hand with the palms of the hands facing towards the ceiling. Tip: Your arms should be parallel to the floor and next to your thighs. To avoid injury, make sure that you keep your elbows slightly bent. This will be your starting position.\nNow move the dumbbells by creating a semi-circle as you displace them from the initial position to over the head. All of the movement should happen with the arms parallel to the floor at all times. Breathe in as you perform this portion of the movement.\nReverse the movement to return the weight to the starting position as you exhale."
+      },
+      "name": "Obloukové přenášení jednoruček vleže (around the world)",
+      "description": "Lehni si na rovnou lavici, v každé ruce drž jednoručku s dlaněmi směřujícími ke stropu. Paže jsou rovnoběžně s podlahou vedle stehen. Lokty udržuj mírně pokrčené, abys snížil riziko poranění. To je výchozí poloha.\nPohybuj činkami po půlkruhu z výchozí polohy až za hlavu. Paže zůstávají po celou dobu rovnoběžně s podlahou. Při tomto pohybu se nadechuj.\nS výdechem pohyb obrať a vrať činky do výchozí polohy."
+    },
+    "fedb_atlas_stone_trainer": {
+      "source": {
+        "name": "Atlas Stone Trainer",
+        "description": "This trainer is effective for developing Atlas Stone strength for those who don't have access to stones, and are typically made from bar ends or heavy pipe.\nBegin by loading the desired weight onto the bar. Straddle the weight, wrapping your arms around the implement, bending at the hips.\nBegin by pulling the weight up past the knees, extending through the hips. As the weight clears the knees, it can be lapped by resting it on your thighs and sitting back, hugging it tightly to your chest.\nFinish the movement by extending through your hips and knees to raise the weight as high as possible. The weight can be returned to the lap or to the ground for successive repetitions."
+      },
+      "name": "Zvedání závaží na trenažéru atlasových kamenů",
+      "description": "Tento trenažér slouží k rozvoji síly potřebné ke zvedání atlasových kamenů, pokud skutečné kameny nemáš k dispozici. Obvykle bývá vyroben z koncové části činkové osy nebo silné trubky.\nNalož na osu požadovanou zátěž. Postav se rozkročmo nad závaží, předkloň se v kyčlích a obemkni náčiní pažemi.\nNarovnáváním kyčlí vytahuj závaží vzhůru nad kolena. Jakmile je nad koleny, můžeš si sednout dozadu a opřít závaží o stehna. Pevně je přitom přitiskni k hrudníku.\nDokonči pohyb narovnáním kyčlí a kolen, abys závaží zvedl co nejvýše. Pro další opakování ho můžeš vrátit na stehna nebo na zem."
+    },
+    "fedb_atlas_stones": {
+      "source": {
+        "name": "Atlas Stones",
+        "description": "Begin with the atlas stone between your feet. Bend at the hips to wrap your arms vertically around the Atlas Stone, attempting to get your fingers underneath the stone. Many stones will have a small flat portion on the bottom, which will make the stone easier to hold.\nPulling the stone into your torso, drive through the back half of your feet to pull the stone from the ground.\nAs the stone passes the knees, lap it by sitting backward, pulling the stone on top of your thighs.\nSit low, getting the stone high onto your chest as you change your grip to reach over the stone. Stand, driving through with your hips. Close distance to the loading platform, and lean back, extending the hips to get the stone as high as possible."
+      },
+      "name": "Zvedání atlasových kamenů",
+      "description": "Začni s atlasovým kamenem mezi chodidly. Předkloň se v kyčlích, obemkni kámen pažemi ve svislém směru a snaž se dostat prsty pod něj. Řada kamenů má na spodní straně malou rovnou plochu, která usnadňuje uchopení.\nPřitahuj kámen k trupu a zatlačením zadní částí chodidel do země ho zvedni.\nJakmile kámen mine kolena, sedni si dozadu a přitáhni ho na stehna.\nV nízké poloze přitáhni kámen vysoko k hrudníku a změň úchop tak, aby paže sahaly přes kámen. Postav se pohybem vycházejícím z kyčlí. Přibliž se k nakládací plošině, zakloň se a narovnej kyčle, abys kámen zvedl co nejvýše."
+    },
+    "fedb_axle_deadlift": {
+      "source": {
+        "name": "Axle Deadlift",
+        "description": "Approach the bar so that it is centered over your feet. You feet should be about hip width apart. Bend at the hip to grip the bar at shoulder width, allowing your shoulder blades to protract. Typically, you would use an over/under grip.\nWith your feet and your grip set, take a big breath and then lower your hips and flex the knees until your shins contact the bar. Look forward with your head, keep your chest up and your back arched, and begin driving through the heels to move the weight upward.\nAfter the bar passes the knees, aggressively pull the bar back, pulling your shoulder blades together as you drive your hips forward into the bar.\nLower the bar by bending at the hips and guiding it to the floor."
+      },
+      "name": "Mrtvý tah s tlustou osou (axle deadlift)",
+      "description": "Přistup k ose tak, aby byla nad středem chodidel. Chodidla měj přibližně na šířku kyčlí. Předkloň se v kyčlích, uchop osu na šířku ramen a nech lopatky posunout od sebe vpřed (protrakce). Obvykle se používá střídavý úchop, kdy jedna ruka drží osu nadhmatem a druhá podhmatem.\nPo nastavení chodidel a úchopu se zhluboka nadechni. Spusť kyčle a pokrč kolena, dokud se holeně nedotknou osy. Dívej se vpřed, drž hrudník zvednutý a záda prohnutá podle původního návodu. Zatlač patami do země a začni zvedat zátěž.\nJakmile osa mine kolena, přitáhni ji důrazně dozadu, stáhni lopatky k sobě a současně posuň kyčle vpřed k ose.\nSpusť osu na zem ohýbáním v kyčlích a kontrolovaným vedením činky."
+    },
+    "fedb_back_flyes_with_bands": {
+      "source": {
+        "name": "Back Flyes - With Bands",
+        "description": "Run a band around a stationary post like that of a squat rack.\nGrab the band by the handles and stand back so that the tension in the band rises.\nExtend and lift the arms straight in front of you. Tip: Your arms should be straight and parallel to the floor while perpendicular to your torso. Your feet should be firmly planted on the floor spread at shoulder width. This will be your starting position.\nAs you exhale, move your arms to the sides and back. Keep your arms extended and parallel to the floor. Continue the movement until the arms are extended to your sides.\nAfter a pause, go back to the original position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Rozpažování s odporovou gumou na zadní stranu ramen",
+      "description": "Veď odporovou gumu kolem pevného sloupku, například stojanu na dřepy.\nUchop madla gumy a odstup, aby se guma napnula.\nNatáhni paže přímo před sebe do výšky ramen. Paže jsou rovnoběžně s podlahou a kolmo k trupu. Chodidla pevně opři o zem v rozestupu na šířku ramen. To je výchozí poloha.\nS výdechem pohybuj pažemi do stran a dozadu. Paže udržuj natažené a rovnoběžně s podlahou. Pokračuj, dokud nejsou rozpažené do stran.\nPo krátké výdrži se s nádechem vrať do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_backward_drag": {
+      "source": {
+        "name": "Backward Drag",
+        "description": "Load a sled with the desired weight, attaching a rope or straps to the sled that you can hold onto.\nBegin the exercise by moving backwards for a given distance. Leaning back, extend through the legs for short steps to move as quickly as possible."
+      },
+      "name": "Tažení zátěžových saní chůzí vzad",
+      "description": "Nalož saně požadovanou zátěží a připevni k nim lano nebo popruhy, za které je můžeš držet.\nZačni se pohybovat vzad na určenou vzdálenost. Nakloň se dozadu a narovnáváním nohou prováděj krátké kroky co nejrychleji."
+    },
+    "fedb_backward_medicine_ball_throw": {
+      "source": {
+        "name": "Backward Medicine Ball Throw",
+        "description": "This exercise is best done with a partner. If you lack a partner, the ball can be thrown and retrieved or thrown against a wall.\nBegin standing a few meters in front of your partner, both facing the same direction. Begin holding the ball between your legs.\nSquat down and then forcefully reverse direction, coming to full extension and you toss the ball over your head to your partner.\nYour partner can then roll the ball back to you. Repeat for the desired number of repetitions."
+      },
+      "name": "Hod medicinbalem vzad přes hlavu",
+      "description": "Cvik je nejvhodnější ve dvojici. Bez partnera můžeš míč odhodit a poté pro něj dojít nebo jej házet proti zdi.\nPostav se několik metrů před partnera, oba stejným směrem. Míč drž mezi nohama.\nProveď dřep a poté prudce změň směr pohybu, úplně se narovnej a hoď míč přes hlavu směrem k partnerovi.\nPartner ti může míč přikutálet zpět. Proveď požadovaný počet opakování."
+    },
+    "fedb_balance_board": {
+      "source": {
+        "name": "Balance Board",
+        "description": "Place a balance board in front of you.\nStand up on it and try to balance yourself.\nHold the balance for as long as desired."
+      },
+      "name": "Výdrž na balanční desce",
+      "description": "Polož před sebe balanční desku.\nPostav se na ni a snaž se udržet rovnováhu.\nUdržuj rovnováhu po požadovanou dobu."
+    },
+    "fedb_ball_leg_curl": {
+      "source": {
+        "name": "Ball Leg Curl",
+        "description": "Begin on the floor laying on your back with your feet on top of the ball.\nPosition the ball so that when your legs are extended your ankles are on top of the ball. This will be your starting position.\nRaise your hips off of the ground, keeping your weight on the shoulder blades and your feet.\nFlex the knees, pulling the ball as close to you as you can, contracting the hamstrings.\nAfter a brief pause, return to the starting position."
+      },
+      "name": "Zakopávání s gymnastickým míčem vleže",
+      "description": "Lehni si na zem na záda a polož chodidla na míč.\nUmísti míč tak, aby při natažených nohách ležely kotníky na jeho horní části. To je výchozí poloha.\nZvedni pánev ze země a udržuj oporu o lopatky a chodidla.\nPokrč kolena a přitáhni míč co nejblíže k sobě zapojením svalů zadní strany stehen (hamstringy).\nPo krátké výdrži se vrať do výchozí polohy."
+    },
+    "fedb_band_assisted_pull_up": {
+      "source": {
+        "name": "Band Assisted Pull-Up",
+        "description": "Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.\nPull the end of the band down, and place one bent knee into the loop, ensuring it won't slip out. Take a medium to wide grip on the bar. This will be your starting position.\nPull yourself upward by contracting the lats as you flex the elbow. The elbow should be driven to your side. Pull to the front, attempting to get your chin over the bar. Avoid swinging or jerking movements.\nAfter a brief pause, return to the starting position."
+      },
+      "name": "Shyby s dopomocí odporové gumy",
+      "description": "Upevni odporovou gumu smyčkou kolem středu hrazdy. Použitím různých gum můžeš měnit míru dopomoci.\nStáhni spodní konec gumy dolů a vlož do smyčky jedno pokrčené koleno. Ujisti se, že ze smyčky nevyklouzne. Uchop hrazdu středně širokým až širokým úchopem. To je výchozí poloha.\nPřitahuj se vzhůru zapojením širokých svalů zad (m. latissimus dorsi) a ohýbáním paží v loktech. Lokty táhni směrem k bokům. Přitahuj se před hrazdu a snaž se dostat bradu nad ni. Vyvaruj se houpání a trhavých pohybů.\nPo krátké výdrži se vrať do výchozí polohy."
+    },
+    "fedb_band_good_morning": {
+      "source": {
+        "name": "Band Good Morning",
+        "description": "Using a 41 inch band, stand on one end, spreading your feet a small amount. Bend at the hips to loop the end of the band behind your neck. This will be your starting position.\nKeeping your legs straight, extend through the hips to come to a near vertical position.\nEnsure that you do not round your back as you go down back to the starting position."
+      },
+      "name": "Předklony v kyčlích s odporovou gumou (good morning)",
+      "description": "Použij odporovou gumu dlouhou přibližně 104 cm (41 palců). Přišlápni její jeden konec s chodidly mírně od sebe. Předkloň se v kyčlích a druhý konec gumy umísti za krk. To je výchozí poloha.\nNohy udržuj natažené a narovnáváním kyčlí se zvedni téměř do vzpřímené polohy.\nPři návratu do výchozí polohy dbej na to, abys nezakulacoval záda."
+    },
+    "fedb_band_good_morning_pull_through": {
+      "source": {
+        "name": "Band Good Morning (Pull Through)",
+        "description": "Loop the band around a post. Standing a little ways away, loop the opposite end around the neck. Your hands can help hold the band in position.\nBegin by bending at the hips, getting your butt back as far as possible. Keep your back flat and bend forward to about 90 degrees. Your knees should be only slightly bent.\nReturn to the starting position be driving through with the hips to come back to a standing position."
+      },
+      "name": "Předklony v kyčlích s gumou upevněnou ke sloupku",
+      "description": "Obtoč odporovou gumu kolem sloupku. Postav se v určité vzdálenosti od něj a opačný konec gumy umísti kolem krku. Rukama můžeš pomoci držet gumu na místě.\nZačni předklonem v kyčlích a posouvej hýždě co nejdále dozadu. Záda drž rovná, předkloň se přibližně do úhlu 90°. Kolena by měla být jen mírně pokrčená.\nNarovnáváním kyčlí se vrať do vzpřímené výchozí polohy."
+    },
+    "fedb_band_hip_adductions": {
+      "source": {
+        "name": "Band Hip Adductions",
+        "description": "Anchor a band around a solid post or other object.\nStand with your left side to the post, and put your right foot through the band, getting it around the ankle.\nStand up straight and hold onto the post if needed. This will be your starting position.\nKeeping the knee straight, raise your right legs out to the side as far as you can.\nReturn to the starting position and repeat for the desired rep count.\nSwitch sides."
+      },
+      "name": "Pohyby nohou do strany s odporovou gumou (zdrojový název: přitahování v kyčli)",
+      "description": "Upevni odporovou gumu k pevnému sloupku nebo jinému předmětu.\nPostav se levým bokem ke sloupku a provlékni pravé chodidlo gumou tak, aby obepínala kotník.\nPostav se vzpřímeně a podle potřeby se přidrž sloupku. To je výchozí poloha.\nKoleno drž natažené a zvedej pravou nohu do strany co nejdále.\nVrať se do výchozí polohy a proveď požadovaný počet opakování.\nVystřídej strany."
+    }
+  }
+}

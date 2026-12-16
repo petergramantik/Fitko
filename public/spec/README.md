@@ -36,6 +36,16 @@ The fingerprint is lowercase SHA-256 of UTF-8 bytes of the exact JSON serializat
 
 Example with Node.js: `import { exerciseFingerprint } from "./fingerprint.mjs";` then `await exerciseFingerprint(library.exercises[0])`.
 
+## Plus module coverage and updates
+
+Each exercise has one Plus extension with up to three modules. The catalog index lists IDs with published OpenSet translations under `languages`. The `modules` arrays in the `plus` index entries list the modules supplied by each built-in archive.
+
+- **Language** comes from translated OpenSet exercise metadata or `locales.<tag>.translation` in a Plus 1.1.0 manifest. A translation has a `name`, with optional `description` and `aliases`. Local translations affect the display and search, leaving native OpenSet data and its fingerprint intact.
+- **Technique** comes from instructional text such as `setup`, phase instructions, `breathing`, checkpoints, mistakes with corrections, safety, detail instructions and muscle information.
+- **Media** requires a reference to a declared image or video asset in an illustration, phase, detail, mistake illustration or comparison. `mediaNote` alone supplies no Media coverage. In 1.1.0, phases and details may have just a title and media, and a mistake may have just an illustration or comparison. Use `illustrations` for standalone assets with captions, including video. Media stays available when an archive contains no Technique.
+
+Plus 1.0.0 archives remain supported. Importing or selecting an archive updates only the modules it contains, for the matching library and exercise. A text-only technique update leaves selected media and translations available. Each module resolves its language separately. For separately authored phases and details, matching titles place the visual alongside the corresponding instruction. Other visuals retain their own captions. Keep asset credits and license information with the archive.
+
 ## Optional Fitko execution metadata
 
 For manually confirmed progression, the execution may declare x_extensions: ["app_fitko"] and app_fitko_set_quality: an array aligned with set_executions, with null for unknown quality or an object containing optional integer rir (0–10) and boolean techniqueStable. This metadata never changes the prescribed set and is not required for execution. Unknown or skipped sets are never assumed to have stable technique. A recommendation is restricted to matched unchanged prescriptions, explicitly recorded reserve and stable pain-free technique, available equipment and recovery conditions. Automatic application is optional and disabled by default; it requires two matched recent executions on different days with at least two sets, the same recommended increment, no same-day repeat, and an unchanged prescription. It runs only when starting the next workout and commits the revised plan and active session atomically.

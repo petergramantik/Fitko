@@ -1,0 +1,743 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "back_squat": {
+      "source": {
+        "name": "Back Squat",
+        "description": "A squat variation with the barbell on the upper back, used to build lower-body strength.",
+        "aliases": [
+          "Squat",
+          "Barbell Back Squat"
+        ]
+      },
+      "name": "Dřep s velkou činkou na zádech",
+      "description": "Varianta dřepu s velkou činkou položenou na horní části zad, určená k rozvoji síly dolních končetin.",
+      "aliases": [
+        "Dřep",
+        "Zadní dřep s činkou"
+      ]
+    },
+    "front_squat": {
+      "source": {
+        "name": "Front Squat",
+        "description": "A squat variation with the barbell on the front shoulders, emphasizing quad strength and trunk position.",
+        "aliases": [
+          "Barbell Front Squat"
+        ]
+      },
+      "name": "Přední dřep s velkou činkou",
+      "description": "Varianta dřepu s velkou činkou opřenou zepředu o ramena. Klade důraz na sílu přední strany stehen a správné držení trupu.",
+      "aliases": [
+        "Dřep s činkou vpředu"
+      ]
+    },
+    "goblet_squat": {
+      "source": {
+        "name": "Goblet Squat",
+        "description": "A squat performed while holding a dumbbell or kettlebell at the chest, often used for teaching squat mechanics.",
+        "aliases": [
+          "Dumbbell Goblet Squat",
+          "Kettlebell Goblet Squat"
+        ]
+      },
+      "name": "Dřep se závažím před hrudníkem (goblet dřep)",
+      "description": "Dřep s jednoručkou nebo kettlebellem drženým před hrudníkem. Často se používá při nácviku techniky dřepu.",
+      "aliases": [
+        "Goblet dřep s jednoručkou",
+        "Goblet dřep s kettlebellem"
+      ]
+    },
+    "bodyweight_squat": {
+      "source": {
+        "name": "Bodyweight Squat",
+        "description": "A basic squat with no external load, used for general fitness, warm-ups, and movement practice.",
+        "aliases": [
+          "Air Squat"
+        ]
+      },
+      "name": "Dřep s vlastní vahou",
+      "description": "Základní dřep bez přidané zátěže, vhodný pro všeobecnou kondiční přípravu, rozcvičení a nácvik pohybu.",
+      "aliases": [
+        "Dřep bez zátěže"
+      ]
+    },
+    "leg_press": {
+      "source": {
+        "name": "Leg Press",
+        "description": "A machine-based lower-body press that trains the quads and glutes with supported torso position.",
+        "aliases": [
+          "Machine Leg Press"
+        ]
+      },
+      "name": "Tlaky nohama na stroji (leg press)",
+      "description": "Cvik na posilovacím stroji, při němž tlakem nohou posiluješ přední stranu stehen a hýžďové svaly, zatímco trup je podepřený.",
+      "aliases": [
+        "Leg press na stroji"
+      ]
+    },
+    "wall_sit": {
+      "source": {
+        "name": "Wall Sit",
+        "description": "An isometric hold with the back against a wall and the knees bent, used for quad endurance.",
+        "aliases": [
+          "Wall Squat"
+        ]
+      },
+      "name": "Výdrž ve dřepu u zdi",
+      "description": "Statická výdrž (izometrie) se zády opřenými o zeď a pokrčenými koleny. Rozvíjí svalovou vytrvalost přední strany stehen.",
+      "aliases": [
+        "Dřep u zdi"
+      ]
+    },
+    "deadlift": {
+      "source": {
+        "name": "Deadlift",
+        "description": "A hip hinge where a barbell is lifted from the floor to standing, training the posterior chain.",
+        "aliases": [
+          "Conventional Deadlift",
+          "Barbell Deadlift"
+        ]
+      },
+      "name": "Mrtvý tah",
+      "description": "Pohyb založený na ohýbání a narovnávání v kyčlích (hip hinge), při němž zvedáš velkou činku ze země do stoje. Posiluje svaly zadní strany těla.",
+      "aliases": [
+        "Klasický mrtvý tah",
+        "Mrtvý tah s velkou činkou"
+      ]
+    },
+    "romanian_deadlift": {
+      "source": {
+        "name": "Romanian Deadlift",
+        "description": "A hinge variation with a controlled descent and slight knee bend, emphasizing the hamstrings and glutes.",
+        "aliases": [
+          "RDL"
+        ]
+      },
+      "name": "Rumunský mrtvý tah",
+      "description": "Varianta ohybu v kyčlích s kontrolovaným spouštěním zátěže a mírně pokrčenými koleny. Zaměřuje se na svaly zadní strany stehen a hýžďové svaly.",
+      "aliases": [
+        "Rumunský tah (RDL)"
+      ]
+    },
+    "hip_thrust": {
+      "source": {
+        "name": "Hip Thrust",
+        "description": "A glute-focused hip extension exercise performed with the shoulders supported on a bench.",
+        "aliases": [
+          "Barbell Hip Thrust"
+        ]
+      },
+      "name": "Zvedání pánve s oporou o lavici (hip thrust)",
+      "description": "Cvik zaměřený na hýžďové svaly, při němž narovnáváš kyčle (extenze) s rameny podepřenými o lavici.",
+      "aliases": [
+        "Hip thrust s velkou činkou"
+      ]
+    },
+    "kettlebell_swing": {
+      "source": {
+        "name": "Kettlebell Swing",
+        "description": "An explosive hinge pattern where a kettlebell is driven forward by the hips.",
+        "aliases": [
+          "KB Swing"
+        ]
+      },
+      "name": "Švih s kettlebellem",
+      "description": "Výbušný pohyb vycházející z kyčlí, při němž švihem boků rozhýbáváš kettlebell směrem vpřed.",
+      "aliases": [
+        "Kettlebell swing"
+      ]
+    },
+    "lunge": {
+      "source": {
+        "name": "Lunge",
+        "description": "A single-leg lower-body movement where one foot steps forward and the body lowers under control.",
+        "aliases": [
+          "Walking Lunge",
+          "Forward Lunge"
+        ]
+      },
+      "name": "Výpad",
+      "description": "Cvik dolních končetin s důrazem na jednu nohu: vykroč jednou nohou vpřed a kontrolovaně spusť tělo níže.",
+      "aliases": [
+        "Výpady v chůzi",
+        "Výpad vpřed"
+      ]
+    },
+    "bulgarian_split_squat": {
+      "source": {
+        "name": "Bulgarian Split Squat",
+        "description": "A single-leg squat pattern with the rear foot elevated, used for unilateral strength and control.",
+        "aliases": [
+          "Rear Foot Elevated Split Squat",
+          "BSS"
+        ]
+      },
+      "name": "Bulharský dřep",
+      "description": "Dřep s důrazem na přední nohu, zatímco zadní chodidlo je ve zvýšené poloze. Rozvíjí sílu a kontrolu každé nohy samostatně.",
+      "aliases": [
+        "Dřep s oporou zadní nohy",
+        "Bulharský dělený dřep"
+      ]
+    },
+    "step_up": {
+      "source": {
+        "name": "Step Up",
+        "description": "A single-leg movement where the athlete steps onto an elevated surface and stands tall.",
+        "aliases": [
+          "Box Step Up"
+        ]
+      },
+      "name": "Výstup na vyvýšenou podložku",
+      "description": "Cvik s důrazem na jednu nohu, při němž vystoupíš na vyvýšenou plochu a narovnáš se do vzpřímeného stoje.",
+      "aliases": [
+        "Výstupy na bednu"
+      ]
+    },
+    "calf_raise": {
+      "source": {
+        "name": "Calf Raise",
+        "description": "An isolation exercise where the athlete rises onto the balls of the feet to train the calves.",
+        "aliases": [
+          "Standing Calf Raise"
+        ]
+      },
+      "name": "Výpony na lýtka",
+      "description": "Cvik zaměřený na lýtkové svaly, při němž zvedáš paty a přenášíš oporu na přední část chodidel.",
+      "aliases": [
+        "Výpony ve stoji"
+      ]
+    },
+    "bench_press": {
+      "source": {
+        "name": "Bench Press",
+        "description": "A horizontal pressing movement performed lying on a flat bench with a barbell.",
+        "aliases": [
+          "Flat Bench Press",
+          "Barbell Bench Press"
+        ]
+      },
+      "name": "Tlaky s velkou činkou na rovné lavici",
+      "description": "Vodorovný tlakový pohyb s velkou činkou prováděný vleže na rovné lavici.",
+      "aliases": [
+        "Bench press",
+        "Tlaky s velkou činkou vleže"
+      ]
+    },
+    "incline_bench_press": {
+      "source": {
+        "name": "Incline Bench Press",
+        "description": "A pressing movement performed on an incline bench, placing more emphasis on the upper chest and shoulders.",
+        "aliases": [
+          "Incline Barbell Bench Press"
+        ]
+      },
+      "name": "Tlaky s velkou činkou na šikmé lavici",
+      "description": "Tlakový cvik na šikmé lavici, který více zatěžuje horní část prsních svalů a ramena.",
+      "aliases": [
+        "Tlaky s velkou činkou na nakloněné lavici"
+      ]
+    },
+    "dumbbell_bench_press": {
+      "source": {
+        "name": "Dumbbell Bench Press",
+        "description": "A flat bench press performed with dumbbells, often used for unilateral control and shoulder-friendly pressing.",
+        "aliases": [
+          "DB Bench Press"
+        ]
+      },
+      "name": "Tlaky s jednoručkami na rovné lavici",
+      "description": "Tlaky vleže na rovné lavici s jednoručkami. Často se používají pro samostatnou kontrolu každé paže a jako varianta, která může být pro ramena příjemnější.",
+      "aliases": [
+        "Bench press s jednoručkami"
+      ]
+    },
+    "push_up": {
+      "source": {
+        "name": "Push Up",
+        "description": "A bodyweight horizontal press performed from the floor with the body held in a straight line.",
+        "aliases": [
+          "Pushup",
+          "Press Up"
+        ]
+      },
+      "name": "Klik",
+      "description": "Vodorovný tlakový cvik s vlastní vahou na zemi, při němž udržuješ tělo v jedné přímce.",
+      "aliases": [
+        "Kliky",
+        "Klik na zemi"
+      ]
+    },
+    "dip": {
+      "source": {
+        "name": "Dip",
+        "description": "A bodyweight pressing movement performed on bars by lowering and pressing the body with the arms.",
+        "aliases": [
+          "Parallel Bar Dip"
+        ]
+      },
+      "name": "Kliky na bradlech",
+      "description": "Tlakový cvik s vlastní vahou na bradlech. Pomocí paží spouštíš tělo dolů a vytlačuješ ho zpět nahoru.",
+      "aliases": [
+        "Dip na bradlech"
+      ]
+    },
+    "overhead_press": {
+      "source": {
+        "name": "Overhead Press",
+        "description": "A vertical press where the weight is driven from shoulder height to overhead.",
+        "aliases": [
+          "OHP",
+          "Strict Press",
+          "Military Press"
+        ]
+      },
+      "name": "Tlaky nad hlavu",
+      "description": "Svislý tlakový pohyb, při němž vytlačuješ zátěž z úrovně ramen nad hlavu.",
+      "aliases": [
+        "Tlaky ve stoji nad hlavu (OHP)",
+        "Striktní tlaky nad hlavu",
+        "Military press"
+      ]
+    },
+    "lateral_raise": {
+      "source": {
+        "name": "Lateral Raise",
+        "description": "An isolation movement where the arms are raised out to the sides to train the shoulders.",
+        "aliases": [
+          "Side Raise"
+        ]
+      },
+      "name": "Upažování",
+      "description": "Cvik zaměřený na ramenní svaly, při němž zvedáš paže do stran.",
+      "aliases": [
+        "Zvedání paží do stran"
+      ]
+    },
+    "pull_up": {
+      "source": {
+        "name": "Pull Up",
+        "description": "A vertical pulling exercise performed from a hanging position with an overhand grip.",
+        "aliases": [
+          "Pullup"
+        ]
+      },
+      "name": "Shyby nadhmatem",
+      "description": "Svislý tahový cvik z visu s úchopem nadhmatem.",
+      "aliases": [
+        "Shyb nadhmatem"
+      ]
+    },
+    "chin_up": {
+      "source": {
+        "name": "Chin Up",
+        "description": "A vertical pulling exercise using a supinated grip, usually involving more elbow flexion than a pull-up.",
+        "aliases": [
+          "Chinup"
+        ]
+      },
+      "name": "Shyby podhmatem",
+      "description": "Svislý tahový cvik s dlaněmi otočenými směrem k tělu (podhmat, supinace předloktí), při němž se obvykle více uplatňuje ohýbání paží v loktech než u shybu nadhmatem.",
+      "aliases": [
+        "Shyb podhmatem"
+      ]
+    },
+    "lat_pulldown": {
+      "source": {
+        "name": "Lat Pulldown",
+        "description": "A machine or cable-based vertical pull that trains the lats and upper back.",
+        "aliases": [
+          "Cable Lat Pulldown"
+        ]
+      },
+      "name": "Stahování horní kladky",
+      "description": "Svislý tahový cvik na stroji nebo kladce, který posiluje široké svaly zad a svaly horní části zad.",
+      "aliases": [
+        "Stahování kladky na záda"
+      ]
+    },
+    "barbell_row": {
+      "source": {
+        "name": "Barbell Row",
+        "description": "A horizontal pull performed by rowing a barbell toward the torso from a hinged position.",
+        "aliases": [
+          "Bent-Over Row",
+          "Bent Over Barbell Row"
+        ]
+      },
+      "name": "Přítahy velké činky v předklonu",
+      "description": "Vodorovný tahový cvik, při němž z předklonu v kyčlích přitahuješ velkou činku směrem k trupu.",
+      "aliases": [
+        "Přítahy v předklonu",
+        "Veslování s velkou činkou"
+      ]
+    },
+    "dumbbell_row": {
+      "source": {
+        "name": "Dumbbell Row",
+        "description": "A horizontal pull performed with a dumbbell, often one arm at a time.",
+        "aliases": [
+          "One-Arm Dumbbell Row",
+          "DB Row"
+        ]
+      },
+      "name": "Přítahy jednoručky",
+      "description": "Vodorovný tahový cvik s jednoručkou, často prováděný střídavě jednou paží.",
+      "aliases": [
+        "Přítahy jednoručky jednou paží",
+        "Veslování s jednoručkou"
+      ]
+    },
+    "seated_row": {
+      "source": {
+        "name": "Seated Row",
+        "description": "A cable-based horizontal pull performed from a seated position.",
+        "aliases": [
+          "Cable Row",
+          "Seated Cable Row"
+        ]
+      },
+      "name": "Přítahy kladky vsedě",
+      "description": "Vodorovný tahový cvik na kladce prováděný vsedě.",
+      "aliases": [
+        "Veslování na kladce",
+        "Veslování na kladce vsedě"
+      ]
+    },
+    "inverted_row": {
+      "source": {
+        "name": "Inverted Row",
+        "description": "A bodyweight horizontal row performed under a bar or straps.",
+        "aliases": [
+          "Body Row",
+          "Australian Pull Up"
+        ]
+      },
+      "name": "Přítahy vlastní vahou v závěsu",
+      "description": "Vodorovný tahový cvik s vlastní vahou prováděný pod hrazdou nebo na závěsných popruzích.",
+      "aliases": [
+        "Přítahy pod hrazdou",
+        "Australské shyby"
+      ]
+    },
+    "bicep_curl": {
+      "source": {
+        "name": "Bicep Curl",
+        "description": "An isolation exercise where the elbow flexes to bring a weight toward the shoulder.",
+        "aliases": [
+          "Arm Curl",
+          "Dumbbell Curl"
+        ]
+      },
+      "name": "Bicepsový zdvih",
+      "description": "Cvik zaměřený na ohybače lokte. Ohýbáním paže v lokti přibližuješ závaží směrem k rameni.",
+      "aliases": [
+        "Zdvih na biceps",
+        "Bicepsový zdvih s jednoručkou"
+      ]
+    },
+    "tricep_pushdown": {
+      "source": {
+        "name": "Tricep Pushdown",
+        "description": "A cable-based isolation exercise where the elbows extend to press the handle down.",
+        "aliases": [
+          "Triceps Pushdown",
+          "Cable Pushdown",
+          "Triceps Cable Pushdown"
+        ]
+      },
+      "name": "Stlačování kladky na triceps",
+      "description": "Cvik na kladce zaměřený na triceps. Narovnáváním paží v loktech tlačíš madlo směrem dolů.",
+      "aliases": [
+        "Tricepsové stlačování",
+        "Stlačování kladky",
+        "Stlačování horní kladky na triceps"
+      ]
+    },
+    "tricep_extension": {
+      "source": {
+        "name": "Tricep Extension",
+        "description": "An isolation exercise where the elbows extend against load, often overhead or lying down.",
+        "aliases": [
+          "Triceps Extension",
+          "Overhead Tricep Extension"
+        ]
+      },
+      "name": "Tricepsové natahování paží",
+      "description": "Cvik zaměřený na triceps, při němž proti zátěži narovnáváš paže v loktech, často nad hlavou nebo vleže.",
+      "aliases": [
+        "Tricepsová extenze",
+        "Tricepsové natahování paží nad hlavou"
+      ]
+    },
+    "leg_curl": {
+      "source": {
+        "name": "Leg Curl",
+        "description": "A machine-based hamstring isolation movement that curls the heel toward the hips.",
+        "aliases": [
+          "Hamstring Curl",
+          "Lying Leg Curl"
+        ]
+      },
+      "name": "Zakopávání na stroji",
+      "description": "Cvik na stroji zaměřený na svaly zadní strany stehen (hamstringy), při němž pokrčením kolene přibližuješ patu k hýždím.",
+      "aliases": [
+        "Zakopávání na zadní stranu stehen",
+        "Zakopávání vleže"
+      ]
+    },
+    "leg_extension": {
+      "source": {
+        "name": "Leg Extension",
+        "description": "A machine-based quadriceps isolation movement performed by extending the knees.",
+        "aliases": [
+          "Quad Extension"
+        ]
+      },
+      "name": "Předkopávání na stroji",
+      "description": "Cvik na stroji zaměřený na čtyřhlavý stehenní sval, při němž narovnáváš nohy v kolenou.",
+      "aliases": [
+        "Předkopávání na přední stranu stehen"
+      ]
+    },
+    "plank": {
+      "source": {
+        "name": "Plank",
+        "description": "An isometric core hold performed face down with the body kept rigid and straight.",
+        "aliases": [
+          "Front Plank",
+          "Forearm Plank"
+        ]
+      },
+      "name": "Prkno (plank)",
+      "description": "Statická výdrž (izometrie) pro posílení středu těla v poloze čelem k zemi. Tělo udržuješ zpevněné a v přímce.",
+      "aliases": [
+        "Čelní prkno",
+        "Prkno na předloktích"
+      ]
+    },
+    "side_plank": {
+      "source": {
+        "name": "Side Plank",
+        "description": "An isometric core hold performed on one side, training the obliques and lateral trunk stability.",
+        "aliases": []
+      },
+      "name": "Boční prkno",
+      "description": "Statická výdrž na boku zaměřená na šikmé břišní svaly a stabilitu trupu ve směru do stran.",
+      "aliases": []
+    },
+    "crunch": {
+      "source": {
+        "name": "Crunch",
+        "description": "A short-range abdominal flexion movement performed from the floor.",
+        "aliases": [
+          "Ab Crunch"
+        ]
+      },
+      "name": "Zkracovačky",
+      "description": "Cvik na břišní svaly prováděný na zemi, při němž v krátkém rozsahu zakulacuješ trup.",
+      "aliases": [
+        "Břišní zkracovačky"
+      ]
+    },
+    "sit_up": {
+      "source": {
+        "name": "Sit Up",
+        "description": "A longer-range abdominal movement where the torso rises from the floor toward seated.",
+        "aliases": [
+          "Sit-Up"
+        ]
+      },
+      "name": "Sed-leh",
+      "description": "Cvik na břišní svaly s delším rozsahem pohybu. Zvedáš trup ze země směrem do sedu.",
+      "aliases": [
+        "Sedy-lehy"
+      ]
+    },
+    "leg_raise": {
+      "source": {
+        "name": "Leg Raise",
+        "description": "An abdominal exercise where the legs are raised under control to challenge the lower trunk and hip flexors.",
+        "aliases": [
+          "Lying Leg Raise",
+          "Hanging Leg Raise"
+        ]
+      },
+      "name": "Zvedání nohou",
+      "description": "Cvik na břišní svaly, při němž kontrolovaně zvedáš nohy a zatěžuješ spodní část trupu a ohybače kyčlí.",
+      "aliases": [
+        "Zvedání nohou vleže",
+        "Zvedání nohou ve visu"
+      ]
+    },
+    "farmer_carry": {
+      "source": {
+        "name": "Farmer Carry",
+        "description": "A loaded carry where weights are held at the sides while walking for distance or time.",
+        "aliases": [
+          "Farmer Walk",
+          "Farmer's Walk"
+        ]
+      },
+      "name": "Farmářská chůze",
+      "description": "Chůze se závažím drženým podél těla, prováděná na určenou vzdálenost nebo po stanovenou dobu.",
+      "aliases": [
+        "Farmářská chůze se závažím",
+        "Farmářská chůze (farmer's walk)"
+      ]
+    },
+    "sled_push": {
+      "source": {
+        "name": "Sled Push",
+        "description": "A conditioning drill where a weighted sled is driven forward with the legs and upper body.",
+        "aliases": [
+          "Prowler Push"
+        ]
+      },
+      "name": "Tlačení zátěžových saní",
+      "description": "Kondiční cvik, při němž nohama a horní částí těla tlačíš zatížené saně vpřed.",
+      "aliases": [
+        "Tlačení posilovacích saní (prowler)"
+      ]
+    },
+    "box_jump": {
+      "source": {
+        "name": "Box Jump",
+        "description": "A plyometric jump onto an elevated box that trains lower-body power.",
+        "aliases": []
+      },
+      "name": "Výskok na bednu",
+      "description": "Výbušný skok (plyometrie) na vyvýšenou bednu, který rozvíjí výbušnou sílu dolních končetin.",
+      "aliases": []
+    },
+    "burpee": {
+      "source": {
+        "name": "Burpee",
+        "description": "A full-body conditioning exercise combining a squat, plank or push-up position, and a jump.",
+        "aliases": []
+      },
+      "name": "Angličák (burpee)",
+      "description": "Kondiční cvik pro celé tělo, který kombinuje dřep, přechod do prkna nebo polohy pro klik a výskok.",
+      "aliases": []
+    },
+    "run": {
+      "source": {
+        "name": "Run",
+        "description": "Steady or variable pace running used for conditioning, endurance, and general fitness.",
+        "aliases": [
+          "Running",
+          "Jog"
+        ]
+      },
+      "name": "Běh",
+      "description": "Běh stálým nebo proměnlivým tempem pro rozvoj kondice, vytrvalosti a všeobecné tělesné zdatnosti.",
+      "aliases": [
+        "Běhání",
+        "Klus"
+      ]
+    },
+    "sprint": {
+      "source": {
+        "name": "Sprint",
+        "description": "Short maximal or near-maximal running efforts used to train speed and power.",
+        "aliases": []
+      },
+      "name": "Sprint",
+      "description": "Krátké běžecké úseky s maximálním nebo téměř maximálním úsilím, určené k rozvoji rychlosti a výbušnosti.",
+      "aliases": []
+    },
+    "treadmill": {
+      "source": {
+        "name": "Treadmill",
+        "description": "Running or walking performed on a treadmill, often used for controlled indoor conditioning.",
+        "aliases": [
+          "Treadmill Running"
+        ]
+      },
+      "name": "Chůze nebo běh na běžeckém pásu",
+      "description": "Běh nebo chůze na běžeckém pásu, často využívané pro kondiční trénink v kontrolovaných podmínkách uvnitř.",
+      "aliases": [
+        "Běh na pásu"
+      ]
+    },
+    "rowing_machine": {
+      "source": {
+        "name": "Rowing Machine",
+        "description": "A full-body cardio movement performed on a rowing machine using repeated drive and recovery strokes.",
+        "aliases": [
+          "Rowing Ergometer",
+          "Indoor Rowing",
+          "Row Erg"
+        ]
+      },
+      "name": "Veslování na trenažéru",
+      "description": "Vytrvalostní pohyb celého těla na veslařském trenažéru, založený na opakování záběru a návratu do výchozí polohy.",
+      "aliases": [
+        "Veslařský ergometr",
+        "Veslování uvnitř",
+        "Veslařský trenažér"
+      ]
+    },
+    "stationary_bike": {
+      "source": {
+        "name": "Stationary Bike",
+        "description": "Cycling performed on a stationary bike for steady-state or interval conditioning.",
+        "aliases": [
+          "Exercise Bike",
+          "Indoor Bike",
+          "Bike"
+        ]
+      },
+      "name": "Jízda na rotopedu",
+      "description": "Jízda na stacionárním kole v souvislém tempu nebo formou intervalového kondičního tréninku.",
+      "aliases": [
+        "Rotoped",
+        "Stacionární kolo",
+        "Cyklistický trenažér"
+      ]
+    },
+    "jump_rope": {
+      "source": {
+        "name": "Jump Rope",
+        "description": "A conditioning drill where the athlete repeatedly jumps a rope under the feet.",
+        "aliases": [
+          "Skipping",
+          "Skipping Rope"
+        ]
+      },
+      "name": "Skákání přes švihadlo",
+      "description": "Kondiční cvik, při němž opakovaně přeskakuješ švihadlo vedené pod chodidly.",
+      "aliases": [
+        "Přeskoky přes švihadlo",
+        "Švihadlo"
+      ]
+    },
+    "swimming": {
+      "source": {
+        "name": "Swimming",
+        "description": "A full-body cardio activity performed in water, commonly measured by distance or time.",
+        "aliases": []
+      },
+      "name": "Plavání",
+      "description": "Vytrvalostní aktivita celého těla ve vodě, běžně měřená vzdáleností nebo časem.",
+      "aliases": []
+    },
+    "elliptical": {
+      "source": {
+        "name": "Elliptical",
+        "description": "A low-impact cardio modality performed on an elliptical machine using repeated leg and arm motion.",
+        "aliases": [
+          "Elliptical Trainer",
+          "Cross Trainer"
+        ]
+      },
+      "name": "Cvičení na eliptickém trenažéru",
+      "description": "Kondiční aktivita na eliptickém trenažéru s malými nárazy na pohybový aparát, využívající opakovaný pohyb nohou a paží.",
+      "aliases": [
+        "Eliptický trenažér",
+        "Crossový trenažér"
+      ]
+    }
+  }
+}

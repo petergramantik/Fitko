@@ -1,11 +1,13 @@
+import {useLanguage} from "../../components/ContentLanguage";
 import {useEffect,useState} from "react";
 import {Download,Share2,Copy} from "lucide-react";
 import {AppModal} from "../../components/AppDialog";
 import {makeWorkoutShare,shareFile,saveShareFile,workoutShareText,type ShareItem} from "../../domain/workoutShare";
 export function ShareWorkoutDialog({title,selected,all,onClose}:{title:string;selected:ShareItem;all:ShareItem[];onClose:()=>void}){
+ const {content}=useLanguage();
  const [group,setGroup]=useState(false),[prepared,setPrepared]=useState<{key:boolean;file:File;text:string}>(),[message,setMessage]=useState(""),[error,setError]=useState("");
  const items=group?all:[selected];
- useEffect(()=>{let alive=true;setPrepared(undefined);setError("");setMessage("");void makeWorkoutShare(items).then(bundle=>{if(alive)setPrepared({key:group,file:shareFile(bundle,title),text:workoutShareText(items)});}).catch(e=>{if(alive)setError(e instanceof Error?e.message:String(e));});return()=>{alive=false;};},[group,selected,all,title]);
+ useEffect(()=>{let alive=true;setPrepared(undefined);setError("");setMessage("");void makeWorkoutShare(items).then(bundle=>{if(alive)setPrepared({key:group,file:shareFile(bundle,title),text:workoutShareText(items,content.name)});}).catch(e=>{if(alive)setError(e instanceof Error?e.message:String(e));});return()=>{alive=false;};},[group,selected,all,title,content]);
  const file=prepared?.key===group?prepared.file:undefined,text=prepared?.key===group?prepared.text:undefined;
  const canShare=(()=>{try{return !!file&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]});}catch{return false;}})();
  async function nativeShare(){if(!file||!canShare)return;try{await navigator.share({files:[file],title});setMessage("Soubor předán ke sdílení.");}catch(e){if(e instanceof Error&&e.name==="AbortError")return;setError("Přímé sdílení se nezdařilo. Ulož soubor a odešli jej ručně.");}}

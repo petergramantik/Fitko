@@ -1,0 +1,415 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "fedb_tricep_side_stretch": {
+      "source": {
+        "name": "Tricep Side Stretch",
+        "description": "Bring right arm across your body and over your left shoulder, holding your elbow with your left hand, until you feel a stretch in your tricep. Then repeat for your other arm."
+      },
+      "name": "Protažení tricepsu napříč tělem",
+      "description": "Přesuň pravou paži napříč před tělem přes levé rameno a levou rukou si přidržuj loket, až ucítíš protažení svalu na zadní straně paže (tricepsu). Pak zopakuj druhou paží."
+    },
+    "fedb_triceps_overhead_extension_with_rope": {
+      "source": {
+        "name": "Triceps Overhead Extension with Rope",
+        "description": "Attach a rope to a low pulley. After selecting an appropriate weight, grasp the rope with both hands and face away from the cable.\nPosition your hands behind your head with your elbows point straight up. Your elbows should start out flexed, and you can stagger your stance and lean gently away from the machine to create greater stability. This will be your starting position.\nTo perform the movement, extend through the elbow while keeping the upper arm in position, raising your hands above your head.\nSqueeze your triceps at the top of the movement, and slowly lower the weight back to the start position."
+      },
+      "name": "Tricepsové natahování paží nad hlavou s lanem",
+      "description": "Připevni lano ke spodní kladce. Zvol vhodnou zátěž, uchop lano oběma rukama a otoč se zády k lanku. Ruce dej za hlavu, lokty nasměruj přímo vzhůru. Na začátku měj lokty pokrčené. Pro větší stabilitu můžeš jednu nohu předsunout a mírně se naklonit směrem od stroje. To je výchozí poloha. Natahuj paže v loktech, nadloktí nech na místě a zvedej ruce nad hlavu. Nahoře zatni svaly na zadní straně paží (tricepsy) a pomalu spusť zátěž zpět do výchozí polohy."
+    },
+    "fedb_triceps_pushdown": {
+      "source": {
+        "name": "Triceps Pushdown",
+        "description": "Attach a straight or angled bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.\nStanding upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. This is your starting position.\nUsing the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.\nAfter a second hold at the contracted position, bring the bar slowly up to the starting point. Breathe in as you perform this step.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Tricepsové stlačování horní kladky",
+      "description": "Připevni k horní kladce rovnou nebo zalomenou tyč a uchop ji nadhmatem (dlaně dolů) na šířku ramen. Stůj zpříma s rovným trupem ve velmi mírném předklonu. Nadloktí přitáhni k tělu kolmo k podlaze. Předloktí při držení tyče směřují vzhůru ke kladce. To je výchozí poloha. S výdechem silou svalů na zadní straně paží (tricepsů) stlač tyč dolů až k dotyku přední strany stehen a úplnému natažení paží kolmo k podlaze. Nadloktí nech stále nehybně u trupu, pohybuj jen předloktími. Vydrž sekundu ve stažení a s nádechem pomalu vrať tyč vzhůru do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_triceps_pushdown_rope_attachment": {
+      "source": {
+        "name": "Triceps Pushdown - Rope Attachment",
+        "description": "Attach a rope attachment to a high pulley and grab with a neutral grip (palms facing each other).\nStanding upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the rope with the palms facing each other. This is your starting position.\nUsing the triceps, bring the rope down as you bring each side of the rope to the side of your thighs. At the end of the movement the arms are fully extended and perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.\nAfter holding for a second, at the contracted position, bring the rope slowly up to the starting point. Breathe in as you perform this step.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Tricepsové stlačování horní kladky s lanem",
+      "description": "Připevni k horní kladce lano a uchop ho neutrálním úchopem (dlaně k sobě). Stůj zpříma s rovným trupem ve velmi mírném předklonu. Nadloktí přitáhni k tělu kolmo k podlaze. Předloktí při držení lana dlaněmi k sobě směřují vzhůru ke kladce. To je výchozí poloha. S výdechem silou svalů na zadní straně paží (tricepsů) stlač lano dolů a veď každý konec vedle příslušného stehna. Na konci pohybu jsou paže úplně natažené kolmo k podlaze. Nadloktí nech stále nehybně u trupu, pohybuj jen předloktími. Vydrž sekundu ve stažení a s nádechem pomalu vrať lano vzhůru do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_triceps_pushdown_v_bar_attachment": {
+      "source": {
+        "name": "Triceps Pushdown - V-Bar Attachment",
+        "description": "Attach a V-Bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.\nStanding upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. The thumbs should be higher than the small finger. This is your starting position.\nUsing the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.\nAfter a second hold at the contracted position, bring the V-Bar slowly up to the starting point. Breathe in as you perform this step.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Tricepsové stlačování horní kladky s tyčí ve tvaru V",
+      "description": "Připevni k horní kladce tyč ve tvaru V a uchop ji nadhmatem (dlaně dolů) na šířku ramen. Stůj zpříma s rovným trupem ve velmi mírném předklonu. Nadloktí přitáhni k tělu kolmo k podlaze. Předloktí při držení tyče směřují vzhůru ke kladce. Palce měj výš než malíčky. To je výchozí poloha. S výdechem silou svalů na zadní straně paží (tricepsů) stlač tyč dolů až k dotyku přední strany stehen a úplnému natažení paží kolmo k podlaze. Nadloktí nech stále nehybně u trupu, pohybuj jen předloktími. Vydrž sekundu ve stažení a s nádechem pomalu vrať tyč vzhůru do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_triceps_stretch": {
+      "source": {
+        "name": "Triceps Stretch",
+        "description": "Reach your hand behind your head, grasp your elbow and gently pull. Hold for 10 to 20 seconds, then switch sides."
+      },
+      "name": "Protažení tricepsu",
+      "description": "Sáhni rukou za hlavu, uchop loket a jemně zatáhni. Vydrž 10 až 20 sekund a pak vystřídej strany."
+    },
+    "fedb_tuck_crunch": {
+      "source": {
+        "name": "Tuck Crunch",
+        "description": "To begin, lie down on the floor or an exercise mat with your back pressed against the floor. Your arms should be lying across your sides with the palms facing down.\nYour legs should be crossed by wrapping one ankle around the other. Slowly elevate your legs up in the air until your thighs are perpendicular to the floor with a slight bend at the knees. Note: Your knees and toes should be parallel to the floor as opposed to the thighs.\nMove your arms from the floor and cross them so they are resting on your chest. This is the starting position.\nWhile keeping your lower back pressed against the floor, slowly lift your torso. Remember to exhale while perform this part of the exercise.\nSlowly begin to lower your torso back down to the starting position while inhaling.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zkracovačky se zvednutýma překříženýma nohama",
+      "description": "Lehni si na podlahu nebo cvičební podložku a přitiskni záda k podlaze. Paže polož podél těla dlaněmi dolů. Překřiž nohy zaklesnutím jednoho kotníku za druhý. S mírně pokrčenými koleny pomalu zvedej nohy, až budou stehna kolmo k podlaze. Podle zdroje mají být kolena a špičky na rozdíl od stehen rovnoběžně s podlahou. Tento nejasný pokyn vyžaduje odbornou revizi. Zvedni paže z podlahy a polož je křížem na hrudník. To je výchozí poloha. Bedra drž přitisknutá k podlaze a s výdechem pomalu zvedej trup. S nádechem ho pomalu spusť zpět do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_two_arm_dumbbell_preacher_curl": {
+      "source": {
+        "name": "Two-Arm Dumbbell Preacher Curl",
+        "description": "Grab a dumbbell with each arm and place the upper arms on top of the preacher bench or the incline bench. The dumbbell should be held at shoulder length. This will be your starting position.\nAs you breathe in, slowly lower the dumbbells until your upper arm is extended and the biceps is fully stretched.\nAs you exhale, use the biceps to curl the weights up until your biceps is fully contracted and the dumbbells are at shoulder height.\nSqueeze the biceps hard for a second at the contracted position and repeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsové zdvihy oběma rukama s jednoručkami na Scottově lavici",
+      "description": "Vezmi do každé ruky jednoručku a opři nadloktí o horní plochu Scottovy nebo šikmé lavice. Činky drž u ramen. To je výchozí poloha. S nádechem pomalu spouštěj činky, až se paže natáhnou a bicepsy úplně protáhnou. Zdroj mluví o natažení samotného nadloktí při jeho opření, což vyžaduje odborné upřesnění. S výdechem zvedej činky ohýbáním paží silou bicepsů, až budou bicepsy úplně stažené a činky ve výšce ramen. Na sekundu bicepsy silně zatni a proveď doporučený počet opakování."
+    },
+    "fedb_two_arm_kettlebell_clean": {
+      "source": {
+        "name": "Two-Arm Kettlebell Clean",
+        "description": "Place two kettlebells between your feet. To get in the starting position, push your butt back and look straight ahead.\nClean the kettlebells to your shoulders by extending through the legs and hips as you raise the kettlebells towards your shoulders. Rotate your wrists as you do so.\nLower the kettlebells back to the starting position and repeat."
+      },
+      "name": "Přemístění dvou kettlebellů k ramenům",
+      "description": "Polož dva kettlebelly mezi chodidla. Do výchozí polohy se nastav posunutím hýždí vzad a pohledem přímo před sebe. Přemísti kettlebelly k ramenům tak, že při jejich zvedání k ramenům napneš nohy a napřímíš se v kyčlích. Přitom otoč zápěstí. Spusť kettlebelly do výchozí polohy a opakuj."
+    },
+    "fedb_two_arm_kettlebell_jerk": {
+      "source": {
+        "name": "Two-Arm Kettlebell Jerk",
+        "description": "Clean two kettlebells to your shoulders. Clean the kettlebells to your shoulders by extending through the legs and hips as you swing the kettlebells towards your shoulders. Rotate your wrists as you do so, so that the palms face forward. Squat down a few inches and reverse the motion rapidly driving both kettlebells overhead. Immediately after the initial push, squat down again and get under the kettlebells. Once the kettlebells are locked out, stand upright to complete the exercise."
+      },
+      "name": "Výraz se dvěma kettlebelly",
+      "description": "Přemísti dva kettlebelly k ramenům. Při švihu kettlebellů k ramenům napni nohy a napřim se v kyčlích. Zápěstí přitom otoč dlaněmi vpřed. Klesni do dřepu o několik centimetrů (několik palců) a rychle obrať směr, abys vyrazil oba kettlebelly nad hlavu. Ihned po počátečním odrazu znovu klesni do dřepu pod kettlebelly. Jakmile je zafixuješ v propnutých pažích, dokonči cvik napřímením do stoje. Technika podřepu pod zátěží vyžaduje odborné posouzení."
+    },
+    "fedb_two_arm_kettlebell_military_press": {
+      "source": {
+        "name": "Two-Arm Kettlebell Military Press",
+        "description": "Clean two kettlebells to your shoulders. Clean the kettlebells to your shoulders by extending through the legs and hips as you swing the kettlebells towards your shoulders. Rotate your wrists as you do so, so that the palms face forward.\nPress the kettlebells up and out. As the kettlebells pass your head, lean into the weights so that the kettlebells are racked behind your head. Make sure to contract your lats, butt, and stomach for added stability."
+      },
+      "name": "Tlak se dvěma kettlebelly ve stoji (military press)",
+      "description": "Přemísti dva kettlebelly k ramenům. Při švihu kettlebellů k ramenům napni nohy a napřim se v kyčlích. Zápěstí přitom otoč dlaněmi vpřed. Vytlač kettlebelly nahoru a do stran. Když míjejí hlavu, podle zdroje se nakloň do zátěže, aby kettlebelly spočinuly za hlavou. Tato poloha vyžaduje odborné ověření. Pro větší stabilitu zatni široké svaly zádové, hýždě a břicho."
+    },
+    "fedb_two_arm_kettlebell_row": {
+      "source": {
+        "name": "Two-Arm Kettlebell Row",
+        "description": "Place two kettlebells in front of your feet. Bend your knees slightly and then push your butt out as much as possible as you bend over to get in the starting position.\nGrab both kettlebells and pull them to your stomach, retracting your shoulder blades and flexing the elbows. Keep your back straight. Lower and repeat."
+      },
+      "name": "Přítahy dvou kettlebellů v předklonu",
+      "description": "Polož dva kettlebelly před chodidla. Mírně pokrč kolena a při předklonu do výchozí polohy vysuň hýždě co nejvíc dozadu. Uchop oba kettlebelly a přitáhni je k břichu stažením lopatek k sobě a pokrčením loktů. Záda drž rovně. Spusť kettlebelly a opakuj."
+    },
+    "fedb_underhand_cable_pulldowns": {
+      "source": {
+        "name": "Underhand Cable Pulldowns",
+        "description": "Sit down on a pull-down machine with a wide bar attached to the top pulley. Adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.\nGrab the pull-down bar with the palms facing your torso (a supinated grip). Make sure that the hands are placed closer than the shoulder width.\nAs you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.\nAs you breathe out, pull the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the fully contracted position and keep the elbows close to your body. The upper torso should remain stationary as your bring the bar to you and only the arms should move. The forearms should do no other work other than hold the bar.\nAfter a second on the contracted position, while breathing in, slowly bring the bar back to the starting position when your arms are fully extended and the lats are fully stretched.\nRepeat this motion for the prescribed amount of repetitions."
+      },
+      "name": "Stahování horní kladky podhmatem",
+      "description": "Sedni si na stroj se širokou tyčí na horní kladce. Nastav opěrku kolen podle své výšky. Opěrky brání tomu, aby tě odpor připojený k tyči zvedal. Uchop tyč dlaněmi k trupu (podhmatem) užším než ramena. V této šířce ji drž v obou natažených pažích před sebou, nakloň trup asi o 30° dozadu, prohni se v bedrech a vypni hrudník. Rozsah prohnutí podle zdroje vyžaduje odbornou kontrolu. To je výchozí poloha. S výdechem stáhni ramena a nadloktí dolů a dozadu, až se tyč dotkne horní části hrudníku. V úplném stažení se soustřeď na zatnutí zádových svalů a lokty drž u těla. Při přitahování tyče drž horní část trupu nehybně a pohybuj jen pažemi. Předloktí mají pouze držet tyč. Po sekundě ve stažení s nádechem pomalu vrať tyč do výchozí polohy s úplně nataženými pažemi a plně protaženými širokými svaly zádovými. Proveď předepsaný počet opakování."
+    },
+    "fedb_upper_back_leg_grab": {
+      "source": {
+        "name": "Upper Back-Leg Grab",
+        "description": "While seated, bend forward to hug your thighs from underneath with both arms.\nKeep your knees together and your legs extended out as you bring your chest down to your knees. You can also stretch your middle back by pulling your back away from your knees as your hugging them."
+      },
+      "name": "Protažení horní části zad s obejmutím nohou",
+      "description": "Vsedě se předkloň a oběma pažemi obejmi stehna zespodu. Při spouštění hrudníku ke kolenům nech kolena u sebe a nohy natažené. Můžeš také protáhnout střed zad tím, že při objímání kolen táhneš záda od nich."
+    },
+    "fedb_upper_back_stretch": {
+      "source": {
+        "name": "Upper Back Stretch",
+        "description": "Clasp fingers together with your thumbs pointing down, round your shoulders as you reach your hands forward."
+      },
+      "name": "Protažení horní části zad",
+      "description": "Propleť prsty s palci směřujícími dolů a při natahování rukou vpřed zakulať ramena."
+    },
+    "fedb_upright_barbell_row": {
+      "source": {
+        "name": "Upright Barbell Row",
+        "description": "Grasp a barbell with an overhand grip that is slightly less than shoulder width. The bar should be resting on the top of your thighs with your arms extended and a slight bend in your elbows. Your back should also be straight. This will be your starting position.\nNow exhale and use the sides of your shoulders to lift the bar, raising your elbows up and to the side. Keep the bar close to your body as you raise it. Continue to lift the bar until it nearly touches your chin. Tip: Your elbows should drive the motion, and should always be higher than your forearms. Remember to keep your torso stationary and pause for a second at the top of the movement.\nLower the bar back down slowly to the starting position. Inhale as you perform this portion of the movement.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Přítahy velké činky k bradě",
+      "description": "Uchop činku nadhmatem o něco užším než ramena. Osu opři o horní část stehen s nataženými pažemi a mírně pokrčenými lokty. Záda drž rovně. To je výchozí poloha. S výdechem zvedej činku silou bočních částí ramen, lokty zvedej nahoru a do stran. Činku veď blízko těla, až se téměř dotkne brady. Pohyb veď lokty, které mají být stále výš než předloktí. Trup drž bez pohybu a nahoře se na sekundu zastav. S nádechem pomalu spusť činku zpět do výchozí polohy. Proveď doporučený počet opakování. Rozsah přítahu podle zdroje vyžaduje odborné posouzení."
+    },
+    "fedb_upright_cable_row": {
+      "source": {
+        "name": "Upright Cable Row",
+        "description": "Grasp a straight bar cable attachment that is attached to a low pulley with a pronated (palms facing your thighs) grip that is slightly less than shoulder width. The bar should be resting on top of your thighs. Your arms should be extended with a slight bend at the elbows and your back should be straight. This will be your starting position.\nUse your side shoulders to lift the cable bar as you exhale. The bar should be close to the body as you move it up. Continue to lift it until it nearly touches your chin. Tip: Your elbows should drive the motion. As you lift the bar, your elbows should always be higher than your forearms. Also, keep your torso stationary and pause for a second at the top of the movement.\nLower the bar back down slowly to the starting position. Inhale as you perform this portion of the movement.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Přítahy spodní kladky k bradě",
+      "description": "Uchop rovnou tyč spodní kladky nadhmatem (dlaně ke stehnům) o něco užším než ramena. Opři tyč o horní část stehen. Paže nech natažené s mírně pokrčenými lokty a záda rovná. To je výchozí poloha. S výdechem zvedej tyč silou bočních částí ramen. Veď ji blízko těla, až se téměř dotkne brady. Pohyb veď lokty, které mají být stále výš než předloktí. Trup drž bez pohybu a nahoře se na sekundu zastav. S nádechem pomalu spusť tyč zpět do výchozí polohy. Proveď doporučený počet opakování. Rozsah přítahu podle zdroje vyžaduje odborné posouzení."
+    },
+    "fedb_upright_row_with_bands": {
+      "source": {
+        "name": "Upright Row - With Bands",
+        "description": "To begin, stand on an exercise band so that tension begins at arm's length. Grasp the handles using a pronated (palms facing your thighs) grip that is slightly less than shoulder width. The handles should be resting on top of your thighs. Your arms should be extended with a slight bend at the elbows and your back should be straight. This will be your starting position.\nUse your side shoulders to lift the handles as you exhale. The handles should be close to the body as you move them up. Continue to lift the handles until they nearly touches your chin. Tip: Your elbows should drive the motion. As you lift the handles, your elbows should always be higher than your forearms. Also, keep your torso stationary and pause for a second at the top of the movement.\nLower the handles back down slowly to the starting position. Inhale as you perform this portion of the movement.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Přítahy odporové gumy k bradě",
+      "description": "Stoupni si na odporovou gumu tak, aby se začínala napínat už při natažených pažích. Uchop madla nadhmatem (dlaně ke stehnům) o něco užším než ramena. Opři je o horní část stehen. Paže nech natažené s mírně pokrčenými lokty a záda rovná. To je výchozí poloha. S výdechem zvedej madla silou bočních částí ramen. Veď je blízko těla, až se téměř dotknou brady. Pohyb veď lokty, které mají být stále výš než předloktí. Trup drž bez pohybu a nahoře se na sekundu zastav. S nádechem pomalu spusť madla zpět do výchozí polohy. Proveď doporučený počet opakování. Rozsah přítahu podle zdroje vyžaduje odborné posouzení."
+    },
+    "fedb_upward_stretch": {
+      "source": {
+        "name": "Upward Stretch",
+        "description": "Extend both hands straight above your head, palms touching.\nSlowly push your hands up and back, keeping your back straight."
+      },
+      "name": "Protažení vzhůru",
+      "description": "Natáhni obě ruce přímo nad hlavu a spoj dlaně. S rovnými zády pomalu tlač ruce vzhůru a dozadu."
+    },
+    "fedb_v_bar_pulldown": {
+      "source": {
+        "name": "V-Bar Pulldown",
+        "description": "Sit down on a pull-down machine with a V-Bar attached to the top pulley.\nAdjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.\nGrab the V-bar with the palms facing each other (a neutral grip). Stick your chest out and lean yourself back slightly (around 30-degrees) in order to better engage the lats. This will be your starting position.\nUsing your lats, pull the bar down as you squeeze your shoulder blades. Continue until your chest nearly touches the V-bar. Exhale as you execute this motion. Tip: Keep the torso stationary throughout the movement.\nAfter a second hold on the contracted position, slowly bring the bar back to the starting position as you breathe in.\nRepeat for the prescribed number of repetitions."
+      },
+      "name": "Stahování horní kladky s madlem ve tvaru V",
+      "description": "Sedni si na stroj s madlem ve tvaru V na horní kladce. Nastav opěrku kolen podle své výšky. Opěrky brání tomu, aby tě odpor připojený k madlu zvedal. Uchop madlo dlaněmi k sobě (neutrálním úchopem). Vypni hrudník a pro lepší zapojení širokých svalů zádových se mírně nakloň dozadu (asi o 30°). To je výchozí poloha. S výdechem stáhni madlo silou širokých svalů zádových dolů a stáhni lopatky k sobě. Pokračuj, až se hrudník téměř dotkne madla. Trup drž po celou dobu nehybně. Vydrž sekundu ve stažení a s nádechem pomalu vrať madlo do výchozí polohy. Proveď předepsaný počet opakování."
+    },
+    "fedb_v_bar_pullup": {
+      "source": {
+        "name": "V-Bar Pullup",
+        "description": "Start by placing the middle of the V-bar in the middle of the pull-up bar (assuming that the pull-up station you are using does not have neutral grip handles). The V-Bar handles will be facing down so that you can hang from the pull-up bar through the use of the handles.\nOnce you securely place the V-bar, take a hold of the bar from each side and hang from it. Stick your chest out and lean yourself back slightly in order to better engage the lats. This will be your starting position.\nUsing your lats, pull your torso up while leaning your head back slightly so that you do not hit yourself with the chin-up bar. Continue until your chest nearly touches the V-bar. Exhale as you execute this motion.\nAfter a second hold on the contracted position, slowly lower your body back to the starting position as you breathe in.\nRepeat for the prescribed number of repetitions."
+      },
+      "name": "Shyby s madlem ve tvaru V",
+      "description": "Pokud hrazda nemá úchyty pro držení dlaněmi k sobě (neutrální úchop), polož střed madla ve tvaru V na střed hrazdy. Rukojeti směřují dolů, aby ses za ně mohl zavěsit na hrazdu. Po bezpečném umístění madla ho uchop z obou stran a zavěs se. Bezpečnost tohoto upevnění vyžaduje odborné ověření. Vypni hrudník a pro lepší zapojení širokých svalů zádových se mírně nakloň dozadu. To je výchozí poloha. S výdechem vytáhni trup silou širokých svalů zádových vzhůru a mírně zakloň hlavu, aby ses neuhodil o hrazdu. Pokračuj, až se hrudník téměř dotkne madla. Vydrž sekundu ve stažení a s nádechem pomalu spusť tělo do výchozí polohy. Proveď předepsaný počet opakování."
+    },
+    "fedb_vertical_swing": {
+      "source": {
+        "name": "Vertical Swing",
+        "description": "Allow the dumbbell to hang at arms length between your legs, holding it with both hands. Keep your back straight and your head up.\nSwing the dumbbell between your legs, flexing at the hips and bending the knees slightly.\nPowerfully reverse the motion by extending at the hips, knees, and ankles to propel yourself upward, swinging the dumbbell over your head.\nAs you land, absorb the impact through your legs and draw the dumbbell to your torso before the next repetition."
+      },
+      "name": "Svislý švih s jednoručkou",
+      "description": "Drž jednoručku oběma rukama a nech ji viset v natažených pažích mezi nohama. Záda drž rovně a hlavu nahoře. Švihni činkou mezi nohy, ohni se v kyčlích a mírně pokrč kolena. Prudce obrať pohyb napřímením v kyčlích, kolenou a kotnících, abys vyskočil a švihl činkou nad hlavu. Při dopadu ztlum náraz nohama a před dalším opakováním přitáhni činku k trupu. Výskok se švihem zátěže nad hlavu vyžaduje odbornou revizi."
+    },
+    "fedb_walking_treadmill": {
+      "source": {
+        "name": "Walking, Treadmill",
+        "description": "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.\nTreadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      },
+      "name": "Chůze na běžeckém pásu",
+      "description": "Nastup na běžecký pás a vyber z nabídky požadovanou možnost. Většina pásů má ruční nastavení nebo můžeš spustit program. Obvykle lze zadat věk a hmotnost pro odhad spálených kalorií při cvičení. Změnou sklonu upravíš intenzitu tréninku. Podle zdroje jsou pásy praktické, prospívají srdci a cévám a obvykle znamenají menší otřesy než chůze venku. Choď středním až rychlým tempem, nikoli volně. Podle zdroje při chůzi kvůli nižší intenzitě nespálíš tolik kalorií jako při některých jiných činnostech, přesto je velmi přínosná. U člověka o hmotnosti asi 68 kg (150 lb) zdroj odhaduje za 30 minut chůze rychlostí asi 6,4 km/h (4 míle za hodinu) výdej kolem 175 kcal oproti 450 kcal při dvojnásobně rychlém běhu. Při chůzi udržuj správné držení těla a madel se drž jen v případě potřeby, například při sestupování nebo kontrole tepu."
+    },
+    "fedb_weighted_ball_hyperextension": {
+      "source": {
+        "name": "Weighted Ball Hyperextension",
+        "description": "To begin, lie down on an exercise ball with your torso pressing against the ball and parallel to the floor. The ball of your feet should be pressed against the floor to help keep you balanced. Place a weighted plate under your chin or behind your neck. This is the starting position.\nSlowly raise your torso up by bending at the waist and lower back. Remember to exhale during this movement.\nHold the contraction on your lower back for a second and lower your torso back down to the starting position while inhaling.\nRepeat for the recommended amount of repetitions prescribed in your program."
+      },
+      "name": "Záklony na cvičebním míči se zátěží (hyperextenze)",
+      "description": "Lehni si na cvičební míč tak, aby se o něj trup opíral rovnoběžně s podlahou. Pro rovnováhu tlač bříšky chodidel do podlahy. Podle zdroje umísti kotouč pod bradu nebo za krk. To je výchozí poloha. S výdechem pomalu zvedej trup pohybem v pase a bedrech. Zdroj mluví o ohýbání při zvedání. Směr pohybu i umístění zátěže u krku vyžadují odbornou revizi. Vydrž sekundu se zatnutými bederními svaly a s nádechem spusť trup zpět do výchozí polohy. Proveď doporučený počet opakování předepsaný v programu."
+    },
+    "fedb_weighted_ball_side_bend": {
+      "source": {
+        "name": "Weighted Ball Side Bend",
+        "description": "To begin, lie down on an exercise ball with your left side of the torso (waist, hips and shoulder) pressed against the ball.\nYour feet should be on the floor while your legs are crossed and hanging from the ball. Hold a weighted plate with your right hand directly to the right side of your head. Tip: Make sure the smooth side of the plate is resting against your head.\nPlace your left arm across your torso so that your palm is on your obliques. There should be a right angle between your left forearm and upper arm. This is the starting position.\nRaise the side of your torso up by laterally flexing at the waist while exhaling.\nHold the contraction for a second and slowly lower yourself back down to the starting position while inhaling.\nRepeat for the recommended amount of repetitions.\nSwitch sides and repeat the exercise."
+      },
+      "name": "Úklony na cvičebním míči se zátěží",
+      "description": "Lehni si na cvičební míč a opři o něj levou stranu trupu (pas, kyčel a rameno). Překřížené nohy nech viset z míče s chodidly na podlaze. Podle zdroje drž pravou rukou kotouč přímo u pravé strany hlavy. Hladkou stranu kotouče opři o hlavu. Tlak kotouče na hlavu vyžaduje odborné posouzení. Levou paži polož napříč přes trup s dlaní na šikmých břišních svalech. Levé předloktí a nadloktí mají svírat pravý úhel. To je výchozí poloha. S výdechem zvedni bok trupu úklonem v pase. Vydrž sekundu ve stažení a s nádechem se pomalu spusť zpět do výchozí polohy. Proveď doporučený počet opakování. Vystřídej strany a cvik zopakuj."
+    },
+    "fedb_weighted_bench_dip": {
+      "source": {
+        "name": "Weighted Bench Dip",
+        "description": "For this exercise you will need to place a bench behind your back and another one in front of you. With the benches perpendicular to your body, hold on to one bench on its edge with the hands close to your body, separated at shoulder width. Your arms should be fully extended.\nThe legs will be extended forward on top of the other bench. Your legs should be parallel to the floor while your torso is to be perpendicular to the floor. Have your partner place the dumbbell on your lap. Note: This exercise is best performed with a partner as placing the weight on your lap can be challenging and cause injury without assistance. This will be your starting position.\nSlowly lower your body as you inhale by bending at the elbows until you lower yourself far enough to where there is an angle slightly smaller than 90 degrees between the upper arm and the forearm. Tip: Keep the elbows as close as possible throughout the movement. Forearms should always be pointing down.\nUsing your triceps to bring your torso up again, lift yourself back to the starting position while exhaling.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Tricepsové kliky mezi lavicemi se zátěží",
+      "description": "Postav jednu lavici za záda a druhou před sebe, obě kolmo k tělu. Uchop okraj jedné lavice rukama blízko těla na šířku ramen. Paže úplně natáhni. Nohy natáhni vpřed na druhou lavici. Nohy mají být rovnoběžné s podlahou a trup k ní kolmý. Požádej partnera, aby ti položil jednoručku na klín. Zdroj doporučuje cvičit s partnerem, protože umístění zátěže na klín bez pomoci může být náročné a způsobit zranění. To je výchozí poloha. S nádechem pomalu klesej ohýbáním loktů, až nadloktí a předloktí svírají úhel o něco menší než 90°. Lokty drž po celou dobu co nejblíž u sebe. Předloktí mají stále směřovat dolů. S výdechem se zvedni silou svalů na zadní straně paží (tricepsů) do výchozí polohy. Proveď doporučený počet opakování. Hloubku kliku se zátěží je třeba odborně ověřit."
+    },
+    "fedb_weighted_crunches": {
+      "source": {
+        "name": "Weighted Crunches",
+        "description": "Lie flat on your back with your feet flat on the ground or resting on a bench with your knees bent at a 90 degree angle.\nHold a weight to your chest, or you may hold it extended above your torso. This will be your starting position.\nNow, exhale and slowly begin to roll your shoulders off the floor. Your shoulders should come up off the floor about 4 inches while your lower back remains on the floor.\nAt the top of the movement, flex your abdominals and hold for a brief pause.\nThen inhale and slowly lower yourself back down to the starting position."
+      },
+      "name": "Zkracovačky se zátěží",
+      "description": "Lehni si rovně na záda s chodidly celou plochou na zemi nebo opřenými o lavici a koleny pokrčenými do pravého úhlu. Drž zátěž na hrudi nebo v natažených pažích nad trupem. To je výchozí poloha. S výdechem pomalu roluj ramena z podlahy. Zvedni je asi 10 cm (4 palce) nad podlahu, bedra zůstávají na podlaze. Nahoře zatni břišní svaly a krátce vydrž. Pak se s nádechem pomalu spusť zpět do výchozí polohy."
+    },
+    "fedb_weighted_jump_squat": {
+      "source": {
+        "name": "Weighted Jump Squat",
+        "description": "Position a lightly loaded barbell across the back of your shoulders. You could also use a weighted vest, sandbag, or other type of resistance for this exercise.\nThe weight should be light enough that it doesn't slow you down significantly. Your feet should be just outside of shoulder width with your head and chest up. This will be your starting position.\nUsing a countermovement, squat partially down and immediately reverse your direction to explode off of the ground, extending through your hips, knees, and ankles. Maintain good posture throughout the jump.\nAs you return to the ground, absorb the impact through your legs."
+      },
+      "name": "Dřep s výskokem se zátěží",
+      "description": "Polož si lehce naloženou osu napříč na zadní část ramen. Můžeš také použít zátěžovou vestu, pytel s pískem nebo jiný druh odporu. Zátěž má být natolik lehká, aby tě výrazně nezpomalila. Rozkroč se o něco šíře než na šířku ramen a hlavu i hrudník drž nahoře. To je výchozí poloha. Jako přípravný protipohyb klesni do částečného dřepu a ihned obrať směr a prudce se odraz od země napřímením v kyčlích, kolenou a kotnících. Po celý výskok zachovej správné držení těla. Při dopadu ztlum náraz nohama. Skok s osou na ramenou vyžaduje odborné posouzení."
+    },
+    "fedb_weighted_pull_ups": {
+      "source": {
+        "name": "Weighted Pull Ups",
+        "description": "Attach a weight to a dip belt and secure it around your waist. Grab the pull-up bar with the palms of your hands facing forward. For a medium grip, your hands should be spaced at shoulder width. Both arms should be extended in front of you holding the bar at the chosen grip.\nYou'll want to bring your torso back about 30 degrees while creating a curvature in your lower back and sticking your chest out. This will be your starting position.\nNow, exhale and pull your torso up until your head is above your hands. Concentrate on squeezing your shoulder blades back and down as you reach the top contracted position.\nAfter a brief moment at the top contracted position, inhale and slowly lower your torso back to the starting position with your arms extended and your lats fully stretched."
+      },
+      "name": "Shyby se zátěží",
+      "description": "Připevni závaží k opasku na kliky na bradlech a upevni si ho kolem pasu. Uchop hrazdu dlaněmi vpřed. Pro středně široký úchop dej ruce na šířku ramen. Drž hrazdu zvoleným úchopem s oběma pažemi nataženými před sebou. Podle zdroje nakloň trup asi o 30° dozadu, prohni se v bedrech a vypni hrudník. Míru prohnutí pod zátěží je třeba odborně ověřit. To je výchozí poloha. S výdechem přitahuj trup vzhůru, až bude hlava nad rukama. V horní poloze při stažení svalů se soustřeď na stažení lopatek dozadu a dolů. Po krátké výdrži v této poloze s nádechem pomalu spusť trup do výchozí polohy s nataženými pažemi a plně protaženými širokými svaly zádovými."
+    },
+    "fedb_weighted_sissy_squat": {
+      "source": {
+        "name": "Weighted Sissy Squat",
+        "description": "Standing upright, with feet at shoulder width and toes raised, use one hand to hold onto the beams of a squat rack and the opposite arm to hold a plate on top of your chest. This is your starting position.\nAs you use one arm to hold yourself, bend at the knees and slowly lower your torso toward the ground by bringing your pelvis and knees forward. Inhale as you go down and stop when your upper and lower legs almost create a 90-degree angle. Hold the stretch position for a second.\nAfter your one second hold, use your thigh muscles to bring your torso back up to the starting position. Exhale as you move up.\nRepeat for the recommended amount of times."
+      },
+      "name": "Dřep s vysunutím kolen vpřed se zátěží (sissy squat)",
+      "description": "Postav se zpříma s chodidly na šířku ramen a podle zdroje se zvednutými špičkami. Tento neobvyklý pokyn vyžaduje odbornou revizi. Jednou rukou se drž sloupků dřepovacího stojanu a druhou přidržuj kotouč na horní části hrudníku. To je výchozí poloha. Přidržuj se jednou rukou, pokrč kolena a pomalu spouštěj trup k zemi vysunutím pánve a kolen vpřed. Při klesání se nadechuj a zastav se, když stehno a bérec svírají téměř pravý úhel. V protažení vydrž sekundu. Po této sekundě se silou stehenních svalů zvedni zpět do výchozí polohy. Při zvedání vydechuj. Proveď doporučený počet opakování."
+    },
+    "fedb_weighted_sit_ups_with_bands": {
+      "source": {
+        "name": "Weighted Sit-Ups - With Bands",
+        "description": "Start out by strapping the bands around the base of the decline bench. Place the handles towards the inside of the decline bench so that when lying down, you can reach for both of them.\nPosition your legs through the decline machine until they are secured. Now reach for the exercise bands with both hands. Use a pronated (palms forward) grip to grasp the handles. Position them near your collar bone and rotate your wrist to a neutral grip (palms facing the torso). Note: Your arms should remain stationary throughout the exercise. This is the starting position.\nMove your torso upward until your upper body is perpendicular to the floor while exhaling. Hold the contraction for a second and lower your upper body back down to the starting position while inhaling.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Sedy-lehy s odporem gum na lavici hlavou dolů",
+      "description": "Upevni gumy kolem základny šikmé lavice pro cvičení hlavou dolů. Madla dej směrem dovnitř lavice tak, abys vleže dosáhl na obě. Provlékni nohy opěrkami šikmé lavice až do zajištění. Oběma rukama sáhni po gumách. Uchop madla nadhmatem (dlaně vpřed). Přesuň je ke klíční kosti a otoč zápěstí dlaněmi k trupu. Zdroj označuje tento úchop za neutrální, což vyžaduje odborné upřesnění. Paže nech po celý cvik nehybné. To je výchozí poloha. S výdechem zvedej trup, až bude horní část těla kolmo k podlaze. Vydrž sekundu ve stažení a s nádechem spusť horní část těla do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_weighted_squat": {
+      "source": {
+        "name": "Weighted Squat",
+        "description": "Start by positioning two flat benches shoulder width apart from each other. Stand on top of them and wrap the weighted belt around your waist with the amount of weight you feel comfortable with. Make sure your toes are facing out.\nOnce you are standing straight up with the weight hanging in between your legs, position your arms so that they are fully extended to the side of your body. This is the starting position.\nBegin by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees (which is the point in which the upper legs are below parallel to the floor). Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that are perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.\nBegin to move the body back up by pushing the floor of the flat bench with the ball of your foot mainly as you straighten the legs again and go back to the starting position. Exhale as you perform this portion of the exercise.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Dřep se zátěží na opasku",
+      "description": "Postav dvě rovné lavice na šířku ramen od sebe. Stoupni si na ně a kolem pasu si upevni opasek se zátěží, která ti vyhovuje. Špičky vytoč ven. Ve vzpřímeném stoji se zátěží visící mezi nohama úplně natáhni paže po stranách těla. To je výchozí poloha. S nádechem pokrč kolena, drž tělo rovně a hlavu nahoře. Klesej, až bude úhel mezi stehny a lýtky o něco menší než 90° (podle zdroje jsou tehdy stehna níže než rovnoběžně s podlahou). Podle zdroje má přední část kolen tvořit se špičkami pomyslnou přímku kolmou k přední straně. Přesah kolen přes tuto čáru před špičky označuje za nadměrné zatížení kolen a nesprávné provedení. Nejde o obecné pravidlo a nejasný směr přímky i postoj na lavicích vyžadují odbornou revizi. S výdechem zatlač hlavně bříšky chodidel do plochy lavice a natažením nohou se zvedni zpět do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_wide_grip_barbell_bench_press": {
+      "source": {
+        "name": "Wide-Grip Barbell Bench Press",
+        "description": "Lie back on a flat bench with feet firm on the floor. Using a wide, pronated (palms forward) grip that is around 3 inches away from shoulder width (for each hand), lift the bar from the rack and hold it straight over you with your arms locked. The bar will be perpendicular to the torso and the floor. This will be your starting position.\nAs you breathe in, come down slowly until you feel the bar on your middle chest.\nAfter a second pause, bring the bar back to the starting position as you breathe out and push the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up.\nRepeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Bench press s velkou činkou širokým úchopem",
+      "description": "Lehni si na záda na rovnou lavici, chodidla pevně na podlaze. Širokým nadhmatem (dlaně vpřed), každou rukou asi 7,5 cm (3 palce) vně šířky ramen, zvedni činku ze stojanu a drž ji v propnutých pažích přímo nad sebou. Zdroj uvádí osu kolmou k trupu i k podlaze. Údaj o kolmosti k podlaze je sporný a vyžaduje odbornou revizi. To je výchozí poloha. S nádechem pomalu spouštěj činku, až ji ucítíš na středu hrudníku. Po sekundě pauzy ji s výdechem vytlač silou prsních svalů do výchozí polohy. Propni paže a zatni prsní svaly, sekundu vydrž a pak začni činku znovu pomalu spouštět. Spouštění má trvat nejméně dvakrát déle než zvedání. Proveď předepsaný počet opakování."
+    },
+    "fedb_wide_grip_decline_barbell_bench_press": {
+      "source": {
+        "name": "Wide-Grip Decline Barbell Bench Press",
+        "description": "Lie back on a decline bench with the feet securely locked at the front of the bench. Using a wide, pronated (palms forward) grip that is around 3 inches away from shoulder width (for each hand), lift the bar from the rack and hold it straight over you with your arms locked. The bar will be perpendicular to the torso and the floor. This will be your starting position.\nAs you breathe in, come down slowly until you feel the bar on your lower chest.\nAfter a second pause, bring the bar back to the starting position as you breathe out and push the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up.\nRepeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Bench press s velkou činkou širokým úchopem hlavou dolů",
+      "description": "Lehni si na záda na šikmou lavici hlavou dolů, chodidla bezpečně zajisti vpředu na lavici. Širokým nadhmatem (dlaně vpřed), každou rukou asi 7,5 cm (3 palce) vně šířky ramen, zvedni činku ze stojanu a drž ji v propnutých pažích přímo nad sebou. Zdroj uvádí osu kolmou k trupu i k podlaze. Údaj o kolmosti k podlaze je sporný a vyžaduje odbornou revizi. To je výchozí poloha. S nádechem pomalu spouštěj činku, až ji ucítíš na dolní části hrudníku. Po sekundě pauzy ji s výdechem vytlač silou prsních svalů do výchozí polohy. Propni paže a zatni prsní svaly, sekundu vydrž a pak začni činku znovu pomalu spouštět. Spouštění má trvat nejméně dvakrát déle než zvedání. Proveď předepsaný počet opakování."
+    },
+    "fedb_wide_grip_decline_barbell_pullover": {
+      "source": {
+        "name": "Wide-Grip Decline Barbell Pullover",
+        "description": "Lie down on a decline bench with both legs securely locked in position. Reach for the barbell behind the head using a pronated grip (palms facing out). Make sure to grab the barbell wider than shoulder width apart for this exercise. Slowly lift the barbell up from the floor by using your arms.\nWhen positioned properly, your arms should be fully extended and perpendicular to the floor. This is the starting position.\nBegin by moving the barbell back down in a semicircular motion as if you were going to place it on the floor, but instead, stop when the arms are parallel to the floor. Tip: Keep the arms fully extended at all times. The movement should only happen at the shoulder joint. Inhale as you perform this portion of the movement.\nNow bring the barbell up while exhaling until you are back at the starting position. Remember to keep full control of the barbell at all times.\nRepeat the movement for the prescribed amount of repetitions of your training program.\nWhen finished with your set, slowly lower the barbell back down until it is level with your head and release it."
+      },
+      "name": "Pullover s velkou činkou širokým úchopem hlavou dolů",
+      "description": "Lehni si na šikmou lavici hlavou dolů s oběma nohama bezpečně zajištěnými. Sáhni za hlavu po velké čince nadhmatem (dlaně ven). Uchop ji šíře než na šířku ramen. Pomalu ji pažemi zvedni z podlahy. Ve správné poloze mají být paže zcela natažené kolmo k podlaze. To je výchozí poloha. S nádechem veď činku půlkruhem zpět dolů, jako bys ji chtěl položit na podlahu, ale zastav se s pažemi rovnoběžně s podlahou. Paže měj stále úplně natažené. Pohybuj jen ramenními klouby. S výdechem zvedni činku zpět do výchozí polohy. Stále ji měj plně pod kontrolou. Proveď počet opakování předepsaný v tréninkovém programu. Po sérii zdroj žádá pomalu spustit činku na úroveň hlavy a pustit ji. Tento rizikový pokyn bez popisu zajištění vyžaduje odbornou revizi."
+    },
+    "fedb_wide_grip_lat_pulldown": {
+      "source": {
+        "name": "Wide-Grip Lat Pulldown",
+        "description": "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.\nGrab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.\nAs you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.\nAs you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.\nAfter a second at the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.\nRepeat this motion for the prescribed amount of repetitions."
+      },
+      "name": "Stahování horní kladky širokým úchopem",
+      "description": "Sedni si na stroj se širokou tyčí na horní kladce. Nastav opěrku kolen podle své výšky. Opěrky brání tomu, aby tě odpor připojený k tyči zvedal. Uchop tyč předepsaným úchopem dlaněmi vpřed. Při širokém úchopu dej ruce dál od sebe než na šířku ramen, při středním na šířku ramen a při úzkém blíž k sobě než na šířku ramen. Drž tyč ve zvolené šířce v obou natažených pažích před sebou. Nakloň trup asi o 30° dozadu, prohni se v bedrech a vypni hrudník. Míru prohnutí je třeba odborně ověřit. To je výchozí poloha. S výdechem stáhni ramena a nadloktí dolů a dozadu, až se tyč dotkne horní části hrudníku. V úplném stažení se soustřeď na zatnutí zádových svalů. Horní část trupu drž nehybně a pohybuj jen pažemi. Předloktí mají pouze držet tyč, nesnaž se ji jimi stahovat. Vydrž sekundu ve stažení s lopatkami u sebe a s nádechem pomalu zvedni tyč do výchozí polohy s úplně nataženými pažemi a plně protaženými širokými svaly zádovými. Proveď předepsaný počet opakování."
+    },
+    "fedb_wide_grip_pulldown_behind_the_neck": {
+      "source": {
+        "name": "Wide-Grip Pulldown Behind The Neck",
+        "description": "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.\nGrab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.\nAs you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso and head forward. Think of an imaginary line from the center of the bar down to the back of your neck. This is your starting position.\nAs you breathe out, bring the bar down until it touches the back of your neck by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.\nAfter a second on the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.\nRepeat this motion for the prescribed amount of repetitions."
+      },
+      "name": "Stahování horní kladky za krk širokým úchopem",
+      "description": "Sedni si na stroj se širokou tyčí na horní kladce. Nastav opěrku kolen podle své výšky. Opěrky brání tomu, aby tě odpor připojený k tyči zvedal. Uchop tyč předepsaným úchopem dlaněmi vpřed. Při širokém úchopu dej ruce dál od sebe než na šířku ramen, při středním na šířku ramen a při úzkém blíž k sobě než na šířku ramen. Drž tyč ve zvolené šířce v obou natažených pažích před sebou. Posuň trup a hlavu vpřed. Představ si čáru od středu tyče dolů k šíji. To je výchozí poloha. S výdechem stáhni ramena a nadloktí dolů a dozadu podle zdroje až k dotyku tyče se šíjí. Stahování za krk vyžaduje odborné posouzení. V úplném stažení se soustřeď na zatnutí zádových svalů. Horní část trupu drž nehybně a pohybuj jen pažemi. Předloktí mají pouze držet tyč, nesnaž se ji jimi stahovat. Vydrž sekundu ve stažení s lopatkami u sebe a s nádechem pomalu zvedni tyč do výchozí polohy s úplně nataženými pažemi a plně protaženými širokými svaly zádovými. Proveď předepsaný počet opakování."
+    },
+    "fedb_wide_grip_rear_pull_up": {
+      "source": {
+        "name": "Wide-Grip Rear Pull-Up",
+        "description": "Grab the pull-up bar with the palms facing forward using a wide grip.\nAs you have both arms extended in front of you holding the bar, bring your torso forward and head so that there is an imaginary line from the pull-up bar to the back of your neck. This is your starting position.\nPull your torso up until the bar is near the back of your neck. To do this, draw the shoulders and upper arms down and back while slightly leaning your head forward. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.\nAfter a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.\nRepeat this motion for the prescribed amount of repetitions."
+      },
+      "name": "Shyby za krk širokým úchopem",
+      "description": "Uchop hrazdu široce dlaněmi vpřed. Drž ji v obou natažených pažích před sebou a posuň trup a hlavu vpřed tak, aby od hrazdy vedla pomyslná čára k šíji. To je výchozí poloha. S výdechem přitahuj trup vzhůru, až bude hrazda blízko šíje. Přitom stahuj ramena a nadloktí dolů a dozadu a mírně předkloň hlavu. V úplném stažení se soustřeď na zatnutí zádových svalů. Zdroj žádá, aby horní část trupu při přesunu prostorem zůstala nehybná a pohybovaly se jen paže. Nejasný pokyn i provedení za krkem vyžadují odborné ověření. Předloktí mají pouze držet hrazdu. Po sekundě ve stažení se začni nadechovat a pomalu spusť trup do výchozí polohy s úplně nataženými pažemi a plně protaženými širokými svaly zádovými. Proveď předepsaný počet opakování."
+    },
+    "fedb_wide_grip_standing_barbell_curl": {
+      "source": {
+        "name": "Wide-Grip Standing Barbell Curl",
+        "description": "Stand up with your torso upright while holding a barbell at the wide outer handle. The palm of your hands should be facing forward. The elbows should be close to the torso. This will be your starting position.\nWhile holding the upper arms stationary, curl the weights forward while contracting the biceps as you breathe out. Tip: Only the forearms should move.\nContinue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second and squeeze the biceps hard.\nSlowly begin to bring the bar back to starting position as your breathe in.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsový zdvih s velkou činkou ve stoji širokým úchopem",
+      "description": "Postav se zpříma a drž činku širokým úchopem za vnější část osy. Dlaně směřují vpřed. Lokty drž u trupu. To je výchozí poloha. Nadloktí nech nehybná a s výdechem zvedej činku vpřed ohýbáním paží silou bicepsů. Pohybuj jen předloktími. Pokračuj, až budou bicepsy plně stažené a osa ve výšce ramen. Vydrž sekundu ve stažení a bicepsy silně zatni. S nádechem pomalu vrať činku do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_wide_stance_barbell_squat": {
+      "source": {
+        "name": "Wide Stance Barbell Squat",
+        "description": "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack that best matches your height. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.\nHold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.\nStep away from the rack and position your legs using a wider-than-shoulder-width stance with the toes slightly pointed out. Keep your head up at all times as looking down will get you off balance, and also maintain a straight back. This will be your starting position.\nBegin to slowly lower the bar by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees (which is the point in which the upper legs are below parallel to the floor). Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.\nBegin to raise the bar as you exhale by pushing the floor with the heel of your foot as you straighten the legs again and go back to the starting position.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Dřep s velkou činkou v širokém postoji",
+      "description": "Pro bezpečnost doporučuje zdroj cvičit uvnitř dřepovacího stojanu. Nejprve nastav osu do výšky odpovídající tvé postavě. Po nastavení výšky a naložení činky pod ni vstup a opři osu napříč o zadní část ramen těsně pod krkem. Uchop ji oběma rukama po stranách a zvedni ji ze stojanu tlakem nohou a současným napřímením trupu. Odstup od stojanu a rozkroč se šíře než na šířku ramen se špičkami mírně ven. Záda drž rovně a hlavu stále nahoře, protože podle zdroje při pohledu dolů ztratíš rovnováhu. To je výchozí poloha. S nádechem pomalu spouštěj činku pokrčením kolen, drž tělo rovně a hlavu nahoře. Klesej, až bude úhel mezi stehny a lýtky o něco menší než 90° (podle zdroje jsou tehdy stehna níže než rovnoběžně s podlahou). Podle zdroje má přední část kolen tvořit se špičkami pomyslnou přímku kolmou k přední straně. Přesah kolen přes tuto čáru před špičky označuje za nadměrné zatížení kolen a nesprávné provedení. Nejde o obecné pravidlo a nejasný směr přímky i tvrzení o rovnováze vyžadují odbornou revizi. S výdechem zvedni činku tlakem pat do podlahy a napnutím nohou se vrať do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_wide_stance_stiff_legs": {
+      "source": {
+        "name": "Wide Stance Stiff Legs",
+        "description": "Begin with a barbell loaded on the floor. Adopt a wide stance, and then bend at the hips to grab the bar. Your hips should be as far back as possible, and your legs nearly straight. Keep your back straight, and your head and chest up. This will be your starting position.\nBegin the movement be engaging the hips, driving them forward as you allow the arms to hang straight. Continue until you are standing straight up, and then slowly return the weight to the starting position. For successive reps, the weight need not touch the floor."
+      },
+      "name": "Mrtvý tah v širokém postoji na téměř natažených nohách",
+      "description": "Začni s naloženou činkou na podlaze. Široce se rozkroč a předkloň se v kyčlích, abys uchopil osu. Kyčle posuň co nejvíc dozadu a nohy nech téměř natažené. Záda drž rovně, hlavu a hrudník nahoře. To je výchozí poloha. Začni pohyb zapojením kyčlí a tlač je vpřed, paže nech viset natažené. Pokračuj do vzpřímeného stoje a potom pomalu vrať činku do výchozí polohy. Při dalších opakováních se nemusí dotknout podlahy."
+    },
+    "fedb_wind_sprints": {
+      "source": {
+        "name": "Wind Sprints",
+        "description": "Hang from a pull-up bar using a pronated grip. Your arms and legs should be extended. This will be your starting position.\nBegin by quickly raising one knee as high as you can. Do not swing your body or your legs. 3\nImmediately reverse the motion, returning that leg to the starting position. Simultaneously raise the opposite knee as high as possible.\nContinue alternating between legs until the set is complete."
+      },
+      "name": "Sprinty ve visu",
+      "description": "Zavěs se na hrazdu nadhmatem. Paže i nohy nech natažené. To je výchozí poloha. Rychle zvedni jedno koleno co nejvýš. Nerozhoupávej tělo ani nohy. Hned obrať směr a vrať nohu do výchozí polohy. Současně zvedni opačné koleno co nejvýš. Pokračuj ve střídání nohou až do dokončení série."
+    },
+    "fedb_windmills": {
+      "source": {
+        "name": "Windmills",
+        "description": "Lie on your back with your arms extended out to the sides and your legs straight. This will be your starting position.\nLift one leg and quickly cross it over your body, attempting to touch the ground near the opposite hand.\nReturn to the starting position, and repeat with the opposite leg. Continue to alternate for 10-20 repetitions."
+      },
+      "name": "Větrné mlýny vleže",
+      "description": "Lehni si na záda, rozpaž a natáhni nohy. To je výchozí poloha. Zvedni jednu nohu a rychle ji přenes křížem přes tělo. Snaž se dotknout země u protější ruky. Vrať se do výchozí polohy a zopakuj druhou nohou. Pokračuj střídavě po dobu 10 až 20 opakování."
+    },
+    "fedb_worlds_greatest_stretch": {
+      "source": {
+        "name": "World's Greatest Stretch",
+        "description": "This is a three-part stretch. Begin by lunging forward, with your front foot flat on the ground and on the toes of your back foot. With your knees bent, squat down until your knee is almost touching the ground. Keep your torso erect, and hold this position for 10-20 seconds.\nNow, place the arm on the same side as your front leg on the ground, with the elbow next to the foot. Your other hand should be placed on the ground, parallel to your lead leg, to help support you during this portion of the stretch.\nAfter 10-20 seconds, place your hands on either side of your front foot. Raise the toes of the front foot off of the ground, and straighten your leg. You may need to reposition your rear leg to do so. Hold for 10-20 seconds, and then repeat the entire sequence for the other side."
+      },
+      "name": "Třídílné protažení ve výpadu („nejlepší protažení na světě“)",
+      "description": "Toto protažení má tři části. Začni výpadem vpřed s předním chodidlem celou plochou na zemi a zadní nohou na špičce. Pokrč kolena a klesni do dřepu, až se koleno téměř dotkne země. Trup drž zpříma a vydrž 10 až 20 sekund. Pak polož na zem paži na straně přední nohy s loktem vedle chodidla. Druhou ruku polož na zem rovnoběžně s přední nohou, aby ti v této části protažení sloužila jako opora. Po 10 až 20 sekundách polož ruce po obou stranách předního chodidla. Zvedni špičku přední nohy ze země a nohu natáhni. Možná budeš muset upravit polohu zadní nohy. Vydrž 10 až 20 sekund a pak celý postup zopakuj na druhou stranu."
+    },
+    "fedb_wrist_circles": {
+      "source": {
+        "name": "Wrist Circles",
+        "description": "Start by standing straight with your feet being shoulder width apart from each other. Elevate your arms to the side of you until they are fully extended and parallel to the floor at a height that is evenly aligned with your shoulders. Tip: Your torso and arms should form the letter \"T: Your palms should be facing down. This is the starting position.\nKeeping your entire body stationary except for the wrists, begin to rotate both wrists forward in a circular motion. Tip: Pretend that you are trying to draw circles by using your hands as the brush. Breathe normally as you perform this exercise.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Kroužení zápěstími",
+      "description": "Postav se zpříma s chodidly na šířku ramen. Zvedej paže do stran, až budou úplně natažené rovnoběžně s podlahou ve výšce ramen. Trup a paže mají tvořit písmeno T. Dlaně směřují dolů. To je výchozí poloha. Celé tělo kromě zápěstí drž bez pohybu a začni oběma zápěstími kroužit vpřed. Představ si, že rukama jako štětcem kreslíš kruhy. Při cvičení normálně dýchej. Proveď doporučený počet opakování."
+    },
+    "fedb_wrist_roller": {
+      "source": {
+        "name": "Wrist Roller",
+        "description": "To begin, stand straight up grabbing a wrist roller using a pronated grip (palms facing down). Your feet should be shoulder width apart.\nSlowly lift both arms until they are fully extended and parallel to the floor in front of you. Note: Make sure the rope is not wrapped around the roller. Your entire body should be stationary except for the forearms. This is the starting position.\nRotate one wrist at a time in an upward motion to bring the weight up to the bar by rolling the rope around the roller.\nOnce the weight has reached the bar, slowly begin to lower the weight back down by rotating the wrist in a downward motion until the weight reaches the starting position.\nRepeat for the prescribed amount of repetitions in your program."
+      },
+      "name": "Navíjení závaží na váleček zápěstími",
+      "description": "Postav se zpříma a uchop navíjecí váleček nadhmatem (dlaně dolů). Chodidla měj na šířku ramen. Pomalu zvedej obě paže před sebe, až budou úplně natažené rovnoběžně s podlahou. Ověř, že provaz není namotaný na válečku. Celé tělo kromě předloktí drž bez pohybu. To je výchozí poloha. Střídavě otáčej zápěstími vzhůru a navíjej provaz na váleček, až se závaží zvedne k tyči. Jakmile dosáhne tyče, pomalu ho spouštěj otáčením zápěstí dolů až do výchozí polohy. Proveď počet opakování předepsaný v programu."
+    },
+    "fedb_wrist_rotations_with_straight_bar": {
+      "source": {
+        "name": "Wrist Rotations with Straight Bar",
+        "description": "Hold a barbell with both hands and your palms facing down; hands spaced about shoulder width. This will be your starting position.\nAlternating between each of your hands, perform the movement by extending the wrist as though you were rolling up a newspaper. Continue alternating back and forth until failure.\nReverse the motion by flexing the wrist, rolling the opposite direction. Continue the alternating motion until failure."
+      },
+      "name": "Otáčení rovné osy zápěstími",
+      "description": "Drž velkou činku oběma rukama dlaněmi dolů, ruce zhruba na šířku ramen. To je výchozí poloha. Střídej ruce a zakláněj zápěstí (extenze), jako bys roloval noviny. Podle zdroje pokračuj střídavě až do selhání, kdy už další opakování nezvládneš. Opačným ohýbáním zápěstí (flexí) obrať směr rolování. Opět střídej ruce až do selhání. Cvičení do selhání v obou směrech vyžaduje odborné posouzení."
+    },
+    "fedb_yoke_walk": {
+      "source": {
+        "name": "Yoke Walk",
+        "description": "The yoke is usually done with a yoke apparatus, but is sometimes seen with refrigerators or other heavy objects.\nBegin by racking the apparatus across the back of the shoulders. With your head looking forward and back arched, lift the yoke by driving through the heels.\nBegin walking as quickly as possible using short, quick steps. You may hold the side posts of the yoke to help steady it and hold it in position. Continue for the given distance as fast as possible, usually 75-100 feet."
+      },
+      "name": "Chůze s jařmem",
+      "description": "Obvykle se používá speciální konstrukce zvaná jařmo, ale zdroj zmiňuje i lednice a jiné těžké předměty. Nejprve si jařmo opři napříč o zadní část ramen. Dívej se vpřed a podle zdroje s prohnutými zády zvedni jařmo tlakem přes paty. Začni jít co nejrychleji krátkými rychlými kroky. Pro stabilitu a udržení polohy můžeš přidržovat boční sloupky jařma. Ujdi danou vzdálenost co nejrychleji, obvykle asi 23 až 30 m (75 až 100 stop). Improvizovaná břemena a prohnutí zad pod zátěží vyžadují odbornou revizi."
+    },
+    "fedb_zercher_squats": {
+      "source": {
+        "name": "Zercher Squats",
+        "description": "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack that best matches your height. The correct height should be anywhere above the waist but below the chest. Once the correct height is chosen and the bar is loaded, lock your hands together and place the bar on top of your arms in between the forearm and upper arm.\nLift the bar up so that it is resting on top of your forearms. If you are holding the bar properly, it should look as if you have your arms crossed but with a bar running across them.\nStep away from the rack and position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times as looking down will get you off balance and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances discussed in the foot stances section).\nBegin to lower the bar by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees (which is the point in which the upper legs are below parallel to the floor). Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.\nBegin to raise the bar as you exhale by pushing the floor with the ball of your foot mainly as you straighten the legs again and go back to the starting position.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zercherovy dřepy",
+      "description": "Pro bezpečnost doporučuje zdroj cvičit uvnitř dřepovacího stojanu. Nejprve nastav osu podle své výšky kamkoli nad pas a pod hrudník. Po nastavení výšky a naložení činky sepni ruce a polož osu na paže do ohbí mezi předloktím a nadloktím. Zvedni činku tak, aby spočívala na předloktích. Při správném držení mají paže vypadat jako překřížené s osou napříč přes ně. Odstup od stojanu a zaujmi středně široký postoj na šířku ramen se špičkami mírně ven. Hlavu drž stále nahoře, protože podle zdroje při pohledu dolů ztratíš rovnováhu. Záda drž rovně. To je výchozí poloha. Popis používá uvedený střední postoj pro celkový rozvoj, ale zdroj připouští kterýkoli ze tří postojů z oddílu o postavení chodidel, který zde chybí. S nádechem spouštěj činku pokrčením kolen, drž tělo rovně a hlavu nahoře. Klesej, až bude úhel mezi stehny a lýtky o něco menší než 90° (podle zdroje jsou tehdy stehna níže než rovnoběžně s podlahou). Podle zdroje má přední část kolen tvořit se špičkami pomyslnou přímku kolmou k přední straně. Přesah kolen přes tuto čáru před špičky označuje za nadměrné zatížení kolen a nesprávné provedení. Nejde o obecné pravidlo a nejasný směr přímky i tvrzení o rovnováze vyžadují odbornou revizi. S výdechem zvedni činku tlakem hlavně bříšek chodidel do podlahy a napnutím nohou se vrať do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_zottman_curl": {
+      "source": {
+        "name": "Zottman Curl",
+        "description": "Stand up with your torso upright and a dumbbell in each hand being held at arms length. The elbows should be close to the torso.\nMake sure the palms of the hands are facing each other. This will be your starting position.\nWhile holding the upper arm stationary, curl the weights while contracting the biceps as you breathe out. Only the forearms should move. Your wrist should rotate so that you have a supinated (palms up) grip. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level.\nHold the contracted position for a second as you squeeze the biceps.\nNow during the contracted position, rotate your wrist until you now have a pronated (palms facing down) grip with the thumb at a higher position than the pinky.\nSlowly begin to bring the dumbbells back down using the pronated grip.\nAs the dumbbells close your thighs, start rotating the wrist so that you go back to a neutral (palms facing your body) grip.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zottmanův zdvih",
+      "description": "Postav se zpříma a v každé natažené paži drž jednoručku. Lokty drž u trupu. Dlaně směřují k sobě. To je výchozí poloha. Nadloktí nech nehybná a s výdechem zvedej činky ohýbáním paží silou bicepsů. Pohybuj jen předloktími. Otoč zápěstí do podhmatu (dlaně vzhůru). Pokračuj, až budou bicepsy plně stažené a činky ve výšce ramen. Na sekundu vydrž a zatni bicepsy. Ve stažení otoč zápěstí do nadhmatu (dlaně dolů) s palcem výš než malíček. Pomalu spouštěj jednoručky nadhmatem. Když se přiblíží ke stehnům, začni otáčet zápěstí zpět do neutrálního úchopu (dlaně k tělu). Proveď doporučený počet opakování."
+    },
+    "fedb_zottman_preacher_curl": {
+      "source": {
+        "name": "Zottman Preacher Curl",
+        "description": "Grab a dumbbell in each hand and place your upper arms on top of the preacher bench or the incline bench. The dumbbells should be held at shoulder height and the elbows should be flexed. Hold the dumbbells with the palms of your hands facing down. This will be your starting position.\nAs you breathe in, slowly lower the dumbbells keeping the palms down until your upper arm is extended and your biceps are fully stretched.\nNow rotate your wrists once you are at the bottom of the movement so that the palms of the hands are facing up.\nAs you exhale, use your biceps to curl the weights up until they are fully contracted and the dumbbells are at shoulder height. Again, remember that to ensure full contraction you need to bring that small finger higher than the thumb.\nSqueeze the biceps hard for a second at the contracted position and rotate your wrists so that the palms are facing down again.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zottmanův zdvih na Scottově lavici",
+      "description": "Vezmi do každé ruky jednoručku a opři nadloktí o horní plochu Scottovy nebo šikmé lavice. Činky drž ve výšce ramen, lokty pokrčené a dlaně dolů. To je výchozí poloha. S nádechem pomalu spouštěj činky dlaněmi dolů, až se paže natáhnou a bicepsy úplně protáhnou. Zdroj mluví o natažení samotného opřeného nadloktí, což vyžaduje odborné upřesnění. Dole otoč zápěstí dlaněmi vzhůru. S výdechem zvedej činky ohýbáním paží silou bicepsů, až budou bicepsy plně stažené a činky ve výšce ramen. Zdroj tvrdí, že pro úplné stažení je třeba dát malíček výš než palec. Toto tvrzení vyžaduje odborné ověření. Na sekundu bicepsy silně zatni a otoč zápěstí opět dlaněmi dolů. Proveď doporučený počet opakování."
+    }
+  }
+}

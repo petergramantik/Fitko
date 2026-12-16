@@ -1,10 +1,12 @@
+import {useLanguage} from "../../components/ContentLanguage";
 import {AppSelectField} from "../../components/AppDialog";
 import {useMemo,useState} from "react";
 import {nativeProgress,nativeMetricLabel} from "../../domain/opensetProgress";
 import type {StoredExecution} from "../../domain/opensetStore";
 import {TrendChart,fmtNumber} from "../../components/TrendChart";
 export function NativeExerciseProgress({runs}:{runs:StoredExecution[]}){
- const groups=useMemo(()=>nativeProgress(runs),[runs]),[exercise,setExercise]=useState(""),[metric,setMetric]=useState("");
+ const {content}=useLanguage();
+ const groups=useMemo(()=>nativeProgress(runs,content.name),[runs,content]),[exercise,setExercise]=useState(""),[metric,setMetric]=useState("");
  const selected=groups.get(exercise)??groups.values().next().value;
  const m=selected?.metrics.find(x=>x.key===metric)??selected?.metrics.find(x=>x.dimension==="load")??selected?.metrics[0];
  const record=m?.points.length?(m.lowerIsBetter?Math.min(...m.points.map(p=>p.value)):Math.max(...m.points.map(p=>p.value))):undefined;

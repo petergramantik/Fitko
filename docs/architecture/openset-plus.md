@@ -1,5 +1,7 @@
 # OpenSet core + Fitko Plus (architecture proposal)
 
+> The approved [V3.5 Plus design](plus-v35.md) supersedes the module grouping and selection rules in this historical proposal. One optional Plus extension combines Language, Technique and Media for each exercise.
+
 ## Invariants
 - OpenSet is the sole active semantic model for exercise libraries, workouts, programs and execution, subject to a pinned upstream schema audit. No competing proprietary workout format.
 - Free Exercise DB is an upstream data source only; convert it into valid OpenSet exercise definitions. Keep provenance and exact upstream IDs in a catalog mapping. Do not redistribute its images without independent license verification.

@@ -50,6 +50,15 @@ test("reviewed Fitko aliases reuse upstream identities and retarget all Plus con
  const mapping={"db-row":"fedb_one_arm_dumbbell_row","seated-leg-curl":"fedb_seated_leg_curl","band-external-rotation":"fedb_external_rotation_with_band","db-incline-press":"fedb_incline_dumbbell_press","lat":"lat_pulldown","rdl-db":"romanian_deadlift","rdl-barbell":"fedb_romanian_deadlift","trx-row":"inverted_row","floor-glute-bridge":"fedb_butt_lift_bridge","jumping-jack":"fedb_jumping_jacks","kb-snatch":"fedb_one_arm_kettlebell_snatch","half-kneeling-hip-flexor":"fedb_kneeling_hip_flexor"};
  assert.equal(result.library.exercises.length,982);
  assert.equal(result.packages.size,67);
+ assert.deepEqual(new Set(result.languages),new Set(lib.exercises.map(e=>e.id)));
+ const entries=Object.values(result.plusIndex);
+ assert.equal(entries.filter(entry=>entry.modules.includes("technique")).length,67);
+ assert.equal(entries.filter(entry=>entry.modules.includes("media")).length,59);
+ for(const [id,entry] of Object.entries(result.plusIndex)){
+  const {manifest}=await decodeFitPlus(result.packages.get(entry.path));
+  assert.equal(manifest.target.exerciseId,id);
+  assert.equal(entry.modules.includes("media"),manifest.assets.length>0,id);
+ }
  for(const [old,id] of Object.entries(mapping)){
   const source=lib.exercises.find(e=>e.id===id),base=result.library.exercises.find(e=>e.id===id);
   assert.ok(source&&base,old);

@@ -1,3 +1,5 @@
+import {localized} from "./contentLanguage.ts";
+import type {BaseExercise} from "./fitplus.ts";
 import type {Data} from "./data.ts";
 import type {StoredWorkout,StoredExecution} from "./opensetStore.ts";
 import {expandOpenSet} from "./opensetEngine.ts";
@@ -8,7 +10,7 @@ import {projectNative,executionOccurrences,localDay,workoutKind} from "./openset
 import {withEquipment} from "./equipment.ts";
 const barbell:Record<string,string>={bench_press:"bench",back_squat:"squat",deadlift:"deadlift",fedb_romanian_deadlift:"rdl-barbell",barbell_row:"row"};
 export type NativeSuggestion={planId:string;token:string;runId:string;block:number;series:number;exercise:number;exerciseName:string;previousKg:number;nextKg:number};
-export function nativeSuggestions(data:Data,plans:StoredWorkout[],runs:StoredExecution[],date:string,active:boolean):NativeSuggestion[]{
+export function nativeSuggestions(data:Data,plans:StoredWorkout[],runs:StoredExecution[],date:string,active:boolean,display?:(e:BaseExercise)=>string):NativeSuggestion[]{
  const health=currentHealth(data,date);
  if(active||health.ill||health.areas.size||nearDive(projectNative(data,executionOccurrences(runs),addDays(date,-2),addDays(date,2)),date))return [];
  const output:NativeSuggestion[]=[];
@@ -33,8 +35,7 @@ export function nativeSuggestions(data:Data,plans:StoredWorkout[],runs:StoredExe
    if(equipment.availableLoadUnit!=="total")continue;
    const next=equipment.availableLoads?.filter(n=>n>load.value&&n<=load.value*1.1+1e-8).sort((a,b)=>a-b)[0];
    if(next===undefined)continue;
-   const name=first.exercise.name;
-   output.push({planId:p.id,token:p.token,runId:run.id,block:first.ref.block,series:first.ref.series,exercise:first.ref.exercise,exerciseName:typeof name==="string"?name:name.cs??name.en??first.exercise.id,previousKg:load.value,nextKg:next});
+   output.push({planId:p.id,token:p.token,runId:run.id,block:first.ref.block,series:first.ref.series,exercise:first.ref.exercise,exerciseName:display?.(first.exercise)??(localized(first.exercise.name)||first.exercise.id),previousKg:load.value,nextKg:next});
   }
  }
  return output;

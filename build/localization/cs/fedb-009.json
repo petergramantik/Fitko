@@ -1,0 +1,247 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "fedb_decline_reverse_crunch": {
+      "source": {
+        "name": "Decline Reverse Crunch",
+        "description": "Lie on your back on a decline bench and hold on to the top of the bench with both hands. Don't let your body slip down from this position.\nHold your legs parallel to the floor using your abs to hold them there while keeping your knees and feet together. Tip: Your legs should be fully extended with a slight bend on the knee. This will be your starting position.\nWhile exhaling, move your legs towards the torso as you roll your pelvis backwards and you raise your hips off the bench. At the end of this movement your knees will be touching your chest.\nHold the contraction for a second and move your legs back to the starting position while inhaling.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Obrácené zkracovačky na šikmé lavici hlavou dolů",
+      "description": "Lehni si na záda na šikmou lavici se sklonem hlavou dolů a oběma rukama uchop její horní konec. Zabraň sklouznutí těla dolů.\nPomocí břišních svalů drž nohy rovnoběžně s podlahou, kolena i chodidla u sebe. Nohy jsou téměř natažené, pouze s mírně pokrčenými koleny. To je výchozí poloha.\nS výdechem přitahuj nohy k trupu, podsaď pánev a zvedni hýždě z lavice. Na konci pohybu se kolena dotýkají hrudníku.\nV poloze stažení vydrž sekundu a s nádechem vrať nohy do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_decline_smith_press": {
+      "source": {
+        "name": "Decline Smith Press",
+        "description": "Place a decline bench underneath the Smith machine. Now place the barbell at a height that you can reach when lying down and your arms are almost fully extended. Using a pronated grip that is wider than shoulder width, unlock the bar from the rack and hold it straight over you with your arms extended. This will be your starting position.\nAs you inhale, lower the bar under control by allowing the elbows to flex, lightly contacting the torso.\nAfter a brief pause, bring the bar back to the starting position by extending the elbows, exhaling as you do so.\nRepeat the movement for the prescribed amount of repetitions.\nWhen the set is complete, lock the bar back in the rack."
+      },
+      "name": "Tlaky ve Smithově stroji na šikmé lavici hlavou dolů",
+      "description": "Umísti šikmou lavici se sklonem hlavou dolů pod Smithův stroj. Nastav osu do výšky, v níž na ni vleže dosáhneš s téměř nataženými pažemi. Uchop ji nadhmatem širším než ramena, odjisti a drž přímo nad sebou s nataženými pažemi. To je výchozí poloha.\nS nádechem kontrolovaně spouštěj osu pokrčováním loktů, až se lehce dotkne trupu.\nPo krátké výdrži ji s výdechem narovnáním loktů vytlač do výchozí polohy.\nProveď předepsaný počet opakování.\nPo dokončení série osu ve stojanu zajisti."
+    },
+    "fedb_deficit_deadlift": {
+      "source": {
+        "name": "Deficit Deadlift",
+        "description": "Begin by having a platform or weight plates that you can stand on, usually 1-3 inches in height. Approach the bar so that it is centered over your feet. You feet should be about hip width apart. Bend at the hip to grip the bar at shoulder width, allowing your shoulder blades to protract. Typically, you would use an overhand grip or an over/under grip on heavier sets.\nWith your feet, and your grip set, take a big breath and then lower your hips and bend the knees until your shins contact the bar. Look forward with your head, keep your chest up and your back arched, and begin driving through the heels to move the weight upward. After the bar passes the knees, aggressively pull the bar back, pulling your shoulder blades together as you drive your hips forward into the bar.\nLower the bar by bending at the hips and guiding it to the floor."
+      },
+      "name": "Mrtvý tah ze zvýšené podložky (deficit deadlift)",
+      "description": "Připrav pevnou plošinu nebo kotouče, na kterých můžeš stát, obvykle vysoké přibližně 2,5–7,6 cm (1–3 palce). Postav se tak, aby osa byla nad středem chodidel, která jsou přibližně na šířku kyčlí. Předkloň se v kyčlích, uchop osu na šířku ramen a nech lopatky posunout vpřed od sebe (protrakce). Obvykle se používá nadhmat nebo u těžších sérií střídavý úchop.\nPo nastavení chodidel a úchopu se zhluboka nadechni, spusť pánev a pokrč kolena, dokud se holeně nedotknou osy. Dívej se vpřed, hrudník drž vzhůru a záda prohnutá podle původního návodu. Tlakem pat do podlahy začni zvedat činku. Jakmile osa mine kolena, důrazně ji přitahuj dozadu, stahuj lopatky k sobě a posouvej kyčle vpřed k ose.\nSpusť činku na podlahu ohýbáním v kyčlích a kontrolovaným vedením pohybu."
+    },
+    "fedb_depth_jump_leap": {
+      "source": {
+        "name": "Depth Jump Leap",
+        "description": "For this drill you will need two boxes or benches, one 12 to 16 inches high and the other 22 to 26 inches high.\nStand on one of the two boxes with arms at the sides; feet should be together and slightly off the edge as in the depth jump. Place the other box approximately two or three feet in front of and facing the performer.\nBegin by dropping off the initial box, landing and simultaneously taking off with both feet.\nRebound by driving upward and outward as intensely as possible, using the arms and full extension of the body to jump onto the higher box. Again, allow the legs to absorb the impact."
+      },
+      "name": "Seskočení z bedny s okamžitým výskokem na vyšší bednu",
+      "description": "Připrav dvě bedny nebo lavice, jednu vysokou přibližně 30–41 cm (12–16 palců) a druhou 56–66 cm (22–26 palců).\nPostav se na nižší bednu s pažemi podél těla a chodidly u sebe mírně přes okraj. Vyšší bednu umísti přímo před sebe ve vzdálenosti přibližně 61–91 cm (2–3 stopy).\nNech se seskočit z první bedny, dopadni na obě chodidla a okamžitě se oběma nohama odraz.\nCo nejvýbušněji se odraz vzhůru a vpřed. Využij švih paží a úplné narovnání těla k výskoku na vyšší bednu. Dopad opět utlum nohama."
+    },
+    "fedb_dip_machine": {
+      "source": {
+        "name": "Dip Machine",
+        "description": "Sit securely in a dip machine, select the weight and firmly grasp the handles.\nNow keep your elbows in at your sides in order to place emphasis on the triceps. The elbows should be bent at a 90 degree angle.\nAs you contract the triceps, extend your arms downwards as you exhale. Tip: At the bottom of the movement, focus on keeping a little bend in your arms to keep tension on the triceps muscle.\nNow slowly let your arms come back up to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Tricepsové tlaky dolů na stroji (dip machine)",
+      "description": "Bezpečně se posaď do stroje, zvol zátěž a pevně uchop madla.\nLokty drž u boků, aby se více zapojily tricepsy. Lokty mají být pokrčené do úhlu 90°.\nS výdechem zapoj tricepsy a narovnávej paže směrem dolů. V dolní poloze ponech lokty mírně pokrčené, aby se zachovalo napětí tricepsů.\nS nádechem pomalu nech paže vystoupat do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_dips_chest_version": {
+      "source": {
+        "name": "Dips - Chest Version",
+        "description": "For this exercise you will need access to parallel bars. To get yourself into the starting position, hold your body at arms length (arms locked) above the bars.\nWhile breathing in, lower yourself slowly with your torso leaning forward around 30 degrees or so and your elbows flared out slightly until you feel a slight stretch in the chest.\nOnce you feel the stretch, use your chest to bring your body back to the starting position as you breathe out. Tip: Remember to squeeze the chest at the top of the movement for a second.\nRepeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Kliky na bradlech se zaměřením na hrudník",
+      "description": "Na rovnoběžných bradlech se vzepři nad madla s nataženými pažemi. To je výchozí poloha.\nS nádechem pomalu spouštěj tělo, trup předkloň přibližně o 30° a lokty směřuj mírně do stran, dokud neucítíš lehké protažení prsních svalů.\nPoté se s výdechem pomocí prsních svalů vytlač zpět do výchozí polohy. V horní poloze zatni prsní svaly a vydrž sekundu.\nProveď předepsaný počet opakování."
+    },
+    "fedb_dips_triceps_version": {
+      "source": {
+        "name": "Dips - Triceps Version",
+        "description": "To get into the starting position, hold your body at arm's length with your arms nearly locked above the bars.\nNow, inhale and slowly lower yourself downward. Your torso should remain upright and your elbows should stay close to your body. This helps to better focus on tricep involvement. Lower yourself until there is a 90 degree angle formed between the upper arm and forearm.\nThen, exhale and push your torso back up using your triceps to bring your body back to the starting position.\nRepeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Kliky na bradlech se zaměřením na tricepsy",
+      "description": "Vzepři se nad bradla s téměř úplně nataženými pažemi. To je výchozí poloha.\nNadechni se a pomalu spouštěj tělo. Trup drž vzpřímený a lokty blízko těla, aby se více zapojily tricepsy. Klesej, dokud nadloktí a předloktí nesvírají úhel 90°.\nS výdechem se pomocí tricepsů vytlač zpět do výchozí polohy.\nProveď předepsaný počet opakování."
+    },
+    "fedb_donkey_calf_raises": {
+      "source": {
+        "name": "Donkey Calf Raises",
+        "description": "For this exercise you will need access to a donkey calf raise machine. Start by positioning your lower back and hips under the padded lever provided. The tailbone area should be the one making contact with the pad.\nPlace both of your arms on the side handles and place the balls of your feet on the calf block with the heels extending off. Align the toes forward, inward or outward, depending on the area you wish to target, and straighten the knees without locking them. This will be your starting position.\nRaise your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending at any time. Hold the contracted position by a second before you start to go back down.\nGo back slowly to the starting position as you breathe in by lowering your heels as you bend the ankles until calves are stretched.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Výpony na lýtka v předklonu na stroji (donkey calf raise)",
+      "description": "Použij stroj určený pro výpony v předklonu. Umísti spodní část zad a pánev pod polstrovanou páku tak, aby podložka dosedala do oblasti kostrče.\nRuce opři o boční madla a přední části chodidel polož na vyvýšenou plošinu, paty nech přesahovat. Podle zaměření cviku nasměruj špičky vpřed, dovnitř nebo ven. Kolena narovnej bez jejich zamknutí. To je výchozí poloha.\nS výdechem zvedej paty co nejvýše propínáním chodidel v kotnících (plantární flexe) a zatni lýtka. Kolena drž po celou dobu nehybně, bez pokrčování. V horní poloze vydrž sekundu.\nS nádechem pomalu spouštěj paty pohybem v kotnících, dokud se lýtka neprotáhnou.\nProveď doporučený počet opakování."
+    },
+    "fedb_double_kettlebell_alternating_hang_clean": {
+      "source": {
+        "name": "Double Kettlebell Alternating Hang Clean",
+        "description": "Place two kettlebells between your feet. To get in the starting position, push your butt back and look straight ahead.\nClean one kettlebell to your shoulder and hold on to the other kettlebell.\nWith a fluid motion, lower the top kettlebell while driving the bottom kettlebell up."
+      },
+      "name": "Plynulé střídavé přemísťování dvou kettlebellů z visu",
+      "description": "Polož dva kettlebely mezi chodidla. Ve výchozí poloze posuň pánev dozadu a dívej se přímo vpřed.\nPřemísti jeden kettlebell k rameni (clean) a druhý drž ve visu.\nPlynulým pohybem spouštěj horní kettlebell a současně zrychluj druhý kettlebell vzhůru k rameni."
+    },
+    "fedb_double_kettlebell_jerk": {
+      "source": {
+        "name": "Double Kettlebell Jerk",
+        "description": "Hold a kettlebell by the handle in each hand.\nClean the kettlebells to your shoulders by extending through the legs and hips as you pull the kettlebells towards your shoulders. Rotate your wrists as you do so, so that the palms face forward. This will be your starting position.\nDip your body by bending the knees, keeping your torso upright.\nImmediately reverse direction, driving through the heels, in essence jumping to create momentum.\nAs you do so, press the kettlebells overhead to lockout by extending the arms, using your body's momentum to move the weights.\nReturn your feet to the ground in a split fashion, with one foot forward and one foot back.\nKeeping the weights overhead, return to a standing position, bringing your feet together. Lower the weights to perform the next repetition."
+      },
+      "name": "Výhoz dvou kettlebellů nad hlavu do výpadu (jerk)",
+      "description": "Uchop do každé ruky jeden kettlebell za madlo.\nPřemísti kettlebely k ramenům narovnáváním nohou a kyčlí při jejich pohybu vzhůru. Současně otoč zápěstí tak, aby dlaně směřovaly vpřed. To je výchozí poloha.\nProveď krátký podřep pokrčením kolen, trup drž vzpřímený.\nIhned obrať směr pohybu, zatlač patami do země a pohybem podobným výskoku vytvoř zrychlení.\nSoučasně vytlač kettlebely nad hlavu do úplného natažení paží a využij rychlost vytvořenou nohama.\nDopadni do výpadového postoje s jedním chodidlem vpřed a druhým vzad.\nS kettlebely nad hlavou se vrať do vzpřímeného stoje a přisuň chodidla k sobě. Spusť závaží pro další opakování."
+    },
+    "fedb_double_kettlebell_push_press": {
+      "source": {
+        "name": "Double Kettlebell Push Press",
+        "description": "Clean two kettlebells to your shoulders.\nSquat down a few inches and reverse the motion rapidly. Use the momentum from the legs to drive the kettlebells overhead.\nOnce the kettlebells are locked out, lower the kettlebells to your shoulders and repeat."
+      },
+      "name": "Výtlak dvou kettlebellů nad hlavu s dopomocí nohou (push press)",
+      "description": "Přemísti oba kettlebely k ramenům.\nProveď podřep o několik centimetrů a rychle obrať směr pohybu. Využij zrychlení vytvořené nohama k výtlaku kettlebellů nad hlavu.\nPo úplném narovnání paží spusť kettlebely k ramenům a opakuj."
+    },
+    "fedb_double_kettlebell_snatch": {
+      "source": {
+        "name": "Double Kettlebell Snatch",
+        "description": "Place two kettlebells behind your feet. Bend your knees and sit back to pick up the kettlebells.\nSwing the kettlebells between your legs forcefully and reverse the direction.\nDrive through with your hips and lock the kettlebells overhead in one uninterrupted motion."
+      },
+      "name": "Trh se dvěma kettlebely",
+      "description": "Polož dva kettlebely za chodidla. Pokrč kolena a posuň pánev dozadu, abys je uchopil.\nDůrazně švihni kettlebely mezi nohama a poté obrať směr pohybu.\nVýbušně narovnej kyčle a přesuň kettlebely nad hlavu do natažených paží jedním nepřerušeným pohybem."
+    },
+    "fedb_double_kettlebell_windmill": {
+      "source": {
+        "name": "Double Kettlebell Windmill",
+        "description": "Place a kettlebell in front of your front foot and clean and press a kettlebell overhead with your opposite arm. Clean the kettlebell to your shoulder by extending through the legs and hips as you pull the kettlebell towards your shoulders. Rotate your wrist as you do so, so that the palm faces forward.\nKeeping the kettlebell locked out at all times, push your butt out in the direction of the locked out kettlebell. Turn your feet out at a forty-five degree angle from the arm with the locked out kettlebell.\nBending at the hip to one side, sticking your butt out, slowly lean until you can retrieve the kettlebell from the floor. Keep your eyes on the kettlebell that you hold over your head at all times.\nPause for a second after retrieving the kettlebell from the ground and reverse the motion back to the starting position."
+      },
+      "name": "Větrný mlýn se dvěma kettlebely",
+      "description": "Polož jeden kettlebell před přední chodidlo a druhý přemísti protilehlou paží k rameni a vytlač nad hlavu. Při přemístění narovnávej nohy a kyčle a veď závaží k rameni. Otoč zápěstí tak, aby dlaň směřovala vpřed.\nKettlebell drž po celou dobu nad hlavou s nataženou paží. Posuň pánev ke straně zvednutého kettlebellu. Chodidla natoč přibližně o 45° směrem od zatížené paže.\nOhýbej se v kyčlích do strany, vysouvej pánev a pomalu se nakláněj, dokud nedosáhneš na druhý kettlebell na podlaze. Po celou dobu sleduj pohledem kettlebell nad hlavou.\nPo zvednutí druhého kettlebellu vydrž sekundu a opačným pohybem se vrať do výchozí polohy."
+    },
+    "fedb_double_leg_butt_kick": {
+      "source": {
+        "name": "Double Leg Butt Kick",
+        "description": "Begin standing with your knees slightly bent.\nQuickly squat a short distance, flexing the hips and knees, and immediately extend to jump for maximum vertical height.\nAs you go up, tuck your heels by flexing the knees, attempting to touch the buttocks.\nFinish the motion by landing with the knees only partially bent, using your legs to absorb the impact."
+      },
+      "name": "Výskok s přitažením obou pat k hýždím",
+      "description": "Začni ve stoji s mírně pokrčenými koleny.\nRychle proveď krátký podřep pokrčením kyčlí a kolen a ihned se narovnej do co nejvyššího svislého výskoku.\nPři výskoku pokrč kolena a přitáhni paty směrem k hýždím, kterých se snaž dotknout.\nDopadni s částečně pokrčenými koleny a utlum dopad pomocí nohou."
+    },
+    "fedb_downward_facing_balance": {
+      "source": {
+        "name": "Downward Facing Balance",
+        "description": "Lie facedown on top of an exercise ball.\nWhile resting on your stomach on the ball, walk your hands forward along the floor and lift your legs, extending your elbows and knees."
+      },
+      "name": "Balanční výdrž břichem na gymnastickém míči",
+      "description": "Lehni si břichem na gymnastický míč.\nS břichem opřeným o míč posouvej ruce po podlaze vpřed, zvedej nohy a narovnej lokty a kolena."
+    },
+    "fedb_drag_curl": {
+      "source": {
+        "name": "Drag Curl",
+        "description": "Grab a barbell with a supinated grip (palms facing forward) and get your elbows close to your torso and back. This will be your starting position.\nAs you exhale, curl the bar up while keeping the elbows to the back as you \"Drag\" the bar up by keeping it in contact with your torso. Tip: As you can see, you will not be keeping the elbows pinned to your sides, but instead you will be bringing them back. Also, do not lift your shoulders.\nSlowly go back to the starting position as you keep the bar in contact with the torso at all times.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsové zdvihy s osou vedenou těsně podél trupu (drag curl)",
+      "description": "Uchop velkou činku podhmatem (dlaně vpřed), lokty přitáhni k trupu a nasměruj dozadu. To je výchozí poloha.\nS výdechem zvedej činku ohýbáním loktů. Lokty posouvej dozadu a osu veď vzhůru v kontaktu s trupem. Na rozdíl od běžného bicepsového zdvihu tedy lokty nezůstávají na jednom místě u boků. Nezvedej ramena.\nPomalu se vrať do výchozí polohy a po celou dobu udržuj osu u trupu.\nProveď doporučený počet opakování."
+    },
+    "fedb_drop_push": {
+      "source": {
+        "name": "Drop Push",
+        "description": "Position low boxes or other platforms 2-3 feet apart.\nMove to a pushup position between them, supporting yourself by placing your hands on the boxes.\nWith good posture, drop from the platforms by pressing up and moving your hands to shoulder width, cushioning your landing by absorbing the impact through the arm."
+      },
+      "name": "Seskok rukama z nízkých podložek do kliku",
+      "description": "Umísti nízké bedny nebo jiné pevné plošiny přibližně 61–91 cm (2–3 stopy) od sebe.\nZaujmi mezi nimi polohu kliku a podepři se rukama o bedny.\nSe správným držením těla se odtlač od podložek a přesuň ruce na šířku ramen na podlahu. Dopad ztlum pomocí paží."
+    },
+    "fedb_dumbbell_alternate_bicep_curl": {
+      "source": {
+        "name": "Dumbbell Alternate Bicep Curl",
+        "description": "Stand (torso upright) with a dumbbell in each hand held at arms length. The elbows should be close to the torso and the palms of your hand should be facing your thighs.\nWhile holding the upper arm stationary, curl the right weight as you rotate the palm of the hands until they are facing forward. At this point continue contracting the biceps as you breathe out until your biceps is fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second as you squeeze the biceps. Tip: Only the forearms should move.\nSlowly begin to bring the dumbbell back to the starting position as your breathe in. Tip: Remember to twist the palms back to the starting position (facing your thighs) as you come down.\nRepeat the movement with the left hand. This equals one repetition.\nContinue alternating in this manner for the recommended amount of repetitions."
+      },
+      "name": "Střídavé bicepsové zdvihy s jednoručkami a otáčením dlaní",
+      "description": "Stůj vzpřímeně s jednoručkou v každé ruce v natažených pažích. Lokty drž u trupu, dlaně směřují ke stehnům.\nNadloktí drž nehybně a při ohýbání pravého lokte otoč dlaň vpřed (supinace). S výdechem pokračuj ve stažení bicepsu, dokud není plně stažený a činka v úrovni ramene. V horní poloze zatni biceps a vydrž sekundu. Pohybuje se pouze předloktí.\nS nádechem pomalu spusť jednoručku do výchozí polohy. Při spouštění otoč dlaň zpět ke stehnu.\nOpakuj levou paží. Tím dokončíš jedno opakování.\nStřídej paže v doporučeném počtu opakování."
+    },
+    "fedb_dumbbell_bench_press": {
+      "source": {
+        "name": "Dumbbell Bench Press",
+        "description": "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.\nThen, using your thighs to help raise the dumbbells up, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.\nOnce at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. The dumbbells should be just to the sides of your chest, with your upper arm and forearm creating a 90 degree angle. Be sure to maintain full control of the dumbbells at all times. This will be your starting position.\nThen, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it.\nRepeat the movement for the prescribed amount of repetitions of your training program."
+      },
+      "name": "Tlaky jednoruček na rovné lavici",
+      "description": "Lehni si na rovnou lavici s jednoručkou v každé ruce opřenou o stehna. Dlaně směřují k sobě.\nPomocí stehen postupně zvedni obě jednoručky tak, abys je mohl držet před sebou na šířku ramen.\nOtoč zápěstí tak, aby dlaně směřovaly od tebe. Činky mají být po stranách hrudníku a nadloktí s předloktím mají svírat úhel 90°. Po celou dobu činky plně kontroluj. To je výchozí poloha.\nS výdechem vytlač činky vzhůru zapojením prsních svalů. V horní poloze narovnej paže, zatni prsní svaly, vydrž sekundu a pomalu spouštěj činky. Spouštění má ideálně trvat přibližně dvakrát déle než zvedání.\nProveď počet opakování předepsaný tréninkovým plánem."
+    },
+    "fedb_dumbbell_bench_press_with_neutral_grip": {
+      "source": {
+        "name": "Dumbbell Bench Press with Neutral Grip",
+        "description": "Take a dumbbell in each hand and lay back onto a flat bench. Your feet should be flat on the floor and your shoulder blades retracted.\nMaintaining a neutral grip, palms facing each other, begin with your arms extended directly above you, perpendicular to the floor. This will be your starting position.\nBegin the movement by flexing the elbow, lowering the upper arms to the side. Descend until the dumbbells are to your torso.\nPause, then extend the elbow and return to the starting position."
+      },
+      "name": "Tlaky jednoruček na rovné lavici s dlaněmi proti sobě",
+      "description": "Uchop do každé ruky jednoručku a lehni si na rovnou lavici. Chodidla polož celou plochou na zem a stáhni lopatky k sobě (retrakce).\nZachovej úchop s dlaněmi proti sobě (neutrální úchop) a drž činky přímo nad sebou s nataženými pažemi kolmo k podlaze. To je výchozí poloha.\nPokrčuj lokty a spouštěj nadloktí do stran, dokud nejsou činky u trupu.\nKrátce vydrž, narovnej lokty a vrať se do výchozí polohy."
+    },
+    "fedb_dumbbell_bicep_curl": {
+      "source": {
+        "name": "Dumbbell Bicep Curl",
+        "description": "Stand up straight with a dumbbell in each hand at arm's length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.\nNow, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps.\nThen, inhale and slowly begin to lower the dumbbells back to the starting position.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Současné bicepsové zdvihy s jednoručkami",
+      "description": "Stůj vzpřímeně s jednoručkou v každé ruce v natažených pažích. Lokty drž u trupu a otoč dlaně vpřed. To je výchozí poloha.\nNadloktí drž nehybně a s výdechem zvedej činky ohýbáním loktů a zapojením bicepsů. Pokračuj, dokud nejsou bicepsy plně stažené a činky v úrovni ramen. V horní poloze krátce vydrž a zatni bicepsy.\nS nádechem pomalu spusť činky do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_dumbbell_clean": {
+      "source": {
+        "name": "Dumbbell Clean",
+        "description": "Begin standing with a dumbbell in each hand with your feet shoulder width apart.\nLower the weights to the floor by flexing at the hips and knees, pushing your hips back until the dumbbells reach the floor. This will be your starting position.\nTo initiate the movement, violently jump upward by extending the hips, knees, and ankles to accelerate the weights upward. Maintaining a neutral grip on the dumbbells, keep the arms straight until full extension is reached.\nAfter full extension, rebend the hips and knees to receive the weight in a squat position. Allow the arms to bend, guiding the dumbbells to your shoulders.\nUpon receiving the weight in the squat position, extend the hips and knees to finish in a standing position with the weights on your shoulders."
+      },
+      "name": "Přemístění dvou jednoruček ze země k ramenům",
+      "description": "Začni ve stoji s chodidly na šířku ramen a jednoručkou v každé ruce.\nPokrčením kyčlí a kolen a posunem pánve dozadu spusť činky na podlahu. To je výchozí poloha.\nVýbušně se odraz vzhůru narovnáním kyčlí, kolen a kotníků a uděl činkám rychlost. Zachovej úchop s dlaněmi proti sobě (neutrální úchop) a paže drž natažené až do úplného narovnání těla.\nPoté znovu pokrč kyčle a kolena a zachyť zátěž ve dřepu. Pokrčením paží veď jednoručky k ramenům.\nPo zachycení činek ve dřepu narovnej kyčle a kolena a dokonči pohyb ve vzpřímeném stoji s činkami u ramen."
+    },
+    "fedb_dumbbell_floor_press": {
+      "source": {
+        "name": "Dumbbell Floor Press",
+        "description": "Lay on the floor holding dumbbells in your hands. Your knees can be bent. Begin with the weights fully extended above you.\nLower the weights until your upper arm comes in contact with the floor. You can tuck your elbows to emphasize triceps size and strength, or to focus on your chest angle your arms to the side.\nPause at the bottom, and then bring the weight together at the top by extending through the elbows."
+      },
+      "name": "Tlaky jednoruček vleže na podlaze",
+      "description": "Lehni si na zem s jednoručkami v rukou. Kolena mohou být pokrčená. Začni s činkami nad sebou v natažených pažích.\nSpouštěj činky, dokud se nadloktí nedotknou podlahy. Lokty můžeš držet u těla pro větší důraz na sílu a rozvoj tricepsů, nebo směřovat paže více do stran pro zaměření na hrudník.\nV dolní poloze se krátce zastav a poté narovnáváním loktů vytlač činky vzhůru směrem k sobě."
+    },
+    "fedb_dumbbell_flyes": {
+      "source": {
+        "name": "Dumbbell Flyes",
+        "description": "Lie down on a flat bench with a dumbbell on each hand resting on top of your thighs. The palms of your hand will be facing each other.\nThen using your thighs to help raise the dumbbells, lift the dumbbells one at a time so you can hold them in front of you at shoulder width with the palms of your hands facing each other. Raise the dumbbells up like you're pressing them, but stop and hold just before you lock out. This will be your starting position.\nWith a slight bend on your elbows in order to prevent stress at the biceps tendon, lower your arms out at both sides in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms should remain stationary; the movement should only occur at the shoulder joint.\nReturn your arms back to the starting position as you squeeze your chest muscles and breathe out. Tip: Make sure to use the same arc of motion used to lower the weights.\nHold for a second at the contracted position and repeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Rozpažování s jednoručkami na rovné lavici",
+      "description": "Lehni si na rovnou lavici s jednoručkou v každé ruce opřenou o stehna. Dlaně směřují k sobě.\nPomocí stehen postupně zvedni obě činky tak, abys je mohl držet před sebou na šířku ramen s dlaněmi proti sobě. Zvedni činky jako při tlacích, ale zastav těsně před úplným narovnáním loktů. To je výchozí poloha.\nLokty mírně pokrč, aby se omezilo zatížení šlachy bicepsu. S nádechem spouštěj paže do stran po širokém oblouku, dokud neucítíš protažení prsních svalů. Úhel v loktech neměň, pohyb probíhá v ramenou.\nS výdechem zapoj prsní svaly a veď paže stejným obloukem zpět do výchozí polohy.\nVe stažení vydrž sekundu a proveď předepsaný počet opakování."
+    },
+    "fedb_dumbbell_incline_row": {
+      "source": {
+        "name": "Dumbbell Incline Row",
+        "description": "Using a neutral grip, lean into an incline bench.\nTake a dumbbell in each hand with a neutral grip, beginning with the arms straight. This will be your starting position.\nRetract the shoulder blades and flex the elbows to row the dumbbells to your side.\nPause at the top of the motion, and then return to the starting position."
+      },
+      "name": "Přítahy jednoruček s hrudníkem opřeným o šikmou lavici",
+      "description": "Opři se hrudníkem o šikmou lavici a používej úchop s dlaněmi proti sobě.\nDo každé ruky uchop jednoručku s dlaněmi proti sobě (neutrální úchop) a začni s nataženými pažemi. To je výchozí poloha.\nStahuj lopatky k sobě a ohýbej lokty, abys přitáhl činky k bokům.\nV horní poloze se krátce zastav a vrať se do výchozí polohy."
+    },
+    "fedb_dumbbell_incline_shoulder_raise": {
+      "source": {
+        "name": "Dumbbell Incline Shoulder Raise",
+        "description": "Sit on an Incline Bench while holding a dumbbell on each hand on top of your thighs.\nLift your legs up to kick the weights to your shoulders and lean back. Position the dumbbells above your shoulders with your arms extended. The arms should be perpendicular to the floor with your palms facing forward and knuckles pointing towards the ceiling. This will be your starting position.\nWhile keeping the arms straight and locked, lift the dumbbells by raising the shoulders from the bench as you breathe out.\nBring back the dumbbells to the starting position as you breathe in.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Vysouvání ramen s jednoručkami na šikmé lavici",
+      "description": "Posaď se na šikmou lavici s jednoručkou v každé ruce opřenou o stehna.\nPomocí zvednutí nohou přesuň činky k ramenům a opři se o lavici. Umísti činky nad ramena s nataženými pažemi kolmo k podlaze, dlaněmi vpřed a klouby prstů ke stropu. To je výchozí poloha.\nPaže drž natažené a s výdechem zvedni činky vysunutím ramen z lavice.\nS nádechem vrať činky do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_dumbbell_lunges": {
+      "source": {
+        "name": "Dumbbell Lunges",
+        "description": "Stand with your torso upright holding two dumbbells in your hands by your sides. This will be your starting position.\nStep forward with your right leg around 2 feet or so from the foot being left stationary behind and lower your upper body down, while keeping the torso upright and maintaining balance. Inhale as you go down. Note: As in the other exercises, do not allow your knee to go forward beyond your toes as you come down, as this will put undue stress on the knee joint. Make sure that you keep your front shin perpendicular to the ground.\nUsing mainly the heel of your foot, push up and go back to the starting position as you exhale.\nRepeat the movement for the recommended amount of repetitions and then perform with the left leg."
+      },
+      "name": "Výpady vpřed s jednoručkami",
+      "description": "Stůj vzpřímeně a drž dvě jednoručky v pažích podél těla. To je výchozí poloha.\nVykroč pravou nohou vpřed přibližně 61 cm (2 stopy) od chodidla, které zůstává na místě. S nádechem klesej, trup drž vzpřímený a zachovej rovnováhu. Původní návod doporučuje, aby přední koleno nepřesahovalo špičky a přední holeň zůstala kolmo k zemi, s odůvodněním omezení zátěže kolena.\nS výdechem zatlač především patou přední nohy do podlahy a vrať se do výchozí polohy.\nProveď doporučený počet opakování a vystřídej nohy."
+    },
+    "fedb_dumbbell_lying_one_arm_rear_lateral_raise": {
+      "source": {
+        "name": "Dumbbell Lying One-Arm Rear Lateral Raise",
+        "description": "While holding a dumbbell in one hand, lay with your chest down on a slightly inclined (around 15 degrees when measured from the floor) adjustable bench. The other hand can be used to hold to the leg of the bench for stability.\nPosition the palm of the hand that is holding the dumbbell in a neutral manner (palms facing your torso) as you keep the arm extended with the elbow slightly bent. This will be your starting position.\nNow raise the arm with the dumbbell to the side until your elbow is at shoulder height and your arm is roughly parallel to the floor as you exhale. Tip: Maintain your arm perpendicular to the torso while keeping your arm extended throughout the movement. Also, keep the contraction at the top for a second.\nSlowly lower the dumbbell to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Rozpažování jednou paží s jednoručkou na mírně šikmé lavici",
+      "description": "Uchop do jedné ruky jednoručku a lehni si hrudníkem na nastavitelnou lavici se sklonem přibližně 15° od podlahy. Druhou rukou se můžeš pro stabilitu přidržovat nohy lavice.\nDlaň ruky s činkou nasměruj k trupu (neutrální úchop), paži natáhni s mírně pokrčeným loktem. To je výchozí poloha.\nS výdechem zvedej paži s jednoručkou do strany, dokud není loket v úrovni ramene a paže přibližně rovnoběžná s podlahou. Paži veď kolmo k trupu a zachovej mírné pokrčení lokte. V horní poloze vydrž sekundu.\nS nádechem pomalu spusť činku do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_dumbbell_lying_pronation": {
+      "source": {
+        "name": "Dumbbell Lying Pronation",
+        "description": "Lie on a flat bench face down with one arm holding a dumbbell and the other hand on top of the bench folded so that you can rest your head on it.\nBend the elbows of the arm holding the dumbbell so that it creates a 90-degree angle between the upper arm and the forearm.\nNow raise the upper arm so that the forearm is perpendicular to the floor and the upper arm is perpendicular to your torso. Tip: The upper arm should be parallel to the floor and also creating a 90-degree angle with your torso. This will be your starting position.\nAs you breathe out, externally rotate your forearm so that the dumbbell is lifted forward as you maintain the 90 degree angle bend between the upper arms and the forearm. You will continue this external rotation until the forearm is parallel to the floor. At this point you will hold the contraction for a second.\nAs you breathe in, slowly go back to the starting position.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Otáčení paže v rameni s jednoručkou vleže na břiše (zdrojový název: pronace)",
+      "description": "Lehni si na rovnou lavici obličejem dolů, v jedné ruce drž jednoručku. Druhou paži polož pokrčenou na lavici, aby sis o ni mohl opřít hlavu.\nLoket zatížené paže pokrč do úhlu 90°.\nZvedni nadloktí tak, aby bylo kolmo k trupu a rovnoběžně s podlahou, zatímco předloktí směřuje kolmo k podlaze. To je výchozí poloha.\nS výdechem otáčej paží v rameni směrem ven a zvedej jednoručku vpřed při zachování pravého úhlu v lokti. Pokračuj, dokud není předloktí rovnoběžně s podlahou, a vydrž sekundu. Popis odpovídá vnější rotaci ramene, nikoli otáčení předloktí do nadhmatu (pronaci) uvedenému v názvu.\nS nádechem se pomalu vrať do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_dumbbell_lying_rear_lateral_raise": {
+      "source": {
+        "name": "Dumbbell Lying Rear Lateral Raise",
+        "description": "While holding a dumbbell in each hand, lay with your chest down on a slightly inclined (around 15 degrees when measured from the floor) adjustable bench.\nPosition the palms of the hands in a neutral manner (palms facing your torso) as you keep the arms extended with the elbows slightly bent. This will be your starting position.\nNow raise the arms to the side until your elbows are at shoulder height and your arms are roughly parallel to the floor as you exhale. Tip: Maintain your arms perpendicular to the torso while keeping them extended throughout the movement. Also, keep the contraction at the top for a second.\nSlowly lower the dumbbells to the starting position as you inhale.\nRepeat for the recommended amount of repetitions and then switch to the other arm."
+      },
+      "name": "Rozpažování s jednoručkami na zadní část ramen na mírně šikmé lavici",
+      "description": "Uchop jednoručku do každé ruky a lehni si hrudníkem na nastavitelnou lavici se sklonem přibližně 15° od podlahy.\nDlaně nasměruj k trupu (neutrální úchop), paže natáhni s mírně pokrčenými lokty. To je výchozí poloha.\nS výdechem zvedej paže do stran, dokud nejsou lokty v úrovni ramen a paže přibližně rovnoběžné s podlahou. Paže veď kolmo k trupu při zachování mírného pokrčení loktů. V horní poloze vydrž sekundu.\nS nádechem pomalu spusť činky do výchozí polohy.\nProveď doporučený počet opakování. Zdroj navíc uvádí vystřídání paží, přestože popisuje současný pohyb obou; tento rozpor vyžaduje kontrolu."
+    }
+  }
+}

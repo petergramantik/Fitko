@@ -1,0 +1,127 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "fedb_3_4_sit_up": {
+      "source": {
+        "name": "3/4 Sit-Up",
+        "description": "Lie down on the floor and secure your feet. Your legs should be bent at the knees.\nPlace your hands behind or to the side of your head. You will begin with your back on the ground. This will be your starting position.\nFlex your hips and spine to raise your torso toward your knees.\nAt the top of the contraction your torso should be perpendicular to the ground. Reverse the motion, going only ¾ of the way down.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Tříčtvrteční sed-leh",
+      "description": "Lehni si na zem a zajisti chodidla. Nohy měj pokrčené v kolenou.\nRuce polož za hlavu nebo vedle ní. Začni se zády na zemi. To je výchozí poloha.\nOhýbáním v kyčlích a páteři zvedni trup směrem ke kolenům.\nV horní poloze má být trup kolmo k zemi. Poté pohyb obrať a spusť se pouze do tří čtvrtin původní dráhy.\nOpakuj v doporučeném počtu opakování."
+    },
+    "fedb_90_90_hamstring": {
+      "source": {
+        "name": "90/90 Hamstring",
+        "description": "Lie on your back, with one leg extended straight out.\nWith the other leg, bend the hip and knee to 90 degrees. You may brace your leg with your hands if necessary. This will be your starting position.\nExtend your leg straight into the air, pausing briefly at the top. Return the leg to the starting position.\nRepeat for 10-20 repetitions, and then switch to the other leg."
+      },
+      "name": "Protažení zadní strany stehna v poloze 90/90",
+      "description": "Lehni si na záda s jednou nohou nataženou.\nDruhou nohu pokrč v kyčli i koleni do úhlu 90°. Podle potřeby ji podepři rukama. To je výchozí poloha.\nNarovnej koleno tak, aby noha směřovala vzhůru, a v horní poloze se krátce zastav. Vrať nohu do výchozí polohy.\nProveď 10–20 opakování a vystřídej nohy."
+    },
+    "fedb_ab_crunch_machine": {
+      "source": {
+        "name": "Ab Crunch Machine",
+        "description": "Select a light resistance and sit down on the ab machine placing your feet under the pads provided and grabbing the top handles. Your arms should be bent at a 90 degree angle as you rest the triceps on the pads provided. This will be your starting position.\nAt the same time, begin to lift the legs up as you crunch your upper torso. Breathe out as you perform this movement. Tip: Be sure to use a slow and controlled motion. Concentrate on using your abs to move the weight while relaxing your legs and feet.\nAfter a second pause, slowly return to the starting position as you breathe in.\nRepeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Zkracovačky na posilovacím stroji",
+      "description": "Zvol lehkou zátěž a posaď se na stroj na břišní svaly. Chodidla umísti pod určené opěrky a uchop horní madla. Paže pokrč v loktech do úhlu 90° a zadní stranu nadloktí (tricepsy) opři o podložky. To je výchozí poloha.\nSoučasně zvedej nohy a zakulacuj horní část trupu. Při pohybu vydechuj. Pohyb prováděj pomalu a kontrolovaně. Soustřeď se na pohyb zátěže pomocí břišních svalů, nohy a chodidla nech uvolněné.\nPo jedné sekundě výdrže se s nádechem pomalu vrať do výchozí polohy.\nProveď předepsaný počet opakování."
+    },
+    "fedb_ab_roller": {
+      "source": {
+        "name": "Ab Roller",
+        "description": "Hold the Ab Roller with both hands and kneel on the floor.\nNow place the ab roller on the floor in front of you so that you are on all your hands and knees (as in a kneeling push up position). This will be your starting position.\nSlowly roll the ab roller straight forward, stretching your body into a straight position. Tip: Go down as far as you can without touching the floor with your body. Breathe in during this portion of the movement.\nAfter a pause at the stretched position, start pulling yourself back to the starting position as you breathe out. Tip: Go slowly and keep your abs tight at all times."
+      },
+      "name": "Rolování s posilovacím kolečkem vkleče",
+      "description": "Uchop posilovací kolečko oběma rukama a klekni si na zem.\nPolož kolečko před sebe na zem tak, abys byl v poloze na rukou a kolenou, podobně jako při kliku vkleče. To je výchozí poloha.\nPomalu odvaluj kolečko přímo vpřed a natahuj tělo do přímé polohy. Pohybuj se tak daleko, jak dokážeš, aniž by se tělo dotklo země. Během této části se nadechuj.\nPo krátké výdrži v natažené poloze se s výdechem začni vracet do výchozí polohy. Pohyb prováděj pomalu a po celou dobu udržuj břišní svaly zpevněné."
+    },
+    "fedb_adductor": {
+      "source": {
+        "name": "Adductor",
+        "description": "Lie face down with one leg on a foam roll.\nRotate the leg so that the foam roll contacts against your inner thigh. Shift as much weight onto the foam roll as can be tolerated.\nWhile trying to relax the muscles if the inner thigh, roll over the foam between your hip and knee, holding points of tension for 10-30 seconds. Repeat with the other leg."
+      },
+      "name": "Uvolnění vnitřní strany stehna masážním válcem",
+      "description": "Lehni si na břicho s jednou nohou položenou na masážním válci.\nNatoč nohu tak, aby se válec dotýkal vnitřní strany stehna. Přenes na válec tolik váhy, kolik sneseš.\nSnaž se uvolnit svaly vnitřní strany stehna (přitahovače, adduktory) a posouvej se po válci mezi kyčlí a kolenem. Na místech se zvýšeným napětím setrvej 10–30 sekund. Opakuj s druhou nohou."
+    },
+    "fedb_adductor_groin": {
+      "source": {
+        "name": "Adductor/Groin",
+        "description": "Lie on your back with your feet raised towards the ceiling.\nHave your partner hold your feet or ankles. Abduct your legs as far as you can. This will be your starting position.\nAttempt to squeeze your legs together for 10 or more seconds, while your partner prevents you from doing so.\nNow, relax the muscles in your legs as your partner pushes your feet apart, stretching as far as is comfortable for you. Be sure to let your partner know when the stretch is adequate to prevent overstretching or injury."
+      },
+      "name": "Protažení vnitřní strany stehen a třísel s partnerem",
+      "description": "Lehni si na záda s chodidly zvednutými směrem ke stropu.\nPartner tě uchopí za chodidla nebo kotníky. Rozevři nohy co nejvíce do stran (abdukce). To je výchozí poloha.\nPo dobu alespoň 10 sekund se snaž přitlačit nohy k sobě, zatímco partner tomuto pohybu brání.\nPoté uvolni svaly nohou a nech partnera odtlačit chodidla od sebe tak daleko, jak je ti příjemné. Dej mu včas najevo, kdy je protažení dostatečné, aby nedošlo k nadměrnému protažení nebo poranění."
+    },
+    "fedb_advanced_kettlebell_windmill": {
+      "source": {
+        "name": "Advanced Kettlebell Windmill",
+        "description": "Clean and press a kettlebell overhead with one arm.\nKeeping the kettlebell locked out at all times, push your butt out in the direction of the locked out kettlebell. Keep the non-working arm behind your back and turn your feet out at a forty-five degree angle from the arm with the kettlebell.\nLower yourself as far as possible.\nPause for a second and reverse the motion back to the starting position."
+      },
+      "name": "Pokročilý větrný mlýn s kettlebellem",
+      "description": "Přemísti kettlebell jednou paží k rameni (clean) a vytlač ho nad hlavu.\nPo celou dobu drž kettlebell nad hlavou s nataženou paží. Vysuň hýždě směrem ke straně se zvednutým kettlebellem. Druhou paži drž za zády a chodidla natoč o 45° směrem od zatížené paže.\nSpusť trup tak hluboko, jak dokážeš.\nNa jednu sekundu se zastav a opačným pohybem se vrať do výchozí polohy."
+    },
+    "fedb_air_bike": {
+      "source": {
+        "name": "Air Bike",
+        "description": "Lie flat on the floor with your lower back pressed to the ground. For this exercise, you will need to put your hands beside your head. Be careful however to not strain with the neck as you perform it. Now lift your shoulders into the crunch position.\nBring knees up to where they are perpendicular to the floor, with your lower legs parallel to the floor. This will be your starting position.\nNow simultaneously, slowly go through a cycle pedal motion kicking forward with the right leg and bringing in the knee of the left leg. Bring your right elbow close to your left knee by crunching to the side, as you breathe out.\nGo back to the initial position as you breathe in.\nCrunch to the opposite side as you cycle your legs and bring closer your left elbow to your right knee and exhale.\nContinue alternating in this manner until all of the recommended repetitions for each side have been completed."
+      },
+      "name": "Břišní zkracovačky s pohybem nohou jako na kole",
+      "description": "Lehni si na zem a přitiskni bedra k podložce. Ruce polož vedle hlavy. Při cvičení nepřetěžuj krk. Zvedni ramena do polohy zkracovačky.\nZvedni kolena tak, aby stehna byla kolmo k podlaze a bérce rovnoběžně s ní. To je výchozí poloha.\nPomalu napodobuj šlapání na kole: natahuj pravou nohu vpřed a současně přitahuj levé koleno. S výdechem stoč a zakulať trup do strany, aby se pravý loket přiblížil k levému koleni.\nS nádechem se vrať do výchozí polohy.\nPři střídání nohou proveď zkracovačku na opačnou stranu, přibliž levý loket k pravému koleni a vydechni.\nTakto střídej strany, dokud neprovedeš doporučený počet opakování na každou stranu."
+    },
+    "fedb_all_fours_quad_stretch": {
+      "source": {
+        "name": "All Fours Quad Stretch",
+        "description": "Start off on your hands and knees, then lift your leg off the floor and hold the foot with your hand.\nUse your hand to hold the foot or ankle, keeping the knee fully flexed, stretching the quadriceps and hip flexors.\nFocus on extending your hips, thrusting them towards the floor. Hold for 10-20 seconds and then switch sides."
+      },
+      "name": "Protažení přední strany stehna v kleku na čtyřech",
+      "description": "Začni v poloze na rukou a kolenou. Zvedni jednu nohu ze země a uchop její chodidlo rukou.\nDrž chodidlo nebo kotník a udržuj koleno zcela pokrčené. Tím protahuješ přední stranu stehna (čtyřhlavý stehenní sval, kvadriceps) a ohybače kyčle.\nSoustřeď se na narovnávání kyčlí (extenzi) a posouvej pánev směrem k zemi. Vydrž 10–20 sekund a vystřídej strany."
+    },
+    "fedb_alternate_hammer_curl": {
+      "source": {
+        "name": "Alternate Hammer Curl",
+        "description": "Stand up with your torso upright and a dumbbell in each hand being held at arms length. The elbows should be close to the torso.\nThe palms of the hands should be facing your torso. This will be your starting position.\nWhile holding the upper arm stationary, curl the right weight forward while contracting the biceps as you breathe out. Continue the movement until your biceps is fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second as you squeeze the biceps. Tip: Only the forearms should move.\nSlowly begin to bring the dumbbells back to starting position as your breathe in.\nRepeat the movement with the left hand. This equals one repetition.\nContinue alternating in this manner for the recommended amount of repetitions."
+      },
+      "name": "Střídavé kladivové zdvihy s jednoručkami",
+      "description": "Postav se vzpřímeně a drž v každé ruce jednoručku s pažemi podél těla. Lokty měj blízko trupu.\nDlaně směřují k trupu. To je výchozí poloha.\nNadloktí udržuj nehybné. S výdechem ohýbej pravou paži v lokti a zvedej činku vpřed pomocí bicepsu. Pokračuj, dokud není biceps plně stažený a činka v úrovni ramene. V horní poloze na sekundu zatni biceps. Pohybovat by se měla pouze předloktí.\nS nádechem pomalu spusť činku zpět do výchozí polohy.\nOpakuj levou paží. Tím dokončíš jedno opakování.\nStřídej paže v doporučeném počtu opakování."
+    },
+    "fedb_alternate_heel_touchers": {
+      "source": {
+        "name": "Alternate Heel Touchers",
+        "description": "Lie on the floor with the knees bent and the feet on the floor around 18-24 inches apart. Your arms should be extended by your side. This will be your starting position.\nCrunch over your torso forward and up about 3-4 inches to the right side and touch your right heel as you hold the contraction for a second. Exhale while performing this movement.\nNow go back slowly to the starting position as you inhale.\nNow crunch over your torso forward and up around 3-4 inches to the left side and touch your left heel as you hold the contraction for a second. Exhale while performing this movement and then go back to the starting position as you inhale. Now that both heels have been touched, that is considered 1 repetition.\nContinue alternating sides in this manner until all prescribed repetitions are done."
+      },
+      "name": "Střídavé dotyky pat vleže",
+      "description": "Lehni si na zem, pokrč kolena a polož chodidla na zem přibližně 46–61 cm od sebe (18–24 palců). Paže natáhni podél těla. To je výchozí poloha.\nZvedni a zakulať trup vpřed a doprava přibližně o 8–10 cm (3–4 palce), dotkni se pravé paty a na sekundu udrž svaly stažené. Při pohybu vydechuj.\nS nádechem se pomalu vrať do výchozí polohy.\nStejným pohybem zvedni trup vpřed a doleva přibližně o 8–10 cm, dotkni se levé paty a na sekundu udrž stažení. Při pohybu vydechuj a s nádechem se vrať do výchozí polohy. Dotyk obou pat představuje jedno opakování.\nStřídej strany, dokud neprovedeš všechna předepsaná opakování."
+    },
+    "fedb_alternate_incline_dumbbell_curl": {
+      "source": {
+        "name": "Alternate Incline Dumbbell Curl",
+        "description": "Sit down on an incline bench with a dumbbell in each hand being held at arms length. Tip: Keep the elbows close to the torso.This will be your starting position.\nWhile holding the upper arm stationary, curl the right weight forward while contracting the biceps as you breathe out. As you do so, rotate the hand so that the palm is facing up. Continue the movement until your biceps is fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second as you squeeze the biceps. Tip: Only the forearms should move.\nSlowly begin to bring the dumbbell back to starting position as your breathe in.\nRepeat the movement with the left hand. This equals one repetition.\nContinue alternating in this manner for the recommended amount of repetitions."
+      },
+      "name": "Střídavé bicepsové zdvihy s jednoručkami na šikmé lavici",
+      "description": "Posaď se na šikmou lavici a drž v každé ruce jednoručku s nataženými pažemi. Lokty měj blízko trupu. To je výchozí poloha.\nNadloktí udržuj nehybné a s výdechem zvedej pravou činku ohýbáním paže v lokti. Současně otáčej ruku tak, aby dlaň směřovala vzhůru (supinace). Pokračuj, dokud není biceps plně stažený a činka v úrovni ramene. V horní poloze na sekundu zatni biceps. Pohybovat by se měla pouze předloktí.\nS nádechem pomalu spusť činku do výchozí polohy.\nOpakuj levou paží. Tím dokončíš jedno opakování.\nStřídej paže v doporučeném počtu opakování."
+    },
+    "fedb_alternate_leg_diagonal_bound": {
+      "source": {
+        "name": "Alternate Leg Diagonal Bound",
+        "description": "Assume a comfortable stance with one foot slightly in front of the other.\nBegin by pushing off with the front leg, driving the opposite knee forward and as high as possible before landing. Attempt to cover as much distance to each side with each bound.\nIt may help to use a line on the ground to gauge distance from side to side.\nRepeat the sequence with the other leg."
+      },
+      "name": "Střídavé šikmé přeskoky z nohy na nohu",
+      "description": "Zaujmi pohodlný postoj s jedním chodidlem mírně před druhým.\nOdraz se přední nohou a vyžeň protilehlé koleno vpřed a co nejvýše, než dopadneš. Při každém skoku se snaž překonat co největší vzdálenost do strany.\nK posouzení vzdálenosti při skocích ze strany na stranu může pomoci čára na zemi.\nZopakuj stejný postup s druhou nohou."
+    },
+    "fedb_alternating_cable_shoulder_press": {
+      "source": {
+        "name": "Alternating Cable Shoulder Press",
+        "description": "Move the cables to the bottom of the tower and select an appropriate weight.\nGrasp the cables and hold them at shoulder height, palms facing forward. This will be your starting position.\nKeeping your head and chest up, extend through the elbow to press one side directly over head.\nAfter pausing at the top, return to the starting position and repeat on the opposite side."
+      },
+      "name": "Střídavé tlaky nad hlavu na kladkách",
+      "description": "Nastav kladky do spodní polohy věže a zvol přiměřenou zátěž.\nUchop madla kladek a drž je v úrovni ramen s dlaněmi směřujícími vpřed. To je výchozí poloha.\nHlavu a hrudník drž vzpřímeně. Narovnej jednu paži v lokti a vytlač madlo přímo nad hlavu.\nPo krátké výdrži v horní poloze se vrať do výchozí polohy a opakuj druhou paží."
+    },
+    "fedb_alternating_deltoid_raise": {
+      "source": {
+        "name": "Alternating Deltoid Raise",
+        "description": "In a standing position, hold a pair of dumbbells at your side.\nKeeping your elbows slightly bent, raise the weights directly in front of you to shoulder height, avoiding any swinging or cheating.\nReturn the weights to your side.\nOn the next repetition, raise the weights laterally, raising them out to your side to about shoulder height.\nReturn the weights to the starting position and continue alternating to the front and side."
+      },
+      "name": "Střídavé předpažování a upažování s jednoručkami",
+      "description": "Ve stoji drž dvojici jednoruček podél těla.\nS mírně pokrčenými lokty zvedni činky přímo před sebe do úrovně ramen. Vyvaruj se švihu a pomáhání si pohybem těla.\nSpusť činky zpět podél těla.\nPři následujícím opakování zvedni činky do stran (upažování), přibližně do výšky ramen.\nVrať činky do výchozí polohy a dále střídej zvedání vpřed a do stran."
+    }
+  }
+}

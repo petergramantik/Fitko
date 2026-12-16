@@ -1,7 +1,8 @@
+import {selectedModules,selectionId} from "./plusModules.ts";
 import {validateAutoState} from "./autoEngine.ts";
 import type {Data} from "./data.ts";
 import {validateOpenSet,validateLibrary,type ExerciseLibrary} from "./opensetValidation.ts";
-import {decodeFitPlus,plusCompatible} from "./fitplus.ts";
+import {decodeFitPlus} from "./fitplus.ts";
 import {expandOpenSet,recordOpenSet,completeOpenSet,seconds,seriesKey,executionSteps,type SetResult} from "./opensetEngine.ts";
 import type {OpenSetSnapshot,StoredWorkout,StoredExecution,ActiveOpenSet,StoredPlus,PlusSelection} from "./opensetStore.ts";
 import {sha256} from "./mediaArchive.ts";
@@ -13,7 +14,7 @@ const id=(x:unknown):x is string=>typeof x==="string"&&x.length>0&&x.length<=200
 const time=(x:unknown):x is number=>typeof x==="number"&&Number.isSafeInteger(x)&&x>=0;
 const date=(x:unknown):x is string=>typeof x==="string"&&Number.isFinite(Date.parse(x));
 const rows=(x:unknown,max:number):Record<string,any>[]=>{if(!Array.isArray(x)||x.length>max||!x.every(obj))return fail("Neplatný seznam");return x;};
-const keys=(xs:{id:string}[])=>{const s=new Set<string>();for(const x of xs){if(!id(x.id)||s.has(x.id))fail("Neplatná nebo duplicitní identita");s.add(x.id);}};
+const keys=(xs:{id:string}[],valid=(key:string)=>id(key))=>{const s=new Set<string>();for(const x of xs){if(!valid(x.id)||s.has(x.id))fail("Neplatná nebo duplicitní identita");s.add(x.id);}};
 function base64(b:Uint8Array){let out="";for(let i=0;i<b.length;i+=24576)out+=btoa(String.fromCharCode(...b.subarray(i,i+24576)));return out;}
 function unbase64(s:unknown){if(typeof s!=="string"||!s.length||s.length%4||s.length>Math.ceil(50*MiB/3)*4||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))return fail("Neplatný archiv Plus");const a=new Uint8Array(s.length/4*3-(s.endsWith("==")?2:s.endsWith("=")?1:0));let pos=0;for(let i=0;i<s.length;i+=32768){const raw=atob(s.slice(i,i+32768));for(let j=0;j<raw.length;j++)a[pos++]=raw.charCodeAt(j);}if(pos!==a.length||base64(a)!==s)return fail("Neplatná délka archivu");return a;}
 function calendar(v:unknown){if(v===undefined)return undefined;if(!obj(v)||!id(v.eventId)||typeof v.originalDate!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v.originalDate))return fail("Neplatná vazba na kalendář");return {eventId:v.eventId,originalDate:v.originalDate};}
@@ -79,6 +80,15 @@ export async function decodeOpenSetBackup(raw:string,validateData:(v:unknown)=>D
  if(Object.keys(b.archives).length>1000)fail("Příliš mnoho archivů");
  for(const [hash,value] of Object.entries(b.archives)){if(!/^[a-f0-9]{64}$/.test(hash))fail("Neplatný hash");const bytes=unbase64(value);total+=bytes.length;if(total>100*MiB||await sha256(bytes)!==hash)fail("Neshoda integrity archivu");archives.set(hash,bytes);}
  const plus:StoredPlus[]=[];for(const x of rows(s.plus,1000)){if(!id(x.id)||!time(x.importedAt))fail("Neplatná identita Plus");const bytes=archives.get(x.archive);if(!bytes)return fail("Chybí archiv Plus");const {manifest}=await decodeFitPlus(bytes);plus.push({id:x.id,importedAt:x.importedAt,manifest,bytes});}keys(plus);
- const plusSelection:PlusSelection[]=rows(s.plusSelection,1000).map(x=>{if(!id(x.id)||!id(x.packageId))return fail("Neplatná volba Plus");const p=plus.find(p=>p.id===x.packageId);if(!p||JSON.stringify([p.manifest.target.libraryId,p.manifest.target.exerciseId])!==x.id)return fail("Chybí zvolené rozšíření");return {id:x.id,packageId:x.packageId};});keys(plusSelection);
+ const plusById=new Map(plus.map(p=>[p.id,p]));
+ const plusSelection:PlusSelection[]=rows(s.plusSelection,4000).map(x=>{
+  if(typeof x.id!=="string"||!id(x.packageId))return fail("Neplatná volba Plus");
+  const p=plusById.get(x.packageId);
+  if(!p||selectionId(p.manifest.target.libraryId,p.manifest.target.exerciseId)!==x.id&&!selectedModules(p.manifest,x.id).length){
+   return fail("Chybí zvolené rozšíření");
+  }
+  return {id:x.id,packageId:x.packageId};
+ });
+ keys(plusSelection,()=>true);
  return {data,createdAt:b.createdAt,snapshot:{workouts,executions,plus,libraries,active,plusSelection}};
 }

@@ -635,6 +635,9 @@ textarea.field {
   background: var(--surface-raised);
 }
 
+.library-exercise {
+  overflow-wrap: anywhere;
+}
 .library-exercise > summary {
   scroll-margin-block-start: var(--exercise-sticky-top);
 }
@@ -920,20 +923,77 @@ textarea.field {
 .fit-share-action{display:flex;align-items:center;gap:12px;min-height:64px;text-align:left;background:transparent}
 .fit-share-action span{display:grid;gap:4px;min-width:0}
 .fit-share-action small{color:var(--muted);font-weight:normal}
-.training-v33{display:grid;gap:10px}
-.training-top-actions{display:flex;flex-wrap:wrap;gap:8px}
-.training-top-actions>*{flex:1 1 130px;text-align:center}
-.training-catalog{display:grid;gap:8px}
-.training-filter-row{display:grid;grid-template-columns:44px auto minmax(0,1fr) 44px;gap:4px;align-items:center}
-.fit-filter-icon,.fit-filter-auto{display:grid;place-items:center;min-height:44px;padding:0 8px;white-space:nowrap}
-.fit-filter-icon.selected,.fit-filter-auto.selected,.training-type-row button.selected{border-color:var(--accent);color:var(--accent);background:#22a06b15}
-.training-type-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
-.training-type-row button{min-width:0;padding:8px 4px;font-size:13px;white-space:normal;min-height:42px}
-.training-advanced{display:grid;gap:12px}
+.training-v33,.training-catalog{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.training-filter-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 44px 44px;
+  gap:6px;
+  align-items:center;
+}
+.training-filter-row .icon-button{padding:0}
+.training-filter-row [aria-expanded=true],
+.training-sport [aria-pressed=true],
+.training-type-row button.selected{
+  color:var(--accent);
+  background:#26351e;
+  border-color:var(--accent);
+}
+.training-disclosure{position:relative}
+.training-disclosure[aria-expanded=true] svg,
+.training-card-meta[aria-expanded=true] .training-card-chevron svg{transform:rotate(180deg)}
+.training-filter-count{
+  position:absolute;
+  right:-4px;
+  top:-5px;
+  min-width:18px;
+  padding:0 3px;
+  border-radius:20px;
+  background:var(--accent);
+  color:#18270a;
+  font-size:12px;
+  line-height:18px;
+}
+.fit-search{position:relative;display:flex;align-items:center;color:var(--muted)}
+.fit-search svg{position:absolute;left:10px;pointer-events:none}
+.training-filter-row .fit-search input{width:100%;min-width:0;padding:8px 6px 8px 34px;height:44px}
+.fit-search input::placeholder{color:var(--muted)}
+.training-advanced{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  padding:12px;
+}
+.training-sport{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.training-type-row{display:flex;gap:4px}
+.training-type-row button{
+  flex:1 1 auto;
+  min-width:0;
+  padding:6px 4px;
+  font-size:13px;
+  min-height:44px;
+  background:var(--surface-raised);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:9px;
+  overflow-wrap:anywhere;
+}
 .training-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.training-filter-grid label{display:grid;gap:5px;font-size:13px}
-.fit-search{display:flex;align-items:center;gap:6px}
-.fit-search input{min-width:0;flex:1}
+.training-filter-grid label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
+.training-advanced .check-label{margin:0;min-height:44px;font-size:14px}
+.training-create{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.training-top-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.training-top-actions>*{min-width:0;overflow-wrap:anywhere;text-align:center;padding:8px 5px}
+.training-create .file-button input{width:100%;height:100%}
+.training-library-choice summary{cursor:pointer;padding:9px 0}
+.training-advanced .secondary{margin:0}
+.training-empty p{margin:0}
+.training-empty small{display:block;color:var(--muted);margin-top:8px}
+.training-session-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 14px}
+.training-session-heading h1{margin:0;flex:1 1 11rem;min-width:0;font-size:18px;line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere}
+.training-session-heading p{margin:0;color:var(--muted);font-size:14px}
+.training-session>button:last-child{width:100%;min-height:44px;margin-top:12px;background:none;border:0;color:#ff8885}
+.training-catalog-card.is-open{border-color:var(--accent)}
+.training-catalog-card.is-open .training-title-button{color:var(--accent)}
 .training-count{margin:2px 0;font-size:12px}
 .training-catalog-card{padding:10px;margin:0!important;display:grid;gap:4px}
 .training-card-head{display:grid;grid-template-columns:34px minmax(0,1fr) 44px 44px;align-items:center;gap:5px}
@@ -942,7 +1002,7 @@ textarea.field {
 .training-card-title h3{margin:0;font-size:16px;overflow-wrap:anywhere}
 .training-card-title small{color:var(--muted);font-weight:normal}
 .training-star,.training-today{min-width:44px;min-height:44px}
-.training-star.selected{color:#eab308}
+.training-star[aria-pressed=true],.training-star.selected{color:#eab308}
 .training-today.selected{color:var(--accent)}
 .training-card-meta{display:flex;align-items:center;gap:6px;width:100%;min-height:34px;background:transparent;border:0;padding:0 2px;text-align:left}
 .training-card-meta small{color:var(--muted);font-weight:normal}
@@ -952,10 +1012,22 @@ textarea.field {
 .training-card-chevron small{color:var(--accent)}
 .training-card-body{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:8px}
 .training-duration-row,.training-card-actions{display:flex;flex-wrap:wrap;gap:5px}
-.training-card-actions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1 1 auto}
+.training-duration-row button{width:auto;flex:1 1 auto;margin:0}
+.training-card-actions{flex-wrap:nowrap}
+.training-card-actions button{min-width:0;gap:5px;padding:8px;margin:0;overflow-wrap:anywhere}
+.training-card-actions .primary{flex:1}
+.training-card-actions .secondary{width:auto;color:var(--accent);border-color:var(--accent);background:var(--surface);padding-inline:12px}
+.training-card-actions .icon-button{flex:0 0 44px}
+.training-card-actions svg{flex-shrink:0}
+.training-card-body,.training-catalog-card{grid-template-columns:minmax(0,1fr)}
+.training-card-body .muted{margin:0}
+.training-card-body .dash-exercise-toggle small{overflow-wrap:anywhere}
+.training-manage{display:grid;gap:8px}
+.training-manage button{margin:0}
+.training-manage .fit-danger-outline{border-color:#9c4a4a;color:#ec9292;background:transparent}
 .training-catalog-card .dash-exercise-toggle{width:100%}
 .training-library-choice{margin:0}
-@media(max-width:350px){.training-filter-grid{grid-template-columns:1fr}.training-card-head{grid-template-columns:30px minmax(0,1fr) 44px 44px;gap:3px}}
+@media(max-width:350px){.training-advanced{padding:9px}.training-advanced .fit-select-trigger{padding-inline:7px}.training-card-actions .secondary{padding-inline:8px}.training-card-icon{width:30px}.training-card-head{grid-template-columns:30px minmax(0,1fr) 44px 44px;gap:5px}}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .training-title-button{border:0;background:transparent;padding:0;text-align:left;width:100%;font-size:inherit;font-weight:inherit;min-height:0;white-space:normal;overflow-wrap:anywhere}
@@ -992,3 +1064,35 @@ textarea.field {
 .auto-modal>*{flex-shrink:0;min-width:0}
 @media (max-height:680px){.auto-player{gap:8px}.auto-status{margin:0}.auto-player h1{font-size:clamp(20px,5.5vw,28px)}.auto-next{padding:8px}.auto-controls .auto-play{width:58px;height:58px;flex-basis:58px}}
 @media (orientation:landscape) and (max-height:520px){.auto-clock{width:min(32vw,36dvh,180px)}}
+
+.plus-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-block: 3px;
+  color: var(--muted);
+}
+
+.plus-icons > svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.auto-exercise-heading .plus-icons {
+  justify-content: center;
+}
+
+.plus-guide {
+  margin-block-start: 12px;
+}
+
+.plus-guide img,
+.plus-guide video {
+  display: block;
+  max-width: 100%;
+}
+
+.plus-guide figure {
+  margin-inline: 0;
+}
