@@ -26,7 +26,7 @@ export function catalogText(v:unknown){if(typeof v==="string")return v;if(v&&typ
 export function normalizeCatalog(s:string){return s.normalize("NFD").replace(/\p{Mark}/gu,"").toLowerCase().trim();}
 const unique=(v:string[])=>[...new Set(v)];
 export type CatalogItem={exerciseSearch?:string;plan:StoredWorkout;name:string;kind:string;group?:ReturnType<typeof workoutGroup>;minutes?:number;effort:string;focus:string[];areas:string[];muscles:string[];equipment:string[];auto:boolean;regular:boolean;suitable:boolean;last:number;count:number;today:boolean;shortPreferred:boolean;library?:ExerciseLibrary};
-export function classifyWorkout(plan:StoredWorkout,library:ExerciseLibrary|undefined,runs:StoredExecution[],context:GroupContext,entries:Occurrence[],date:string,today:boolean,search?:(e:BaseExercise)=>string):CatalogItem{
+export function classifyWorkout(plan:StoredWorkout,library:ExerciseLibrary|undefined,runs:StoredExecution[],context:GroupContext,entries:Occurrence[],date:string,today:boolean,search?:(e:BaseExercise,libraryId?:string)=>string):CatalogItem{
  const doc=plan.document,kind=workoutKind(doc),group=workoutGroup(doc,kind),name=catalogText(doc.name??doc.id),meta=doc.app_fitko_catalog??{};
  let steps:ReturnType<typeof expandOpenSet>=[];try{if(library)steps=expandOpenSet(doc,library);}catch{}
  const duration=plannedMinutes(plan,library),minutes=group?.minutes??(!duration.estimated?duration.minutes:undefined);
@@ -42,10 +42,10 @@ export function classifyWorkout(plan:StoredWorkout,library:ExerciseLibrary|undef
  const equipment=unique(steps.flatMap(s=>s.exercise.equipment??[]));
  const history=runs.filter(r=>r.planId===plan.id);
  const rec=recommendDuration(area,entries,date,context),suitable=!!effort&&!rec.rest&&(!rec.short||effort==="Nízká"||group!==undefined&&minutes!==undefined&&minutes<=10)&&!context.ill;
- const exerciseSearch=search?[...new Set(steps.map(s=>s.exercise))].map(search).join(" "):"";
+ const exerciseSearch=search?[...new Set(steps.map(s=>s.exercise))].map(e=>search(e,library?.id)).join(" "):"";
  return {exerciseSearch,plan,name,kind,group,minutes,effort,focus,areas,muscles:muscle,equipment,auto:steps.length>0&&autoCompatible(steps),regular:doc.app_fitko_schedule==="regular",suitable,last:Math.max(0,...history.map(r=>Date.parse(r.document.completed_at)||0)),count:history.length,today,shortPreferred:rec.short,library};
 }
-export function catalogItems(plans:StoredWorkout[],runs:StoredExecution[],data:Data,date:string,libraryFor:(p:StoredWorkout)=>ExerciseLibrary|undefined,search?:(e:BaseExercise)=>string){
+export function catalogItems(plans:StoredWorkout[],runs:StoredExecution[],data:Data,date:string,libraryFor:(p:StoredWorkout)=>ExerciseLibrary|undefined,search?:(e:BaseExercise,libraryId?:string)=>string){
  const entries=projectNative(data,executionOccurrences(runs),addDays(date,-7),addDays(date,366),true),daily=dailySelection(data,date),hidden=new Set(daily.dismissed.map(d=>d.key)),health=currentHealth(data,date);
  const context={checkin:data.checkins?.find(c=>c.date===date),ill:health.ill,areas:health.areas};
  const manual=new Set(daily.manualIds),regular=nativeChoices(plans,runs,entries,date,context).filter(c=>!hidden.has(dailyCardKey(c.plan,c.kind,true)));

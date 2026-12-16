@@ -1,14 +1,29 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:fitko:plus:1.0.0",
-  "title": "Fitko Plus 1.0",
+  "$id": "urn:fitko:plus:1.1.0",
+  "title": "Fitko Plus 1.0 / 1.1",
   "type": "object",
+  "if": {"properties": {"version": {"const": "1.0.0"}}},
+  "then": {
+    "properties": {
+      "locales": {
+        "additionalProperties": {
+          "not": {"required": ["translation"]},
+          "properties": {
+            "phases": {"items": {"required": ["instruction"]}},
+            "details": {"items": {"required": ["instruction"]}},
+            "mistakes": {"items": {"required": ["mistake", "correction"]}}
+          }
+        }
+      }
+    }
+  },
   "properties": {
     "format": {
       "const": "fitko-plus"
     },
     "version": {
-      "const": "1.0.0"
+      "enum": ["1.0.0", "1.1.0"]
     },
     "id": {
       "type": "string",
@@ -135,6 +150,16 @@
       "additionalProperties": {
         "type": "object",
         "properties": {
+          "translation": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "maxLength": 250},
+              "description": {"type": "string", "minLength": 1, "maxLength": 6000},
+              "aliases": {"type": "array", "maxItems": 50, "items": {"type": "string", "minLength": 1, "maxLength": 6000}}
+            }
+          },
           "setup": {
             "type": "string",
             "minLength": 1,
@@ -202,10 +227,8 @@
                   "additionalProperties": false
                 }
               },
-              "required": [
-                "title",
-                "instruction"
-              ],
+              "required": ["title"],
+              "anyOf": [{"required": ["instruction"]}, {"required": ["media"]}],
               "additionalProperties": false
             },
             "maxItems": 50
@@ -394,9 +417,10 @@
                   "additionalProperties": false
                 }
               },
-              "required": [
-                "mistake",
-                "correction"
+              "anyOf": [
+                {"required": ["mistake", "correction"]},
+                {"not": {"anyOf": [{"required": ["mistake"]}, {"required": ["correction"]}]},
+                 "anyOf": [{"required": ["illustration"]}, {"required": ["comparison"]}]}
               ],
               "additionalProperties": false
             },
@@ -500,10 +524,8 @@
                   "additionalProperties": false
                 }
               },
-              "required": [
-                "title",
-                "instruction"
-              ],
+              "required": ["title"],
+              "anyOf": [{"required": ["instruction"]}, {"required": ["media"]}],
               "additionalProperties": false
             },
             "maxItems": 50

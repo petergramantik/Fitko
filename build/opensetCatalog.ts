@@ -1,3 +1,4 @@
+import {packageModules} from "../src/domain/plusModules.ts";
 import {readLocalization} from "../scripts/localization.mjs";
 import {readFileSync} from "node:fs";
 import type {Plugin} from "vite";
@@ -37,10 +38,11 @@ export async function buildOpenSetCatalog(){
  const {report,batches}=readLocalization(true);
  if(report.errors.length)throw Error(report.errors.join("\n"));
  library.version="0.3.0";
- const legacyNames:Record<string,string>={};
+ const legacyNames:Record<string,string>={},languages:string[]=[];
  for(const [,raw] of batches){
   const entries:Record<string,{name:string;description:string;aliases?:string[];source:{name:string;description:string;aliases?:string[]}}>=JSON.parse(raw).entries;
   for(const [id,t] of Object.entries(entries)){
+   languages.push(id);
    const ex=byId.get(id)!;
    if(typeof ex.name!=="string"&&ex.name.cs)legacyNames[id]=ex.name.cs;
    ex.name={en:t.source.name,cs:t.name};
@@ -75,12 +77,12 @@ export async function buildOpenSetCatalog(){
   const manifest:FitPlus={format:"fitko-plus",version:"1.0.0",id:"plus_"+id,revision:1,target:{libraryId:library.id,exerciseId:id,libraryVersion:library.version,fingerprint:await exerciseFingerprint(base)},author:"Fitko",license,review:{status:"unreviewed"},sources:t.sources.map(s=>({...s})),locales:{cs:content},assets};
   const path="spec/plus/"+id+".fitplus";
   packages.set(path,await encodeFitPlus(manifest,media));
-  plusIndex[id]={path,revision:1,review:manifest.review.status,locale:"cs",legacyId:oldId,fingerprint:manifest.target.fingerprint};
+  plusIndex[id]={path,modules:packageModules(manifest),revision:1,review:manifest.review.status,locale:"cs",legacyId:oldId,fingerprint:manifest.target.fingerprint};
  }
  provenance.sources.fitko={license,description:"Existing Fitko technical cards; no new license granted"};
  validateLibrary(library);
  const fingerprints=Object.fromEntries(await Promise.all(library.exercises.map(async e=>[e.id,await exerciseFingerprint(e)])));
- return {library,legacy,legacyNames,provenance,packages,plusIndex,fingerprints};
+ return {library,legacy,legacyNames,languages,provenance,packages,plusIndex,fingerprints};
 }
 export function opensetCatalog():Plugin{return {name:"fitko-openset-catalog",apply:"build",async generateBundle(){
  const result=await buildOpenSetCatalog();
@@ -97,7 +99,7 @@ export function opensetCatalog():Plugin{return {name:"fitko-openset-catalog",app
  await encodeFitPlus(manifest,new Map());
  this.emitFile({type:"asset",fileName:"spec/examples/new-library.json",source:JSON.stringify(lib,null,2)});
  this.emitFile({type:"asset",fileName:"spec/examples/new-exercise-plus.json",source:JSON.stringify(manifest,null,2)});
- this.emitFile({type:"asset",fileName:"spec/catalog-index.json",source:JSON.stringify({provenance:result.provenance,legacyNames:result.legacyNames,plus:result.plusIndex,fingerprints:result.fingerprints},null,2)});
+ this.emitFile({type:"asset",fileName:"spec/catalog-index.json",source:JSON.stringify({provenance:result.provenance,legacyNames:result.legacyNames,languages:result.languages,plus:result.plusIndex,fingerprints:result.fingerprints},null,2)});
  for(const [fileName,source] of result.packages)this.emitFile({type:"asset",fileName,source});
  console.log("Fitko OpenSet catalog: "+result.library.exercises.length+" records; "+result.packages.size+" Plus packages");
 }};}

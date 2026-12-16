@@ -1,3 +1,5 @@
+import { encodeFitPlus, exerciseFingerprint } from "../src/domain/fitplus.ts";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { expect, test as base, type Locator, type Page } from "@playwright/test";
 import { preview } from "vite";
@@ -238,22 +240,32 @@ test("mixed private library inherits matching Plus and runs new base-only exerci
  const doc=await fixture(page,"Mixed test");doc.library={id:mixed.id,version:mixed.version};doc.blocks[0].series[0].exercises[0].sets.splice(1);
  doc.blocks[0].series[0].exercises.push({exercise_id:"new_test_movement",sets:[{dimensions:["reps"],reps:{type:"fixed",value:8}}]} as any);
  await importWorkout(page,doc);await start(page,"Mixed test");
- await page.getByText("Technika",{exact:true}).click();await expect(page.getByRole("heading",{name:"Fitko Plus"})).toBeVisible();
+ await expect(page.locator("details > summary").filter({hasText:/^Technika$/})).toHaveCount(0);
+ await expect(page.getByRole("heading",{name:"Fitko Plus"})).toBeVisible();
+ await expect(page.getByRole("list",{name:"Fáze pohybu"}).locator("img")).toHaveCount(3);
  await context.setOffline(true);await record(page);
- await expect(page.getByRole("heading",{name:"Testovací nový cvik"})).toBeVisible();await page.getByLabel(/^reps:/).fill("8");await page.getByRole("button",{name:"Potvrdit sérii"}).click();
+ await expect(page.getByRole("heading",{name:"Testovací nový cvik"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Fitko Plus"})).toHaveCount(0);
+ await expect(page.getByText("Samostatná základní definice.",{exact:true})).toBeVisible();await page.getByLabel(/^reps:/).fill("8");await page.getByRole("button",{name:"Potvrdit sérii"}).click();
  await page.getByRole("button",{name:"Dokončit trénink"}).click();await expect(page.getByRole("heading",{name:"OpenSet tréninky"})).toBeVisible();
  const b=await backup(page);expect(b.snapshot.executions[0].document.set_executions.map((s:{exercise_id:string})=>s.exercise_id)).toEqual(["bench_press","new_test_movement"]);
 });
 test("local Plus can replace and remove a guide without altering the exercise definition",async({app,page})=>{
  await openControlled(page,app.url);const base=await catalog(page);
  const index=await page.evaluate(async()=>await (await fetch("./spec/catalog-index.json")).json());
- const plus={format:"fitko-plus",version:"1.0.0",id:"test_bench_plus",revision:1,target:{libraryId:base.id,exerciseId:"bench_press",libraryVersion:base.version,fingerprint:index.fingerprints.bench_press},author:"Test",license:"MIT",review:{status:"unreviewed"},sources:[],locales:{cs:{setup:"Testovací místní Plus návod"},"en-US":{setup:"Local English instructions"}},assets:[]};
+ const plus={format:"fitko-plus",version:"1.0.0",id:"test_bench_plus",revision:1,target:{libraryId:base.id,exerciseId:"bench_press",libraryVersion:base.version,fingerprint:index.fingerprints.bench_press},author:"Test",license:"MIT",review:{status:"expert",reviewer:"Test reviewer",date:"2026-01-01"},sources:[],locales:{cs:{setup:"Testovací místní Plus návod"},"en-US":{setup:"Local English instructions"}},assets:[]};
  await library(page);await page.getByText("Správa Plus balíčků",{exact:true}).click();
  await page.getByLabel("Importovat Plus").setInputFiles({name:"local-plus.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(plus))});
  await expect(page.getByText(/bench_press · test_bench_plus · revize 1/)).toBeVisible();
  await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("bench press");
  const row=page.locator("details.library-exercise").filter({has:page.getByText("Tlaky s velkou činkou na rovné lavici",{exact:true})}).first();await row.locator("summary").click();
  await expect(row.getByText("Testovací místní Plus návod")).toBeVisible();
+ // A technique-only update must leave the original graphics visible.
+ await expect(row.locator("img").first()).toBeVisible();
+ // The declared reviewer of the new text must not be attributed to the old media.
+ await expect(row).toContainText("Technika · Deklarována odborná revize · Test reviewer");
+ await expect(row).toContainText("Multimédia · Bez doložené odborné revize");
+ await expectModules(row.locator("summary"),["language","technique","media"]);
  const other=await page.context().newPage();
  await openControlled(other,app.url);
  await chooseLanguage(other,"English");
@@ -303,7 +315,7 @@ test("reused source exercise retains Czech Plus and actual load in mixed library
  doc.blocks[0].series[0].exercises=[{exercise_id:exercise.id,note:"Synthetic movement instruction",sets:[{dimensions:["reps"],reps:{type:"fixed",value:8},app_fitko_record_load:"per_hand"}]}] as any;
  await importWorkout(page,doc);await context.setOffline(true);await start(page,"Source reuse test");
  await expect(page.getByText("Synthetic movement instruction",{exact:true})).toBeVisible();
- await page.getByText("Technika",{exact:true}).click();
+ await expect(page.locator("details > summary").filter({hasText:/^Technika$/})).toHaveCount(0);
  await expect(page.getByRole("heading",{name:"Fitko Plus"})).toBeVisible();
  await expect(page.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem")).toHaveCount(3);
  await page.getByLabel(/^reps:/).fill("8");await page.getByLabel(/Skutečná zátěž.*kg na jednu činku/).fill("15");
@@ -395,15 +407,22 @@ test("dashboard shows complete exercise instructions without title-prefixed dupl
 test("dashboard renders all existing Plus movement phases, not just the first",async({app,page})=>{
  await openControlled(page,app.url);
  const doc=await fixture(page,"Full Plus test");Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});
- await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
+ await importWorkout(page,doc);
+ const plan=await expandCard(page,doc.name);
+ await expectModules(plan.locator(".dash-exercise-toggle"),["language","technique","media"]);
+ await plan.locator(".dash-exercise-toggle").click();
+ await expect(plan.locator(".dash-exercise-description img").first()).toBeVisible();
+ await page.getByRole("button",{name:"Dnes",exact:true}).click();
  const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"Full Plus test",exact:true})});
  await card.locator("summary").click();await card.locator(".dash-exercise-toggle").click();
  const desc=card.locator(".dash-exercise-description");
+ await expectModules(card.locator(".dash-exercise-toggle"),["language","technique","media"]);
  await expect(desc.getByText("Příprava",{exact:true})).toBeVisible();
  await expect(desc.getByText("Dýchání",{exact:true})).toBeVisible();
- await expect(desc.getByText("Častá chyba a náprava",{exact:true}).first()).toBeVisible();
+ await expect(desc.getByRole("region",{name:"Časté chyby a opravy"}).getByText("Náprava:",{exact:true}).first()).toBeVisible();
  // Check actual source phase titles and text rather than assuming specific wording.
- const displayed=await desc.locator(".dash-description-section>p").allTextContents();
+ await expect(desc.locator("img").first()).toBeVisible();
+ const displayed=await desc.locator("p").allTextContents();
  await library(page);await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("bench press");
  const entry=page.locator("details.library-exercise").filter({has:page.getByText("Tlaky s velkou činkou na rovné lavici",{exact:true})}).first();await entry.locator("summary").click();
  const phases=entry.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem");await expect(phases).toHaveCount(3);
@@ -727,5 +746,117 @@ test.describe("V3.4 English device",()=>{
   await expect(dialog.getByRole("heading",{name:"Tlaky s velkou činkou na rovné lavici"})).toBeVisible();
   await expect(dialog.getByText(/Vodorovný tlakový pohyb/)).toBeVisible();
   await expect(dialog.getByText("Fitko Plus",{exact:true})).toBeVisible();
+  await expect(dialog.locator("img").first()).toBeVisible();
  });
+});
+
+async function expectModules(row:Locator,keys:string[]){
+ await expect(row).toBeVisible();
+ const icons=row.locator("[data-plus-module]");
+ await expect.poll(()=>icons.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-plus-module")))).toEqual(keys);
+ for(const icon of await icons.all()){
+  await expect(icon).toBeVisible();
+  await expect(icon).toHaveAccessibleName(/.+/);
+  expect(await icon.evaluate(el=>!el.matches("button,a,[tabindex]"))).toBe(true);
+ }
+}
+
+test("V3.5 compact indicators reflect actual content before opening guides",async({app,page,context})=>{
+ await page.setViewportSize({width:320,height:568});
+ await openControlled(page,app.url);
+ await context.setOffline(true);
+ await library(page);
+ const search=page.getByRole("searchbox",{name:"Vyhledat cvik"});
+ const exercise=page.locator("details.library-exercise");
+ const bench=exercise.filter({hasText:"Tlaky s velkou činkou na rovné lavici"}).first();
+ const summary=bench.locator("summary");
+ await expectModules(summary,["language","technique","media"]);
+ const icon=await summary.locator("[data-plus-module]").first().boundingBox();
+ const titleBottom=await summary.getByText("Tlaky s velkou činkou na rovné lavici",{exact:true}).evaluate(el=>{
+  // Measure only the title text. Its parent also contains the icons.
+  const range=document.createRange();
+  range.selectNodeContents(el.firstChild!);
+  return range.getBoundingClientRect().bottom;
+ });
+ expect(icon!.y).toBeGreaterThanOrEqual(titleBottom-1);
+ expect(icon!.width).toBeLessThanOrEqual(22);
+ await expect(summary.getByText("PLUS",{exact:true})).toHaveCount(0);
+ await search.fill("fedb_kneeling_hip_flexor");
+ await expectModules(exercise.first().locator("summary"),["language","technique"]);
+ await search.fill("fedb_iron_cross");
+ const iron=exercise.filter({has:page.getByText("Železný kříž",{exact:true})});
+ await expectModules(iron.locator("summary"),["language"]);
+ await search.fill("fitko_db_overhead_press");
+ await expectModules(exercise.first().locator("summary"),["technique","media"]);
+ await search.fill("fitko_lunge");
+ await expectModules(exercise.first().locator("summary"),["technique"]);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("V3.5 independent media, technique and language imports compose offline and survive backup",async({app,page,context})=>{
+ test.setTimeout(60000);
+ await openControlled(page,app.url);
+ const ex={id:"test_independent",name:{en:"Private exercise"},description:{en:"Original base."},common_dimensions:[["reps"]]};
+ const lib={openset_version:"1.2",type:"exercise_library",id:"private_modules",version:"1.0.0",name:"Private modules",provider:"Test",license:"MIT",exercises:[ex]};
+ await importWorkout(page,lib);
+ await context.setOffline(true);
+ const row=page.locator("details.library-exercise").first();
+ const summary=row.locator("summary");
+ async function openPrivate(){
+  await library(page);
+  await page.getByRole("button",{name:"Knihovna",exact:true}).click();
+  await page.getByRole("option",{name:/Private modules/}).click();
+  await expect(page.getByText(/1 z 1 cviků/)).toBeVisible();
+ }
+ await openPrivate();
+ await expectModules(summary,[]);
+ await page.getByText("Správa Plus balíčků",{exact:true}).click();
+ const input=page.getByLabel("Importovat Plus");
+ const target={libraryId:lib.id,libraryVersion:lib.version,exerciseId:ex.id,fingerprint:await exerciseFingerprint(ex)};
+ const base={format:"fitko-plus",version:"1.1.0",revision:1,target,author:"Test",license:"MIT",review:{status:"unreviewed"},sources:[],assets:[]};
+ const png=Buffer.from(await page.evaluate(()=>{
+  const canvas=document.createElement("canvas");
+  canvas.width=canvas.height=8;
+  canvas.getContext("2d")!.fillRect(0,0,8,8);
+  return canvas.toDataURL("image/png").split(",")[1];
+ }),"base64");
+ const asset={id:"picture",path:"assets/picture.png",mime:"image/png",bytes:png.length,sha256:createHash("sha256").update(png).digest("hex"),alt:"Sample phase",license:"MIT",credit:"Test",width:8,height:8};
+ const bytes=await encodeFitPlus({...base,id:"sample_media",assets:[asset],locales:{en:{illustrations:[{caption:"First phase",kind:"detail",media:{assetId:asset.id,alt:asset.alt}}]}}},new Map([[asset.path,png]]));
+ await input.setInputFiles({name:"media.fitplus",mimeType:"application/zip",buffer:Buffer.from(bytes)});
+ await expectModules(summary,["media"]);
+ await summary.click();
+ const image=row.getByRole("img",{name:"Sample phase"});
+ await expect(image).toBeVisible();
+ await expect(row).toContainText("First phase");
+ await expect(row).toContainText("Original base.");
+ await expect(row.getByText("Příprava",{exact:true})).toHaveCount(0);
+ async function add(id:string,locales:unknown){
+  await input.setInputFiles({name:id+".json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...base,id,locales}))});
+  await expect(page.getByText(new RegExp(id+" · revize 1"))).toBeVisible();
+ }
+ await add("sample_translation",{cs:{translation:{name:"Soukromý pohyb",description:"Český základ.",aliases:["Zkušební název"]}}});
+ await expectModules(summary,["language","media"]);
+ await expect(summary).toContainText("Soukromý pohyb");
+ await expect(row).toContainText("Český základ.");
+ await expect(image).toBeVisible();
+ await add("sample_technique",{en:{setup:"Detailed instructions.",mistakes:[{mistake:"Sample mistake",correction:"Sample correction"}]}});
+ await expectModules(summary,["language","technique","media"]);
+ await expect(row).toContainText("Detailed instructions.");
+ await expect(row).toContainText("Sample correction");
+ await expect(image).toBeVisible();
+ await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("zkusebni nazev");
+ await expect(summary).toContainText("Soukromý pohyb");
+ const saved=await backup(page);
+ expect(saved.snapshot.libraries[0].library).toEqual(lib);
+ expect(saved.snapshot.plus).toHaveLength(3);
+ await page.getByLabel("Importovat zálohu OpenSet").setInputFiles({name:"snapshot.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(saved))});
+ await confirmApp(page,"Nahradit data");
+ await expect(page.getByText("Záloha obnovena.",{exact:true})).toBeVisible();
+ await page.reload();
+ await openPrivate();
+ await expectModules(summary,["language","technique","media"]);
+ await summary.click();
+ await expect(row).toContainText("Český základ.");
+ await expect(row).toContainText("Detailed instructions.");
+ await expect(image).toBeVisible();
 });

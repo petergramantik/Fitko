@@ -995,3 +995,35 @@ textarea.field {
 .auto-modal>*{flex-shrink:0;min-width:0}
 @media (max-height:680px){.auto-player{gap:8px}.auto-status{margin:0}.auto-player h1{font-size:clamp(20px,5.5vw,28px)}.auto-next{padding:8px}.auto-controls .auto-play{width:58px;height:58px;flex-basis:58px}}
 @media (orientation:landscape) and (max-height:520px){.auto-clock{width:min(32vw,36dvh,180px)}}
+
+.plus-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-block: 3px;
+  color: var(--muted);
+}
+
+.plus-icons > svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.auto-exercise-heading .plus-icons {
+  justify-content: center;
+}
+
+.plus-guide {
+  margin-block-start: 12px;
+}
+
+.plus-guide img,
+.plus-guide video {
+  display: block;
+  max-width: 100%;
+}
+
+.plus-guide figure {
+  margin-inline: 0;
+}

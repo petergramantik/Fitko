@@ -1,5 +1,6 @@
 import {validateOpenSet,validateLibrary,resolveExerciseReferences,type ExerciseLibrary} from "./opensetValidation.ts";
 import {expandOpenSet,completeOpenSet,recordOpenSet,seconds,emomWindow,seriesKey,amrapWindow,type AmrapClock,type EmomClock,type SetResult} from "./opensetEngine.ts";
+import {moduleKeys,packageModules,selectionId} from "./plusModules.ts";
 import {decodeFitPlus,encodeFitPlus,plusCompatible,type FitPlus} from "./fitplus.ts";
 
 import {automaticNativeRevision} from "./opensetCoach.ts";
@@ -27,7 +28,11 @@ async function request<T>(store:Store,mode:IDBTransactionMode,action:(s:IDBObjec
  });}finally{db.close();}
 }
 function guard(tx:IDBTransaction,work:()=>void,failed:(e:unknown)=>void){const q=tx.objectStore("recovery").get("pending");q.onsuccess=()=>{try{if(q.result)throw Error("Nejprve dokonči přerušenou obnovu dat v Nastavení.");work();}catch(e){failed(e);tx.abort();}};}
-function notify(){if(typeof window!=="undefined")window.dispatchEvent(new Event("fitko-openset-changed"));}
+function notify(plusChanged=false){
+ if(typeof window==="undefined")return;
+ window.dispatchEvent(new Event("fitko-openset-changed"));
+ if(plusChanged)window.dispatchEvent(new Event("fitko-plus-changed"));
+}
 const invalid=(why:string):never=>{throw Error("OpenSet úložiště: "+why);};
 const uuid=()=>crypto.randomUUID();
 export async function importOpenSetCollection(items:{document:unknown;library:ExerciseLibrary}[]){
@@ -55,7 +60,7 @@ export async function importOpenSetCollection(items:{document:unknown;library:Ex
    }catch(e){failure=e;tx.abort();}};}
   },e=>{failure=e;});
   tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
- });}finally{db.close();}notify();return prepared;
+ });}finally{db.close();}notify(true);return prepared;
 }
 export async function importOpenSetWorkout(value:unknown,library:ExerciseLibrary){return (await importOpenSetCollection([{document:value,library}]))[0];}
 export const listOpenSetWorkouts=()=>request<StoredWorkout[]>("workouts","readonly",s=>s.getAll());
@@ -70,7 +75,7 @@ export async function installOpenSetLibrary(value:unknown){
  const tx=db.transaction(["libraries","recovery"],"readwrite"),s=tx.objectStore("libraries");let failure:unknown;
  guard(tx,()=>{const q=s.get(id);q.onsuccess=()=>{try{if(q.result){if(JSON.stringify(q.result.library)!==JSON.stringify(library))throw Error("Stejná verze knihovny má odlišný obsah");}else s.add({id,library});}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
- });}finally{db.close();}notify();return library;
+ });}finally{db.close();}notify(true);return library;
 }
 export async function listOpenSetLibraries(){return (await request<{id:string;library:ExerciseLibrary}[]>("libraries","readonly",s=>s.getAll())).map(x=>x.library);}
 export async function importLocalPlus(bytes:Uint8Array,library:ExerciseLibrary,activate=false){
@@ -80,9 +85,9 @@ export async function importLocalPlus(bytes:Uint8Array,library:ExerciseLibrary,a
  const item:StoredPlus={id:uuid(),manifest,bytes:Uint8Array.from(bytes),importedAt:Date.now()};
  const db=await open();try{await new Promise<void>((resolve,reject)=>{
  const tx=db.transaction(["plus","plusSelection","recovery"],"readwrite");let failure:unknown;
- guard(tx,()=>{tx.objectStore("plus").add(item);if(activate)tx.objectStore("plusSelection").put({id:selectionId(library.id,ex.id),packageId:item.id});},e=>{failure=e;});
+ guard(tx,()=>{tx.objectStore("plus").add(item);if(activate)activatePlus(tx,item);},e=>{failure=e;});
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
- });}finally{db.close();}notify();return item;
+ });}finally{db.close();}notify(true);return item;
 }
 export async function importTextPlus(value:unknown,library:ExerciseLibrary,activate=false){return importLocalPlus(await encodeFitPlus(value,new Map()),library,activate);}
 export const listLocalPlus=()=>request<StoredPlus[]>("plus","readonly",s=>s.getAll());
@@ -90,7 +95,7 @@ export async function removeLocalPlus(id:string){const db=await open();try{await
  const tx=db.transaction(["plus","plusSelection","recovery"],"readwrite");let failure:unknown;
  guard(tx,()=>{tx.objectStore("plus").delete(id);const s=tx.objectStore("plusSelection"),q=s.getAll();q.onsuccess=()=>{for(const selection of q.result)if(selection.packageId===id)s.delete(selection.id);};},e=>{failure=e;});
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
- });}finally{db.close();}notify();}
+ });}finally{db.close();}notify(true);}
 export const getActiveOpenSet=()=>request<ActiveOpenSet|undefined>("active","readonly",s=>s.get("active"));
 export async function beginOpenSet(item:StoredWorkout,library:ExerciseLibrary,calendarOccurrence?:OccurrenceRef,automatic?:{data:Data;date:string;expectedRaw:string|null},choice?:{base:ExerciseLibrary;variants:VariantSelection;equipment?:Equipment[]},recommendation?:GroupRecommendation,autoPrepareMs?:number){
  const prepared=choice?sessionVariant(item.document,library,choice.base,choice.variants,choice.equipment):{document:item.document,library};
@@ -172,24 +177,52 @@ export async function finishOpenSet(expected:ActiveOpenSet,feedback?:string,sess
 export async function cancelOpenSet(expected:ActiveOpenSet){await changeActive(expected,tx=>{tx.objectStore("active").delete("active");});notify();}
 
 export type PlusSelection={id:string;packageId:string};
-const selectionId=(libraryId:string,exerciseId:string)=>JSON.stringify([libraryId,exerciseId]);
+function activatePlus(tx:IDBTransaction,item:StoredPlus){
+ const {libraryId,exerciseId}=item.manifest.target;
+ const selection=tx.objectStore("plusSelection");
+ for(const key of packageModules(item.manifest)){
+  selection.put({id:selectionId(libraryId,exerciseId,key),packageId:item.id});
+ }
+}
+export async function listSelectedPlus(){
+ const db=await open();
+ try{return await new Promise<{selections:PlusSelection[];packages:Pick<StoredPlus,"id"|"manifest">[]}>((resolve,reject)=>{
+  const tx=db.transaction(["plus","plusSelection"],"readonly"),store=tx.objectStore("plus");
+  const selected=tx.objectStore("plusSelection").getAll() as IDBRequest<PlusSelection[]>;
+  const packages:Pick<StoredPlus,"id"|"manifest">[]=[];
+  selected.onsuccess=()=>{
+   for(const id of new Set(selected.result.map(s=>s.packageId))){
+    const q=store.get(id) as IDBRequest<StoredPlus|undefined>;
+    q.onsuccess=()=>{if(q.result)packages.push({id,manifest:q.result.manifest});};
+   }
+  };
+  tx.oncomplete=()=>resolve({selections:selected.result,packages});
+  tx.onabort=()=>reject(tx.error);
+ });}finally{db.close();}
+}
+export const getLocalPlus=(id:string)=>request<StoredPlus|undefined>("plus","readonly",s=>s.get(id));
 export async function selectLocalPlus(item:StoredPlus,library:ExerciseLibrary){
  const ex=library.exercises.find(e=>e.id===item.manifest.target.exerciseId);
  if(!ex||!await plusCompatible(item.manifest,library.id,ex))return invalid("Nekompatibilní rozšíření");
  const db=await open();try{await new Promise<void>((resolve,reject)=>{
  const tx=db.transaction(["plus","plusSelection","recovery"],"readwrite");let failure:unknown;
- guard(tx,()=>{const q=tx.objectStore("plus").get(item.id);q.onsuccess=()=>{try{if(!q.result||JSON.stringify(q.result.manifest)!==JSON.stringify(item.manifest))throw Error("Plus balíček již není dostupný");tx.objectStore("plusSelection").put({id:selectionId(library.id,ex.id),packageId:item.id});}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
+ guard(tx,()=>{const q=tx.objectStore("plus").get(item.id);q.onsuccess=()=>{try{if(!q.result||JSON.stringify(q.result.manifest)!==JSON.stringify(item.manifest))throw Error("Plus balíček již není dostupný");activatePlus(tx,item);}catch(e){failure=e;tx.abort();}};},e=>{failure=e;});
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
- });}finally{db.close();}notify();
+ });}finally{db.close();}notify(true);
 }
-export async function selectedLocalPlus(library:ExerciseLibrary,exerciseId:string){
- const ex=library.exercises.find(e=>e.id===exerciseId);if(!ex)return undefined;
- const selection=await request<PlusSelection|undefined>("plusSelection","readonly",s=>s.get(selectionId(library.id,exerciseId)));
- if(!selection)return undefined;
- const item=await request<StoredPlus|undefined>("plus","readonly",s=>s.get(selection.packageId));
- if(!item||!await plusCompatible(item.manifest,library.id,ex))return undefined;return item;
+export async function resetPlusSelection(libraryId:string,exerciseId:string){
+ const db=await open();
+ try{await new Promise<void>((resolve,reject)=>{
+  const tx=db.transaction(["plusSelection","recovery"],"readwrite"),s=tx.objectStore("plusSelection");
+  let failure:unknown;
+  guard(tx,()=>{
+   for(const key of [undefined,...moduleKeys])s.delete(selectionId(libraryId,exerciseId,key));
+  },e=>{failure=e;});
+  tx.oncomplete=()=>resolve();
+  tx.onabort=()=>reject(failure??tx.error);
+ });}finally{db.close();}
+ notify(true);
 }
-export async function resetPlusSelection(libraryId:string,exerciseId:string){await request("plusSelection","readwrite",s=>s.delete(selectionId(libraryId,exerciseId)));notify();}
 
 export async function updateOpenSetWorkout(expected:StoredWorkout,value:unknown,library:ExerciseLibrary){
  const document=structuredClone(validateOpenSet(value));if(document.type!=="workout"||document.id!==expected.document.id)return invalid("Identitu tréninku nelze změnit");
@@ -215,10 +248,10 @@ export async function replaceOpenSetSnapshot(next:OpenSetSnapshot,previousData:D
  const tx=db.transaction([...stores,"recovery"],"readwrite");let failure:unknown;
  guard(tx,()=>readAll(tx,snapshot=>{try{tx.objectStore("recovery").put({snapshot,data:previousData,createdAt:Date.now()},"pending");putSnapshot(tx,next);}catch(e){failure=e;tx.abort();}}),e=>{failure=e;});
  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);
- });}finally{db.close();}notify();
+ });}finally{db.close();}notify(true);
 }
-export async function rollbackOpenSetRestore(){const db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction([...stores,"recovery"],"readwrite"),q=tx.objectStore("recovery").get("pending");let failure:unknown;q.onsuccess=()=>{try{if(!q.result)throw Error("Chybí záchranná kopie");putSnapshot(tx,q.result.snapshot);}catch(e){failure=e;tx.abort();}};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);});}finally{db.close();}notify();}
-export async function acknowledgeOpenSetRestore(){const db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction("recovery","readwrite");tx.objectStore("recovery").delete("pending");tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);});}finally{db.close();}notify();}
+export async function rollbackOpenSetRestore(){const db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction([...stores,"recovery"],"readwrite"),q=tx.objectStore("recovery").get("pending");let failure:unknown;q.onsuccess=()=>{try{if(!q.result)throw Error("Chybí záchranná kopie");putSnapshot(tx,q.result.snapshot);}catch(e){failure=e;tx.abort();}};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(failure??tx.error);tx.onerror=()=>reject(failure??tx.error);});}finally{db.close();}notify(true);}
+export async function acknowledgeOpenSetRestore(){const db=await open();try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction("recovery","readwrite");tx.objectStore("recovery").delete("pending");tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);});}finally{db.close();}notify(true);}
 
 export async function saveOpenSetTimer(expected:ActiveOpenSet,timer:NativeTimer|undefined){
  const next=await changeActive(expected,(tx,current)=>{
