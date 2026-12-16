@@ -290,6 +290,70 @@
       },
       "name": "Stahování lana na horní kladce s nataženými pažemi",
       "description": "Připevni lano k horní kladce a zvol zátěž. Stůj asi 60 cm (2 stopy) od kladky s jednou nohou vpředu a oběma rukama uchop lano. Předkloň se v kyčlích s rovnými zády a pažemi nataženými šikmo vzhůru před sebe. To je výchozí poloha. Drž paže natažené a pohybem v ramenou dozadu stáhni lano ke stehnům. Dole zastav a zatni široké svaly zádové. Vrať se do výchozí polohy, aniž by zátěž zcela dosedla na ostatní cihličky."
+    },
+    "fedb_round_the_world_shoulder_stretch": {
+      "source": {
+        "name": "Round The World Shoulder Stretch",
+        "description": "Stand up straight with your legs together, holding a bodybar or broomstick.\nHold the pole behind your hips with a wider than shoulder width grip. Your palms should be down and your thumbs facing out.\nSlowly lift your arms up behind your head. Don't force it if it gets hard to lift further."
+      },
+      "name": "Protažení ramen s tyčí kolem těla",
+      "description": "Stůj rovně s nohama u sebe a v rukou drž cvičební tyč nebo násadu od koštěte. Uchop ji za boky šířeji než na šířku ramen, dlaněmi dolů a palci ven. Pomalu zvedej paže za hlavou vzhůru. Jakmile je další zvedání obtížné, nepokračuj silou."
+    },
+    "fedb_rowing_on_water": {
+      "source": {
+        "name": "Rowing, On Water",
+        "description": "Seated in a rowing shell, kayak, or canoe, grip the oar or paddle with both hands. Reach forward with your arms extended and knees bent, then drive through your legs as you pull the oar or paddle through the water.\nFinish the stroke by leaning back slightly and pulling your hands in toward your body, then reverse the motion smoothly to reset for the next stroke.\nRowing and paddling sports build back, shoulder, and core strength alongside cardiovascular endurance. A 150 lb person will burn over 400 calories rowing or paddling vigorously for 30 minutes."
+      },
+      "name": "Veslování na vodě",
+      "description": "Posaď se do veslice, kajaku nebo kánoe a oběma rukama uchop veslo či pádlo. S nataženými pažemi a pokrčenými koleny dosáhni vpřed, pak zatlač nohama a současně protáhni veslo nebo pádlo vodou. Záběr dokonči mírným záklonem a přitažením rukou k tělu, pak se plynule opačným pohybem připrav na další záběr. Zdroj připisuje veslování a pádlování posílení zad, ramen a středu těla i rozvoj vytrvalosti srdce a cév. U člověka o hmotnosti 68 kg (150 lb) odhaduje za 30 minut intenzivního veslování nebo pádlování přes 400 kcal. Společný návod pro různé lodě vyžaduje odborné ověření."
+    },
+    "fedb_rowing_stationary": {
+      "source": {
+        "name": "Rowing, Stationary",
+        "description": "To begin, seat yourself on the rower. Make sure that your heels are resting comfortably against the base of the foot pedals and that the straps are secured. Select the program that you wish to use, if applicable. Sit up straight and bend forward at the hips.\nThere are three phases of movement when using a rower. The first phase is when you come forward on the rower. Your knees are bent and against your chest. Your upper body is leaning slightly forward while still maintaining good posture. Next, push against the foot pedals and extend your legs while bringing your hands to your upper abdominal area, squeezing your shoulders back as you do so. To avoid straining your back, use primarily your leg and hip muscles.\nThe recovery phase simply involves straightening your arms, bending the knees, and bringing your body forward again as you transition back into the first phase."
+      },
+      "name": "Veslování na trenažéru",
+      "description": "Posaď se na trenažér. Ověř, že paty pohodlně spočívají na spodní části opěrek nohou a popruhy jsou zapnuté. Případně vyber požadovaný program. Posaď se rovně a předkloň se v kyčlích. Pohyb má tři fáze. V první se posuneš dopředu. Kolena máš pokrčená u hrudníku, horní část těla mírně předkloněnou a stále zachováváš správné držení těla. Pak zatlač do opěrek, natáhni nohy, současně přitáhni ruce k horní části břicha a stáhni ramena dozadu. Abys nepřetěžoval záda, využívej hlavně svaly nohou a kyčlí. Při návratu natáhni paže, pokrč kolena a přesuň tělo opět dopředu do první fáze."
+    },
+    "fedb_runners_stretch": {
+      "source": {
+        "name": "Runner's Stretch",
+        "description": "It's easiest to get into this stretch if you start standing up, put one leg behind you, and slowly lower your torso down to the floor.\nKeep the front heel on the floor (if it lifts up, scoot your other leg further back).\nPlace your hands on either side of your front leg. To get more out of this stretch, push your butt up toward the ceiling, and then gradually lower it back toward the floor. You'll Stretch the hip flexor of the back leg and the hamstring and buttocks of the front."
+      },
+      "name": "Běžecké protažení",
+      "description": "Nejsnáze se do této polohy dostaneš ze stoje. Dej jednu nohu dozadu a pomalu spouštěj trup k zemi. Patu přední nohy nech na zemi. Pokud se zvedá, posuň druhou nohu dál dozadu. Polož ruce po obou stranách přední nohy. Pro výraznější protažení vytlač hýždě ke stropu a pak je postupně spusť zpět k zemi. Protáhneš ohybač kyčle zadní nohy a svaly zadní strany stehna (hamstringy) a hýždě na straně přední nohy."
+    },
+    "fedb_running_treadmill": {
+      "source": {
+        "name": "Running, Treadmill",
+        "description": "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.\nTreadmills offer convenience, cardiovascular benefits, and usually have less impact than running outside. A 150 lb person will burn over 450 calories running 8 miles per hour for 30 minutes. Maintain proper posture as you run, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      },
+      "name": "Běh na pásu",
+      "description": "Nastup na pás a vyber požadovanou možnost z nabídky. Většina pásů má ruční nastavení nebo si můžeš vybrat běžecký program. Obvykle lze zadat věk a hmotnost pro odhad spálených kalorií. Intenzitu tréninku můžeš měnit sklonem. Podle zdroje je běh na pásu pohodlný, prospívá srdci a cévám a obvykle přináší méně otřesů než běh venku. U člověka o hmotnosti 68 kg (150 lb) zdroj odhaduje za 30 minut běhu rychlostí asi 12,9 km/h (8 mil za hodinu) přes 450 kcal. Při běhu udržuj správné držení těla a madel se drž jen v případě potřeby, třeba při sestupování nebo měření tepu."
+    },
+    "fedb_russian_twist": {
+      "source": {
+        "name": "Russian Twist",
+        "description": "Lie down on the floor placing your feet either under something that will not move or by having a partner hold them. Your legs should be bent at the knees.\nElevate your upper body so that it creates an imaginary V-shape with your thighs. Your arms should be fully extended in front of you perpendicular to your torso and with the hands clasped. This is the starting position.\nTwist your torso to the right side until your arms are parallel with the floor while breathing out.\nHold the contraction for a second and move back to the starting position while breathing out. Now move to the opposite side performing the same techniques you applied to the right side.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Ruské otáčení trupu v záklonu",
+      "description": "Lehni si na zem a zasuň chodidla pod něco nehybného nebo požádej partnera, aby ti je držel. Pokrč kolena. Zvedni horní část těla tak, aby se stehny tvořila pomyslné V. Paže úplně natáhni před sebe kolmo k trupu a sepni ruce. To je výchozí poloha. S výdechem otáčej trup doprava, až budou paže rovnoběžně se zemí. Ve stažení sekundu vydrž a s výdechem se vrať do výchozí polohy. Zdroj uvádí výdech v obou směrech, dýchání vyžaduje odborné ověření. Nyní proveď pohyb na opačnou stranu stejným způsobem jako doprava. Proveď doporučený počet opakování."
+    },
+    "fedb_sandbag_load": {
+      "source": {
+        "name": "Sandbag Load",
+        "description": "To load sandbags or other objects, begin with the implements placed a distance from the loading platform, typically 50 feet.\nBegin by lifting the sandbag. Sandbags are extremely awkward, and the manner of lifting them can vary depending on the particular sandbag used. Reach as far around it as possible, extending through the hips and knees to pull it up high. Shouldering is usually not allowed.\nMove as quickly as possible to the platform, and load it, extending through your hips, knees, and ankles to get it as high as possible. Place it onto the platform, ensuring it doesn't fall off.\nReturn to the starting position to retrieve the next sandbag, and repeat until the event is completed."
+      },
+      "name": "Nakládání pytlů s pískem",
+      "description": "Pytle s pískem či jiné předměty polož v určité vzdálenosti od nakládací plošiny, obvykle asi 15 m (50 stop). Nejprve zvedni pytel. S pytli se velmi obtížně manipuluje a způsob zvedání závisí na konkrétním pytli. Obejmi ho co nejvíc a napřímením v kyčlích a kolenou ho vytáhni vysoko. Nahození na rameno nebývá povoleno. Přesuň se co nejrychleji k plošině a při nakládání napni kyčle, kolena i kotníky, abys pytel dostal co nejvýš. Polož ho na plošinu a ujisti se, že nespadne. Vrať se na start pro další pytel a opakuj až do dokončení disciplíny. Techniku rychlé manipulace s břemenem je třeba odborně posoudit."
+    },
+    "fedb_scapular_pull_up": {
+      "source": {
+        "name": "Scapular Pull-Up",
+        "description": "Take a pronated grip on a pull-up bar.\nFrom a hanging position, raise yourself a few inches without using your arms. Do this by depressing your shoulder girdle in a reverse shrugging motion.\nPause at the completion of the movement, and then slowly return to the starting position before performing more repetitions."
+      },
+      "name": "Lopatkové shyby",
+      "description": "Uchop hrazdu nadhmatem. Z visu se bez pomoci paží zvedni o několik centimetrů (několik palců). Stáhni přitom ramena dolů opačným pohybem, než když jimi krčíš. Na konci pohybu zastav a před dalším opakováním se pomalu vrať do výchozí polohy."
     }
   }
 }

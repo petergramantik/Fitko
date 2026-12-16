@@ -20,13 +20,13 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-Kontrola převzatých definic potvrzuje 560/937 českých názvů (OpenSet 50/50, Free Exercise DB 510/887) a 559/932 dostupných popisů. Oproti výchozím 325 položkám přibylo 235 názvů a 234 popisů. Zbývá přeložit 377 názvů a 373 dostupných popisů.
+Kontrola převzatých definic potvrzuje 625/937 českých názvů (OpenSet 50/50, Free Exercise DB 575/887) a 624/932 dostupných popisů. Oproti výchozím 325 položkám přibylo 300 názvů a 299 popisů. Zbývá přeložit 312 názvů a 308 dostupných popisů.
 
 Počet 45 vlastních českých definic a očekávaný součet 982 názvů je třeba ověřit při následné integraci sestaveného katalogu. Změny jsou určeny k revizi před integrací. Překlady neprošly doloženou lidskou odbornou recenzí a nepředstavují zdravotní doporučení.
 
 ### Záznamy o kontrole dokončených skupin
 
-[G03](../localization/reviews/G03.md)
+[G01](../localization/reviews/G01.md), [G03](../localization/reviews/G03.md), [G05](../localization/reviews/G05.md), [G11](../localization/reviews/G11.md)
 
 ## Předání do Codex Cloud
 
