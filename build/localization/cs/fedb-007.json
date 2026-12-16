@@ -1,0 +1,207 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "fedb_chair_leg_extended_stretch": {
+      "source": {
+        "name": "Chair Leg Extended Stretch",
+        "description": "Sit upright in a chair and grip the seat on the sides.\nRaise one leg, extending the knee, flexing the ankle as you do so.\nSlowly move that leg outward as far as you can, and then back to the center and down.\nRepeat for your other leg."
+      },
+      "name": "Protažení natažené nohy vsedě na židli",
+      "description": "Posaď se vzpřímeně na židli a uchop sedák po stranách.\nZvedni jednu nohu, narovnej koleno a současně přitáhni špičku chodidla k holeni.\nPomalu veď nohu co nejdále do strany, poté zpět doprostřed a dolů.\nOpakuj druhou nohou."
+    },
+    "fedb_chair_lower_back_stretch": {
+      "source": {
+        "name": "Chair Lower Back Stretch",
+        "description": "Sit upright on a chair.\nBend to one side with your arm over your head. You can hold onto the chair with your free hand.\nHold for 10 seconds, and repeat for your other side."
+      },
+      "name": "Protažení bederní oblasti úklonem vsedě",
+      "description": "Posaď se vzpřímeně na židli.\nUkloň se do strany s jednou paží nad hlavou. Volnou rukou se můžeš přidržovat židle.\nVydrž 10 sekund a zopakuj na druhou stranu."
+    },
+    "fedb_chair_squat": {
+      "source": {
+        "name": "Chair Squat",
+        "description": "To begin, first set the bar to a position that best matches your height. Once the bar is loaded, step under it and position it across the back of your shoulders.\nTake the bar with your hands facing forward, unlock it and lift it off the rack by extending your legs.\nMove your feet forward about 18 inches in front of the bar. Position your legs using a shoulder width stance with the toes slightly pointed out. Look forward at all times and maintain a neutral or slightly arched spine. This will be your starting position.\nSlowly lower the bar by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper and lower leg breaks 90 degrees.\nBegin to raise the bar as you exhale by pushing the floor with the heels of your feet, extending the knees and returning to the starting position.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Dřep ve Smithově stroji s chodidly předsunutými před osu",
+      "description": "Nejprve nastav osu do výšky odpovídající tvé postavě. Po naložení činky pod ni vstup a polož ji na zadní část ramen.\nUchop osu dlaněmi vpřed, odjisti ji a narovnáním nohou ji vyzvedni ze stojanu.\nPosuň chodidla přibližně 46 cm (18 palců) před osu. Postav se na šířku ramen se špičkami mírně vytočenými ven. Dívej se vpřed a zachovávej přirozené nebo mírně prohnuté postavení páteře. To je výchozí poloha.\nPomalu klesej pokrčováním kolen, trup drž vzpřímený a hlavu vzhůru. Pokračuj, dokud úhel mezi stehnem a bércem není menší než 90°.\nS výdechem zatlač patami do podlahy, narovnej kolena a vrať se do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_chair_upper_body_stretch": {
+      "source": {
+        "name": "Chair Upper Body Stretch",
+        "description": "Sit on the edge of a chair, gripping the back of it.\nStraighten your arms, keeping your back straight, and pull your upper body forward so you feel a stretch. Hold for 20-30 seconds."
+      },
+      "name": "Protažení horní části těla vsedě na židli",
+      "description": "Posaď se na okraj židle a uchop její opěradlo.\nNarovnej paže, udržuj rovná záda a posuň horní část těla vpřed, dokud neucítíš protažení. Vydrž 20–30 sekund."
+    },
+    "fedb_chest_and_front_of_shoulder_stretch": {
+      "source": {
+        "name": "Chest And Front Of Shoulder Stretch",
+        "description": "Start off by standing with your legs together, holding a bodybar or a broomstick.\nTake a slightly wider than shoulder width grip on the pole and hold it in front of you with your palms facing down.\nCarefully lift the pole up and behind your head."
+      },
+      "name": "Protažení hrudníku a přední části ramen s tyčí",
+      "description": "Postav se s nohama u sebe a drž cvičební tyč nebo násadu od koštěte.\nUchop tyč o něco šíře, než je šířka ramen, a drž ji před tělem s dlaněmi směřujícími dolů.\nOpatrně zvedej tyč vzhůru a za hlavu."
+    },
+    "fedb_chest_push_from_3_point_stance": {
+      "source": {
+        "name": "Chest Push from 3 point stance",
+        "description": "Begin in a three point stance, squatted down with your back flat and one hand on the ground. Place the medicine ball directly in front of you.\nTo begin, take your first step as you pull the ball to your chest, positioning both hands to prepare for the throw.\nAs you execute the second step, explosively release the ball forward as hard as possible."
+      },
+      "name": "Výbušný hod medicinbalem od hrudníku z tříbodového postoje",
+      "description": "Začni v nízkém postoji se třemi body opory: pokrčené nohy, rovná záda a jedna ruka na zemi. Polož medicinbal přímo před sebe.\nPři prvním kroku přitáhni míč k hrudníku a nastav obě ruce k odhodu.\nPři druhém kroku výbušně odhoď míč vpřed co největší silou."
+    },
+    "fedb_chest_push_multiple_response": {
+      "source": {
+        "name": "Chest Push (multiple response)",
+        "description": "Begin in a kneeling position facing a wall or utilize a partner. Hold the ball with both hands tight into the chest.\nExecute the pass by exploding forward and outward with the hips while pushing the ball as hard as possible.\nFollow through by falling forward, catching yourself with your hands.\nImmediately return to an upright position. Repeat for the desired number of repetitions."
+      },
+      "name": "Opakované výbušné hody medicinbalem od hrudníku vkleče",
+      "description": "Začni vkleče čelem ke zdi nebo k partnerovi. Drž míč oběma rukama těsně u hrudníku.\nProveď přihrávku výbušným pohybem pánve vpřed a současně odtlač míč co největší silou.\nDokonči pohyb pádem vpřed a zachyť se rukama.\nIhned se vrať do vzpřímeného kleku. Proveď požadovaný počet opakování."
+    },
+    "fedb_chest_push_single_response": {
+      "source": {
+        "name": "Chest Push (single response)",
+        "description": "Begin in a kneeling position holding the medicine ball with both hands tightly into the chest.\nExecute the pass by exploding forward and outward with the hips while pushing the ball as far as possible.\nFollow through by falling forward, catching yourself with your hands."
+      },
+      "name": "Jednorázový výbušný hod medicinbalem od hrudníku vkleče",
+      "description": "Začni vkleče a drž medicinbal oběma rukama těsně u hrudníku.\nProveď přihrávku výbušným pohybem pánve vpřed a současně odtlač míč co nejdále.\nDokonči pohyb pádem vpřed a zachyť se rukama."
+    },
+    "fedb_chest_push_with_run_release": {
+      "source": {
+        "name": "Chest Push with Run Release",
+        "description": "Begin in an athletic stance with the knees bent, hips back, and back flat. Hold the medicine ball near your legs. This will be your starting position.\nWhile taking your first step draw the medicine ball into your chest.\nAs you take the second step, explosively push the ball forward, immediately sprinting for 10 yards after the release. If you are really fast, you can catch your own pass!"
+      },
+      "name": "Výbušný hod medicinbalem od hrudníku s následným sprintem",
+      "description": "Zaujmi sportovní postoj s pokrčenými koleny, pánví dozadu a rovnými zády. Medicinbal drž poblíž nohou. To je výchozí poloha.\nPři prvním kroku přitáhni medicinbal k hrudníku.\nPři druhém kroku výbušně odhoď míč vpřed a ihned po odhodu sprintuj přibližně 9,1 m (10 yardů). Původní návod uvádí, že při dostatečné rychlosti lze vlastní přihrávku zachytit."
+    },
+    "fedb_chest_stretch_on_stability_ball": {
+      "source": {
+        "name": "Chest Stretch on Stability Ball",
+        "description": "Get on your hands and knees next to an exercise ball.\nPlace your elbows on top of the ball, keeping your arm out to your side. This will be your starting position.\nLower your torso towards the floor, keeping your elbow on top of the ball. Hold the stretch for 20-30 seconds, and repeat with the other arm."
+      },
+      "name": "Protažení prsních svalů s oporou o gymnastický míč",
+      "description": "Zaujmi polohu na rukou a kolenou vedle gymnastického míče.\nPolož loket na horní část míče a paži směřuj do strany. To je výchozí poloha.\nSpouštěj trup směrem k podlaze, loket přitom nech opřený o míč. Vydrž v protažení 20–30 sekund a vystřídej paže."
+    },
+    "fedb_childs_pose": {
+      "source": {
+        "name": "Child's Pose",
+        "description": "Get on your hands and knees, walk your hands in front of you.\nLower your buttocks down to sit on your heels. Let your arms drag along the floor as you sit back to stretch your entire spine.\nOnce you settle onto your heels, bring your hands next to your feet and relax. \"breathe\" into your back. Rest your forehead on the floor. Avoid this position if you have knee problems."
+      },
+      "name": "Pozice dítěte",
+      "description": "Zaujmi polohu na rukou a kolenou a posouvej dlaně po podlaze před sebe.\nSpusť hýždě k patám, jako by sis na ně chtěl sednout. Při posunu dozadu nech paže klouzat po podlaze, aby se protáhla celá páteř.\nJakmile se usadíš na patách, přesuň ruce vedle chodidel a uvolni se. Dýchej klidně s představou rozšiřování zad při nádechu. Čelo opři o zem. Pokud máš potíže s koleny, podle původního návodu se této poloze vyhni."
+    },
+    "fedb_chin_up": {
+      "source": {
+        "name": "Chin-Up",
+        "description": "Grab the pull-up bar with the palms facing your torso and a grip closer than the shoulder width.\nAs you have both arms extended in front of you holding the bar at the chosen grip width, keep your torso as straight as possible while creating a curvature on your lower back and sticking your chest out. This is your starting position. Tip: Keeping the torso as straight as possible maximizes biceps stimulation while minimizing back involvement.\nAs you breathe out, pull your torso up until your head is around the level of the pull-up bar. Concentrate on using the biceps muscles in order to perform the movement. Keep the elbows close to your body. Tip: The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.\nAfter a second of squeezing the biceps in the contracted position, slowly lower your torso back to the starting position; when your arms are fully extended. Breathe in as you perform this portion of the movement.\nRepeat this motion for the prescribed amount of repetitions."
+      },
+      "name": "Shyby úzkým podhmatem",
+      "description": "Uchop hrazdu s dlaněmi otočenými směrem k tělu (podhmat), úchop měj užší než ramena.\nS nataženými pažemi drž trup co nejvíce vzpřímený, zachovej prohnutí bederní oblasti a vypni hrudník. To je výchozí poloha. Podle původního návodu vzpřímený trup zvyšuje důraz na bicepsy a omezuje zapojení zad.\nS výdechem přitahuj tělo vzhůru, dokud není hlava přibližně v úrovni hrazdy. Soustřeď se na práci bicepsů a lokty drž u těla. Trup má při pohybu vzhůru zachovat svou polohu, bez houpání; pohyb vykonávají paže. Předloktí slouží pouze k držení hrazdy.\nV horní poloze na sekundu zatni bicepsy a s nádechem pomalu spusť tělo do výchozího visu s úplně nataženými pažemi.\nProveď předepsaný počet opakování."
+    },
+    "fedb_chin_to_chest_stretch": {
+      "source": {
+        "name": "Chin To Chest Stretch",
+        "description": "Get into a seated position on the floor.\nPlace both hands at the rear of your head, fingers interlocked, thumbs pointing down and elbows pointing straight ahead. Slowly pull your head down to your chest. Hold for 20-30 seconds."
+      },
+      "name": "Protažení zadní strany krku přitažením brady k hrudníku",
+      "description": "Posaď se na zem.\nPolož obě ruce na zadní část hlavy, propleť prsty, palce směřuj dolů a lokty přímo vpřed. Pomalu přitahuj hlavu směrem k hrudníku. Vydrž 20–30 sekund."
+    },
+    "fedb_circus_bell": {
+      "source": {
+        "name": "Circus Bell",
+        "description": "The circus bell is an oversized dumbbell with a thick handle. Begin with the dumbbell between your feet, and grip the handle with both hands.\nClean the dumbbell by extending through your hips and knees to deliver the implement to the desired shoulder, letting go with the extra hand.\nEnsure that you get one of the dumbbell heads behind the shoulder to keep from being thrown off balance. To raise it overhead, dip by flexing the knees, and the drive upwards as you extend the dumbbell overhead, leaning slightly away from it as you do so.\nCarefully guide the bell back to the floor, keeping it under control as much as possible. It is best to perform this event on a thick rubber mat to prevent damage to the floor."
+      },
+      "name": "Přemístění a výtlak obří jednoručky (circus dumbbell)",
+      "description": "Soutěžní obří jednoručka má nadměrné rozměry a silné madlo. Začni s činkou mezi chodidly a uchop madlo oběma rukama.\nPřemísti činku k vybranému rameni narovnáním kyčlí a kolen, poté pomocnou ruku uvolni.\nJeden konec jednoručky umísti za rameno, abys omezil riziko ztráty rovnováhy. Pro zvednutí nad hlavu nejprve mírně pokrč kolena, poté se výbušně narovnej a vytlač jednoručku vzhůru. Přitom se mírně nakloň na opačnou stranu.\nČinku veď opatrně zpět na podlahu, pokud možno kontrolovaně. Tento soutěžní cvik je vhodné provádět na silné gumové podložce, aby se nepoškodila podlaha."
+    },
+    "fedb_clean": {
+      "source": {
+        "name": "Clean",
+        "description": "With a barbell on the floor close to the shins, take an overhand (or hook) grip just outside the legs. Lower your hips with the weight focused on the heels, back straight, head facing forward, chest up, with your shoulders just in front of the bar. This will be your starting position.\n\nBegin the first pull by driving through the heels, extending your knees. Your back angle should stay the same, and your arms should remain straight. Move the weight with control as you continue to above the knees.\nNext comes the second pull, the main source of acceleration for the clean. As the bar approaches the mid-thigh position, begin extending through the hips. In a jumping motion, accelerate by extending the hips, knees, and ankles, using speed to move the bar upward. There should be no need to actively pull through the arms to accelerate the weight; at the end of the second pull, the body should be fully extended, leaning slightly back, with the arms still extended.\nAs full extension is achieved, transition into the third pull by aggressively shrugging and flexing the arms with the elbows up and out. At peak extension, aggressively pull yourself down, rotating your elbows under the bar as you do so. Receive the bar in a front squat position, the depth of which is dependent upon the height of the bar at the end of the third pull. The bar should be racked onto the protracted shoulders, lightly touching the throat with the hands relaxed. Continue to descend to the bottom squat position, which will help in the recovery.\nImmediately recover by driving through the heels, keeping the torso upright and elbows up. Continue until you have risen to a standing position."
+      },
+      "name": "Přemístění velké činky do předního dřepu (clean)",
+      "description": "Polož velkou činku na podlahu těsně před holeně. Uchop ji nadhmatem nebo zámkovým úchopem s palcem pod prsty (hook grip) těsně vně nohou. Spusť pánev, váhu soustřeď na paty, záda drž rovná, hlavu vpřed a hrudník vzhůru. Ramena jsou těsně před osou. To je výchozí poloha.\nPrvní tah zahaj tlakem pat do podlahy a narovnáváním kolen. Úhel trupu zůstává stejný a paže natažené. Kontrolovaně zvedej činku až nad kolena.\nNásleduje druhý tah, který čince uděluje hlavní zrychlení. Jakmile se osa blíží polovině stehen, začni narovnávat kyčle. Pohybem podobným výskoku výbušně narovnej kyčle, kolena a kotníky a uděl čince rychlost vzhůru. Pažemi není třeba činku aktivně urychlovat. Na konci druhého tahu je tělo zcela narovnané, mírně zakloněné, paže stále natažené.\nPo úplném narovnání přejdi do třetího tahu: důrazně zvedni ramena a pokrč paže s lokty vzhůru a do stran. V okamžiku největšího narovnání se rychle přitahuj pod osu a otáčej lokty pod ni. Zachyť činku v předním dřepu, jehož hloubka závisí na výšce osy na konci třetího tahu. Osa spočívá na vpřed vysunutých ramenou, lehce se dotýká oblasti hrdla a ruce jsou uvolněné. Pokračuj do spodní polohy dřepu, která podle zdroje pomůže při následném vstávání.\nIhned se zvedej tlakem pat do podlahy, trup drž vzpřímený a lokty vysoko, dokud nestojíš."
+    },
+    "fedb_clean_deadlift": {
+      "source": {
+        "name": "Clean Deadlift",
+        "description": "Begin standing with a barbell close to your shins. Your feet should be directly under your hips with your feet turned out slightly. Grip the bar with a double overhand grip or hook grip, about shoulder width apart. Squat down to the bar. Your spine should be in full extension, with a back angle that places your shoulders in front of the bar and your back as vertical as possible.\nBegin by driving through the floor through the front of your heels. As the bar travels upward, maintain a constant back angle. Flare your knees out to the side to help keep them out of the bar's path.\nAfter the bar crosses the knees, complete the lift by driving the hips into the bar until your hips and knees are extended."
+      },
+      "name": "Mrtvý tah v technice vzpěračského přemístění",
+      "description": "Postav se s činkou těsně před holeněmi. Chodidla měj přímo pod kyčlemi a špičky mírně vytočené ven. Uchop osu oběma rukama nadhmatem nebo zámkovým úchopem (hook grip) přibližně na šířku ramen. Pokrč nohy a spusť se k ose. Podle zdroje má být páteř zcela narovnaná a úhel zad takový, aby ramena byla před osou a záda co nejblíže svislé poloze.\nZahaj pohyb tlakem přední částí pat do podlahy. Při zvedání osy zachovej stejný úhel trupu. Kolena směřuj do stran, aby nepřekážela dráze osy.\nJakmile činka překoná úroveň kolen, dokonči zdvih posunutím kyčlí vpřed k ose až do narovnání kyčlí a kolen."
+    },
+    "fedb_clean_pull": {
+      "source": {
+        "name": "Clean Pull",
+        "description": "With a barbell on the floor close to the shins, take an overhand or hook grip just outside the legs. Lower your hips with the weight focused on the heels, back straight, head facing forward, chest up, with your shoulders just in front of the bar. This will be your starting position.\nBegin the first pull by driving through the heels, extending your knees. Your back angle should stay the same, and your arms should remain straight and elbows out. Move the weight with control as you continue to above the knees.\nNext comes the second pull, the main source of acceleration for the clean. As the bar approaches the mid-thigh position, begin extending through the hips. In a jumping motion, accelerate by extending the hips, knees, and ankles, using speed to move the bar upward. There should be no need to actively pull through the arms to accelerate the weight; at the end of the second pull, the body should be fully extended, leaning slightly back, with the arms still extended. Full extension should be violent and abrupt, and ensure that you do not prolong the extension for longer than necessary."
+      },
+      "name": "Výbušný tah velké činky pro nácvik přemístění (clean pull)",
+      "description": "Polož činku na podlahu těsně před holeně. Uchop osu nadhmatem nebo zámkovým úchopem (hook grip) těsně vně nohou. Spusť pánev, váhu soustřeď na paty, záda drž rovná, hlavu vpřed a hrudník vzhůru. Ramena jsou těsně před osou. To je výchozí poloha.\nPrvní tah zahaj tlakem pat do podlahy a narovnáváním kolen. Úhel trupu se nemění, paže zůstávají natažené a lokty směřují ven. Kontrolovaně zvedej činku nad kolena.\nDruhý tah poskytuje hlavní zrychlení pro přemístění. Jakmile se osa blíží polovině stehen, začni narovnávat kyčle. Výbušným pohybem podobným výskoku narovnej kyčle, kolena a kotníky a zrychli osu vzhůru. K urychlení činky není třeba aktivní tah pažemi. Na konci druhého tahu má být tělo zcela narovnané, mírně zakloněné, paže stále natažené. Úplné narovnání proveď prudce a krátce, bez zbytečného prodlužování této fáze."
+    },
+    "fedb_clean_shrug": {
+      "source": {
+        "name": "Clean Shrug",
+        "description": "Begin with a shoulder width, double overhand or hook grip, with the bar hanging at the mid thigh position. Your back should be straight and inclined slightly forward.\nShrug your shoulders towards your ears. While this exercise can usually by loaded with heavier weight than a clean, avoid overloading to the point that the execution slows down."
+      },
+      "name": "Výbušné zvedání ramen s velkou činkou pro přemístění",
+      "description": "Začni s úchopem na šířku ramen, obě ruce nadhmatem nebo zámkovým úchopem (hook grip). Činka visí v úrovni poloviny stehen. Záda drž rovná a trup mírně předkloněný.\nZvedni ramena směrem k uším. Přestože lze při tomto cviku obvykle použít vyšší zátěž než při přemístění činky, nezvyšuj ji natolik, aby se zpomalilo provedení."
+    },
+    "fedb_clean_and_jerk": {
+      "source": {
+        "name": "Clean and Jerk",
+        "description": "With a barbell on the floor close to the shins, take an overhand or hook grip just outside the legs. Lower your hips with the weight focused on the heels, back straight, head facing forward, chest up, with your shoulders just in front of the bar. This will be your starting position.\nBegin the first pull by driving through the heels, extending your knees. Your back angle should stay the same, and your arms should remain straight. Move the weight with control as you continue to above the knees.\nNext comes the second pull, the main source of acceleration for the clean. As the bar approaches the mid-thigh position, begin extending through the hips. In a jumping motion, accelerate by extending the hips, knees, and ankles, using speed to move the bar upward. There should be no need to actively pull through the arms to accelerate the weight; at the end of the second pull, the body should be fully extended, leaning slightly back, with the arms still extended.\nAs full extension is achieved, transition into the third pull by aggressively shrugging and flexing the arms with the elbows up and out. At peak extension, aggressively pull yourself down, rotating your elbows under the bar as you do so. Receive the bar in a front squat position, the depth of which is dependent upon the height of the bar at the end of the third pull. The bar should be racked onto the protracted shoulders, lightly touching the throat with the hands relaxed. Continue to descend to the bottom squat position, which will help in the recovery.\nImmediately recover by driving through the heels, keeping the torso upright and elbows up. Continue until you have risen to a standing position.\nThe second phase is the jerk, which raises the weight overhead. Standing with the weight racked on the front of the shoulders, begin with the dip. With your feet directly under your hips, flex the knees without moving the hips backward. Go down only slightly, and reverse direction as powerfully as possible.\nDrive through the heels create as much speed and force as possible, and be sure to move your head out of the way as the bar leaves the shoulders.\nAt this moment as the feet leave the floor, the feet must be placed into the receiving position as quickly as possible. In the brief moment the feet are not actively driving against the platform, the athletes effort to push the bar up will drive them down. The feet should be split, with one foot forward, and one foot back. Receive the bar with the arms locked out overhead. Return to a standing position."
+      },
+      "name": "Nadhoz velké činky (clean and jerk)",
+      "description": "Polož činku na podlahu těsně před holeně. Uchop osu nadhmatem nebo zámkovým úchopem (hook grip) těsně vně nohou. Spusť pánev, váhu soustřeď na paty, záda drž rovná, hlavu vpřed a hrudník vzhůru. Ramena jsou těsně před osou. To je výchozí poloha.\nPrvní tah zahaj tlakem pat do podlahy a narovnáváním kolen. Úhel trupu zůstává stejný, paže natažené. Kontrolovaně zvedej činku až nad kolena.\nDruhý tah uděluje čince hlavní zrychlení. Při přiblížení osy k polovině stehen začni narovnávat kyčle. Pohybem podobným výskoku výbušně narovnej kyčle, kolena a kotníky, aby osa získala rychlost vzhůru. Pažemi není nutné činku aktivně urychlovat. Na konci druhého tahu je tělo úplně narovnané, mírně zakloněné, paže stále natažené.\nPo úplném narovnání přejdi do třetího tahu: důrazně zvedni ramena a pokrč paže s lokty vzhůru a do stran. V okamžiku největšího narovnání se rychle přitahuj pod osu a otáčej lokty pod ni. Zachyť činku v předním dřepu, jehož hloubka závisí na dosažené výšce osy. Činka spočívá na vpřed vysunutých ramenou, lehce se dotýká oblasti hrdla a ruce jsou uvolněné. Pokračuj do spodní polohy dřepu, která podle zdroje pomůže při vstávání.\nIhned se zvedej tlakem pat do podlahy, trup drž vzpřímený a lokty vysoko. Pokračuj až do stoje.\nDruhá část nadhozu je výhoz činky nad hlavu (jerk). Ve stoji s osou na přední straně ramen začni krátkým podřepem. Chodidla jsou přímo pod kyčlemi, kolena pokrč bez posunutí pánve dozadu. Klesni jen mírně a co nejsilněji obrať směr pohybu.\nTlakem pat do podlahy vytvoř co největší rychlost a sílu. Když se činka odděluje od ramen, uvolni jí dráhu pohybem hlavy.\nJakmile se chodidla odlepí od podlahy, co nejrychleji je přemísti do záchytného postoje. V krátké fázi bez opory o zem tě tlak proti ose směrem vzhůru současně posouvá pod ni. Jedno chodidlo umísti vpřed, druhé vzad (výpadový postoj). Zachyť činku nad hlavou s nataženými pažemi a vrať se do vzpřímeného stoje."
+    },
+    "fedb_clean_and_press": {
+      "source": {
+        "name": "Clean and Press",
+        "description": "Assume a shoulder-width stance, with knees inside the arms. Now while keeping the back flat, bend at the knees and hips so that you can grab the bar with the arms fully extended and a pronated grip that is slightly wider than shoulder width. Point the elbows out to sides. The bar should be close to the shins. Position the shoulders over or slightly ahead of the bar. Establish a flat back posture. This will be your starting position.\nBegin to pull the bar by extending the knees. Move your hips forward and raise the shoulders at the same rate while keeping the angle of the back constant; continue to lift the bar straight up while keeping it close to your body.\nAs the bar passes the knee, extend at the ankles, knees, and hips forcefully, similar to a jumping motion. As you do so, continue to guide the bar with your hands, shrugging your shoulders and using the momentum from your movement to pull the bar as high as possible. The bar should travel close to your body, and you should keep your elbows out.\nAt maximum elevation, your feet should clear the floor and you should start to pull yourself under the bar. The mechanics of this could change slightly, depending on the weight used. You should descend into a squatting position as you pull yourself under the bar.\nAs the bar hits terminal height, rotate your elbows around and under the bar. Rack the bar across the front of the shoulders while keeping the torso erect and flexing the hips and knees to absorb the weight of the bar.\nStand to full height, holding the bar in the clean position.\nWithout moving your feet, press the bar overhead as you exhale. Lower the bar under control ."
+      },
+      "name": "Přemístění velké činky a tlak nad hlavu (clean and press)",
+      "description": "Postav se na šířku ramen s koleny uvnitř prostoru mezi pažemi. S rovnými zády pokrč kolena a kyčle tak, abys uchopil osu nataženými pažemi nadhmatem mírně šíře než na šířku ramen. Lokty směřuj do stran. Osa má být blízko holení a ramena přímo nad ní nebo mírně před ní. To je výchozí poloha s rovnými zády.\nZahaj tah narovnáváním kolen. Posouvej kyčle vpřed a zvedej ramena stejným tempem, aby se úhel zad neměnil. Pokračuj ve zvedání osy přímo vzhůru těsně u těla.\nKdyž osa mine kolena, výbušně narovnej kotníky, kolena a kyčle jako při výskoku. Rukama veď osu, zvedej ramena a využij rychlost pohybu k vytažení osy co nejvýše. Osa zůstává blízko těla, lokty směřují ven.\nV nejvyšší poloze se chodidla odlepí od podlahy a začni se přitahovat pod osu. Provedení se může mírně lišit podle použité zátěže. Při pohybu pod osu přejdi do dřepu.\nJakmile osa dosáhne nejvyššího bodu, otoč lokty kolem ní a pod ni. Zachyť činku na přední straně ramen se vzpřímeným trupem a pokrčením kyčlí a kolen utlum její dopad.\nNarovnej se do plného stoje a drž osu v poloze po přemístění.\nBez pohybu chodidel s výdechem vytlač činku nad hlavu. Spusť ji kontrolovaně."
+    },
+    "fedb_clean_from_blocks": {
+      "source": {
+        "name": "Clean from Blocks",
+        "description": "With a barbell on boxes or stands of the desired height, take an overhand or hook grip just outside the legs. Lower your hips with the weight focused on the heels, back straight, head facing forward, chest up, with your shoulders just in front of the bar. This will be your starting position.\nBegin the first pull by driving through the heels, extending your knees. Your back angle should stay the same, and your arms should remain straight with the elbows pointed out.\nAs full extension is achieved, transition into the receiving position by aggressively shrugging and flexing the arms with the elbows up and out. Aggressively pull yourself down, rotating your elbows under the bar as you do so. Receive the bar in a front squat position, the depth of which is dependent upon the height of the bar at the end of the third pull. The bar should be racked onto the protracted shoulders, lightly touching the throat with the hands relaxed. Continue to descend to the bottom squat position, which will help in the recovery.\nImmediately recover by driving through the heels, keeping the torso upright and elbows up. Continue until you have risen to a standing position. Return the weight to the boxes for the next rep."
+      },
+      "name": "Přemístění velké činky z vyvýšených bloků",
+      "description": "Polož velkou činku na bloky nebo stojany požadované výšky a uchop ji nadhmatem nebo zámkovým úchopem (hook grip) těsně vně nohou. Spusť pánev, váhu soustřeď na paty, záda drž rovná, hlavu vpřed a hrudník vzhůru. Ramena jsou těsně před osou. To je výchozí poloha.\nPrvní tah zahaj tlakem pat do podlahy a narovnáváním kolen. Úhel trupu zachovej, paže nech natažené a lokty směřuj ven.\nPo úplném narovnání přejdi do záchytné polohy důrazným zvednutím ramen a pokrčením paží s lokty vzhůru a do stran. Rychle se přitahuj pod osu a otáčej lokty pod ni. Zachyť činku v předním dřepu, jehož hloubka závisí na dosažené výšce osy na konci tahu. Činka spočívá na vpřed vysunutých ramenou, lehce se dotýká oblasti hrdla a ruce jsou uvolněné. Pokračuj do spodní polohy dřepu pro následné vstávání.\nIhned se zvedej tlakem pat do podlahy, trup drž vzpřímený a lokty vysoko až do stoje. Vrať činku na bloky pro další opakování."
+    },
+    "fedb_clock_push_up": {
+      "source": {
+        "name": "Clock Push-Up",
+        "description": "Move into a prone position on the floor, supporting your weight on your hands and toes.\nYour arms should be fully extended with the hands around shoulder width. Keep your body straight throughout the movement. This will be your starting position.\nDescend by flexing at the elbow, lowering your chest toward the ground.\nAt the bottom, reverse the motion by pushing yourself up through elbow extension as quickly as possible until you are air borne. Aim to \"jump\" 12-18 inches to one side.\nAs you accelerate up, move your outside foot away from your direction of travel. Leaving the ground, shift your body about 30 degrees for the next repetition.\nReturn to the starting position and repeat the exercise, working all the way around until you are back where you started."
+      },
+      "name": "Výbušné kliky s otáčením těla po kruhu",
+      "description": "Zaujmi na zemi polohu čelem dolů s oporou o ruce a špičky.\nPaže úplně natáhni, ruce umísti přibližně na šířku ramen. Tělo drž během pohybu v přímce. To je výchozí poloha.\nPokrč lokty a spusť hrudník k zemi.\nVe spodní poloze rychle obrať pohyb a výbušně se vytlač narovnáním loktů, až se odlepíš od země. Snaž se přesunout přibližně 30–46 cm (12–18 palců) do strany.\nPři zrychlování vzhůru posuň vnější chodidlo směrem od dráhy pohybu. Ve vzduchu otoč tělo přibližně o 30° do polohy pro další opakování.\nVrať se do výchozí polohy a opakuj po kruhu až do místa, kde jsi začal."
+    },
+    "fedb_close_grip_barbell_bench_press": {
+      "source": {
+        "name": "Close-Grip Barbell Bench Press",
+        "description": "Lie back on a flat bench. Using a close grip (around shoulder width), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.\nAs you breathe in, come down slowly until you feel the bar on your middle chest. Tip: Make sure that - as opposed to a regular bench press - you keep the elbows close to the torso at all times in order to maximize triceps involvement.\nAfter a second pause, bring the bar back to the starting position as you breathe out and push the bar using your triceps muscles. Lock your arms in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up.\nRepeat the movement for the prescribed amount of repetitions.\nWhen you are done, place the bar back in the rack."
+      },
+      "name": "Tlaky velké činky vleže úzkým úchopem na triceps",
+      "description": "Lehni si na rovnou lavici. Uchop osu úzkým úchopem přibližně na šířku ramen, vyzvedni ji ze stojanu a drž přímo nad sebou s nataženými pažemi. To je výchozí poloha.\nS nádechem pomalu spouštěj činku, dokud se nedotkne střední části hrudníku. Na rozdíl od běžných tlaků vleže drž lokty po celou dobu blízko trupu, aby se více zapojily tricepsy.\nPo jedné sekundě výdrže vytlač činku s výdechem zpět do výchozí polohy zapojením tricepsů. Narovnej paže, vydrž sekundu a začni činku znovu pomalu spouštět. Spouštění má trvat nejméně dvakrát déle než zvedání.\nProveď předepsaný počet opakování.\nPo dokončení vrať činku do stojanu."
+    },
+    "fedb_close_grip_dumbbell_press": {
+      "source": {
+        "name": "Close-Grip Dumbbell Press",
+        "description": "Place a dumbbell standing up on a flat bench.\nEnsuring that the dumbbell stays securely placed at the top of the bench, lie perpendicular to the bench with only your shoulders lying on the surface. Hips should be below the bench and your legs bent with your feet firmly on the floor.\nGrasp the dumbbell with both hands and hold it straight over your chest at arm's length. Both palms should be pressing against the underside of the sides of the dumbbell. This will be your starting position.\nInitiate the movement by lowering the dumbbell to your chest.\nReturn to the starting position by extending the elbows."
+      },
+      "name": "Tlaky jedné jednoručky oběma rukama vleže úzkým úchopem",
+      "description": "Postav jednoručku svisle na rovnou lavici.\nUjisti se, že činka stojí bezpečně. Lehni si napříč přes lavici tak, aby se o její plochu opírala pouze ramena. Pánev je níže než lavice, kolena pokrčená a chodidla pevně na podlaze.\nUchop jednoručku oběma rukama a drž ji přímo nad hrudníkem s nataženými pažemi. Obě dlaně tlačí proti spodní ploše jednoho konce jednoručky. To je výchozí poloha.\nSpusť jednoručku směrem k hrudníku.\nNarovnáváním loktů ji vytlač do výchozí polohy."
+    },
+    "fedb_close_grip_ez_bar_curl_with_band": {
+      "source": {
+        "name": "Close-Grip EZ-Bar Curl with Band",
+        "description": "Attach a band to each end of the bar. Take the bar, placing a foot on the middle of the band. Stand upright with a narrow, supinated grip on the EZ bar. The elbows should be close to the torso. This will be your starting position.\nWhile keeping the upper arms in place, flex the elbows to execute the curl. Exhale as the weight is lifted.\nContinue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second and squeeze the biceps hard.\nSlowly begin to bring the bar back to starting position as your breathe in.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsové zdvihy s lomenou osou a odporovou gumou úzkým podhmatem",
+      "description": "Připevni odporovou gumu ke koncům osy a přišlápni její střed jedním chodidlem. Postav se vzpřímeně a uchop lomenou osu (EZ osu) úzkým podhmatem. Lokty drž u trupu. To je výchozí poloha.\nNadloktí drž nehybně a s výdechem zvedej osu ohýbáním paží v loktech.\nPokračuj, dokud nejsou bicepsy plně stažené a osa v úrovni ramen. V horní poloze vydrž sekundu a silně zatni bicepsy.\nS nádechem pomalu spusť osu do výchozí polohy.\nProveď doporučený počet opakování."
+    }
+  }
+}

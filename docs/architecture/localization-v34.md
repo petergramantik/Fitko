@@ -20,7 +20,7 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 150/887 položek (fedb-001.json až fedb-006.json). Zbývá 737 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 175/887 položek (fedb-001.json až fedb-007.json). Zbývá 712 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
 
 ## Zjištěné nejasnosti ve zdroji
 
@@ -46,3 +46,8 @@ První dávka: 50/50 původních OpenSet cviků má připravený český název,
 - `fedb_cable_seated_lateral_raise`: „stationary arms“ je v rozporu se zvedáním nadloktí; závěrečná instrukce upřesňuje fixní úhel loktů, podle ní je formulován překlad.
 - `fedb_calf_raise_on_a_dumbbell`: záměrně pohyblivá opora vyžaduje bezpečnostní revizi.
 - `fedb_cable_seated_crunch`: pokyn k hyperextenzi beder vyžaduje odbornou revizi.
+
+- `fedb_chair_squat`: název odvozen z techniky v popisu (odjištění vedené osy, předsunutá chodidla), nikoli doslovně jako dřep na židli.
+- `fedb_chest_stretch_on_stability_ball`: zdroj střídá množné a jednotné číslo lokte, závěrečná instrukce potvrzuje provedení po jedné paži.
+- `fedb_clean_deadlift`, `fedb_clean_from_blocks`, `fedb_clean`, `fedb_clean_and_jerk`, `fedb_clean_and_press`, `fedb_circus_bell`: pokročilé vzpěračské a strongman cviky; vyžadují odborné ověření techniky, zejména nejednoznačných formulací zdroje.
+- `fedb_chin_to_chest_stretch`, `fedb_chest_push_with_run_release`: převzaté instrukce k ručnímu přitahování hlavy a zachycení vlastního hodu vyžadují posouzení bezpečnosti.
