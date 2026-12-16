@@ -20,7 +20,7 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 125/887 položek (fedb-001.json až fedb-005.json). Zbývá 762 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 150/887 položek (fedb-001.json až fedb-006.json). Zbývá 737 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
 
 ## Zjištěné nejasnosti ve zdroji
 
@@ -42,3 +42,7 @@ První dávka: 50/50 původních OpenSet cviků má připravený český název,
 - `fedb_cable_incline_pushdown`, `fedb_cable_internal_rotation`: nejednoznačné či protichůdné pokyny k poloze paží jsou označeny.
 - `fedb_burpees`: energetický výdej je orientační tvrzení původního zdroje, nikoli individuální výpočet.
 - `fedb_bradford_rocky_presses`, `fedb_cable_crunch`: pokyny k tlaku za hlavou a hyperextenzi beder vyžadují odbornou revizi. 
+
+- `fedb_cable_seated_lateral_raise`: „stationary arms“ je v rozporu se zvedáním nadloktí; závěrečná instrukce upřesňuje fixní úhel loktů, podle ní je formulován překlad.
+- `fedb_calf_raise_on_a_dumbbell`: záměrně pohyblivá opora vyžaduje bezpečnostní revizi.
+- `fedb_cable_seated_crunch`: pokyn k hyperextenzi beder vyžaduje odbornou revizi.
