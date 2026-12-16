@@ -354,6 +354,62 @@
       },
       "name": "Jeffersonovy dřepy",
       "description": "Polož velkou činku na podlahu. Postav se podélně nad střed osy. S rovnými zády pokrč kolena, skloň se a pravou rukou uchop osu před sebou. Dlaň směřuje dovnitř doleva (neutrální úchop). Levou rukou uchop osu za sebou rovněž neutrálním úchopem s dlaní doprava. Dbej na souměrný úchop. Trup má být přesně uprostřed osy a pravá ruka vpředu má být od trupu stejně daleko jako levá vzadu. S činkou se napřim. Chodidla měj na šířku ramen, špičky mírně ven. S nádechem pokrč kolena a s rovnými zády klesej do dřepu, až budou stehna rovnoběžně s podlahou. Drž záda co nejvíc kolmo k podlaze a hlavu vzhůru. Zdroj doporučuje nepouštět kolena před špičky. Toto není obecné pravidlo a vyžaduje odbornou revizi. Zatlač chodidly do země a zvedni se do výchozí polohy. Činku nech viset v natažených pažích s lokty zafixovanými v mírném pokrčení. Paže slouží jen jako háky, nezvedej jimi činku. Zvedej ji silou stehen."
+    },
+    "fedb_jerk_balance": {
+      "source": {
+        "name": "Jerk Balance",
+        "description": "This drill helps you learn to drive yourself low enough during the jerk and corrects those who move backward during the movement. Begin with the bar racked in the jerk position, with the shoulders forward, torso upright, and the feet split slightly apart.\nInitiate the movement as you would a normal jerk, dipping at the knees while keeping your torso vertical, and driving back up forcefully, using momentum and not your arms to elevate the weight.\nKeep the rear foot in place, using it to drive your body forward into a full split as you jerk the weight. Recover by standing up with the weight overhead."
+      },
+      "name": "Nácvik výrazu do střihu s vykročením vpřed",
+      "description": "Cvik ti pomáhá dostat se při výrazu dostatečně nízko a odnaučit se pohyb dozadu. Začni s osou na ramenou v poloze pro výraz, s rameny vpředu, vzpřímeným trupem a jedním chodidlem mírně před druhým. Začni jako při běžném výrazu. Pokrč kolena se svislým trupem a prudce se narovnej. Činku zvedej získanou hybností, ne silou paží. Zadní chodidlo nech na místě a při výrazu se jím odtlač vpřed do plného střihu (výrazného rozkročení vpřed a vzad). Dokonči pohyb návratem do stoje s činkou nad hlavou."
+    },
+    "fedb_jerk_dip_squat": {
+      "source": {
+        "name": "Jerk Dip Squat",
+        "description": "This movement strengthens the dip portion of the jerk. Begin with the bar racked in the jerk position, with the shoulders forward to create a shelf and the bar lightly contacting the throat. The feet should be directly under the hips, with the feet turned out as is comfortable.\nKeeping the torso vertical, dip by flexing the knees, allowing them to travel forward and without moving the hips to the rear. The dip should not be excessive. Return the weight to the starting position by driving forcefully though the feet."
+      },
+      "name": "Podřep pro výraz",
+      "description": "Cvik posiluje fázi podřepu při výrazu. Začni s osou v poloze pro výraz, ramena vysuň vpřed, aby vytvořila oporu. Podle zdroje se má osa lehce dotýkat hrdla, což vyžaduje odbornou revizi. Chodidla měj přímo pod kyčlemi a špičky vytoč ven podle pohodlí. Se svislým trupem pokrč kolena do podřepu. Nech kolena jít vpřed a neposouvej kyčle dozadu. Neklesej příliš hluboko. Razantním zatlačením chodidel do země vrať činku do výchozí polohy."
+    },
+    "fedb_jogging_treadmill": {
+      "source": {
+        "name": "Jogging, Treadmill",
+        "description": "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.\nTreadmills offer convenience, cardiovascular benefits, and usually have less impact than jogging outside. A 150 lb person will burn almost 250 calories jogging for 30 minutes, compared to more than 450 calories running. Maintain proper posture as you jog, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+      },
+      "name": "Klus na běžeckém pásu",
+      "description": "Nastup na běžecký pás a v nabídce zvol požadovanou možnost. Většina pásů má ruční nastavení nebo můžeš spustit program. Obvykle lze zadat věk a hmotnost pro odhad energetického výdeje při cvičení. Změnou sklonu upravíš intenzitu tréninku. Podle zdroje jsou pásy praktické, prospívají srdci a cévám a obvykle znamenají menší nárazy než klus venku. Pro člověka vážícího asi 68 kg (150 lb) zdroj odhaduje za 30 minut klusu výdej téměř 250 kcal oproti více než 450 kcal při běhu. Jde o orientační odhad. Při klusu dbej na správné držení těla a madel se přidržuj jen podle potřeby, například při sestupování nebo kontrole tepové frekvence."
+    },
+    "fedb_jumping_jacks": {
+      "source": {
+        "name": "Jumping Jacks",
+        "description": "Stand upright with your feet together and arms at your sides. Jump your feet out to the sides while simultaneously raising your arms overhead.\nJump again to bring your feet back together and your arms back down to your sides, landing softly on the balls of your feet. Repeat at a steady, rhythmic pace.\nJumping jacks are a simple, equipment-free way to raise your heart rate. A 150 lb person will burn about 300 calories doing jumping jacks continuously for 30 minutes."
+      },
+      "name": "Skákací panák",
+      "description": "Postav se zpříma s chodidly u sebe a pažemi podél těla. Skoč do roznožení a současně zvedni paže nad hlavu. Dalším skokem přisuň chodidla zpět k sobě a spusť paže podél těla. Měkce dopadni na bříška chodidel pod prsty. Opakuj ve stálém rytmickém tempu. Skákací panák je jednoduchý způsob, jak bez vybavení zvýšit tepovou frekvenci. Pro člověka vážícího asi 68 kg (150 lb) zdroj uvádí orientační výdej asi 300 kcal za 30 minut nepřetržitého cvičení."
+    },
+    "fedb_keg_load": {
+      "source": {
+        "name": "Keg Load",
+        "description": "To load kegs, place the desired number a distance from the loading platform, typically 30-50 feet.\nBegin by grabbing the close handle of the first keg, tilting it onto its side to grab the opposite edge of the bottom of the keg. Lift the keg up to your chest.\nThe higher you can place the keg, the faster you should be able to move to the platform. Shouldering is usually not allowed. Be sure to keep a firm hold on the keg. Move as quickly as possible to the platform, and load it, extending through your hips, knees, and ankles to get it as high as possible.\nReturn to the starting position to retrieve the next keg, and repeat until the event is completed."
+      },
+      "name": "Nakládání sudů na plošinu",
+      "description": "Rozmísti požadovaný počet sudů v určité vzdálenosti od nakládací plošiny, obvykle 9–15 m (30–50 stop). Uchop bližší madlo prvního sudu a nakloň ho na bok, abys mohl uchopit protější okraj dna. Zvedni sud k hrudníku. Podle zdroje by ti vyšší poloha sudu měla umožnit rychlejší přesun k plošině. Nesení na rameni obvykle není povoleno. Drž sud pevně. Přesuň se co nejrychleji k plošině a nalož na ni sud. Propni kyčle, kolena a kotníky, abys jej dostal co nejvýš. Vrať se na start pro další sud a opakuj až do dokončení disciplíny."
+    },
+    "fedb_kettlebell_arnold_press": {
+      "source": {
+        "name": "Kettlebell Arnold Press",
+        "description": "Clean a kettlebell to your shoulder. Clean the kettlebell to your shoulder by extending through the legs and hips as you raise the kettlebell towards your shoulder. The palm should be facing inward.\nLooking straight ahead, press the kettlebell out and overhead, rotating your wrist so that your palm faces forward at the top of the motion.\nReturn the kettlebell to the starting position, with the palm facing in."
+      },
+      "name": "Arnoldův tlak s kettlebellem",
+      "description": "Přemísti kettlebell k rameni. Při zvedání kettlebellu k rameni propni nohy a kyčle. Dlaň má směřovat dovnitř. Dívej se přímo vpřed, vytlač kettlebell ven a nad hlavu a otáčej zápěstí tak, aby dlaň nahoře směřovala vpřed. Vrať kettlebell do výchozí polohy dlaní dovnitř."
+    },
+    "fedb_kettlebell_dead_clean": {
+      "source": {
+        "name": "Kettlebell Dead Clean",
+        "description": "Place kettlebell between your feet. To get in the starting position, push your butt back and look straight ahead.\nClean the kettlebell to your shoulder. Clean the kettlebell to your shoulders by extending through the legs and hips as you raise the kettlebell towards your shoulder. The wrist should rotate as you do so.\nLower the kettlebell, keeping the hamstrings loaded by keeping your back straight and your butt out."
+      },
+      "name": "Přemístění kettlebellu ze země",
+      "description": "Polož kettlebell mezi chodidla. Zaujmi výchozí polohu posunutím hýždí dozadu a dívej se přímo vpřed. Přemísti kettlebell k rameni. Při zvedání kettlebellu k rameni propni nohy a kyčle a zároveň otoč zápěstí. Spusť kettlebell dolů. Drž přitom záda rovně a hýždě vysunuté dozadu, aby svaly zadní strany stehen (hamstringy) zůstaly pod zátěží."
     }
   }
 }

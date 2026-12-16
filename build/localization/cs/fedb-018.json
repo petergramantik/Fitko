@@ -234,6 +234,126 @@
       },
       "name": "Upažování vsedě",
       "description": "Vezmi dvě jednoručky a posaď se na konec rovné lavice s chodidly pevně na zemi. Činky drž dlaněmi dovnitř v pažích natažených dolů podél těla. To je výchozí poloha. S nehybným trupem bez švihu a s výdechem zvedej činky do stran, lokty mírně pokrč a ruce lehce nakloň dopředu jako při nalévání vody do sklenice. Pokračuj, až budou paže rovnoběžně se zemí, a nahoře na sekundu zastav. S nádechem pomalu spusť činky do výchozí polohy. Proveď doporučený počet opakování. Pokyn k naklánění rukou vyžaduje odborné posouzení."
+    },
+    "fedb_seated_triceps_press": {
+      "source": {
+        "name": "Seated Triceps Press",
+        "description": "Sit down on a bench with back support and grasp a dumbbell with both hands and hold it overhead at arm's length. Tip: a better way is to have somebody hand it to you especially if it is very heavy. The resistance should be resting in the palms of your hands with your thumbs around it. The palm of the hand should be facing inward. This will be your starting position.\nKeeping your upper arms close to your head (elbows in) and perpendicular to the floor, lower the resistance in a semi-circular motion behind your head until your forearms touch your biceps. Tip: The upper arms should remain stationary and only the forearms should move. Breathe in as you perform this step.\nGo back to the starting position by using the triceps to raise the dumbbell. Breathe out as you perform this step.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Tricepsový tlak s jednoručkou vsedě",
+      "description": "Posaď se na lavici s opěrkou zad, uchop jednoručku oběma rukama a drž ji nad hlavou v natažených pažích. Podle zdroje je lepší nechat si činku podat, zvlášť pokud je velmi těžká. Zátěž má spočívat v dlaních, palce ji mají obepínat a dlaně mají směřovat dovnitř. Tato výchozí poloha a nejasný úchop nad hlavou vyžadují odborné ověření. Nadloktí drž blízko hlavy kolmo k zemi s lokty u sebe a s nádechem spusť činku půlkruhem za hlavu, až se předloktí dotknou bicepsů. Nadloktí nech nehybná, pohybuj jen předloktími. S výdechem zvedni činku pomocí tricepsů do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_two_arm_palms_up_low_pulley_wrist_curl": {
+      "source": {
+        "name": "Seated Two-Arm Palms-Up Low-Pulley Wrist Curl",
+        "description": "Put a bench in front of a low pulley machine that has a barbell or EZ Curl attachment on it.\nMove the bench far enough away so that when you bring the handle to the top of your thighs tension is created on the cable due to the weight stack being moved up.\nNow hold the handle with both hands, palms up, using a shoulder-width grip.\nStep back and sit on the bench with your feet about shoulder width apart, firmly on the floor.\nLean forward and place the forearms on your thighs with the back of your wrists over your knees. This will be your starting position.\nLower the bar as far as possible, while inhaling and keeping a tight grip.\nNow curl the bar up as high as possible while contracting the forearms. Tip: Only the wrist should move; not the forearms.\nAfter a second contraction at the top go back to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zdvihy zápěstí oběma rukama vsedě na spodní kladce dlaněmi vzhůru",
+      "description": "Postav lavici před spodní kladku s rovnou nebo lomenou tyčí EZ. Posuň lavici dost daleko, aby při přitažení madla na stehna zvednuté cihličky zátěže napnuly lanko. Uchop madlo oběma rukama dlaněmi vzhůru na šířku ramen. Ustup a posaď se na lavici s chodidly pevně na zemi asi na šířku ramen. Předkloň se, polož předloktí na stehna a hřbetní strany zápěstí měj nad koleny. To je výchozí poloha. S nádechem a pevným úchopem spusť tyč co nejníž. Pak zatni svaly předloktí a ohnutím zápěstí zvedni tyč co nejvýš. Pohybuj jen zápěstími, předloktí nech nehybná. Nahoře sekundu vydrž ve stažení a s nádechem se vrať do výchozí polohy. Zdroj uvádí nádech při obou zmínkách o spouštění a neupřesňuje dech při zdvihu. Proveď doporučený počet opakování."
+    },
+    "fedb_see_saw_press_alternating_side_press": {
+      "source": {
+        "name": "See-Saw Press (Alternating Side Press)",
+        "description": "Grab a dumbbell with each hand and stand up erect.\nClean (lift) the dumbbells to the chest/shoulder level and then rotate your wrists so that your palms are facing towards you as if you were getting ready to perform an Arnold Press. This will be your starting position.\nNow start extending your left arm overhead as you rotate the wrist so that the palm of your hand faces forward as you go up. Your elbows should come out also as you lift the weight. Simultaneously, you will also be bending from your hip to your opposite side. Tip: If you perform the exercise correctly, is should look as if you are trying to reach for something overhead on the right hand side of your body, but with your left arm. Breathe out as you perform this movement.\nOnce you reach the top position breathe in. Then, with the weight fully extended overhead and you bent over to your right hand side, begin the movement to the left side.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Střídavé tlaky s úklonem (houpačka)",
+      "description": "Vezmi do každé ruky jednoručku a postav se rovně. Přemísti činky do výše hrudníku či ramen a otoč ruce dlaněmi k sobě jako při přípravě na Arnoldův tlak. To je výchozí poloha. Začni natahovat levou paži nad hlavu a při zvedání otoč ruku dlaní vpřed. Lokty se také vysouvají do stran. Zároveň se od kyčlí ukláněj na opačnou stranu. Pohyb má vypadat, jako bys levou rukou sahal pro něco nad hlavou na pravé straně těla. Při pohybu vydechuj. Nahoře se nadechni. S činkou na úplně natažené paži nad hlavou a v úklonu doprava začni pohyb doleva. Proveď doporučený počet opakování. Zdroj připisuje otočení zápěstí a nerozvádí střídání paží, technika vyžaduje odbornou revizi."
+    },
+    "fedb_shadow_boxing": {
+      "source": {
+        "name": "Shadow Boxing",
+        "description": "Stand in a boxing stance with your hands guarding your face and knees slightly bent. Throw combinations of punches into the open air, such as jabs, crosses, hooks, and uppercuts.\nIncorporate head movement and footwork between combinations, pivoting and stepping as if evading and closing distance on an imaginary opponent.\nShadow boxing builds punching technique, coordination, and cardiovascular endurance without any equipment. A 150 lb person will burn around 300 calories shadow boxing for 30 minutes."
+      },
+      "name": "Stínový box",
+      "description": "Zaujmi boxerský postoj s rukama kryjícíma obličej a mírně pokrčenými koleny. Do vzduchu kombinuj údery, například přímý úder přední rukou (jab), zadní rukou (cross), hák a zvedák. Mezi kombinacemi zapoj pohyb hlavy a práci nohou, otáčej se na chodidlech a krokuj, jako bys uhýbal pomyslnému soupeři a zkracoval vzdálenost k němu. Podle zdroje stínový box bez vybavení rozvíjí techniku úderů, koordinaci a vytrvalost srdce a cév. U člověka o hmotnosti 68 kg (150 lb) zdroj odhaduje za 30 minut stínového boxu asi 300 kcal."
+    },
+    "fedb_shotgun_row": {
+      "source": {
+        "name": "Shotgun Row",
+        "description": "Attach a single handle to a low cable.\nAfter selecting the correct weight, stand a couple feet back with a wide-split stance. Your arm should be extended and your shoulder forward. This will be your starting position.\nPerform the movement by retracting the shoulder and flexing the elbow. As you pull, supinate the wrist, turning the palm upward as you go.\nAfter a brief pause, return to the starting position."
+      },
+      "name": "Přítah spodní kladky jednou rukou s otočením dlaně vzhůru",
+      "description": "Připevni jednoruční madlo ke spodnímu lanku kladky. Zvol správnou zátěž a stoupni si asi 60 cm (2 stopy) od kladky do širokého postoje s jednou nohou vpředu. Paži natáhni a rameno vysuň vpřed. To je výchozí poloha. Stáhni rameno dozadu a pokrč loket. Při přítahu otáčej dlaň vzhůru (supinace). Zdroj připisuje otáčení zápěstí, což vyžaduje anatomické upřesnění. Po krátké pauze se vrať do výchozí polohy."
+    },
+    "fedb_shoulder_circles": {
+      "source": {
+        "name": "Shoulder Circles",
+        "description": "With shoulders relaxed and arms resting loosely at your sides (or in your lap if you're seated), gently roll your shoulders forward, up, back, and down.\nReverse direction. You can do this exercise alternating shoulders or both at the same time."
+      },
+      "name": "Kroužení rameny",
+      "description": "Uvolni ramena a paže nech volně podél těla nebo v klíně, pokud sedíš. Jemně kruž rameny dopředu, nahoru, dozadu a dolů. Obrať směr. Můžeš ramena střídat nebo cvičit oběma současně."
+    },
+    "fedb_shoulder_press_with_bands": {
+      "source": {
+        "name": "Shoulder Press - With Bands",
+        "description": "To begin, stand on an exercise band so that tension begins at arm's length. Grasp the handles and lift them so that the hands are at shoulder height at each side.\nRotate the wrists so that the palms of your hands are facing forward. Your elbows should be bent, with the upper arms and forearms in line to the torso. This is your starting position.\nAs you exhale, lift the handles up until your arms are fully extended overhead."
+      },
+      "name": "Tlaky na ramena s gumou",
+      "description": "Stoupni si na cvičební gumu tak, aby se začala napínat při natažených pažích. Uchop madla a zvedni je po stranách těla do výše ramen. Otoč ruce dlaněmi vpřed. Lokty pokrč, nadloktí a předloktí mají být podle zdroje v linii s trupem. To je výchozí poloha. S výdechem zvedej madla až do úplného natažení paží nad hlavou. Zdroj připisuje otočení zápěstím, nejasné zarovnání paží vyžaduje odborné ověření. Návrat nepopisuje."
+    },
+    "fedb_shoulder_raise": {
+      "source": {
+        "name": "Shoulder Raise",
+        "description": "Relax your arms to your sides and raise your shoulders up toward your ears, then back down."
+      },
+      "name": "Zvedání ramen",
+      "description": "Uvolni paže podél těla, zvedni ramena k uším a pak je spusť zpět dolů."
+    },
+    "fedb_shoulder_stretch": {
+      "source": {
+        "name": "Shoulder Stretch",
+        "description": "Reach your left arm across your body and hold it straight."
+      },
+      "name": "Protažení ramene",
+      "description": "Natáhni levou paži napříč před tělem a drž ji rovně."
+    },
+    "fedb_side_lying_floor_stretch": {
+      "source": {
+        "name": "Side-Lying Floor Stretch",
+        "description": "First lie on your left side, bending your left knee in front of you to stabilize your torso (use your abdominal muscles as well to hold you upright).\nStraighten your right leg and rest the right foot on the floor behind your left. Straighten your right arm over your head and gently pull on your right wrist to stretch the entire right side of the body. Switch sides."
+      },
+      "name": "Protažení vleže na boku na zemi",
+      "description": "Lehni si na levý bok a pokrč levé koleno před sebou pro stabilizaci trupu. K udržení polohy zapoj i břišní svaly. Natáhni pravou nohu a pravé chodidlo polož na zem za levé. Natáhni pravou paži nad hlavu a jemně zatáhni za pravé zápěstí, abys protáhl celou pravou stranu těla. Vystřídej strany. Požadavek zdroje na vzpřímené držení při lehu na boku je nejasný a vyžaduje ověření."
+    },
+    "fedb_side_bridge": {
+      "source": {
+        "name": "Side Bridge",
+        "description": ""
+      },
+      "name": "Boční most",
+      "description": ""
+    },
+    "fedb_side_hop_sprint": {
+      "source": {
+        "name": "Side Hop-Sprint",
+        "description": "Stand to the side of a cone or hurdle.\nBegin this drill by hopping sideways over the obstacle, rebounding out of your landing to hop back to where you started.\nHop for a prescribed number or repetitions as quickly as possible, and finish this drill by sprinting a short distance upon landing the last hop."
+      },
+      "name": "Boční přeskoky se sprintem",
+      "description": "Postav se vedle kuželu nebo překážky. Přeskoč překážku do strany a hned po dopadu se odraz zpět na místo, odkud jsi začal. Proveď předepsaný počet přeskoků co nejrychleji a po posledním dopadu zakonči cvik krátkým sprintem."
+    },
+    "fedb_side_jackknife": {
+      "source": {
+        "name": "Side Jackknife",
+        "description": ""
+      },
+      "name": "Boční sklapovačky",
+      "description": ""
+    },
+    "fedb_side_lateral_raise": {
+      "source": {
+        "name": "Side Lateral Raise",
+        "description": "Pick a couple of dumbbells and stand with a straight torso and the dumbbells by your side at arms length with the palms of the hand facing you. This will be your starting position.\nWhile maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.\nLower the dumbbells back down slowly to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Upažování ve stoji",
+      "description": "Vezmi dvě jednoručky a postav se s rovným trupem. Činky drž v natažených pažích po stranách těla dlaněmi k sobě. To je výchozí poloha. S nehybným trupem bez švihu a s výdechem zvedej činky do stran, lokty mírně pokrč a ruce lehce nakloň dopředu jako při nalévání vody do sklenice. Pokračuj, až budou paže rovnoběžně se zemí, a nahoře na sekundu zastav. S nádechem pomalu spusť činky do výchozí polohy. Proveď doporučený počet opakování. Pokyn k naklánění rukou vyžaduje odborné posouzení."
+    },
+    "fedb_side_laterals_to_front_raise": {
+      "source": {
+        "name": "Side Laterals to Front Raise",
+        "description": "In a standing position, hold a pair of dumbbells at your side. This will be your starting position.\nKeeping your elbows slightly bent, raise the weights directly in front of you to shoulder height, avoiding any swinging or cheating.\nAt the top of the exercise move the weights out in front of you, keeping your arms extended.\nLower the weights with a controlled motion.\nOn the next repetition, raise the weights in front of you to shoulder height before moving the weights laterally to your sides.\nLower the weights to the starting position."
+      },
+      "name": "Z upažení do předpažení s jednoručkami",
+      "description": "Ve stoji drž dvě jednoručky podél těla. To je výchozí poloha. S mírně pokrčenými lokty zvedni činky přímo před sebe do výše ramen bez švihu a bez pomoci jiných pohybů. Nahoře podle zdroje přesuň činky před sebe a drž paže natažené. V rozporu s názvem tak zdroj dvakrát uvádí pohyb vpřed. Směr je třeba odborně ověřit. Činky kontrolovaně spusť. Při dalším opakování zvedni činky před sebe do výše ramen a poté je přesuň do stran. Spusť je do výchozí polohy."
     }
   }
 }
