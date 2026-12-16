@@ -264,11 +264,16 @@
 
 @media (max-width: 22rem) {
   .auto-player .auto-controls {
-    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1.35fr);
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  }
+
+  .auto-player .auto-controls button {
+    padding-inline: 2px;
   }
 
   .auto-player .auto-controls .auto-play {
-    min-width: min(7rem, 35vw);
-    padding-inline: 6px;
+    min-width: 0;
+    padding-inline: 4px;
+    flex-wrap: wrap;
   }
 }
