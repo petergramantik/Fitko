@@ -20,13 +20,15 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-Kontrola převzatých definic potvrzuje 927/937 českých názvů (OpenSet 50/50, Free Exercise DB 877/887) a 922/932 dostupných popisů. Oproti výchozím 325 položkám přibylo 602 názvů a 597 popisů. Zbývá přeložit 10 názvů a 10 dostupných popisů.
+Kontrola převzatých definic potvrzuje 937/937 českých názvů (OpenSet 50/50, Free Exercise DB 887/887) a 932/932 dostupných popisů. Oproti výchozím 325 položkám přibylo 612 názvů a 607 popisů. Všech 12 skupin má po 51 položkách. Kontrola `--complete` prošla a výstup `--json` neobsahuje chyby ani chybějící ID.
 
 Počet 45 vlastních českých definic a očekávaný součet 982 názvů je třeba ověřit při následné integraci sestaveného katalogu. Změny jsou určeny k revizi před integrací. Překlady neprošly doloženou lidskou odbornou recenzí a nepředstavují zdravotní doporučení.
 
 ### Záznamy o kontrole dokončených skupin
 
-[G01](../localization/reviews/G01.md), [G02](../localization/reviews/G02.md), [G03](../localization/reviews/G03.md), [G04](../localization/reviews/G04.md), [G05](../localization/reviews/G05.md), [G06](../localization/reviews/G06.md), [G07](../localization/reviews/G07.md), [G08](../localization/reviews/G08.md), [G09](../localization/reviews/G09.md), [G11](../localization/reviews/G11.md), [G12](../localization/reviews/G12.md)
+Při porovnání s originálem jsme kontrolovali pořadí pokynů, dýchání, rozsah pohybu, číselné údaje, převody jednotek a terminologii. U dvou dvojic se shodným zdrojovým popisem jsme sjednotili české návody. Před odborným schválením je třeba posoudit zejména neúplné fáze pohybu, rozpory mezi názvem a návodem a rizikové pokyny při práci se zátěží. Podrobnosti jsou u jednotlivých ID.
+
+[G01](../localization/reviews/G01.md), [G02](../localization/reviews/G02.md), [G03](../localization/reviews/G03.md), [G04](../localization/reviews/G04.md), [G05](../localization/reviews/G05.md), [G06](../localization/reviews/G06.md), [G07](../localization/reviews/G07.md), [G08](../localization/reviews/G08.md), [G09](../localization/reviews/G09.md), [G10](../localization/reviews/G10.md), [G11](../localization/reviews/G11.md), [G12](../localization/reviews/G12.md)
 
 ## Předání do Codex Cloud
 
@@ -34,7 +36,7 @@ Počet 45 vlastních českých definic a očekávaný součet 982 názvů je tř
 - Přesný výchozí seznam a 12 skupin: [work-plan.json](../localization/work-plan.json).
 - Kontrola: `node scripts/check-localization.mjs` (rozpracovaný stav), `node scripts/check-localization.mjs --complete` (povinná úplnost převzatých položek).
 - Strukturální kontrola nehodnotí význam ani bezpečnost. Shodný název `sprint` („Sprint“) je běžné české sportovní označení.
-- Pět zdrojových výjimek: `fedb_iron_cross`, `fedb_one_arm_kettlebell_swings`, `fedb_push_press`, `fedb_side_bridge`, `fedb_side_jackknife`. Přeložit názvy, prázdný popis ponechat prázdný, nevymýšlet návod. Odborné doplnění je samostatná etapa.
+- Pět zdrojových výjimek: `fedb_iron_cross`, `fedb_one_arm_kettlebell_swings`, `fedb_push_press`, `fedb_side_bridge`, `fedb_side_jackknife`. Názvy jsou přeložené. Popisy zůstávají v obou jazycích prázdné a při integraci se nesmějí zobrazovat jako hotové návody. Odborné doplnění je samostatná etapa.
 
 ## Zjištěné nejasnosti ve zdroji
 
