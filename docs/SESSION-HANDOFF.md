@@ -4,15 +4,11 @@
 
 Poslední funkční změnou na větvi `work` je V3.5 v commitu `0c90d3d`. V minulé relaci prošlo sestavení `npm run build`, všech 26 souborů jednotkových testů a celkem 64 testů v Chromiu a WebKitu. Změna nebyla nasazena. Zbývá ověřit instalaci na fyzickém zařízení s iOS a ovládání přes VoiceOver.
 
-Pravidla spolupráce jsou v [AGENTS.md](../AGENTS.md). Uživatel schválil aktualizaci [TODO.md](../TODO.md) a přípravu návrhu UX karty Trénink. Změny rozhraní zatím neschválil.
+Uživatel po připomínkách schválil realizaci Tréninku včetně nového plánu, časovače, AUTO a ručního zápisu. Oproti původním ukázkám je nahoře jediný řádek s textovým vyhledáváním, hvězdičkou oblíbených a šipkou s počtem aktivních pokročilých filtrů. Pokročilé volby a nový trénink s importem jen po rozbalení. Kompaktní rozpis je pouze ke čtení. Pod variantami a nad cviky je Zahájit trénink a případně AUTO. Zápis výkonu patří až do spuštěného tréninku před celý automaticky zobrazený Plus.
 
-## Další směr
+## Rozpracováno
 
-Nejdřív doladit UX dalších karet podle karty Dnes. Rozšíření obsahu ve V3.6 a přidávání funkcí se odkládají.
-
-Na větvi `work` je v commitu `2eeb311` aktualizované TODO a [návrh UX Tréninku](architecture/training-ux.md). Navazující dokumentace obsahuje [čtyři ukázky v PDF](architecture/training-ux.pdf). Současná aplikace byla změřena v Chromiu na šířkách 320, 360 a 390 px se zkušebními daty. Návrhy jsou statické. Proběhla vizuální kontrola PDF a kontrola odkazů. Aplikace se nezměnila.
-
-Čeká se na schválení návrhu uživatelem. Samostatné **P** schvaluje realizaci návrhu karty Trénink. Začni katalogem a ručním zápisem, poté uprav editor a AUTO. Případné připomínky uživatele mají přednost. Zachovej automatické zobrazení Plus, chování Dnes, předpisy a historii. Proveď kontroly podle závěru návrhu. Před změnami Kalendáře připrav samostatný návrh. K nasazení je potřeba **IMP**.
+Výchozí stav `work` v commitu `4782b4d`. Práce probíhá v `src/features/training`, `src/style.css` a `e2e/data-safety.spec.ts`. První verze katalogu, ručního zápisu, AUTO, editoru a aktualizací původních testů je uložena. Agentům došel limit po zápisu souborů. Hlavní agent po dalším P převzal kontrolu a dokončení. TypeScript prošel, chybí styly katalogu a vizuální i funkční ověření. Před dokončením zkontrolovat změny, doplnit scénáře pro schválené chování, ověřit mobilní rozložení, spustit sestavení, jednotkové a prohlížečové testy, aktualizovat [TODO](../TODO.md) a [dokumentaci](architecture/training-ux.md). Nenasazovat bez IMP. Kalendář vyžaduje samostatný návrh. V3.6 zůstává odložena.
 
 ## Schválené pořadí
 

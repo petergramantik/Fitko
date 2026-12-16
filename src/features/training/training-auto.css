@@ -1,0 +1,263 @@
+.auto-player {
+  --auto-gap: 10px;
+  --auto-width: 28rem;
+  --auto-clock-size: min(74vw, 36vh, 19rem);
+  --auto-clock-size: min(74vw, 36dvh, 19rem);
+  gap: var(--auto-gap);
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+.auto-player > :not(.auto-modal) {
+  width: 100%;
+  max-width: var(--auto-width);
+  align-self: center;
+}
+
+.auto-player .auto-header {
+  gap: 5px;
+}
+
+.auto-player .auto-header b {
+  font-size: .95rem;
+  line-height: 1.2;
+}
+
+.auto-player .auto-header small {
+  font-size: .7rem;
+}
+
+.auto-player .auto-header .icon-button,
+.auto-player .auto-modal .icon-button {
+  flex: 0 0 44px;
+  width: 44px;
+  min-height: 44px;
+  padding: 5px;
+}
+
+.auto-player .auto-header [aria-pressed="false"] {
+  color: var(--muted);
+}
+
+.auto-player .auto-progress {
+  gap: 4px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.auto-player .auto-progress progress {
+  display: block;
+  appearance: none;
+  background: var(--line);
+  border: 0;
+  border-radius: 6px;
+  height: 4px;
+}
+
+.auto-player .auto-progress progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: 6px;
+}
+
+.auto-player .auto-progress progress::-webkit-progress-value {
+  background: var(--phase);
+  border-radius: 6px;
+}
+
+.auto-player .auto-progress progress::-moz-progress-bar {
+  background: var(--phase);
+  border-radius: 6px;
+}
+
+.auto-player .auto-workout,
+.auto-player .auto-stage,
+.auto-player .auto-side {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--auto-gap);
+}
+
+.auto-player .auto-stage {
+  row-gap: 5px;
+}
+
+.auto-player .auto-status {
+  margin: 0;
+  font-size: .75rem;
+  text-transform: uppercase;
+}
+
+.auto-player h1 {
+  font-size: clamp(1.25rem, 5.3vw, 2rem);
+}
+
+.auto-player .auto-exercise-heading {
+  text-align: center;
+}
+
+.auto-player .auto-clock {
+  justify-self: center;
+  width: min(100%, var(--auto-clock-size));
+}
+
+.auto-player .auto-clock strong {
+  font-size: clamp(1.5rem, 25cqw, 5rem);
+}
+
+.auto-player .auto-technique.secondary {
+  margin: 0;
+  background: var(--surface-raised);
+}
+
+.auto-player .auto-next {
+  gap: 3px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 8px 11px;
+  overflow-wrap: anywhere;
+}
+
+.auto-player .auto-next small {
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: .68rem;
+}
+
+.auto-player .auto-next b {
+  font-size: .875rem;
+  line-height: 1.25;
+}
+
+.auto-player .auto-next .plus-icons {
+  margin: 0;
+}
+
+.auto-player .auto-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+  margin: 0;
+  gap: 4px;
+}
+
+.auto-player .auto-controls button {
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.auto-player .auto-controls button:hover:not(:disabled) {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.auto-player .auto-controls .auto-play {
+  flex-direction: row;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  min-width: 7rem;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 100px;
+  background: var(--accent);
+  color: #1c270e;
+  font-size: .9rem;
+}
+
+.auto-player .auto-controls .auto-play:hover:not(:disabled) {
+  background: #b6ef58;
+  color: #1c270e;
+}
+
+.auto-player .auto-actions {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.auto-player .auto-actions > button {
+  margin: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: transparent;
+}
+
+.auto-player .auto-actions > .auto-end {
+  color: var(--text);
+}
+
+.auto-player .auto-actions > .auto-cancel {
+  border-color: transparent;
+  color: #ff8e8e;
+}
+
+.auto-player .auto-actions > button:hover:not(:disabled) {
+  background: var(--surface-raised);
+}
+
+.auto-player .auto-finish,
+.auto-player .auto-manual {
+  overflow-wrap: anywhere;
+}
+
+.auto-player .auto-finish p,
+.auto-player .auto-manual p,
+.auto-player > [role="alert"] {
+  margin: 0;
+}
+
+.auto-player .auto-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+
+.auto-player .auto-modal:not([open]) {
+  display: none;
+}
+
+.auto-player .auto-modal > * {
+  width: 100%;
+  max-width: 42rem;
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-height: 690px) {
+  .auto-player {
+    --auto-gap: 7px;
+    --auto-clock-size: min(70vw, clamp(8rem, calc(100vh - 430px), 13rem));
+    --auto-clock-size: min(70vw, clamp(8rem, calc(100dvh - 430px), 13rem));
+  }
+}
+
+@media (orientation: landscape) and (min-width: 34rem) and (max-height: 520px) {
+  .auto-player {
+    --auto-width: 48rem;
+    --auto-clock-size: min(28vw, 50vh, 13rem);
+    --auto-clock-size: min(28vw, 50dvh, 13rem);
+  }
+
+  .auto-player .auto-workout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(10px, 3vw, 24px);
+  }
+
+  .auto-player h1 {
+    font-size: 1.35rem;
+  }
+}
