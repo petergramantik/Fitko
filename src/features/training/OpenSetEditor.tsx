@@ -45,7 +45,7 @@ function prescription(row:Row){
 
 export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:Doc;library:ExerciseLibrary;onSave:(d:Doc)=>Promise<void>;onCancel:()=>void;busy:boolean}){
  const {content}=useLanguage();
- const confirm=useAppConfirm();
+ const confirmAction=useAppConfirm();
  const baseId=useId();
  const nextRowId=useRef(2);
  const saving=useRef(false);
@@ -98,7 +98,7 @@ export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:D
    row.min!==start.min||row.max!==start.max||row.load!==start.load||row.rest!==start.rest
   );
   if(!formEdited&&!rawEdited&&!classificationDirty&&!groupDirty){onCancel();return;}
-  void confirm("Všechny neuložené změny v editoru budou zahozeny.",{title:"Zrušit úpravy tréninku?",accept:"Zahodit změny"})
+  void confirmAction("Všechny neuložené změny v editoru budou zahozeny.",{title:"Zrušit úpravy tréninku?",accept:"Zahodit změny"})
    .then(ok=>{if(ok)onCancel();});
  }
  useBackStep(true,cancel);
@@ -116,7 +116,7 @@ export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:D
  async function changeType(row:Row,mode:Row["mode"]){
   if(mode===row.mode)return;
   const next=mode==="reps"?{min:"8",max:"12"}:{min:"30",max:""};
-  if((row.min||row.max)&&(row.min!==next.min||row.max!==next.max)&&!await confirm(
+  if((row.min||row.max)&&(row.min!==next.min||row.max!==next.max)&&!await confirmAction(
    `Minimální a maximální cíl se přepíšou na výchozí hodnoty pro typ ${types[mode].label.toLowerCase()}.`,
    {title:"Změnit typ cíle?",accept:"Změnit typ"}
   ))return;
@@ -193,11 +193,11 @@ export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:D
  async function generateJson(){
   const input=make();
   if(!input){setOptions(false);return;}
-  if(rawEdited&&!await confirm("Aktuální formulář nahradí rozpracovaný JSON.",{title:"Nahradit rozpracovaný JSON?",accept:"Nahradit JSON"}))return;
+  if(rawEdited&&!await confirmAction("Aktuální formulář nahradí rozpracovaný JSON.",{title:"Nahradit rozpracovaný JSON?",accept:"Nahradit JSON"}))return;
   openJson(JSON.stringify(input,null,2));
  }
  async function returnToForm(){
-  if(!await confirm("Obnoví se rozpracovaný formulář. Text v JSON zůstane dostupný v pokročilých možnostech. Uložení z formuláře použije hodnoty z formuláře.",{title:"Vrátit se k formuláři?",accept:"Vrátit se k formuláři",danger:false}))return;
+  if(!await confirmAction("Obnoví se rozpracovaný formulář. Text v JSON zůstane dostupný v pokročilých možnostech. Uložení z formuláře použije hodnoty z formuláře.",{title:"Vrátit se k formuláři?",accept:"Vrátit se k formuláři",danger:false}))return;
   setIssue(undefined);
   setAdvanced(false);
   setFocusField({field:"name"});
@@ -274,9 +274,9 @@ export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:D
   </header>
   {!advanced&&<div id={fieldId("options")} hidden={!options} className="training-editor-json-options">
    <p className="muted">JSON můžeš připravit z aktuálního formuláře nebo vložit vlastní dokument. Formulář zůstane rozpracovaný.</p>
-   {raw!==undefined&&<button type="button" onClick={()=>openJson(raw,rawEdited)}>Pokračovat v rozpracovaném JSON</button>}
-   <button type="button" onClick={()=>void generateJson()}>Vytvořit JSON z formuláře</button>
-   {raw===undefined&&<button type="button" onClick={()=>openJson("")}>Začít s prázdným JSON</button>}
+   {raw!==undefined&&<button className="secondary" type="button" onClick={()=>openJson(raw,rawEdited)}>Pokračovat v rozpracovaném JSON</button>}
+   <button className="secondary" type="button" onClick={()=>void generateJson()}>Vytvořit JSON z formuláře</button>
+   {raw===undefined&&<button className="secondary" type="button" onClick={()=>openJson("")}>Začít s prázdným JSON</button>}
   </div>}
   {advanced?<div className="training-editor-json">
    {!initial&&<p className="muted">Uložení v tomto režimu použije dokument OpenSet JSON.</p>}
@@ -285,7 +285,7 @@ export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:D
     <textarea id={fieldId("json")} {...errorAttrs("json")} rows={18} spellCheck={false} value={raw??""} onChange={e=>{setRaw(e.target.value);setRawEdited(true);setIssue(undefined);}}/>
     {errorText("json")}
    </label>
-   {!initial&&<button type="button" onClick={()=>void returnToForm()}>Zpět k formuláři</button>}
+   {!initial&&<button className="secondary" type="button" onClick={()=>void returnToForm()}>Zpět k formuláři</button>}
   </div>:<>
    <label className="training-editor-field">Název
     <input id={fieldId("name")} {...errorAttrs("name")} value={name} onChange={e=>{setName(e.target.value);if(issue?.field==="name")setIssue(undefined);}}/>
@@ -300,7 +300,7 @@ export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:D
     const exerciseKey=`${row.id}-exercise`;
     const matches=expanded?content.matching(row.query,library.id):undefined;
     return <article className="training-editor-row" key={row.id}>
-     <h2><button type="button" id={fieldId(`${row.id}-toggle`)} className="training-editor-toggle" aria-expanded={expanded} aria-controls={expanded?fieldId(`${row.id}-fields`):undefined} onClick={()=>setOpen(expanded?undefined:row.id)}>
+     <h2><button type="button" id={fieldId(`${row.id}-toggle`)} className="training-editor-toggle" aria-label={(expanded?"Sbalit ":"Rozbalit ")+label} aria-expanded={expanded} aria-controls={expanded?fieldId(`${row.id}-fields`):undefined} onClick={()=>setOpen(expanded?undefined:row.id)}>
       <span>{label}{!expanded&&exercise&&<small>{summary}</small>}</span><ChevronDown size={16} aria-hidden="true"/>
      </button></h2>
      {expanded&&<div id={fieldId(`${row.id}-fields`)} className="training-editor-row-fields">
@@ -319,11 +319,11 @@ export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:D
        {number(row,"load","Zátěž (kg)")}
        {number(row,"rest","Pauza (s)")}
       </div>
-      {rows.length>1&&<button type="button" className="training-editor-remove" onClick={()=>remove(row.id)}>Odstranit cvik</button>}
+      {rows.length>1&&<button type="button" className="secondary training-editor-remove" onClick={()=>remove(row.id)}>Odstranit cvik</button>}
      </div>}
     </article>;
    })}
-   <button type="button" className="training-editor-add" onClick={add}><Plus size={16} aria-hidden="true"/>Přidat cvik</button>
+   <button type="button" className="secondary training-editor-add" onClick={add}><Plus size={16} aria-hidden="true"/>Přidat cvik</button>
   </>}
   {(!advanced||initial)&&metadata}
   {errorText("save")}

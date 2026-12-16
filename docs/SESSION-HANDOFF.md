@@ -8,7 +8,7 @@ Uživatel po připomínkách schválil realizaci Tréninku včetně nového plá
 
 ## Rozpracováno
 
-Výchozí stav `work` v commitu `4782b4d`. Práce probíhá v `src/features/training`, `src/style.css` a `e2e/data-safety.spec.ts`. První verze katalogu, ručního zápisu, AUTO, editoru a aktualizací původních testů je uložena. Agentům došel limit po zápisu souborů. Hlavní agent po dalším P převzal kontrolu a dokončení. TypeScript prošel, chybí styly katalogu a vizuální i funkční ověření. Před dokončením zkontrolovat změny, doplnit scénáře pro schválené chování, ověřit mobilní rozložení, spustit sestavení, jednotkové a prohlížečové testy, aktualizovat [TODO](../TODO.md) a [dokumentaci](architecture/training-ux.md). Nenasazovat bez IMP. Kalendář vyžaduje samostatný návrh. V3.6 zůstává odložena.
+Výchozí stav `work` v commitu `4782b4d`. První uložení změn agentů je v `ed710e4`. Dokončena integrace v `src/features/training`, `src/style.css` a `e2e/data-safety.spec.ts`. Po upozornění na limit agentů převzal dokončení hlavní agent. Ověřeno mobilní rozložení 320, 360, 390 a 640 px. Sestavení a 12 cílených kontrol v Chromiu a WebKitu prošlo. Běží celá regresní sada včetně dalšího testu ručního zápisu v AUTO, jednotkové testy a audity. Zkontrolovat výsledky, doplnit [TODO](../TODO.md), srovnání obrazovek a [dokumentaci](architecture/training-ux.md). Nenasazovat bez IMP. Kalendář vyžaduje samostatný návrh. V3.6 zůstává odložena.
 
 ## Schválené pořadí
 

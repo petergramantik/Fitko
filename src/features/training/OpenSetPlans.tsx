@@ -1,3 +1,4 @@
+import {dimensionLabels,loadUnit,targetValue} from "./setLabels";
 import {useLanguage} from "../../components/ContentLanguage";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {Check,ChevronDown} from "lucide-react";
@@ -24,32 +25,6 @@ import {listOpenSetExecutions,type StoredExecution} from "../../domain/opensetSt
 import "./training-manual.css";
 type Doc=Record<string,any>;
 const title=(w:Doc)=>localized(w.name??w.id??"Trénink");
-const dimensionLabels: Record<string, string> = {
-  reps: "Opakování", sides: "Strany", rounds: "Kola", load: "Zátěž", duration: "Čas",
-  duration_per_side: "Čas na stranu", rest_between_sides: "Pauza mezi stranami",
-  tempo: "Tempo", distance: "Vzdálenost", height: "Výška", incline: "Sklon",
-  pace: "Tempo pohybu", speed: "Rychlost", power: "Výkon", heart_rate: "Tepová frekvence",
-  heart_rate_zone: "Tepová zóna", rpe: "RPE", rir: "RIR", velocity: "Rychlost pohybu",
-  calories: "Kalorie", cadence: "Kadence", resistance: "Odpor",
-};
-
-function targetValue(target: Doc) {
-  switch (target.type) {
-    case "fixed": return String(target.value);
-    case "range": return target.min + "–" + target.max;
-    case "min": return "alespoň " + target.value;
-    case "amrap": return "co nejvíce";
-    case "max": return "maximum";
-    default: return String(target.type);
-  }
-}
-
-function loadUnit(unit: string, convention: string | undefined) {
-  if (convention === "per_hand") return unit + " na jednu činku";
-  if (convention === "total") return unit + " celkem";
-  return unit;
-}
-
 function SetEntry({step, active, totalSteps, busy, onSave, onTimer}: {
   step: SetStep;
   active: ActiveOpenSet;
@@ -251,7 +226,7 @@ export function OpenSetPlans({startPlan,onExit,addToday,data,date}:{startPlan?:(
  useEffect(()=>{
   if(active&&!active.auto)window.scrollTo(0,0);
  },[active?.startedAt,active?.results.length,active?.amrap?.endedAt]);
- if(editor)return <OpenSetEditor key={editor.item?.token??"new"} initial={editor.item?.document} library={editor.library} busy={busy} onCancel={()=>setEditor(undefined)} onSave={async d=>{if(editor.item)await updateOpenSetWorkout(editor.item,d,editor.library);else await importOpenSetWorkout(d,editor.library);setEditor(undefined);await refresh();}}/>;
+ if(editor)return <OpenSetEditor key={editor.item?.token??"new"} initial={editor.item?.document} library={editor.library} busy={busy} onCancel={()=>setEditor(undefined)} onSave={async d=>{if(editor.item)await updateOpenSetWorkout(editor.item,d,editor.library);else await importOpenSetWorkout(d,editor.library);setEditor(undefined);setAdvanced(false);window.scrollTo(0,0);await refresh();}}/>;
  if(active?.auto&&catalog)return <AutoPlayer key={active.startedAt+":"+active.planId} initial={active} onExit={onExit??(()=>{})} onChange={refresh}/>;
  if(active&&catalog)return <section className="page-section training-session">
   <div className="training-session-heading">

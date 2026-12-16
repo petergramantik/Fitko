@@ -1,3 +1,4 @@
+import {dimensionLabels,loadUnit,targetValue} from "./setLabels";
 import {useLanguage} from "../../components/ContentLanguage";
 import {AppSelectField,useAppConfirm} from "../../components/AppDialog";
 import {useEffect,useMemo,useRef,useState,type ReactNode} from "react";
@@ -39,7 +40,14 @@ function ManualEntry({step,disabled,onSave}:{step:SetStep;disabled:boolean;onSav
  const [values,setValues]=useState<Record<string,string>>({}),[rpe,setRpe]=useState(""),[rir,setRir]=useState(""),[stable,setStable]=useState(false);
  const recordLoad=["total","per_hand"].includes(step.prescription.app_fitko_record_load)&&!step.prescription.dimensions.includes("load");
  return <div className="auto-manual"><p>Proveď cvik a zapiš skutečné hodnoty. Další pauza začne automaticky.</p>
- {step.prescription.dimensions.map((d:string)=>{const p=step.prescription[d];return <label key={d}>{d}: {p.type==="range"?p.min+"–"+p.max:p.value??p.type} {p.unit??""}<input type="number" min="0" step="any" inputMode="decimal" value={values[d]??""} onChange={e=>setValues(v=>({...v,[d]:e.target.value}))}/></label>;})}
+ {step.prescription.dimensions.map((d:string)=>{
+  const target=step.prescription[d];
+  const unit=d==="load"&&target.unit?loadUnit(target.unit,step.prescription.app_fitko_load_convention):target.unit;
+  const label=(dimensionLabels[d]??d)+(unit?" ("+unit+")":"");
+  return <label key={d}>{label} · cíl {targetValue(target)}
+   <input aria-label={label} type="number" min="0" step="any" inputMode="decimal" value={values[d]??""} onChange={e=>setValues(v=>({...v,[d]:e.target.value}))}/>
+  </label>;
+ })}
  {recordLoad&&<label>Skutečná zátěž ({step.prescription.app_fitko_record_load==="per_hand"?"kg na jednu činku":"kg celkem"})<input type="number" min="0" step="any" value={values.load??""} onChange={e=>setValues(v=>({...v,load:e.target.value}))}/></label>}
  <label>RPE série (volitelné)<input type="number" min="0" max="10" step="any" value={rpe} onChange={e=>setRpe(e.target.value)}/></label>
  {step.prescription.dimensions.includes("reps")&&<><label>RIR (opakování v rezervě, volitelné)<input type="number" min="0" max="10" step="1" value={rir} onChange={e=>setRir(e.target.value)}/></label><label className="check-label"><input type="checkbox" checked={stable} onChange={e=>setStable(e.target.checked)}/> Technika byla stabilní a bez bolesti</label></>}

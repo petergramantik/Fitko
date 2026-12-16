@@ -1,3 +1,4 @@
+import {loadUnit,targetValue} from "./setLabels";
 import {PlusIcons} from "../library/PlusGuide";
 import {useLanguage} from "../../components/ContentLanguage";
 import {useEffect,useMemo,useState,useId,type ReactNode} from "react";
@@ -16,16 +17,20 @@ type Props={advanced:boolean;setAdvanced:(open:boolean)=>void;creation:ReactNode
 const options=(all:string,values:readonly string[])=>[{value:"",label:all},...values.map(v=>({value:v,label:v}))];
 const icons={strength:Dumbbell,"table-tennis":Target,football:Footprints,dive:Waves,hiit:Activity,mobility:HeartPulse};
 const timeLabel=(m?:number)=>m===undefined?"Délka neurčena":m+" min";
-const valueLabel=(p:Record<string,any>|undefined)=>p?p.type==="range"?p.min+"–"+p.max+(p.unit?" "+p.unit:""):String(p.value??p.type)+(p.unit?" "+p.unit:""):"";
-function prescription(sets:Record<string,any>[]){
+function valueLabel(target:Record<string,any>|undefined,convention?:string){
+ if(!target)return "";
+ return targetValue(target)+(target.unit?" "+loadUnit(target.unit,convention):"");
+}
+function prescription(sets:Record<string,any>[],expanded:boolean){
  const lines=sets.map(set=>{
   const target=set.reps??set.duration??set.duration_per_side??set.distance;
   const amount=valueLabel(target)+(set.duration_per_side?" na stranu":"");
-  return [amount,valueLabel(set.load)].filter(Boolean).join(" · ");
+  return [amount,valueLabel(set.load,set.app_fitko_load_convention)].filter(Boolean).join(" · ");
  });
- if(!lines[0])return sets.length+" "+(sets.length===1?"série":"sérií");
+ const count=sets.length+(sets.length<5?" série":" sérií");
+ if(!lines[0])return count;
  if(lines.every(line=>line===lines[0]))return sets.length+" × "+lines[0];
- return lines.join(" / ");
+ return !expanded&&lines.length>4?count+" · různé cíle":lines.join(" / ");
 }
 
 export function TrainingCatalog({advanced,setAdvanced,creation,data,date,plans,runs,catalog,libraryFor,busy,start,favorite,addToday,edit,remove,share}:Props){
@@ -105,7 +110,7 @@ export function TrainingCatalog({advanced,setAdvanced,creation,data,date,plans,r
      <span>
       <b>{content.name(r.exercise,i.library?.id)}</b>
       {i.library&&<PlusIcons exercise={r.exercise} libraryId={i.library.id}/>}
-      <small>{prescription(r.sets)}</small>
+      <small>{prescription(r.sets,isOpen)}</small>
      </span>
      <ChevronDown size={16}/>
     </button>
