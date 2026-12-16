@@ -1,0 +1,239 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "fedb_seated_bent_over_two_arm_dumbbell_triceps_extension": {
+      "source": {
+        "name": "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+        "description": "Sit down at the end of a flat bench with a dumbbell in both arms using a neutral grip (palms of the hand facing you).\nBend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Make sure that you keep the head up.\nThe upper arms with the dumbbells should be close to the torso and aligned with it (lifted up until they are parallel to the floor while the forearms are pointing towards the floor as the hands hold the weights). Tip: There should be a 90-degree angle between the forearms and the upper arm. This is your starting position.\nKeeping the upper arms stationary, use the triceps to lift the weight as you exhale until the forearms are parallel to the floor and the whole arm is extended. Like many other arm exercises, only the forearm moves.\nAfter a second contraction at the top, slowly lower the dumbbells back to the starting position as you inhale.\nRepeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Tricepsové zapažování s jednoručkami v předklonu vsedě oběma pažemi",
+      "description": "Posaď se na konec rovné lavice s jednoručkou v každé ruce, dlaněmi k sobě (neutrální úchop). Mírně pokrč kolena a předkloň se v pase s rovnými zády téměř rovnoběžně se zemí. Hlavu drž nahoře. Nadloktí drž u trupu v jeho linii, zvednutá rovnoběžně se zemí. Předloktí s činkami směřují k zemi a svírají s nadloktími úhel 90°. To je výchozí poloha. S nehybnými nadloktími zvedej činky pomocí tricepsů s výdechem, až budou předloktí rovnoběžně se zemí a celé paže natažené. Jako u mnoha dalších cviků na paže se pohybují jen předloktí. Nahoře na sekundu zatni svaly a s nádechem pomalu spusť činky do výchozí polohy. Proveď předepsaný počet opakování."
+    },
+    "fedb_seated_biceps": {
+      "source": {
+        "name": "Seated Biceps",
+        "description": "Sit on the floor with your knees bent and your partner standing behind you. Extend your arms straight behind you with your palms facing each other. Your partner will hold your wrists for you. This will be the starting position.\nAttempt to flex your elbows, while your partner prevents any actual movement.\nAfter 10-20 seconds, relax your arms while your partner gently pulls your wrists up to stretch your biceps. Be sure to let your partner know when the stretch is appropriate to prevent injury or overstretching."
+      },
+      "name": "Protažení bicepsů vsedě s partnerem",
+      "description": "Posaď se na zem s pokrčenými koleny, partner stojí za tebou. Natáhni paže rovně za sebe dlaněmi proti sobě. Partner tě podrží za zápěstí. To je výchozí poloha. Snaž se pokrčit lokty, zatímco partner brání skutečnému pohybu. Po 10–20 sekundách uvolni paže a nech partnera jemně táhnout zápěstí vzhůru pro protažení bicepsů. Řekni partnerovi, kdy je protažení přiměřené, aby nedošlo ke zranění nebo nadměrnému protažení. Tah za zápěstí za tělem vyžaduje odborné posouzení."
+    },
+    "fedb_seated_cable_rows": {
+      "source": {
+        "name": "Seated Cable Rows",
+        "description": "For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.\nLean over as you keep the natural alignment of your back and grab the V-bar handles.\nWith your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.\nKeeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Přítahy spodní kladky vsedě",
+      "description": "Potřebuješ veslovací stroj se spodní kladkou a držadlem ve tvaru V. To umožňuje neutrální úchop dlaněmi proti sobě. Posaď se na stroj, chodidla polož na přední plošinu nebo příčku a kolena nech mírně pokrčená, bez propnutí. Předkloň se při zachování přirozeného zakřivení zad a uchop madla. S nataženými pažemi se přitáhni dozadu, až trup svírá s nohama úhel 90°. Mírně prohni záda a vypni hrudník. Při držení madla před sebou bys měl cítit příjemné protažení širokých svalů zádových. To je výchozí poloha. S nehybným trupem a pažemi blízko těla táhni s výdechem madla k sobě až k dotyku s břichem. Silně zatni zádové svaly, sekundu vydrž a s nádechem se pomalu vrať do původní polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_cable_shoulder_press": {
+      "source": {
+        "name": "Seated Cable Shoulder Press",
+        "description": "Adjust the weight to an appropriate amount and be seated, grasping the handles. Your upper arms should be about 90 degrees to the body, with your head and chest up. The elbows should also be bent to about 90 degrees. This will be your starting position.\nBegin by extending through the elbow, pressing the handles together above your head.\nAfter pausing at the top, return the handles to the starting position. Ensure that you maintain tension on the cables.\nYou can also execute this movement with your back off the pad and alternate hands."
+      },
+      "name": "Tlaky na ramena s kladkami vsedě",
+      "description": "Nastav vhodnou zátěž, posaď se a uchop madla. Nadloktí mají s tělem svírat přibližně 90°, hlavu a hrudník drž vzhůru. Také lokty pokrč asi do 90°. To je výchozí poloha. Napínáním loktů vytlač madla nad hlavu k sobě. Nahoře zastav a vrať madla do výchozí polohy. Dbej na stálé napnutí lanek. Můžeš také cvičit se zády od opěrky a střídat ruce."
+    },
+    "fedb_seated_calf_raise": {
+      "source": {
+        "name": "Seated Calf Raise",
+        "description": "Sit on the machine and place your toes on the lower portion of the platform provided with the heels extending off. Choose the toe positioning of your choice (forward, in, or out) as per the beginning of this chapter.\nPlace your lower thighs under the lever pad, which will need to be adjusted according to the height of your thighs. Now place your hands on top of the lever pad in order to prevent it from slipping forward.\nLift the lever slightly by pushing your heels up and release the safety bar. This will be your starting position.\nSlowly lower your heels by bending at the ankles until the calves are fully stretched. Inhale as you perform this movement.\nRaise the heels by extending the ankles as high as possible as you contract the calves and breathe out. Hold the top contraction for a second.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Výpony vsedě na stroji",
+      "description": "Posaď se na stroj, špičky polož na spodní část plošiny a paty nech přesahovat. Špičky nasměruj podle volby dopředu, dovnitř nebo ven. Zdroj odkazuje na nedostupný začátek kapitoly. Spodní část stehen zasuň pod polstrovanou páku nastavenou podle výšky stehen. Ruce polož na polstrování shora, aby nesklouzlo dopředu. Zvednutím pat páku trochu nadzvedni a uvolni bezpečnostní zarážku. To je výchozí poloha. S nádechem ohýbej kotníky a pomalu spouštěj paty až do úplného protažení lýtek. S výdechem stáhni lýtka a propnutím kotníků zvedni paty co nejvýš. V horní poloze vydrž sekundu ve stažení. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_calf_stretch": {
+      "source": {
+        "name": "Seated Calf Stretch",
+        "description": "Sit up straight on an exercise mat.\nBend one knee and put that foot on the floor to stabilize the torso.\nStraighten your other leg and flex your ankle.\nUsing a band, towel, or your hand if you can reach, pull the toes toward you. Hold for 10 to 20 seconds, then switch sides."
+      },
+      "name": "Protažení lýtka vsedě",
+      "description": "Posaď se vzpřímeně na podložku. Jedno koleno pokrč a chodidlo polož na zem pro stabilizaci trupu. Druhou nohu natáhni a ohni kotník. Gumou, ručníkem nebo rukou, pokud dosáhneš, přitáhni špičku k sobě. Vydrž 10–20 sekund a vystřídej strany."
+    },
+    "fedb_seated_close_grip_concentration_barbell_curl": {
+      "source": {
+        "name": "Seated Close-Grip Concentration Barbell Curl",
+        "description": "Sit down on a flat bench with a barbell or E-Z Bar in front of you in between your legs. Your legs should be spread with the knees bent and the feet on the floor.\nUse your arms to pick the barbell up and place the back of your upper arms on top of your inner thighs (around three and a half inches away from the front of the knee). A supinated grip closer than shoulder width is needed to perform this exercise. Tip: Your arm should be extended at arms length and the barbell should be above the floor. This will be your starting position.\nWhile holding the upper arms stationary, curl the weights forward while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second as you squeeze the biceps.\nSlowly begin to bring the barbell back to starting position as your breathe in. Tip: Avoid swinging motions at any time.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Koncentrovaný bicepsový zdvih s velkou činkou úzkým úchopem vsedě",
+      "description": "Posaď se na rovnou lavici s velkou činkou nebo lomenou osou EZ před sebou mezi nohama. Nohy dej od sebe, kolena pokrč a chodidla polož na zem. Zvedni činku rukama a zadní stranu nadloktí opři o vnitřní stranu stehen asi 9 cm (3,5 palce) od přední strany kolen. Použij podhmat užší než šířka ramen. Paže měj natažené a činku nad zemí. To je výchozí poloha. S nehybnými nadloktími a s výdechem zatni bicepsy a ohýbáním loktů zvedej zátěž vpřed. Pohybují se jen předloktí. Pokračuj do úplného stažení bicepsů se zátěží ve výši ramen. Zdroj zde v rozporu s úvodem zmiňuje jednoručky, vybavení je třeba ověřit. Na sekundu vydrž a bicepsy silně zatni. S nádechem pomalu vrať činku do výchozí polohy. Po celou dobu se vyhýbej švihu. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_dumbbell_curl": {
+      "source": {
+        "name": "Seated Dumbbell Curl",
+        "description": "Sit on a flat bench with a dumbbell on each hand being held at arms length. The elbows should be close to the torso.\nRotate the palms of the hands so that they are facing your torso. This will be your starting position.\nWhile holding the upper arm stationary, curl the weights and start twisting the wrists once the dumbbells pass your thighs so that the palms of your hands face forward at the end of the movement. Make sure that you contract the biceps as you breathe out and make sure that only the forearms move. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second as you squeeze the biceps.\nSlowly begin to bring the dumbbells back to the starting position as your breathe in and as you rotate the wrists back to a neutral grip.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsový zdvih s jednoručkami vsedě",
+      "description": "Posaď se na rovnou lavici, v každé natažené paži drž jednoručku a lokty měj u trupu. Otoč dlaně k trupu. To je výchozí poloha. S nehybnými nadloktími ohýbej lokty a zvedej činky. Jakmile minou stehna, začni otáčet ruce v zápěstích tak, aby na konci pohybu dlaně směřovaly vpřed. S výdechem zatínej bicepsy a pohybuj jen předloktími. Pokračuj do úplného stažení bicepsů s činkami ve výši ramen. Na sekundu vydrž a bicepsy silně zatni. S nádechem pomalu vrať činky do výchozí polohy a otoč ruce zpět do neutrálního úchopu. Proveď doporučený počet opakování. Připsání otáčení zápěstím je anatomicky nepřesné a vyžaduje revizi."
+    },
+    "fedb_seated_dumbbell_inner_biceps_curl": {
+      "source": {
+        "name": "Seated Dumbbell Inner Biceps Curl",
+        "description": "Sit on the end of a flat bench with a dumbbell in each hand being held at arms length. The elbows should be close to the torso.\nRotate the palms of the hands so that they are facing inward in a neutral position. This will be your starting position.\nWhile holding the upper arms stationary, curl the dumbbells out and up, turning the palms out as you lift and keeping your forearms in line with your outer deltoids. Tips:\nOnly the forearms should move. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second as you squeeze the biceps.\nSlowly begin to bring the dumbbells back to the starting position as your breathe in. Remember to rotate your arms as you lower the dumbbells so that you can switch back to a neutral grip.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsový zdvih s jednoručkami vsedě na vnitřní část bicepsu",
+      "description": "Posaď se na konec rovné lavice, v každé natažené paži drž jednoručku a lokty měj u trupu. Otoč dlaně dovnitř do neutrální polohy. To je výchozí poloha. S nehybnými nadloktími ohýbej lokty a zvedej činky do stran a vzhůru, dlaně přitom otáčej ven a předloktí drž v linii s vnější částí ramenních (deltových) svalů. Pohybuj jen předloktími. Pokračuj do úplného stažení bicepsů s činkami ve výši ramen. Na sekundu vydrž a bicepsy silně zatni. S nádechem pomalu vrať činky do výchozí polohy. Při spouštění nezapomeň otočit paže zpět do neutrálního úchopu. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_dumbbell_palms_down_wrist_curl": {
+      "source": {
+        "name": "Seated Dumbbell Palms-Down Wrist Curl",
+        "description": "Start out by placing two dumbbells on the floor in front of a flat bench.\nSit down on the edge of the flat bench with your legs at about shoulder width apart. Make sure to keep your feet on the floor.\nUse your arms to grab both of the dumbbells and bring them up so that your forearms are resting against your thighs with the palms of the hands facing down. Your wrists should be hanging over the edge of your thighs.\nStart out by curling your wrist upwards and exhaling.\nSlowly lower your wrists back down to the starting position while inhaling. Make sure to inhale during this part of the exercise. Tip: Your forearms should be stationary as your wrist is the only movement needed to perform this exercise.\nRepeat for the recommended amount of repetitions.\nWhen finished, simply lower the dumbbells to the floor."
+      },
+      "name": "Zdvihy zápěstí s jednoručkami vsedě dlaněmi dolů",
+      "description": "Polož dvě jednoručky na zem před rovnou lavici. Posaď se na její okraj s nohama přibližně na šířku ramen. Chodidla nech na zemi. Uchop obě jednoručky a zvedni je tak, aby předloktí spočívala na stehnech dlaněmi dolů. Zápěstí nech přesahovat přes okraj stehen. S výdechem ohni zápěstí vzhůru. S nádechem je pomalu spusť zpět do výchozí polohy. V této fázi opravdu dbej na nádech. Předloktí drž nehybně, k provedení stačí pohyb zápěstí. Proveď doporučený počet opakování. Nakonec spusť jednoručky na zem."
+    },
+    "fedb_seated_dumbbell_palms_up_wrist_curl": {
+      "source": {
+        "name": "Seated Dumbbell Palms-Up Wrist Curl",
+        "description": "Start out by placing two dumbbells on the floor in front of a flat bench.\nSit down on the edge of the flat bench with your legs at about shoulder width apart. Make sure to keep your feet on the floor.\nUse your arms to grab both of the dumbbells and bring them up so that your forearms are resting against your thighs with the palms of the hands facing up. Your wrists should be hanging over the edge of your thighs.\nStart out by curling your wrist upwards and exhaling.\nSlowly lower your wrists back down to the starting position while inhaling. Make sure to inhale during this part of the exercise. Tip: Your forearms should be stationary as your wrist is the only movement needed to perform this exercise.\nRepeat for the recommended amount of repetitions.\nWhen finished, simply lower the dumbbells to the floor."
+      },
+      "name": "Zdvihy zápěstí s jednoručkami vsedě dlaněmi vzhůru",
+      "description": "Polož dvě jednoručky na zem před rovnou lavici. Posaď se na její okraj s nohama přibližně na šířku ramen. Chodidla nech na zemi. Uchop obě jednoručky a zvedni je tak, aby předloktí spočívala na stehnech dlaněmi vzhůru. Zápěstí nech přesahovat přes okraj stehen. S výdechem ohni zápěstí vzhůru. S nádechem je pomalu spusť zpět do výchozí polohy. V této fázi opravdu dbej na nádech. Předloktí drž nehybně, k provedení stačí pohyb zápěstí. Proveď doporučený počet opakování. Nakonec spusť jednoručky na zem."
+    },
+    "fedb_seated_dumbbell_press": {
+      "source": {
+        "name": "Seated Dumbbell Press",
+        "description": "Grab a couple of dumbbells and sit on a military press bench or a utility bench that has a back support on it as you place the dumbbells upright on top of your thighs.\nClean the dumbbells up one at a time by using your thighs to bring the dumbbells up to shoulder height at each side.\nRotate the wrists so that the palms of your hands are facing forward. This is your starting position.\nAs you exhale, push the dumbbells up until they touch at the top.\nAfter a second pause, slowly come down back to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Tlaky s jednoručkami vsedě",
+      "description": "Vezmi dvě jednoručky, posaď se na lavici pro tlaky nad hlavu nebo na univerzální lavici s opěrkou zad a postav činky svisle na stehna. Pomocí stehen postupně přemísti jednu a pak druhou činku po stranách těla do výše ramen. Otoč ruce v zápěstích dlaněmi vpřed. To je výchozí poloha. S výdechem vytlač činky nahoru až do vzájemného dotyku. Po sekundové pauze je s nádechem pomalu spusť zpět do výchozí polohy. Proveď doporučený počet opakování. Zdroj přisuzuje otočení zápěstím, což vyžaduje anatomické upřesnění."
+    },
+    "fedb_seated_flat_bench_leg_pull_in": {
+      "source": {
+        "name": "Seated Flat Bench Leg Pull-In",
+        "description": "Sit on a bench with the legs stretched out in front of you slightly below parallel and your arms holding on to the sides of the bench. Your torso should be leaning backwards around a 45-degree angle from the bench. This will be your starting position.\nBring the knees in toward you as you move your torso closer to them at the same time. Breathe out as you perform this movement.\nAfter a second pause, go back to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Přitahování nohou vsedě na rovné lavici",
+      "description": "Posaď se na lavici, nohy natáhni před sebe mírně pod vodorovnou úroveň a rukama se drž boků lavice. Zakloň trup tak, aby s lavicí svíral asi 45°. To je výchozí poloha. S výdechem přitahuj kolena k sobě a zároveň k nim přibližuj trup. Po sekundové pauze se s nádechem vrať do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_floor_hamstring_stretch": {
+      "source": {
+        "name": "Seated Floor Hamstring Stretch",
+        "description": "Sit on a mat with your right leg extended in front of you and your left leg bent with your foot against your right inner thigh.\nLean forward from your hips and reach for your ankle until you feel a stretch in your hamstring. Hold for 15 seconds, then repeat for your other side."
+      },
+      "name": "Protažení zadní strany stehna vsedě na zemi",
+      "description": "Posaď se na podložku, pravou nohu natáhni před sebe a levou pokrč s chodidlem u vnitřní strany pravého stehna. Předkloň se v kyčlích a sáhni ke kotníku, až ucítíš protažení svalů zadní strany stehna (hamstringů). Vydrž 15 sekund a zopakuj na druhou stranu."
+    },
+    "fedb_seated_front_deltoid": {
+      "source": {
+        "name": "Seated Front Deltoid",
+        "description": "Sit upright on the floor with your legs bent, your partner standing behind you. Stick your arms straight out to your sides, with your palms facing the ground. Attempt to move them as far behind you as possible, as your assistant holds your wrists. This will be your starting position.\nKeeping your elbows straight, attempt to move your arms to the front, with your partner gently restraining you to prevent any actual movement for 10-20 seconds.\nNow, relax your muscles and allow your partner to gently increase the stretch on the shoulders and chest. Hold for 10 to 20 seconds."
+      },
+      "name": "Protažení přední části ramene vsedě s partnerem",
+      "description": "Posaď se rovně na zem s pokrčenýma nohama, partner stojí za tebou. Upaž s nataženými lokty a dlaněmi k zemi. Snaž se dostat paže co nejdál dozadu, zatímco tě partner drží za zápěstí. To je výchozí poloha. S nataženými lokty se snaž posunout paže dopředu, partner ti po dobu 10–20 sekund jemným odporem brání ve skutečném pohybu. Pak uvolni svaly a nech partnera jemně zvýšit protažení ramen a hrudníku. Vydrž 10–20 sekund. Rozsah protažení s pomocí partnera vyžaduje odbornou revizi."
+    },
+    "fedb_seated_glute": {
+      "source": {
+        "name": "Seated Glute",
+        "description": "In a seated position with your knees bent, cross one ankle over the opposite knee. Your partner will stand behind you. Now, lean forward as your partner braces your shoulders with their hands. This will be your starting position.\nAttempt to push your torso back for 10-20 seconds, as your partner prevents any actual movement of your torso.\nNow relax your muscles as your partner increases the stretch by gently pushing your torso forward for 10-20 seconds."
+      },
+      "name": "Protažení hýždí vsedě s partnerem",
+      "description": "Vsedě s pokrčenými koleny překřiž jeden kotník přes opačné koleno. Partner stojí za tebou. Předkloň se, zatímco ti partner rukama podpírá ramena. To je výchozí poloha. Po dobu 10–20 sekund se snaž tlačit trup dozadu, partner přitom brání jeho skutečnému pohybu. Pak uvolni svaly a nech partnera jemným tlakem na trup dopředu po dobu 10–20 sekund zvýšit protažení. Míru tlaku je třeba odborně ověřit."
+    },
+    "fedb_seated_good_mornings": {
+      "source": {
+        "name": "Seated Good Mornings",
+        "description": "Set up a box in a power rack. The pins should be set at an appropriate height. Begin by stepping under the bar and placing it across the back of the shoulders, not on top of your traps. Squeeze your shoulder blades together and rotate your elbows forward, attempting to bend the bar across your shoulders.\nRemove the bar from the rack, creating a tight arch in your lower back. Keep your head facing forward. With your back, shoulders, and core tight, push your knees and butt out and you begin your descent. Sit back with your hips until you are seated on the box. This will be your starting position.\nKeeping the bar tight, bend forward at the hips as much as possible. If you set the pins to what would be parallel, you not only have a safety if you fail, but know when to stop.\nPause just above the pins and reverse the motion until your torso it upright."
+      },
+      "name": "Předklony s činkou vsedě (good morning)",
+      "description": "Ve stojanu připrav bednu a nastav zarážky do vhodné výšky. Stoupni si pod osu a polož si ji přes zadní část ramen mimo vršek trapézových svalů. Stáhni lopatky k sobě a otoč lokty dopředu, jako bys chtěl osu přes ramena ohnout. Vyjmi činku ze stojanu a pevně prohni bedra. Dívej se vpřed. Zpevni záda, ramena a střed těla a při klesání tlač kolena ven a hýždě dozadu. Posouvej boky vzad až do sedu na bedně. To je výchozí poloha. Drž osu pevně a předkloň se v kyčlích co nejvíc. Zdroj doporučuje nastavit zarážky na úroveň rovnoběžné polohy jako pojistku při selhání i ukazatel, kdy zastavit. Přesná poloha není jasná a spolu s prohnutím beder a rozsahem předklonu vyžaduje odbornou revizi. Těsně nad zarážkami zastav a opačným pohybem se vrať do vzpřímené polohy."
+    },
+    "fedb_seated_hamstring": {
+      "source": {
+        "name": "Seated Hamstring",
+        "description": "In a seated position with your legs extended, have your partner stand behind you. Now, lean forward as your partner braces your shoulders with their hands. This will be your starting position.\nAttempt to push your torso back for 10-20 seconds, as your partner prevents any actual movement of your torso.\nNow relax your muscles as your partner increases the stretch by gently pushing your torso forward for 10-20 seconds."
+      },
+      "name": "Protažení zadní strany stehen vsedě s partnerem",
+      "description": "Posaď se s nataženýma nohama a nech partnera stát za sebou. Předkloň se, zatímco ti partner rukama podpírá ramena. To je výchozí poloha. Po dobu 10–20 sekund se snaž tlačit trup dozadu, partner přitom brání jeho skutečnému pohybu. Pak uvolni svaly a nech partnera jemným tlakem na trup dopředu po dobu 10–20 sekund zvýšit protažení. Míru tlaku je třeba odborně ověřit."
+    },
+    "fedb_seated_hamstring_and_calf_stretch": {
+      "source": {
+        "name": "Seated Hamstring and Calf Stretch",
+        "description": "Loop a belt, rope, or band around one foot. Sit down with both legs extended . This will be your starting position.\nLeaning forward slightly, pull on the belt to draw the toes of your foot back. Hold this position for 10-20 seconds and then repeat with the other leg."
+      },
+      "name": "Protažení zadní strany stehna a lýtka vsedě",
+      "description": "Omotej pásek, lano nebo gumu kolem jednoho chodidla. Posaď se s oběma nohama nataženýma. To je výchozí poloha. Mírně se předkloň a tahem za pásek přitáhni špičku k sobě. Vydrž 10–20 sekund a pak zopakuj s druhou nohou."
+    },
+    "fedb_seated_head_harness_neck_resistance": {
+      "source": {
+        "name": "Seated Head Harness Neck Resistance",
+        "description": "Place a neck strap on the floor at the end of a flat bench. Once you have selected the weights, sit at the end of the flat bench with your feet wider than shoulder width apart from each other. Your toes should be pointed out.\nSlowly move your torso forward until it is almost parallel with the floor. Using both hands, securely position the neck strap around your head. Tip: Make sure the weights are still lying on the floor to prevent any strain on the neck. Now grab the weight with both hands while elevating your torso back until it is almost perpendicular to the floor. Note: Your head and torso needs to be slightly tilted forward to perform this exercise.\nNow place both hands on top of your knees. This is the starting position.\nSlowly lower your neck down until your chin touches the upper part of your chest while breathing in.\nWhile exhaling, bring your neck back to the starting position.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Posilování krku vsedě s hlavovým postrojem",
+      "description": "Zatížení krku v tomto návodu vyžaduje odbornou revizi. Polož postroj na zem u konce rovné lavice. Vyber závaží a posaď se na konec lavice s chodidly od sebe více než na šířku ramen a špičkami ven. Pomalu předkloň trup téměř rovnoběžně se zemí. Oběma rukama pevně nasaď postroj na hlavu. Závaží přitom nech ležet na zemi, abys nezatížil krk. Uchop závaží oběma rukama a současně zvedej trup téměř kolmo k zemi. Hlavu a trup měj při cvičení mírně skloněné vpřed. Polož obě ruce na kolena. To je výchozí poloha. S nádechem pomalu předkláněj krk, až se brada dotkne horní části hrudníku. S výdechem vrať krk do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_leg_curl": {
+      "source": {
+        "name": "Seated Leg Curl",
+        "description": "Adjust the machine lever to fit your height and sit on the machine with your back against the back support pad.\nPlace the back of lower leg on top of padded lever (just a few inches under the calves) and secure the lap pad against your thighs, just above the knees. Then grasp the side handles on the machine as you point your toes straight (or you can also use any of the other two stances) and ensure that the legs are fully straight right in front of you. This will be your starting position.\nAs you exhale, pull the machine lever as far as possible to the back of your thighs by flexing at the knees. Keep your torso stationary at all times. Hold the contracted position for a second.\nSlowly return to the starting position as you breathe in.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zakopávání vsedě na stroji",
+      "description": "Nastav páku stroje podle své výšky, posaď se a opři záda o opěrku. Zadní stranu bérců polož na polstrovanou páku několik centimetrů (několik palců) pod lýtky. Zajisti stehenní opěrku těsně nad koleny. Uchop boční madla, špičky nasměruj rovně a nohy úplně natáhni přímo před sebe. Zdroj připouští i dvě jiné polohy, ale neupřesňuje je. To je výchozí poloha. S výdechem ohýbej kolena a přitáhni páku co nejblíž k zadní straně stehen. Trup drž stále nehybně. Ve stažení sekundu vydrž. S nádechem se pomalu vrať do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_leg_tucks": {
+      "source": {
+        "name": "Seated Leg Tucks",
+        "description": "Sit on a bench with the legs stretched out in front of you slightly below parallel and your arms holding on to the sides of the bench. Your torso should be leaning backwards around a 45-degree angle from the bench. This will be your starting position.\nBring the knees in toward you as you move your torso closer to them at the same time. Breathe out as you perform this movement.\nAfter a second pause, go back to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Přitahování kolen vsedě",
+      "description": "Posaď se na lavici, nohy natáhni před sebe mírně pod vodorovnou úroveň a rukama se drž boků lavice. Zakloň trup tak, aby s lavicí svíral asi 45°. To je výchozí poloha. S výdechem přitahuj kolena k sobě a zároveň k nim přibližuj trup. Po sekundové pauze se s nádechem vrať do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_one_arm_dumbbell_palms_down_wrist_curl": {
+      "source": {
+        "name": "Seated One-Arm Dumbbell Palms-Down Wrist Curl",
+        "description": "Sit on a flat bench with a dumbbell in your right hand.\nPlace your feet flat on the floor, at a distance that is slightly wider than shoulder width apart.\nLean forward and place your right forearm on top of your upper right thigh with your palm down. Tip: Make sure that the back of the wrist lies on top of your knees. This will be your starting position.\nLower the dumbbell as far as possible as you keep a tight grip on the dumbbell. Inhale as you perform this movement.\nNow curl the dumbbell as high as possible as you contract the forearms and as you exhale. Keep the contraction for a second before you lower again. Tip: The only movement should happen at the wrist.\nPerform for the recommended amount of repetitions, switch arms and repeat the movement."
+      },
+      "name": "Zdvih zápěstí s jednoručkou vsedě jednou rukou dlaní dolů",
+      "description": "Posaď se na rovnou lavici s jednoručkou v pravé ruce. Chodidla polož celou plochou na zem o něco šířeji než na šířku ramen. Předkloň se a polož pravé předloktí na pravé stehno dlaní dolů. Zdroj zároveň žádá opřít o kolena hřbetní stranu zápěstí. Tento rozpor ve výchozí poloze vyžaduje odbornou revizi. S nádechem a pevným úchopem spusť činku co nejníž. S výdechem zatni svaly předloktí a ohnutím zápěstí zvedni činku co nejvýš. Před dalším spuštěním sekundu vydrž ve stažení. Pohybuj jen zápěstím. Proveď doporučený počet opakování, vystřídej paže a pohyb zopakuj."
+    },
+    "fedb_seated_one_arm_dumbbell_palms_up_wrist_curl": {
+      "source": {
+        "name": "Seated One-Arm Dumbbell Palms-Up Wrist Curl",
+        "description": "Sit on a flat bench with a dumbbell in your right hand.\nPlace your feet flat on the floor, at a distance that is slightly wider than shoulder width apart.\nLean forward and place your right forearm on top of your upper right thigh with your palm up. Tip: Make sure that the front of the wrist lies on top of your knees. This will be your starting position.\nLower the dumbbell as far as possible as you keep a tight grip on the dumbbell. Inhale as you perform this movement.\nNow curl the dumbbell as high as possible as you contract the forearms and as you exhale. Keep the contraction for a second before you lower again. Tip: The only movement should happen at the wrist.\nPerform for the recommended amount of repetitions, switch arms and repeat the movement."
+      },
+      "name": "Zdvih zápěstí s jednoručkou vsedě jednou rukou dlaní vzhůru",
+      "description": "Posaď se na rovnou lavici s jednoručkou v pravé ruce. Chodidla polož celou plochou na zem o něco šířeji než na šířku ramen. Předkloň se a polož pravé předloktí na pravé stehno dlaní vzhůru. Zdroj zároveň žádá opřít o kolena přední stranu zápěstí. Tento rozpor ve výchozí poloze vyžaduje odbornou revizi. S nádechem a pevným úchopem spusť činku co nejníž. S výdechem zatni svaly předloktí a ohnutím zápěstí zvedni činku co nejvýš. Před dalším spuštěním sekundu vydrž ve stažení. Pohybuj jen zápěstím. Proveď doporučený počet opakování, vystřídej paže a pohyb zopakuj."
+    },
+    "fedb_seated_one_arm_cable_pulley_rows": {
+      "source": {
+        "name": "Seated One-arm Cable Pulley Rows",
+        "description": "To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.\nLean over as you keep the natural alignment of your back and grab the single handle attachment with your left arm using a palms-down grip.\nWith your arm extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lat as you hold the bar in front of you. The right arm can be kept by the waist. This is the starting position of the exercise.\nKeeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it as you rotate the wrist, so that by the time your hand is by your abdominals it is in a neutral position (palms facing the torso). Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard.\nHold that contraction for a second and slowly go back to the original position while breathing in. Tip: Remember to rotate the wrist as you go back to the starting position so that the palms are facing down again.\nRepeat for the recommended amount of repetitions and then perform the same movement with the right hand."
+      },
+      "name": "Přítahy kladky vsedě jednou paží",
+      "description": "Posaď se na stroj, chodidla polož na přední plošinu nebo příčku a kolena nech mírně pokrčená, bez propnutí. Předkloň se při zachování přirozeného zakřivení zad a levou rukou uchop jednoruční madlo dlaní dolů. S nataženou paží se přitáhni dozadu, až trup svírá s nohama úhel 90°. Mírně prohni záda a vypni hrudník. Při držení madla před sebou bys měl cítit příjemné protažení širokého svalu zádového. Pravou paži můžeš mít u pasu. To je výchozí poloha. S nehybným trupem a paží u těla táhni s výdechem madlo k trupu a otáčej ruku tak, aby u břicha byla v neutrální poloze dlaní k tělu. Silně zatni zádové svaly. Sekundu vydrž a s nádechem se pomalu vrať do původní polohy. Při návratu otoč ruku zpět dlaní dolů. Zdroj přisuzuje otáčení zápěstí, což vyžaduje anatomické upřesnění. Proveď doporučený počet opakování a pak stejný pohyb pravou rukou."
+    },
+    "fedb_seated_overhead_stretch": {
+      "source": {
+        "name": "Seated Overhead Stretch",
+        "description": "Sit up straight on an exercise mat.\nTouch the soles of your feet together with your feet six to eight inches in front of your hips.\nPlace one hand on the floor beside you and your other hand behind your head.\nLift your elbow to the ceiling as you incline your torso to the other side. Hold for 10 to 20 seconds, then switch sides."
+      },
+      "name": "Protažení vsedě s loktem nad hlavou",
+      "description": "Posaď se vzpřímeně na podložku. Spoj chodidla ploskami k sobě asi 15–20 cm (6–8 palců) před boky. Jednu ruku polož na zem vedle sebe a druhou za hlavu. Zvedej loket ke stropu a současně ukloň trup na opačnou stranu. Vydrž 10–20 sekund a vystřídej strany."
+    },
+    "fedb_seated_palm_up_barbell_wrist_curl": {
+      "source": {
+        "name": "Seated Palm-Up Barbell Wrist Curl",
+        "description": "Hold a barbell with both hands and your palms facing up; hands spaced about shoulder width.\nPlace your feet flat on the floor, at a distance that is slightly wider than shoulder width apart.\nLean forward and place your forearms on top of your upper thighs with your palms up. Tip: Make sure that the front of the wrists lay on top of your knees. This will be your starting position.\nLower the bar as far as possible while inhaling and keeping a tight grip.\nNow curl bar up as high as possible while flexing the forearms and exhaling. Hold the contraction at the top for a second and Tip: Only the wrist should move."
+      },
+      "name": "Zdvihy zápěstí s velkou činkou vsedě dlaněmi vzhůru",
+      "description": "Drž osu oběma rukama dlaněmi vzhůru přibližně na šířku ramen. Chodidla polož celou plochou na zem o něco šířeji než na šířku ramen. Předkloň se a polož předloktí na stehna dlaněmi vzhůru. Zdroj zároveň žádá opřít o kolena přední stranu zápěstí. Tento rozpor ve výchozí poloze vyžaduje odbornou revizi. S nádechem a pevným úchopem spusť osu co nejníž. S výdechem zatni svaly předloktí a ohnutím zápěstí zvedni osu co nejvýš. Nahoře sekundu vydrž ve stažení. Pohybuj jen zápěstími."
+    },
+    "fedb_seated_palms_down_barbell_wrist_curl": {
+      "source": {
+        "name": "Seated Palms-Down Barbell Wrist Curl",
+        "description": "Hold a barbell with both hands and your palms facing down; hands spaced about shoulder width.\nPlace your feet flat on the floor, at a distance that is slightly wider than shoulder width apart.\nLean forward and place your forearms on top of your upper thighs with your palms down. Tip: Make sure that the back of the wrists lay on top of your knees. This will be your starting position.\nLower the bar as far as possible while inhaling and keeping a tight grip.\nNow curl bar up as high as possible while flexing the forearms and exhaling. Hold the contraction at the top for a second and Tip: Only the wrist should move."
+      },
+      "name": "Zdvihy zápěstí s velkou činkou vsedě dlaněmi dolů",
+      "description": "Drž osu oběma rukama dlaněmi dolů přibližně na šířku ramen. Chodidla polož celou plochou na zem o něco šířeji než na šířku ramen. Předkloň se a polož předloktí na stehna dlaněmi dolů. Zdroj zároveň žádá opřít o kolena hřbetní stranu zápěstí. Tento rozpor ve výchozí poloze vyžaduje odbornou revizi. S nádechem a pevným úchopem spusť osu co nejníž. S výdechem zatni svaly předloktí a ohnutím zápěstí zvedni osu co nejvýš. Nahoře sekundu vydrž ve stažení. Pohybuj jen zápěstími."
+    },
+    "fedb_seated_side_lateral_raise": {
+      "source": {
+        "name": "Seated Side Lateral Raise",
+        "description": "Pick a couple of dumbbells and sit at the end of a flat bench with your feet firmly on the floor. Hold the dumbbells with your palms facing in and your arms straight down at your sides at arms' length. This will be your starting position.\nWhile maintaining the torso stationary (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.\nLower the dumbbells back down slowly to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Upažování vsedě",
+      "description": "Vezmi dvě jednoručky a posaď se na konec rovné lavice s chodidly pevně na zemi. Činky drž dlaněmi dovnitř v pažích natažených dolů podél těla. To je výchozí poloha. S nehybným trupem bez švihu a s výdechem zvedej činky do stran, lokty mírně pokrč a ruce lehce nakloň dopředu jako při nalévání vody do sklenice. Pokračuj, až budou paže rovnoběžně se zemí, a nahoře na sekundu zastav. S nádechem pomalu spusť činky do výchozí polohy. Proveď doporučený počet opakování. Pokyn k naklánění rukou vyžaduje odborné posouzení."
+    }
+  }
+}

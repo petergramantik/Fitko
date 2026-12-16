@@ -1,0 +1,255 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "fedb_overhead_squat": {
+      "source": {
+        "name": "Overhead Squat",
+        "description": "Start out by having a barbell in front of you on the floor. Your feet should be wider than shoulder width apart from each other.\nBend the knees and use a pronated grip (palms facing you) to grab the barbell. Your hands should be at a wider than shoulder width apart from each other before lifting. Once you are positioned, lift the barbell up until you can rest it on your chest.\nMove the barbell over and slightly behind your head and make sure your arms are fully extended. Keep your head up at all times and also maintain a straight back. Retract your shoulder blades. This is your starting position.\nSlowly lower the weight by bending your knees until your thighs are parallel to the ground while inhaling. Tip: Keep your back straight while performing this exercise to avoid any injuries and your arms should remain extended and over your head at all times.\nNow use your feet and legs to help bring the weight back up to the starting position while exhaling.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Dřep s velkou činkou nad hlavou",
+      "description": "Na podlaze před sebou měj velkou činku. Postav se šířeji než na šířku ramen.\nPokrč kolena a uchop osu nadhmatem, dlaněmi k sobě. Před zvednutím dej ruce dál od sebe, než je šířka ramen. Po zaujmutí polohy zvedni činku, až ji můžeš opřít o hrudník.\nPřesuň činku nad hlavu a mírně za ni. Paže zcela natáhni. Stále drž hlavu vzhůru a záda rovně. Stáhni lopatky k sobě. To je výchozí poloha.\nS nádechem pomalu spouštěj činku pokrčováním kolen, až budou stehna rovnoběžně s podlahou. Pro snížení rizika zranění drž záda rovně a paže stále natažené nad hlavou.\nS výdechem se opři do chodidel a silou nohou zvedni činku zpět do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_overhead_stretch": {
+      "source": {
+        "name": "Overhead Stretch",
+        "description": "Standing straight up, lace your fingers together and open your palms to the ceiling. Keep your shoulders down as you extend your arms up.\nTo create a full torso stretch, pull your tailbone down and stabilize your torso as you do this. Stretch the muscles on both the front and the back of the torso."
+      },
+      "name": "Protažení ve vzpažení",
+      "description": "Postav se zpříma, propleť prsty a obrať dlaně ke stropu. Při natahování paží vzhůru drž ramena dole.\nPro úplné protažení trupu táhni kostrč dolů a trup přitom zpevni. Protáhni svaly přední i zadní strany trupu."
+    },
+    "fedb_overhead_triceps": {
+      "source": {
+        "name": "Overhead Triceps",
+        "description": "Sit upright on the floor with your partner behind you. Raise one arm straight up, and flex the elbow, attempting to touch your hand to your back. Your partner should hold your elbow and wrist. This will be your starting position.\nAttempt to extend the arm straight into the air as your partner prevents you from doing actually doing so.\nAfter 10-20 seconds, relax the arm and allow your partner to further stretch the tricep by applying gentle pressure to the wrist. Hold for 10-20 seconds, and then switch sides."
+      },
+      "name": "Protažení tricepsu s paží nad hlavou",
+      "description": "Sedni si zpříma na podlahu, partner je za tebou. Vzpaž jednu paži a pokrč loket tak, aby ses rukou pokusil dotknout zad. Partner tě drží za loket a zápěstí. To je výchozí poloha.\nPokus se natáhnout paži přímo vzhůru, zatímco ti v tom partner brání.\nPo 10–20 sekundách paži uvolni a nech partnera jemně zatlačit na zápěstí, aby se sval na zadní straně paže (triceps) ještě víc protáhl. Vydrž 10–20 sekund a pak vystřídej strany."
+    },
+    "fedb_pallof_press": {
+      "source": {
+        "name": "Pallof Press",
+        "description": "Connect a standard handle to a tower, and—if possible—position the cable to shoulder height. If not, a low pulley will suffice.\nWith your side to the cable, grab the handle with both hands and step away from the tower. You should be approximately arm's length away from the pulley, with the tension of the weight on the cable.\nWith your feet positioned hip-width apart and knees slightly bent, hold the cable to the middle of your chest. This will be your starting position.\nPress the cable away from your chest, fully extending both arms. You core should be tight and engaged.\nHold the repetition for several seconds before returning to the starting position.\nAt the conclusion of the set, repeat facing the other direction."
+      },
+      "name": "Pallofův tlak",
+      "description": "Připevni k věži běžné madlo a pokud možno nastav lanko do výšky ramen. Jinak postačí spodní kladka.\nPostav se bokem ke kladce, uchop madlo oběma rukama a odstup od věže. Od kladky bys měl být asi na délku paže a závaží by mělo napínat lanko.\nChodidla dej na šířku kyčlí, mírně pokrč kolena a drž madlo uprostřed hrudníku. To je výchozí poloha.\nTlač madlo od hrudníku až do úplného natažení obou paží. Střed těla drž pevný a aktivní.\nVydrž několik sekund a pak se vrať do výchozí polohy.\nPo dokončení série se otoč na druhou stranu a cvik zopakuj."
+    },
+    "fedb_pallof_press_with_rotation": {
+      "source": {
+        "name": "Pallof Press With Rotation",
+        "description": "Connect a standard handle to a tower, and position the cable to shoulder height.\nWith your side to the cable, grab the handle with one hand and step away from the tower. You should be approximately arm's length away from the pulley, with the tension of the weight on the cable. Align outstretched arm with cable.\nWith your feet positioned hip-width apart, pull the cable into your chest and grab the handle with your other hand. Both hands should be on the handle at this time.\nFacing forward, press the cable away from your chest. You core should be tight and engaged.\nKeeping your hips straight, twist your torso away from the pulley until you get a full quarter rotation.\nMaintain your rigid stance and straight arms. Return to the neutral position in a slow and controlled manner. Your arms should be extended in front of you.\nWith the side tension still engaging your core, bring your hands to your chest and immediately press outward to a fully extended position. This constitutes one rep.\nRepeat to failure.\nThen, reposition and repeat the same series of movements on the opposite side."
+      },
+      "name": "Pallofův tlak s rotací",
+      "description": "Připevni k věži běžné madlo a nastav lanko do výšky ramen.\nPostav se bokem ke kladce, uchop madlo jednou rukou a odstup od věže asi na délku paže tak, aby závaží napínalo lanko. Nataženou paži srovnej do jedné linie s lankem.\nChodidla dej na šířku kyčlí, přitáhni lanko k hrudníku a uchop madlo i druhou rukou. Nyní ho drž oběma rukama.\nČelem vpřed vytlač madlo od hrudníku. Střed těla drž pevný a aktivní.\nKyčle nech směřovat rovně a otoč trup směrem od kladky o celou čtvrtotáčku.\nUdrž pevný postoj a natažené paže. Pomalu a kontrolovaně se vrať do neutrální polohy. Paže měj natažené před sebou.\nTah ze strany stále aktivuje střed těla. Přitáhni ruce k hrudníku a hned je vytlač ven až do úplného natažení. Tím dokončíš jedno opakování.\nZdroj doporučuje opakovat až do svalového selhání. Rozsah otočení i cvičení do selhání vyžadují odbornou revizi.\nPak změň postavení a celou sérii pohybů zopakuj na druhou stranu."
+    },
+    "fedb_palms_down_dumbbell_wrist_curl_over_a_bench": {
+      "source": {
+        "name": "Palms-Down Dumbbell Wrist Curl Over A Bench",
+        "description": "Start out by placing two dumbbells on one side of a flat bench.\nKneel down on both of your knees so that your body is facing the flat bench.\nUse your arms to grab both of the dumbbells with a pronated grip (palms facing down) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.\nStart out by curling your wrist upwards and exhaling.\nSlowly lower your wrists back down to the starting position while inhaling.\nYour forearms should be stationary as your wrist is the only movement needed to perform this exercise.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zdvihy zápěstí s jednoručkami nadhmatem přes lavici",
+      "description": "Polož dvě jednoručky na jednu stranu rovné lavice.\nKlekni si na obě kolena čelem k lavici.\nUchop obě jednoručky nadhmatem, dlaněmi dolů, a zvedni je tak, abys mohl opřít předloktí o lavici. Zápěstí nech přesahovat přes okraj.\nS výdechem zvedni ruce pohybem v zápěstích vzhůru.\nS nádechem je pomalu spusť zpět do výchozí polohy.\nPředloktí drž bez pohybu, při tomto cviku se pohybuj pouze v zápěstích.\nProveď doporučený počet opakování."
+    },
+    "fedb_palms_down_wrist_curl_over_a_bench": {
+      "source": {
+        "name": "Palms-Down Wrist Curl Over A Bench",
+        "description": "Start out by placing a barbell on one side of a flat bench.\nKneel down on both of your knees so that your body is facing the flat bench.\nUse your arms to grab the barbell with a pronated grip (palms down) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.\nStart out by curling your wrist upwards and exhaling.\nSlowly lower your wrists back down to the starting position while inhaling.\nYour forearms should be stationary as your wrist is the only movement needed to perform this exercise.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zdvihy zápěstí s velkou činkou nadhmatem přes lavici",
+      "description": "Polož velkou činku na jednu stranu rovné lavice.\nKlekni si na obě kolena čelem k lavici.\nUchop osu nadhmatem, dlaněmi dolů, a zvedni činku tak, abys mohl opřít předloktí o lavici. Zápěstí nech přesahovat přes okraj.\nS výdechem zvedni ruce pohybem v zápěstích vzhůru.\nS nádechem je pomalu spusť zpět do výchozí polohy.\nPředloktí drž bez pohybu, při tomto cviku se pohybuj pouze v zápěstích.\nProveď doporučený počet opakování."
+    },
+    "fedb_palms_up_barbell_wrist_curl_over_a_bench": {
+      "source": {
+        "name": "Palms-Up Barbell Wrist Curl Over A Bench",
+        "description": "Start out by placing a barbell on one side of a flat bench.\nKneel down on both of your knees so that your body is facing the flat bench.\nUse your arms to grab the barbell with a supinated grip (palms up) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.\nStart out by curling your wrist upwards and exhaling.\nSlowly lower your wrists back down to the starting position while inhaling.\nYour forearms should be stationary as your wrist is the only movement needed to perform this exercise.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zdvihy zápěstí s velkou činkou podhmatem přes lavici",
+      "description": "Polož velkou činku na jednu stranu rovné lavice.\nKlekni si na obě kolena čelem k lavici.\nUchop osu podhmatem, dlaněmi vzhůru, a zvedni činku tak, abys mohl opřít předloktí o lavici. Zápěstí nech přesahovat přes okraj.\nS výdechem zvedni ruce pohybem v zápěstích vzhůru.\nS nádechem je pomalu spusť zpět do výchozí polohy.\nPředloktí drž bez pohybu, při tomto cviku se pohybuj pouze v zápěstích.\nProveď doporučený počet opakování."
+    },
+    "fedb_palms_up_dumbbell_wrist_curl_over_a_bench": {
+      "source": {
+        "name": "Palms-Up Dumbbell Wrist Curl Over A Bench",
+        "description": "Start out by placing two dumbbells on one side of a flat bench.\nKneel down on both of your knees so that your body is facing the flat bench.\nUse your arms to grab both of the dumbbells with a supinated grip (palms up) and bring them up so that your forearms are resting against the flat bench. Your wrists should be hanging over the edge.\nStart out by curling your wrist upwards and exhaling.\nSlowly lower your wrists back down to the starting position while inhaling. Make sure to inhale during this part of the exercise.\nYour forearms should be stationary as your wrist is the only movement needed to perform this exercise.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Zdvihy zápěstí s jednoručkami podhmatem přes lavici",
+      "description": "Polož dvě jednoručky na jednu stranu rovné lavice.\nKlekni si na obě kolena čelem k lavici.\nUchop obě jednoručky podhmatem, dlaněmi vzhůru, a zvedni je tak, abys mohl opřít předloktí o lavici. Zápěstí nech přesahovat přes okraj.\nS výdechem zvedni ruce pohybem v zápěstích vzhůru.\nS nádechem je pomalu spusť zpět do výchozí polohy. V této části cviku na nádech nezapomeň.\nPředloktí drž bez pohybu, při tomto cviku se pohybuj pouze v zápěstích.\nProveď doporučený počet opakování."
+    },
+    "fedb_parallel_bar_dip": {
+      "source": {
+        "name": "Parallel Bar Dip",
+        "description": "Stand between a set of parallel bars. Place a hand on each bar, and then take a small jump to help you get into the starting position with your arms locked out.\nBegin by flexing the elbow, lowering your body until your arms break 90 degrees. Avoid swinging, and maintain good posture throughout the descent.\nReverse the motion by extending the elbow, pushing yourself back up into the starting position.\nRepeat for the desired number of repetitions."
+      },
+      "name": "Kliky na bradlech",
+      "description": "Postav se mezi rovnoběžná bradla. Na každé polož jednu ruku a malým výskokem si pomoz do výchozího vzporu s propnutými pažemi.\nPokrčuj lokty a spouštěj tělo, až v loktech překročíš hranici 90° ohnutí. Nerozhoupávej se a po celou dobu klesání dbej na správné držení těla.\nObrať směr a natažením loktů se vytlač zpět nahoru do výchozí polohy.\nProveď požadovaný počet opakování."
+    },
+    "fedb_pelvic_tilt_into_bridge": {
+      "source": {
+        "name": "Pelvic Tilt Into Bridge",
+        "description": "Lie down with your feet on the floor, heels directly under your knees.\nLift only your tailbone to the ceiling to stretch your lower back. (Don't lift the entire spine yet.) Pull in your stomach.\nTo go into a bridge, lift the entire spine except the neck."
+      },
+      "name": "Podsazení pánve s přechodem do mostu",
+      "description": "Lehni si s chodidly na podlaze a patami přímo pod koleny.\nPro protažení beder zvedni ke stropu jen kostrč. Celou páteř zatím nezvedej. Vtáhni břicho.\nDo mostu přejdi zvednutím celé páteře kromě krku."
+    },
+    "fedb_peroneals_smr": {
+      "source": {
+        "name": "Peroneals-SMR",
+        "description": "Lay on your side, supporting your weight on your forearm and on a foam roller placed on the outside of your lower leg. Your upper leg can either be on top of your lower leg, or you can cross it in front of you. This will be your starting position.\nRaise your hips off of the ground and begin to roll from below the knee to above the ankle on the side of your leg, pausing at points of tension for 10-30 seconds. Repeat on the other leg."
+      },
+      "name": "Automasáž vnější strany bérce na válci",
+      "description": "Lehni si na bok a přenes váhu na předloktí a pěnový válec pod vnější stranou bérce. Horní nohu můžeš položit na spodní nebo ji překřížit před tělem. To je výchozí poloha.\nZvedni boky ze země a začni přejíždět po válci vnější stranou bérce od místa pod kolenem až nad kotník. V místech napětí se zastav na 10–30 sekund. Zopakuj na druhé noze."
+    },
+    "fedb_peroneals_stretch": {
+      "source": {
+        "name": "Peroneals Stretch",
+        "description": "In a seated position, loop a belt, rope, or band around one foot. This will be your starting position.\nWith the leg extended and the heel off of the ground, pull on the belt so that the foot is inverted, with the inside of the foot being pulled towards you. Hold for 10-20 seconds, and then switch sides."
+      },
+      "name": "Protažení svalů na vnější straně bérce",
+      "description": "Vsedě obtoč kolem jednoho chodidla pásek, lano nebo gumu. To je výchozí poloha.\nS nataženou nohou a patou nad zemí zatáhni za pásek tak, aby se chodidlo stočilo dovnitř (inverze) a jeho vnitřní hrana se přitahovala k tobě. Vydrž 10–20 sekund a pak vystřídej strany."
+    },
+    "fedb_physioball_hip_bridge": {
+      "source": {
+        "name": "Physioball Hip Bridge",
+        "description": "Lay on a ball so that your upper back is on the ball with your hips unsupported. Both feet should be flat on the floor, hip width apart or wider. This will be your starting position.\nBegin by extending the hips using your glutes and hamstrings, raising your hips upward as you bridge.\nPause at the top of the motion and return to the starting position."
+      },
+      "name": "Most s oporou zad o gymnastický míč",
+      "description": "Lehni si horní částí zad na míč tak, aby kyčle zůstaly bez opory. Obě chodidla polož celou plochou na podlahu na šířku kyčlí nebo víc. To je výchozí poloha.\nZapoj hýždě a svaly zadní strany stehen (hamstringy), narovnávej kyčle a zvedej pánev vzhůru do mostu.\nNahoře se zastav a vrať se do výchozí polohy."
+    },
+    "fedb_pin_presses": {
+      "source": {
+        "name": "Pin Presses",
+        "description": "Pin presses remove the eccentric phase of the bench press, developing starting strength. They also allow you to train a desired range of motion.\nThe bench should be set up in a power rack. Set the pins to the desired point in your range of motion, whether it just be lockout or an inch off of your chest. The bar should be moved to the pins and prepared for lifting.\nBegin by lying on the bench, with the bar directly above the contact point during your regular bench. Tuck your feet underneath you and arch your back. Using the bar to help support your weight, lift your shoulder off the bench and retract them, squeezing the shoulder blades together. Use your feet to drive your traps into the bench. Maintain this tight body position throughout the movement.\nYou can take a standard bench grip, or shoulder width to focus on the triceps. The bar, wrist, and elbow should stay in line at all times. Focus on squeezing the bar and trying to pull it apart.\nDrive the bar up with as much force as possible. The elbows should be tucked in until lockout.\nReturn the bar to the pins, pausing before beginning the next repetition."
+      },
+      "name": "Tlaky na lavici z bezpečnostních dorazů",
+      "description": "Podle zdroje tlaky z dorazů vynechávají spouštěcí (excentrickou) fázi tlaku na lavici a rozvíjejí sílu při zahájení pohybu. Zároveň umožňují trénovat zvolený rozsah pohybu. Závěr návodu ale uvádí návrat činky na dorazy.\nUmísti lavici do silové klece. Dorazy nastav na požadované místo v rozsahu pohybu, ať chceš cvičit jen závěrečné propnutí paží, nebo začít asi 2,5 cm (1 palec) nad hrudníkem. Přesuň osu na dorazy a připrav ji ke zvedání.\nLehni si na lavici tak, aby osa byla přímo nad místem, kde se tě dotýká při běžném tlaku. Přitáhni chodidla pod sebe a prohni záda. S oporou o osu nadzvedni ramena z lavice a stáhni je dozadu, lopatky stiskni k sobě. Tlakem chodidel zatlač svaly mezi šíjí a rameny (trapézy) do lavice. Toto zpevnění udržuj po celý pohyb.\nPoužij běžný úchop pro tlak na lavici nebo úchop na šířku ramen pro zaměření na zadní stranu paží (tricepsy). Osa, zápěstí a loket mají stále zůstávat v jedné linii. Soustřeď se na pevný stisk osy a snaž se ji jakoby roztáhnout do stran.\nVytlač činku vzhůru co největší silou. Lokty drž u těla až do propnutí paží.\nVrať činku na dorazy a před dalším opakováním se zastav."
+    },
+    "fedb_piriformis_smr": {
+      "source": {
+        "name": "Piriformis-SMR",
+        "description": "Sit with your buttocks on top of a foam roll. Bend your knees, and then cross one leg so that the ankle is over the knee. This will be your starting position.\nShift your weight to the side of the crossed leg, rolling over the buttocks until you feel tension in your upper glute. You may assist the stretch by using one hand to pull the bent knee towards your chest. Hold this position for 10-30 seconds, and then switch sides."
+      },
+      "name": "Automasáž hruškovitého svalu v hýždi na válci",
+      "description": "Sedni si hýžděmi na pěnový válec. Pokrč kolena a překřiž jednu nohu přes druhou tak, aby kotník spočíval nad kolenem. To je výchozí poloha.\nPřenes váhu na stranu překřížené nohy a přejížděj hýždí po válci, dokud v její horní části neucítíš napětí. Protažení můžeš podpořit tím, že jednou rukou přitáhneš pokrčené koleno k hrudníku. Vydrž 10–30 sekund a pak vystřídej strany."
+    },
+    "fedb_plank": {
+      "source": {
+        "name": "Plank",
+        "description": "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.\nKeep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
+      },
+      "name": "Prkno na předloktích",
+      "description": "Na podlaze se v poloze obličejem dolů opři o špičky a předloktí. Paže měj pokrčené přímo pod rameny.\nTělo drž stále rovně a vydrž v této poloze co nejdéle. Pro zvýšení obtížnosti můžeš zvednout jednu paži nebo nohu."
+    },
+    "fedb_plate_pinch": {
+      "source": {
+        "name": "Plate Pinch",
+        "description": "Grab two wide-rimmed plates and put them together with the smooth sides facing outward\nUse your fingers to grip the outside part of the plate and your thumb for the other side thus holding both plates together. This is the starting position.\nSqueeze the plate with your fingers and thumb. Hold this position for as long as you can.\nRepeat for the recommended amount of sets prescribed in your program.\nSwitch arms and repeat the movements."
+      },
+      "name": "Držení kotoučů mezi prsty",
+      "description": "Vezmi dva kotouče se širokým okrajem a přilož je k sobě hladkými stranami ven.\nZ jedné vnější strany je uchop prsty a z druhé palcem, abys oba kotouče držel u sebe. To je výchozí poloha.\nStiskni kotouče mezi prsty a palcem. Vydrž tak co nejdéle.\nProveď doporučený počet sérií podle svého programu.\nVyměň paže a pohyby zopakuj."
+    },
+    "fedb_plate_twist": {
+      "source": {
+        "name": "Plate Twist",
+        "description": "Lie down on the floor or an exercise mat with your legs fully extended and your upper body upright. Grab the plate by its sides with both hands out in front of your abdominals with your arms slightly bent.\nSlowly cross your legs near your ankles and lift them up off the ground. Your knees should also be bent slightly. Note: Move your upper body back slightly to help keep you balanced turning this exercise. This is the starting position.\nMove the plate to the left side and touch the floor with it. Breathe out as you perform that movement.\nCome back to the starting position as you breathe in and then repeat the movement but this time to the right side of the body. Tip: Use a slow controlled movement at all times. Jerking motions can injure the back.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Otáčení trupu s kotoučem",
+      "description": "Zdroj uvádí leh na podlaze nebo podložce se zcela nataženýma nohama a současně vzpřímeným trupem. Tato nejasná poloha vyžaduje odbornou revizi. Uchop kotouč oběma rukama po stranách a drž ho před břichem s mírně pokrčenými pažemi.\nPomalu překřiž nohy u kotníků a zvedni je ze země. Kolena mírně pokrč. Pro lepší rovnováhu při cviku mírně zakloň trup. To je výchozí poloha.\nS výdechem přesuň kotouč doleva a dotkni se jím podlahy.\nS nádechem se vrať do výchozí polohy a pohyb zopakuj vpravo. Stále se pohybuj pomalu a kontrolovaně. Trhavé pohyby mohou poranit záda.\nProveď doporučený počet opakování."
+    },
+    "fedb_platform_hamstring_slides": {
+      "source": {
+        "name": "Platform Hamstring Slides",
+        "description": "For this movement a wooden floor or similar is needed. Lay on your back with your legs extended. Place a gym towel or a light weight underneath your heel. This will be your starting position.\nBegin the movement by flexing the knee, keeping your other leg straight.\nContinue bringing the heel closer to you, sliding it on the floor.\nAt full knee flexion, reverse the movement to return to the starting position."
+      },
+      "name": "Klouzavé přítahy paty na podložce na zadní stranu stehna",
+      "description": "Potřebuješ dřevěnou nebo podobnou podlahu. Lehni si na záda s nataženýma nohama. Pod patu dej sportovní ručník nebo lehké závaží. To je výchozí poloha.\nZačni pokrčovat koleno a druhou nohu nech nataženou.\nDál přitahuj patu k sobě klouzáním po podlaze.\nPo úplném pokrčení kolena obrať směr a vrať se do výchozí polohy."
+    },
+    "fedb_plie_dumbbell_squat": {
+      "source": {
+        "name": "Plie Dumbbell Squat",
+        "description": "Hold a dumbbell at the base with both hands and stand straight up. Move your legs so that they are wider than shoulder width apart from each other with your knees slightly bent.\nYour toes should be facing out. Note: Your arms should be stationary while performing the exercise. This is the starting position.\nSlowly bend the knees and lower your legs until your thighs are parallel to the floor. Make sure to inhale as this is the eccentric part of the exercise.\nPress mainly with the heel of the foot to bring the body back to the starting position while exhaling.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Široký dřep s jednoručkou (plié)",
+      "description": "Uchop jednoručku oběma rukama za základnu a postav se zpříma. Rozkroč se víc než na šířku ramen a mírně pokrč kolena.\nŠpičky vytoč ven. Paže při cviku drž bez pohybu. To je výchozí poloha.\nPomalu pokrčuj kolena a klesej, až budou stehna rovnoběžně s podlahou. Při této spouštěcí (excentrické) fázi se nadechuj.\nS výdechem zatlač hlavně patami a zvedni se zpět do výchozí polohy.\nProveď doporučený počet opakování."
+    },
+    "fedb_plyo_kettlebell_pushups": {
+      "source": {
+        "name": "Plyo Kettlebell Pushups",
+        "description": "Place a kettlebell on the floor. Place yourself in a pushup position, on your toes with one hand on the ground and one hand holding the kettlebell, with your elbows extended. This will be your starting position.\nBegin by lowering yourself as low as you can, keeping your back straight.\nQuickly and forcefully reverse direction, pushing yourself up to the other side of the kettlebell, switching hands as you do so. Continue the movement by descending and repeating the movement back and forth."
+      },
+      "name": "Výbušné kliky s kettlebellem",
+      "description": "Polož kettlebell na podlahu. Zaujmi polohu pro klik s nataženými lokty. Opři se o špičky, jednu ruku polož na zem a druhou drž kettlebell. To je výchozí poloha.\nS rovnými zády klesni co nejníž.\nRychle a silně obrať směr, odtlač se vzhůru na druhou stranu kettlebellu a přitom vyměň ruce. Znovu klesni a opakuj pohyb tam a zpět. Přeskok s výměnou opory vyžaduje odborné posouzení bezpečnosti."
+    },
+    "fedb_plyo_push_up": {
+      "source": {
+        "name": "Plyo Push-up",
+        "description": "Move into a prone position on the floor, supporting your weight on your hands and toes.\nYour arms should be fully extended with the hands around shoulder width. Keep your body straight throughout the movement. This will be your starting position.\nDescend by flexing at the elbow, lowering your chest towards the ground.\nAt the bottom, reverse the motion by pushing yourself up through elbow extension as quickly as possible. Attempt to push your upper body up until your hands leave the ground.\nReturn to the starting position and repeat the exercise.\nFor added difficulty, add claps into the movement while you are air borne."
+      },
+      "name": "Výbušný klik s odrazem",
+      "description": "Na podlaze se v poloze obličejem dolů opři o ruce a špičky.\nPaže zcela natáhni a ruce dej přibližně na šířku ramen. Po celý pohyb drž tělo rovně. To je výchozí poloha.\nPokrčuj lokty a spouštěj hrudník k zemi.\nDole obrať směr a co nejrychlejším natažením loktů se odtlač vzhůru. Pokus se odrazit horní část těla tak vysoko, aby se ruce odlepily od země.\nVrať se do výchozí polohy a cvik zopakuj.\nPro zvýšení obtížnosti můžeš ve vzduchu přidat tlesknutí."
+    },
+    "fedb_posterior_tibialis_stretch": {
+      "source": {
+        "name": "Posterior Tibialis Stretch",
+        "description": "In a seated position, loop a belt, rope, or band around one foot. This will be your starting position.\nWith the leg extended and the heel off of the ground, pull on the belt so that the foot is everted, with the outside of the foot being pulled towards you. Hold for 10-20 seconds, and then switch sides."
+      },
+      "name": "Protažení zadního holenního svalu",
+      "description": "Vsedě obtoč kolem jednoho chodidla pásek, lano nebo gumu. To je výchozí poloha.\nS nataženou nohou a patou nad zemí zatáhni za pásek tak, aby se chodidlo stočilo ven (everze) a jeho vnější hrana se přitahovala k tobě. Vydrž 10–20 sekund a pak vystřídej strany."
+    },
+    "fedb_power_clean": {
+      "source": {
+        "name": "Power Clean",
+        "description": "Stand with your feet slightly wider than shoulder width apart and toes pointing out slightly.\nSquat down and grasp bar with a closed, pronated grip. Your hands should be slightly wider than shoulder width apart outside knees with elbows fully extended.\nPlace the bar about 1 inch in front of your shins and over the balls of your feet.\nYour back should be flat or slightly arched, your chest held up and out and your shoulder blades should be retracted.\nKeep your head in a neutral position (in line with vertebral column and not tilted or rotated) with your eyes focused straight ahead. Inhale during this phase.\nLift the bar from the floor by forcefully extending the hips and the knees as you exhale. Tip: The upper torso should maintain the same angle. Do not bend at the waist yet and do not let the hips rise before the shoulders (this would have the effect of pushing the glutes in the air and stretching the hamstrings.\nKeep elbows fully extended with the head in a neutral position and the shoulders over the bar.\nAs the bar raises keep it as close to the shins as possible.\nAs the bar passes the knees, thrust your hips forward and slightly bend the knees to avoid locking them. Tip: At this point your thighs should be against the bar.\nKeep the back flat or slightly arched, elbows fully extended and your head neutral. Tip: You will hold your breath until the next phase.\nInhale and then forcefully and quickly extend your hips and knees and stand on your toes.\nKeep the bar as close to your body as possible. Tip: Your back should be flat with the elbows pointed out to the sides and your head in a neutral position. Also, keep your shoulders over the bar and arms straight as long as possible.\nWhen your lower body joints are fully extended, shrug the shoulders upward rapidly without letting the elbows flex yet. Exhale during this portion of the movement.\nAs the shoulders reach their highest elevation flex your elbows to begin pulling your body under the bar.\nContinue to pull the arms as high and as long as possible. Tip: Due to the explosive nature of this phase, your torso will be erect or with an arched back, your head will be tilted back slightly and your feet may lose contact with the floor.\nAfter the lower body has fully extended and the bar reaches near maximal height, pull your body under the bar and rotate the arms around and under the bar.\nSimultaneously, flex the hips and knees into a quarter squat position.\nOnce the arms are under the bar, inhale and then lift your elbows to position the upper arms parallel to the floor. Rack the bar across the front of your collar bones and front shoulder muscles.\nCatch the bar with an erect and tight torso, a neutral head position and flat feet. Exhale during this movement.\nStand up by extending the hips and knees to a fully erect position.\nLower the bar by gradually reducing the muscular tension of the arms to allow a controlled descent of the bar to the thighs. Inhale during this movement.\nSimultaneously flex the hips and knees to cushion the impact of the bar on the thighs.\nSquat down with the elbows fully extended until the bar touches the floor.\nStart over at Phase 1 and repeat for the recommended amount of repetitions."
+      },
+      "name": "Silové přemístění činky do podřepu",
+      "description": "Postav se o něco šířeji než na šířku ramen a špičky natoč mírně ven.\nKlesni do dřepu a uchop osu nadhmatem s palci obtočenými kolem osy. Ruce měj vně kolen o něco dál od sebe, než je šířka ramen, a lokty úplně natažené.\nOsu umísti asi 2,5 cm (1 palec) před holeně nad bříška chodidel.\nZáda drž rovně nebo mírně prohnutá, hrudník zvedni a vypni, lopatky stáhni k sobě.\nHlavu drž v neutrální poloze v prodloužení páteře, bez naklánění a otáčení. Dívej se přímo vpřed. V této fázi se nadechni.\nS výdechem silně napni kyčle a kolena a zvedni činku z podlahy. Zachovej stejný sklon trupu. Zatím se neohýbej v pase a nezvedej kyčle dřív než ramena, jinak bys vysunul hýždě nahoru a protáhl svaly zadní strany stehen (hamstringy).\nLokty drž zcela natažené, hlavu v neutrální poloze a ramena nad osou.\nPři zvedání veď osu co nejblíž u holení.\nJakmile osa mine kolena, vysuň kyčle prudce vpřed a mírně pokrč kolena, aby se nepropnula. V této chvíli se stehna mají dotýkat osy.\nZáda drž rovná nebo mírně prohnutá, lokty natažené a hlavu v neutrální poloze. Zdroj zde po předchozím výdechu žádá zadržet dech do další fáze. Pokyny k dýchání vyžadují odbornou revizi.\nNadechni se, pak rychle a silně napni kyčle a kolena a zvedni se na špičky.\nOsu veď co nejblíž tělu. Záda drž rovně, lokty nasměruj do stran a hlavu nech v neutrální poloze. Ramena udržuj nad osou a paže natažené co nejdéle.\nPo úplném napřímení kloubů dolních končetin prudce pokrč ramena vzhůru, zatím bez ohýbání loktů. V této části vydechuj.\nJakmile ramena vystoupají nejvýš, ohni lokty a začni se přitahovat pod osu.\nTáhni paže co nejvýš a co nejdéle. Kvůli výbušnosti této fáze bude trup vzpřímený nebo záda prohnutá, hlava se mírně zakloní a chodidla mohou ztratit kontakt se zemí.\nPo úplném napřímení dolních končetin, když je činka téměř v maximální výšce, se přitáhni pod osu a přetoč paže kolem ní a pod ni.\nSoučasně pokrč kyčle a kolena do čtvrtinového dřepu.\nJakmile máš paže pod osou, nadechni se a zvedni lokty tak, aby nadloktí byla rovnoběžně s podlahou. Usaď osu napříč na přední část klíčních kostí a přední část ramenních svalů.\nZachyť činku s trupem vzpřímeným a pevným, hlavou v neutrální poloze a chodidly celou plochou na zemi. Přitom vydechuj.\nNarovnáním kyčlí a kolen se zcela napřim.\nPostupně povoluj napětí svalů paží a kontrolovaně spusť činku na stehna. Přitom se nadechuj.\nSoučasně pokrč kyčle a kolena, abys ztlumil náraz osy na stehna.\nS úplně nataženými lokty klesej do dřepu, až se činka dotkne podlahy.\nZačni znovu první fází a proveď doporučený počet opakování."
+    },
+    "fedb_power_clean_from_blocks": {
+      "source": {
+        "name": "Power Clean from Blocks",
+        "description": "With a barbell on boxes of the desired height, take a grip just outside the legs. Lower your hips with the weight focused on the heels, back straight, head facing forward, chest up, with your shoulders just in front of the bar. This will be your starting position.\nBegin the first pull by driving through the heels, extending your knees. Your back angle should stay the same, and your arms should remain straight. As the bar approaches the mid-thigh position, begin extending through the hips.\nIn a jumping motion, accelerate by extending the hips, knees, and ankles, using speed to move the bar upward. There should be no need to actively pull through the arms to accelerate the weight. At the end of the second pull, the body should be fully extended, leaning slightly back, with the arms still extended.\nAs full extension is achieved, transition into the third pull by aggressively shrugging and flexing the arms with the elbows up and out. At peak extension, pull yourself under the bar far enough that it can be racked onto the shoulders, rotating your elbows under the bar as you do so. The bar should be racked onto the protracted shoulders, lightly touching the throat with the hands relaxed.\nImmediately recover by driving through the heels, keeping the torso upright and elbows up. Continue until you have risen to a standing position, and complete the repetition by returning the weight to the boxes."
+      },
+      "name": "Silové přemístění činky z bloků do podřepu",
+      "description": "Činku na blocích požadované výšky uchop těsně vně nohou. Spusť kyčle, váhu soustřeď na paty, záda drž rovně, hlavu směrem vpřed, hrudník vzhůru a ramena těsně před osou. To je výchozí poloha.\nPrvní tah začni tlakem přes paty a natahováním kolen. Zachovej sklon zad a natažené paže. Když se osa blíží ke středu stehen, začni narovnávat kyčle.\nPohybem jako při výskoku napni kyčle, kolena a kotníky. Využij získanou rychlost k pohybu činky vzhůru. Pro její zrychlení by nemělo být potřeba aktivně táhnout pažemi. Na konci druhého tahu má být tělo zcela napřímené, mírně zakloněné, paže stále natažené.\nPři úplném napřímení přejdi do třetího tahu prudkým zvednutím ramen a pokrčením paží s lokty vzhůru a ven. V nejvyšším bodě se přitáhni pod osu dostatečně hluboko, abys ji mohl usadit na ramena. Přitom přetoč lokty pod osu. Podle zdroje má osa ležet na ramenou vysunutých dopředu, lehce se dotýkat hrdla a ruce mají být uvolněné. Kontakt s hrdlem vyžaduje odbornou revizi.\nIhned se začni zvedat tlakem přes paty. Trup drž zpříma a lokty nahoře. Zvedni se až do stoje a dokonči opakování vrácením činky na bloky."
+    },
+    "fedb_power_jerk": {
+      "source": {
+        "name": "Power Jerk",
+        "description": "Standing with the weight racked on the front of the shoulders, begin with the dip. With your feet directly under your hips, flex the knees without moving the hips backward. Go down only slightly, and reverse direction as powerfully as possible.\nDrive through the heels create as much speed and force as possible, and be sure to move your head out of the way as the bar leaves the shoulders.\nAt this moment as the feet leave the floor, the feet must be placed into the receiving position as quickly as possible. In the brief moment the feet are not actively driving against the platform, the athletes effort to push the bar up will drive them down. The feet should be moved to a slightly wider stance, with the knees partially bent.\nReceive the bar with the arms locked out overhead.\nReturn to a standing position."
+      },
+      "name": "Výraz do podřepu",
+      "description": "Ve stoji s činkou na přední části ramen začni mírným podřepem. Chodidla měj přímo pod kyčlemi a pokrč kolena bez posunutí kyčlí dozadu. Klesni jen trochu a co nejsilněji obrať směr.\nTlakem přes paty vyviň co největší rychlost a sílu. Když osa opouští ramena, uhni hlavou z její dráhy.\nJakmile se chodidla odlepí od země, přesuň je co nejrychleji do polohy pro zachycení. V krátkém okamžiku, kdy chodidla aktivně netlačí do podložky, tě snaha vytlačit činku vzhůru žene dolů. Přesuň chodidla do mírně širšího postoje s částečně pokrčenými koleny.\nZachyť činku nad hlavou s propnutými pažemi.\nVrať se do stoje."
+    },
+    "fedb_power_partials": {
+      "source": {
+        "name": "Power Partials",
+        "description": "Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.\nThe palms of the hands should be facing your torso. Your feet should be about shoulder width apart. This will be your starting position.\nKeeping your arms straight and the torso stationary, lift the weights out to your sides until they are about shoulder level height while exhaling.\nFeel the contraction for a second and begin to lower the weights back down to the starting position while inhaling. Tip: Keep the palms facing down with the little finger slightly higher while lifting and lowering the weights as it will concentrate the stress on your shoulders mainly.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Silové upažování s jednoručkami v částečném rozsahu",
+      "description": "Postav se zpříma a v každé natažené paži drž jednoručku. Lokty měj blízko trupu.\nDlaně směřují k trupu. Chodidla dej přibližně na šířku ramen. To je výchozí poloha.\nS výdechem zvedej činky do stran přibližně do výšky ramen. Paže drž rovné a trup bez pohybu.\nSekundu vnímej stažení svalů a s nádechem začni spouštět činky zpět do výchozí polohy. Zdroj doporučuje při zvedání i spouštění držet dlaně dolů a malíček mírně výš, aby zatížení směřovalo hlavně na ramena. Toto doporučení vyžaduje odborné posouzení.\nProveď doporučený počet opakování."
+    },
+    "fedb_power_snatch": {
+      "source": {
+        "name": "Power Snatch",
+        "description": "Begin with a loaded barbell on the floor. The bar should be close to or touching the shins, and a wide grip should be taken on the bar. The feet should be directly below the hips, with the feet turned out as needed. Lower the hips, with the chest up and the head looking forward. The shoulders should be just in front of the bar. This will be the starting position.\nBegin the first pull by driving through the front of the heels, raising the bar from the ground. The back angle should stay the same until the bar passes the knees.\nTransition into the second pull by extending through the hips knees and ankles, driving the bar up as quickly as possible. The bar should be close to the body. At peak extension, shrug the shoulders and allow the elbows to flex to the side.\nAs you move your feet into the receiving position, a slightly wider position, pull yourself below the bar as you elevate the bar overhead. The bar should be received in a partial squat. Continue raising the bar to the overhead position, receiving the bar locked out overhead.\nReturn to a standing position with the weight over head."
+      },
+      "name": "Silový trh do podřepu",
+      "description": "Začni s naloženou činkou na podlaze. Osu měj blízko holení nebo v dotyku s nimi a uchop ji široce. Chodidla měj přímo pod kyčlemi, špičky podle potřeby vytoč ven. Spusť kyčle, hrudník drž nahoře a dívej se vpřed. Ramena měj těsně před osou. To je výchozí poloha.\nPrvní tah začni tlakem přes přední část pat a zvedni činku ze země. Dokud osa nemine kolena, neměň sklon zad.\nDo druhého tahu přejdi napřímením kyčlí, kolen a kotníků a vyžeň činku co nejrychleji vzhůru. Osu drž blízko těla. Při úplném napřímení zvedni ramena a nech lokty pokrčit do stran.\nPři přesunu chodidel do mírně širšího postoje pro zachycení se přitáhni pod osu a současně zvedej činku nad hlavu. Zachyť ji v podřepu. Pokračuj ve zvedání činky nad hlavu a zachyť ji na propnutých pažích.\nS činkou nad hlavou se vrať do stoje."
+    },
+    "fedb_power_snatch_from_blocks": {
+      "source": {
+        "name": "Power Snatch from Blocks",
+        "description": "Begin with a loaded barbell on boxes or stands of the desired height. A wide grip should be taken on the bar. The feet should be directly below the hips, with the feet turned out as needed. Lower the hips, with the chest up and the head looking forward. The shoulders should be just in front of the bar, with the elbows pointed out. This will be the starting position.\nBegin the first pull by driving through the front of the heels, raising the bar from the boxes.\nTransition into the second pull by extending through the hips knees and ankles, driving the bar up as quickly as possible. The bar should be close to the body. At peak extension, shrug the shoulders and allow the elbows to flex to the side.\nAs you move your feet into the receiving position, forcefully pull yourself below the bar as you elevate the bar overhead. The feet should move to just outside the hips, turned out as necessary. Receive the bar above a full squat and with the arms fully extended overhead.\nKeeping the bar aligned over the front of the heels, your head and chest up, drive through heels of the feet to move to a standing position. Carefully return the weight to the boxes."
+      },
+      "name": "Silový trh z bloků do podřepu",
+      "description": "Začni s naloženou činkou na blocích nebo stojanech požadované výšky. Uchop osu široce. Chodidla měj přímo pod kyčlemi, špičky podle potřeby vytoč ven. Spusť kyčle, hrudník drž nahoře a dívej se vpřed. Ramena měj těsně před osou a lokty vytočené ven. To je výchozí poloha.\nPrvní tah začni tlakem přes přední část pat a zvedni činku z bloků.\nDo druhého tahu přejdi napřímením kyčlí, kolen a kotníků a vyžeň činku co nejrychleji vzhůru. Osu drž blízko těla. Při úplném napřímení zvedni ramena a nech lokty pokrčit do stran.\nPři přesunu chodidel do polohy pro zachycení se rázně přitáhni pod osu a současně zvedej činku nad hlavu. Chodidla přesuň těsně vně kyčlí a špičky podle potřeby vytoč ven. Zachyť činku výš než v hlubokém dřepu s pažemi zcela nataženými nad hlavou.\nOsu udržuj nad přední částí pat, hlavu a hrudník vzhůru a tlakem přes paty se zvedni do stoje. Opatrně vrať činku na bloky."
+    },
+    "fedb_power_stairs": {
+      "source": {
+        "name": "Power Stairs",
+        "description": "In the power stairs, implements are moved up a staircase. For training purposes, these can be performed with a tire or box.\nBegin by taking the implement with both hands. Set your feet wide, with your head and chest up. Drive through the ground with your heels, extending your knees and hips to raise the weight from the ground.\nAs you lean back, attempt to swing the weight onto the stairs, which are usually around 16-18\" high. You can use your legs to help push the weight onto the stair.\nRepeat for 3-5 repetitions, and continue with a heavier weight, moving as fast as possible."
+      },
+      "name": "Vynášení zátěže na schody",
+      "description": "Při této disciplíně přesouváš břemena nahoru po schodech. Při tréninku můžeš využít pneumatiku nebo bednu.\nUchop břemeno oběma rukama. Široce se rozkroč a drž hlavu i hrudník vzhůru. Zatlač patami do země a napřímením kolen a kyčlí zvedni břemeno ze země.\nPři záklonu se pokus švihem dostat zátěž na schod. Stupně bývají vysoké asi 41–46 cm (16–18 palců). Při vytlačování zátěže na schod si můžeš pomoci nohama.\nZdroj doporučuje 3–5 opakování a pak pokračovat s těžší zátěží co nejrychleji. Tento postup vyžaduje odborné posouzení."
+    }
+  }
+}
