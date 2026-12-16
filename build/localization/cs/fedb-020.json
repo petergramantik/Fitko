@@ -282,6 +282,54 @@
       },
       "name": "Přítahy jednoruček k bradě ve stoji",
       "description": "Do každé ruky uchop jednoručku s rukama o něco blíž u sebe, než je šířka ramen. Zdroj uvádí nadhmat a současně dlaně vpřed. Tento rozpor vyžaduje odbornou revizi. Činky opři shora o stehna. Paže natáhni s mírně pokrčenými lokty a záda drž rovně. To je výchozí poloha. S výdechem zvedej jednoručky pomocí bočních částí ramen. Veď je těsně u těla a pohyb zahajuj lokty. Pokračuj, až se téměř dotknou brady. Pamatuj, že pohyb vedou lokty. Při zvedání činek je stále drž výš než předloktí. Trup drž bez pohybu a nahoře se na sekundu zastav. S nádechem pomalu spusť činky zpět do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_standing_elevated_quad_stretch": {
+      "source": {
+        "name": "Standing Elevated Quad Stretch",
+        "description": "Start by standing with your back about two to three feet away from a bench or step.\nLift one leg behind you and rest your foot on the step,either on your instep or the ball of your foot, whichever you find most comfortable.\nKeep your supporting knee slightly bent and avoid letting that knee extend out beyond your toes. Switch sides."
+      },
+      "name": "Protažení přední strany stehna ve stoji s nohou na vyvýšené opoře",
+      "description": "Postav se zády k lavici nebo stupínku asi 60–90 cm (2–3 stopy) od nich. Zvedni jednu nohu za sebe a opři chodidlo o stupínek nártem nebo přední částí chodidla podle toho, co je ti pohodlnější. Koleno stojné nohy nech mírně pokrčené. Zdroj doporučuje nenechat je přesáhnout před špičku. Tento pokyn vyžaduje odborné ověření. Vyměň strany."
+    },
+    "fedb_standing_front_barbell_raise_over_head": {
+      "source": {
+        "name": "Standing Front Barbell Raise Over Head",
+        "description": "To begin, stand straight with a barbell in your hands. You should grip the bar with palms facing down and a closer than shoulder width grip apart from each other.\nYour feet should be shoulder width apart from each other. Your elbows should be slightly bent. This is the starting position.\nLift the barbell up until it is directly over your head while exhaling. Make sure to keep your elbows slightly bent when performing each repetition.\nOnce you feel the contraction, begin to lower the barbell back down to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Předpažování s velkou činkou až nad hlavu ve stoji",
+      "description": "Postav se rovně s velkou činkou v rukou. Osu uchop dlaněmi dolů užším úchopem než na šířku ramen. Chodidla měj na šířku ramen a lokty mírně pokrčené. To je výchozí poloha. S výdechem zvedni činku přímo nad hlavu. Lokty udržuj při každém opakování mírně pokrčené. Jakmile ucítíš stažení svalů, začni s nádechem spouštět činku zpět do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_standing_gastrocnemius_calf_stretch": {
+      "source": {
+        "name": "Standing Gastrocnemius Calf Stretch",
+        "description": "Place your right heel on a step with your knee extended and lean forward to grab your right toe with your right hand. Your left knee should be slightly bent and your back should be straight.\nSupport your weight on your left leg and place your left hand on your left thigh.\nPull your right toes toward your knee until you feel a stretch in your calf."
+      },
+      "name": "Protažení lýtka ve stoji (dvojhlavý sval lýtkový)",
+      "description": "Polož pravou patu na stupínek s nataženým kolenem a předkloň se, abys pravou rukou uchopil špičku pravého chodidla. Levé koleno mírně pokrč a záda drž rovně. Přenes váhu na levou nohu a levou ruku polož na levé stehno. Přitáhni prsty pravé nohy ke kolenu, až ucítíš protažení lýtka."
+    },
+    "fedb_standing_hamstring_and_calf_stretch": {
+      "source": {
+        "name": "Standing Hamstring and Calf Stretch",
+        "description": "Being by looping a belt, band, or rope around one foot. While standing, place that foot forward.\nBend your back leg, while keeping the front one straight. Now raise the toes of your front foot off of the ground and lean forward.\nUsing the belt, pull on the top of the foot to increase the stretch in the calf. Hold for 10-20 seconds and repeat with the other foot."
+      },
+      "name": "Protažení zadní strany stehna a lýtka ve stoji",
+      "description": "Kolem jednoho chodidla obtoč opasek, gumu nebo lano. Ve stoji dej tuto nohu dopředu. Zadní nohu pokrč a přední nech nataženou. Nyní zvedni špičku předního chodidla ze země a předkloň se. Pomocí opasku přitáhni horní část chodidla, abys zvýšil protažení lýtka. Vydrž 10–20 sekund a opakuj s druhou nohou."
+    },
+    "fedb_standing_hip_circles": {
+      "source": {
+        "name": "Standing Hip Circles",
+        "description": "Begin standing on one leg, holding to a vertical support.\nRaise the unsupported knee to 90 degrees. This will be your starting position.\nOpen the hip as far as possible, attempting to make a big circle with your knee.\nPerform this movement slowly for a number of repetitions, and repeat on the other side."
+      },
+      "name": "Kroužení v kyčli ve stoji",
+      "description": "Postav se na jednu nohu a přidržuj se svislé opory. Zvedni koleno volné nohy do úhlu 90°. To je výchozí poloha. Otevři kyčel co nejvíc do strany a snaž se kolenem opsat velký kruh. Pohyb několikrát pomalu zopakuj a proveď i na druhé straně."
+    },
+    "fedb_standing_hip_flexors": {
+      "source": {
+        "name": "Standing Hip Flexors",
+        "description": "Stand up straight with the spine vertical, the left foot slightly in front of the right.\nBend both knees and lift the back heel off the floor as you press the right hip forward. You can't get a thorough, deep stretch in this position, however, because it's hard to relax the hip flexor and stand on it at the same time. Switch sides."
+      },
+      "name": "Protažení ohybačů kyčle ve stoji",
+      "description": "Stůj rovně s páteří svisle a levým chodidlem mírně před pravým. Pokrč obě kolena a zvedni zadní patu ze země, přitom posouvej pravou kyčel vpřed. Podle zdroje v této poloze nelze dosáhnout důkladného hlubokého protažení, protože je obtížné současně uvolnit sval ohýbající kyčel a na dané noze stát. Vyměň strany."
     }
   }
 }

@@ -306,6 +306,110 @@
       },
       "name": "Shyby nadhmatem",
       "description": "Uchop hrazdu předepsaným úchopem dlaněmi dopředu. Při širokém úchopu dej ruce dál od sebe, než je šířka ramen, při středním na šířku ramen a při úzkém blíž k sobě, než je šířka ramen.\nDrž hrazdu ve zvolené šířce oběma pažemi nataženými před sebou, zakloň trup asi o 30°, prohni se v bedrech a vypni hrudník. To je výchozí poloha.\nS výdechem stáhni ramena a nadloktí dolů a dozadu a přitáhni trup nahoru, až se hrazda dotkne horní části hrudníku. V této poloze se soustřeď na stažení zádových svalů. Při přesunu těla udržuj horní část trupu ve stejné poloze vůči zbytku těla, pohybuj jen pažemi. Předloktí mají pouze držet hrazdu.\nPo sekundě ve stažení začni nadechovat a pomalu spouštěj trup zpět do výchozí polohy, až budou paže zcela natažené a široké svaly zádové plně protažené.\nProveď předepsaný počet opakování."
+    },
+    "fedb_push_up_wide": {
+      "source": {
+        "name": "Push-Up Wide",
+        "description": "With your hands wide apart, support your body on your toes and hands in a plank position. Your elbows should be extended and your body straight. Do not allow your hips to sag. This will be your starting position.\nTo begin, allow the elbows to flex, lowering your chest to the floor as you inhale.\nUsing your pectoral muscles, press your upper body back up to the starting position by extending the elbows. Exhale as you perform this step.\nAfter pausing at the contracted position, repeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Široký klik",
+      "description": "Dej ruce daleko od sebe a opři se o ně a o špičky v poloze prkna. Lokty měj natažené a tělo rovné. Nenech boky klesnout. To je výchozí poloha.\nS nádechem pokrčuj lokty a spouštěj hrudník k podlaze.\nS výdechem zapoj prsní svaly a natažením loktů vytlač horní část těla zpět do výchozí polohy.\nPo pauze v poloze se staženými svaly opakuj pohyb v předepsaném počtu opakování."
+    },
+    "fedb_push_ups_close_triceps_position": {
+      "source": {
+        "name": "Push-Ups - Close Triceps Position",
+        "description": "Lie on the floor face down and place your hands closer than shoulder width for a close hand position. Make sure that you are holding your torso up at arms' length.\nLower yourself until your chest almost touches the floor as you inhale.\nUsing your triceps and some of your pectoral muscles, press your upper body back up to the starting position and squeeze your chest. Breathe out as you perform this step.\nAfter a second pause at the contracted position, repeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Úzké kliky na tricepsy",
+      "description": "Na podlaze v poloze obličejem dolů dej ruce blíž k sobě, než je šířka ramen. Drž trup nahoře na natažených pažích.\nS nádechem klesej, až se hrudníkem téměř dotkneš podlahy.\nS výdechem zapoj hlavně svaly na zadní straně paží (tricepsy) a částečně i prsní svaly, vytlač horní část těla zpět do výchozí polohy a stáhni prsní svaly.\nV poloze se staženými svaly se na sekundu zastav a proveď předepsaný počet opakování."
+    },
+    "fedb_push_ups_with_feet_elevated": {
+      "source": {
+        "name": "Push-Ups With Feet Elevated",
+        "description": "Lie on the floor face down and place your hands about 36 inches apart from each other holding your torso up at arms length.\nPlace your toes on top of a flat bench. This will allow your body to be elevated. Note: The higher the elevation of the flat bench, the higher the resistance of the exercise is.\nLower yourself until your chest almost touches the floor as you inhale.\nUsing your pectoral muscles, press your upper body back up to the starting position and squeeze your chest. Breathe out as you perform this step.\nAfter a second pause at the contracted position, repeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Kliky s nohama na vyvýšené lavici",
+      "description": "Na podlaze v poloze obličejem dolů dej ruce asi 91 cm (36 palců) od sebe a drž trup nahoře na natažených pažích.\nŠpičky polož na rovnou lavici, čímž tělo vyvýšíš. Podle zdroje odpor při cviku roste s výškou lavice.\nS nádechem klesej, až se hrudníkem téměř dotkneš podlahy.\nS výdechem pomocí prsních svalů vytlač horní část těla zpět do výchozí polohy a stáhni prsní svaly.\nV poloze se staženými svaly se na sekundu zastav a proveď předepsaný počet opakování."
+    },
+    "fedb_push_ups_with_feet_on_an_exercise_ball": {
+      "source": {
+        "name": "Push-Ups With Feet On An Exercise Ball",
+        "description": "Lie on the floor face down and place your hands about 36 inches apart from each other holding your torso up at arms length.\nPlace your toes on top of an exercise ball. This will allow your body to be elevated.\nLower yourself until your chest almost touches the floor as you inhale.\nUsing your pectoral muscles, press your upper body back up to the starting position and squeeze your chest. Breathe out as you perform this step.\nAfter a second pause at the contracted position, repeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Kliky s nohama na gymnastickém míči",
+      "description": "Na podlaze v poloze obličejem dolů dej ruce asi 91 cm (36 palců) od sebe a drž trup nahoře na natažených pažích.\nŠpičky polož na gymnastický míč, čímž tělo vyvýšíš.\nS nádechem klesej, až se hrudníkem téměř dotkneš podlahy.\nS výdechem pomocí prsních svalů vytlač horní část těla zpět do výchozí polohy a stáhni prsní svaly.\nV poloze se staženými svaly se na sekundu zastav a proveď předepsaný počet opakování."
+    },
+    "fedb_push_press": {
+      "source": {
+        "name": "Push Press",
+        "description": ""
+      },
+      "name": "Tlak s dopomocí nohou",
+      "description": ""
+    },
+    "fedb_push_press_behind_the_neck": {
+      "source": {
+        "name": "Push Press - Behind the Neck",
+        "description": "Standing with the weight racked on the back of the shoulders, begin with the dip. With your feet directly under your hips, flex the knees without moving the hips backward. Go down only slightly, and reverse direction as powerfully as possible. Drive through the heels create as much speed and force as possible, moving the bar in a vertical path.\nUsing the momentum generated, finish pressing the weight overhead be extending through the arms.\nReturn to the starting position, using your legs to absorb the impact."
+      },
+      "name": "Tlak zpoza hlavy s dopomocí nohou",
+      "description": "Ve stoji s činkou na zadní části ramen začni mírným podřepem. Chodidla měj přímo pod kyčlemi a pokrč kolena bez posunutí kyčlí dozadu. Klesni jen trochu a co nejsilněji obrať směr. Tlakem přes paty vyviň co největší rychlost a sílu a veď osu svisle.\nVyužij získaný švih a natažením paží dokonči tlak nad hlavu.\nVrať se do výchozí polohy a nohama ztlum náraz. Tlak zpoza hlavy i návrat zátěže na ramena vyžadují odbornou revizi."
+    },
+    "fedb_push_up_to_side_plank": {
+      "source": {
+        "name": "Push Up to Side Plank",
+        "description": "Get into pushup position on the toes with your hands just outside of shoulder width.\nPerform a pushup by allowing the elbows to flex. As you descend, keep your body straight.\nDo one pushup and as you come up, shift your weight on the left side of the body, twist to the side while bringing the right arm up towards the ceiling in a side plank.\nLower the arm back to the floor for another pushup and then twist to the other side.\nRepeat the series, alternating each side, for 10 or more reps."
+      },
+      "name": "Klik s přechodem do bočního prkna",
+      "description": "Zaujmi polohu pro klik s oporou o špičky a rukama o něco dál od sebe, než je šířka ramen.\nZačni klik pokrčením loktů. Při klesání drž tělo rovně.\nProveď jeden klik a při zvedání přenes váhu na levou stranu těla. Otoč se na bok a současně zvedni pravou paži ke stropu do bočního prkna.\nVrať ruku na podlahu, proveď další klik a pak se otoč na druhou stranu.\nTakto střídej strany a proveď 10 nebo více opakování."
+    },
+    "fedb_pushups": {
+      "source": {
+        "name": "Pushups",
+        "description": "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.\nNext, lower yourself downward until your chest almost touches the floor as you inhale.\nNow breathe out and press your upper body back up to the starting position while squeezing your chest.\nAfter a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+      },
+      "name": "Kliky",
+      "description": "Na podlaze v poloze obličejem dolů dej ruce asi 91 cm (36 palců) od sebe a drž trup nahoře na natažených pažích.\nS nádechem klesej, až se hrudníkem téměř dotkneš podlahy.\nS výdechem vytlač horní část těla zpět do výchozí polohy a současně stáhni prsní svaly.\nPo krátké pauze nahoře se staženými svaly se můžeš znovu začít spouštět a provést potřebný počet opakování."
+    },
+    "fedb_pushups_close_and_wide_hand_positions": {
+      "source": {
+        "name": "Pushups (Close and Wide Hand Positions)",
+        "description": "Lie on the floor face down and body straight with your toes on the floor and the hands wider than shoulder width for a wide hand position and closer than shoulder width for a close hand position. Make sure you are holding your torso up at arms length.\nLower yourself until your chest almost touches the floor as you inhale.\nUsing your pectoral muscles, press your upper body back up to the starting position and squeeze your chest. Breathe out as you perform this step.\nAfter a second pause at the contracted position, repeat the movement for the prescribed amount of repetitions."
+      },
+      "name": "Kliky s úzkým a širokým postavením rukou",
+      "description": "Na podlaze v poloze obličejem dolů drž tělo rovně a špičky opři o zem. Pro široký klik dej ruce dál od sebe, než je šířka ramen, pro úzký naopak blíž. Trup drž nahoře na natažených pažích.\nS nádechem klesej, až se hrudníkem téměř dotkneš podlahy.\nS výdechem pomocí prsních svalů vytlač horní část těla zpět do výchozí polohy a stáhni prsní svaly.\nV poloze se staženými svaly se na sekundu zastav a proveď předepsaný počet opakování."
+    },
+    "fedb_pyramid": {
+      "source": {
+        "name": "Pyramid",
+        "description": "Start off by rolling your torso forward onto the ball so your hips rest on top of the ball and become the highest point of your body.\nRest your hands and feet on the floor. Your arms and legs can be slightly bent or straight, depending on the size of the ball, your flexibility, and the length of your limbs. This also helps develop stabilizing strength in your torso and shoulders."
+      },
+      "name": "Pyramida na míči",
+      "description": "Převal se trupem dopředu na míč tak, aby kyčle spočívaly na jeho vrcholu a byly nejvyšším bodem těla.\nRuce a chodidla opři o podlahu. Paže i nohy mohou být mírně pokrčené nebo rovné podle velikosti míče, tvé ohebnosti a délky končetin. Cvik také pomáhá rozvíjet sílu potřebnou ke stabilizaci trupu a ramen."
+    },
+    "fedb_quad_stretch": {
+      "source": {
+        "name": "Quad Stretch",
+        "description": "Lay on your side. Loop a belt, rope, or band around your top foot. Flex the knee and extend your hip, attempting to touch your glutes with your foot, and holding the belt with your hands. This will be your starting position.\nWith the belt being held over the shoulder or overhead, gently pull to increase the stretch in the quadriceps. Hold for 10-20 seconds, and then switch sides."
+      },
+      "name": "Protažení přední strany stehna s páskem",
+      "description": "Lehni si na bok. Kolem chodidla horní nohy obtoč pásek, lano nebo gumu. Drž pásek oběma rukama, pokrč koleno a napřim kyčel. Pokus se chodidlem dotknout hýždí. To je výchozí poloha.\nDrž pásek přes rameno nebo nad hlavou a jemným zatažením zvyš protažení svalu na přední straně stehna (kvadricepsu). Vydrž 10–20 sekund a pak vystřídej strany."
+    },
+    "fedb_quadriceps_smr": {
+      "source": {
+        "name": "Quadriceps-SMR",
+        "description": "Lay facedown on the floor with your weight supported by your hands or forearms. Place a foam roll underneath one leg on the quadriceps, and keep the foot off of the ground. Make sure to relax the leg as much as possible. This will be your starting position.\nShifting as much weight onto the leg to be stretched as is tolerable, roll over the foam from above the knee to below the hip, holding points of tension for 10-30 seconds. Switch sides."
+      },
+      "name": "Automasáž přední strany stehna na válci",
+      "description": "Lehni si na podlahu obličejem dolů a opři se o ruce nebo předloktí. Pěnový válec dej pod přední stranu jednoho stehna (kvadriceps) a chodidlo drž nad zemí. Nohu co nejvíc uvolni. To je výchozí poloha.\nNa protahovanou nohu přenes tolik váhy, kolik sneseš, a přejížděj po válci od místa nad kolenem až pod kyčel. V místech napětí se zastav na 10–30 sekund. Vystřídej strany."
+    },
+    "fedb_quick_leap": {
+      "source": {
+        "name": "Quick Leap",
+        "description": "You will need a box for this exercise.\nBegin facing the box standing 1-2 feet from its edge.\nBy utilizing your hips, hop onto the box, landing on both legs. Ensure that you land with your legs bent and your feet flat.\nImmediately upon landing, fully extend through the entire body and swing your arms overhead to explode off of the box. Use your legs to absorb the impact of landing."
+      },
+      "name": "Rychlý výskok s odrazem z bedny",
+      "description": "Potřebuješ bednu.\nPostav se čelem k ní asi 30–60 cm (1–2 stopy) od jejího okraje.\nZapoj kyčle, vyskoč na bednu a dopadni na obě nohy. Při dopadu měj nohy pokrčené a chodidla celou plochou na bedně.\nIhned po dopadu se celým tělem zcela napřim a švihni pažemi nad hlavu, aby ses prudce odrazil z bedny. Dopad ztlum nohama."
     }
   }
 }
