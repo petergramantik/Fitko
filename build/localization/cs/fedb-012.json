@@ -1,0 +1,63 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "fedb_hip_circles_prone": {
+      "source": {
+        "name": "Hip Circles (prone)",
+        "description": "Position yourself on your hands and knees on the ground. Maintaining good posture, raise one bent knee off of the ground. This will be your starting position.\nKeeping the knee in a bent position, rotate the femur in an arc, attempting to make a big circle with your knee.\nPerform this slowly for a number of repetitions, and repeat on the other side."
+      },
+      "name": "Kroužení v kyčli čelem k zemi",
+      "description": "Na zemi se opři o ruce a kolena. Drž tělo ve správném postavení a zvedni jedno pokrčené koleno od země. Z této výchozí polohy nech koleno pokrčené a pohybuj stehnem v oblouku. Snaž se kolenem opsat velký kruh. Proveď pomalu několik opakování a vystřídej strany."
+    },
+    "fedb_hip_extension_with_bands": {
+      "source": {
+        "name": "Hip Extension with Bands",
+        "description": "Secure one end of the band to the lower portion of a post and attach the other to one ankle.\nFacing the attachment point of the band, hold on to the column to stabilize yourself.\nKeeping your head and your chest up, move the resisted leg back as far as you can while keeping the knee straight.\nReturn the leg to the starting position."
+      },
+      "name": "Zanožování s odporovou gumou",
+      "description": "Jeden konec gumy upevni ke spodní části sloupku a druhý k jednomu kotníku. Postav se čelem k místu uchycení gumy a pro stabilitu se přidrž sloupku. Drž hlavu a hrudník vzhůru a nohu s gumou posuň proti odporu co nejdál dozadu. Koleno přitom nech natažené. Vrať nohu do výchozí polohy."
+    },
+    "fedb_hip_flexion_with_band": {
+      "source": {
+        "name": "Hip Flexion with Band",
+        "description": "Secure one end of the band to the lower portion of a post and attach the other to one ankle.\nFace away from the attachment point of the band.\nKeeping your head and your chest up, raise your knee up to 90 degrees and pause.\nReturn the leg to the starting position."
+      },
+      "name": "Přednožování s pokrčeným kolenem proti odporu gumy",
+      "description": "Jeden konec gumy upevni ke spodní části sloupku a druhý k jednomu kotníku. Postav se zády k místu uchycení gumy. Drž hlavu a hrudník vzhůru, zvedni koleno do úhlu 90° a zastav se. Zdroj neupřesňuje, kde tento úhel měřit, což vyžaduje odbornou revizi. Vrať nohu do výchozí polohy."
+    },
+    "fedb_hip_lift_with_band": {
+      "source": {
+        "name": "Hip Lift with Band",
+        "description": "After choosing a suitable band, lay down in the middle of the rack, after securing the band on either side of you. If your rack doesn't have pegs, the band can be secured using heavy dumbbells or similar objects, just ensure they won't move.\nAdjust your position so that the band is directly over your hips. Bend your knees and place your feet flat on the floor. Your hands can be on the floor or holding the band in position.\nKeeping your shoulders on the ground, drive through your heels to raise your hips, pushing into the band as high as you can.\nPause at the top of the motion, and return to the starting position."
+      },
+      "name": "Zvedání pánve s odporovou gumou",
+      "description": "Vyber vhodnou gumu, upevni ji po obou stranách a lehni si doprostřed stojanu. Pokud stojan nemá kolíky, podle zdroje můžeš gumu upevnit k těžkým jednoručkám nebo podobným předmětům. Ujisti se, že se nepohnou. Takové kotvení vyžaduje odbornou kontrolu bezpečnosti. Uprav svou polohu tak, aby guma vedla přímo přes kyčle. Pokrč kolena a polož celá chodidla na zem. Ruce můžeš položit na zem nebo jimi držet gumu na místě. Nech ramena na zemi, zatlač přes paty a zvedej pánev proti gumě co nejvýš. Nahoře se zastav a vrať se do výchozí polohy."
+    },
+    "fedb_hug_a_ball": {
+      "source": {
+        "name": "Hug A Ball",
+        "description": "Seat yourself on the floor.\nStraddle an exercise ball between both legs and lower your hips down toward the floor.\nHug your arms around the ball to support your body. Adjust your legs so that your feet are flat on the floor and your knees line up over your ankles. Keep a good grip on the ball so it doesn't roll away from you and send you back onto your buttocks."
+      },
+      "name": "Objetí gymnastického míče",
+      "description": "Posaď se na podlahu. Obkroč gymnastický míč a spusť boky směrem k podlaze. Zdroj neupřesňuje přechod ze sedu na zemi do této polohy, který vyžaduje odbornou revizi. Obejmi míč pažemi, aby ses o něj mohl opřít. Uprav polohu nohou tak, aby celá chodidla spočívala na podlaze a kolena byla nad kotníky. Drž míč pevně, aby ti neujel a nespadl jsi zpět na hýždě."
+    },
+    "fedb_hug_knees_to_chest": {
+      "source": {
+        "name": "Hug Knees To Chest",
+        "description": "Lie down on your back and pull both knees up to your chest.\nHold your arms under the knees, not over (that would put to much pressure on your knee joints).\nSlowly pull the knees toward your shoulders. This also stretches your buttocks muscles."
+      },
+      "name": "Přitažení obou kolen k hrudníku",
+      "description": "Lehni si na záda a přitáhni obě kolena k hrudníku. Paže drž pod koleny, ne přes ně. Podle zdroje by držení přes kolena vyvíjelo příliš velký tlak na kolenní klouby. Pomalu přitahuj kolena k ramenům. Tím protahuješ i hýžďové svaly."
+    },
+    "fedb_hurdle_hops": {
+      "source": {
+        "name": "Hurdle Hops",
+        "description": "Set up a row of hurdles or other small barriers, placing them a few feet apart.\nStand in front of the first hurdle with your feet shoulder width apart. This will be your starting position.\nBegin by jumping with both feet over the first hurdle, swinging both arms as you jump.\nAbsorb the impact of landing by bending the knees, rebounding out of the first leap by jumping over the next hurdle. Continue until you have jumped over all of the hurdles."
+      },
+      "name": "Přeskoky překážek snožmo",
+      "description": "Rozestav do řady překážky nebo jiné nízké zábrany s rozestupy řádově metr (několik stop). Postav se před první překážku s chodidly na šířku ramen. Z této výchozí polohy přeskoč první překážku snožmo a pomoz si švihem obou paží. Pokrčením kolen ztlum dopad a hned se odraz k přeskoku další překážky. Pokračuj, dokud nepřeskočíš všechny překážky."
+    }
+  }
+}

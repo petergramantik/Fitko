@@ -354,6 +354,62 @@
       },
       "name": "Lopatkové shyby",
       "description": "Uchop hrazdu nadhmatem. Z visu se bez pomoci paží zvedni o několik centimetrů (několik palců). Stáhni přitom ramena dolů opačným pohybem, než když jimi krčíš. Na konci pohybu zastav a před dalším opakováním se pomalu vrať do výchozí polohy."
+    },
+    "fedb_scissor_kick": {
+      "source": {
+        "name": "Scissor Kick",
+        "description": "To begin, lie down with your back pressed against the floor or on an exercise mat (optional). Your arms should be fully extended to the sides with your palms facing down. Note: The arms should be stationary the entire time.\nWith a slight bend at the knees, lift your legs up so that your heels are about 6 inches off the ground. This is the starting position.\nNow lift your left leg up to about a 45 degree angle while your right leg is lowered until the heel is about 2-3 inches from the ground.\nSwitch movements by raising your right leg up and lowering your left leg. Remember to breathe while performing this exercise.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Nůžky nohama vleže",
+      "description": "Lehni si zády pevně na zem nebo volitelně na cvičební podložku. Paže úplně natáhni do stran dlaněmi dolů a po celou dobu je nech nehybné. S mírně pokrčenými koleny zvedni nohy patami asi 15 cm (6 palců) nad zem. To je výchozí poloha. Zvedni levou nohu přibližně do úhlu 45° a současně spouštěj pravou, až bude pata asi 5–8 cm (2–3 palce) nad zemí. Pohyb vystřídej, pravou nohu zvedni a levou spusť. Při cvičení nezapomínej dýchat. Proveď doporučený počet opakování."
+    },
+    "fedb_scissors_jump": {
+      "source": {
+        "name": "Scissors Jump",
+        "description": "Assume a lunge stance position with one foot forward with the knee bent, and the rear knee nearly touching the ground.\nEnsure that the front knee is over the midline of the foot. Extending through both legs, jump as high as possible, swinging your arms to gain lift.\nAs you jump as high as you can, switch the position of your legs, moving your front leg to the back and the rear leg to the front.\nAs you land, absorb the impact through the legs by adopting the lunge position, and repeat."
+      },
+      "name": "Výskoky s výměnou nohou ve výpadu",
+      "description": "Zaujmi polohu výpadu s jednou nohou vpředu pokrčenou v koleni a zadním kolenem téměř na zemi. Přední koleno drž nad středem chodidla. Napnutím obou nohou vyskoč co nejvýš a pomoz si švihem paží. Při co nejvyšším výskoku vyměň polohu nohou, přední přesuň dozadu a zadní dopředu. Dopad ztlum nohama přechodem do výpadu a opakuj."
+    },
+    "fedb_seated_band_hamstring_curl": {
+      "source": {
+        "name": "Seated Band Hamstring Curl",
+        "description": "Secure a band close to the ground and place a bench a couple feet away from it.\nSeat yourself on the bench and secure the band behind your ankles, beginning with your legs straight. This will be your starting position.\nFlex the knees, bringing your feet towards the bench. You may need to lean back slightly to keep your feet from striking the floor.\nPause at the completion of the movement, and then slowly return to the starting position."
+      },
+      "name": "Zakopávání vsedě s gumou",
+      "description": "Upevni gumu blízko země a asi 60 cm (2 stopy) od ní postav lavici. Posaď se na lavici a zajisti gumu zezadu za kotníky. Začni s nataženýma nohama. To je výchozí poloha. Pokrč kolena a přitáhni chodidla k lavici. Možná se budeš muset mírně zaklonit, aby chodidla nenarazila do země. Na konci pohybu zastav a pak se pomalu vrať do výchozí polohy."
+    },
+    "fedb_seated_barbell_military_press": {
+      "source": {
+        "name": "Seated Barbell Military Press",
+        "description": "Sit on a Military Press Bench with a bar behind your head and either have a spotter give you the bar (better on the rotator cuff this way) or pick it up yourself carefully with a pronated grip (palms facing forward). Tip: Your grip should be wider than shoulder width and it should create a 90-degree angle between the forearm and the upper arm as the barbell goes down.\nOnce you pick up the barbell with the correct grip length, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.\nLower the bar down to the collarbone slowly as you inhale.\nLift the bar back up to the starting position as you exhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Vojenský tlak s velkou činkou vsedě",
+      "description": "Posaď se na lavici pro tlaky nad hlavu s osou za hlavou. Nech si ji podat od pomocníka, což je podle zdroje šetrnější pro svaly stabilizující rameno (rotátorovou manžetu), nebo ji opatrně zvedni sám nadhmatem dlaněmi vpřed. Uchop ji šířeji než na šířku ramen tak, aby při spouštění předloktí a nadloktí svírala úhel 90°. Po uchopení ve správné šířce zdroj žádá zvednout osu na propnutých pažích nad hlavu a zároveň ji ve výchozí poloze držet přibližně ve výši ramen mírně před hlavou. Tento rozpor i tvrzení o šetrnosti vyžadují odbornou revizi. S nádechem pomalu spusť osu ke klíční kosti. S výdechem ji zvedni zpět do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_barbell_twist": {
+      "source": {
+        "name": "Seated Barbell Twist",
+        "description": "Start out by sitting at the end of a flat bench with a barbell placed on top of your thighs. Your feet should be shoulder width apart from each other.\nGrip the bar with your palms facing down and make sure your hands are wider than shoulder width apart from each other. Begin to lift the barbell up over your head until your arms are fully extended.\nNow lower the barbell behind your head until it is resting along the base of your neck. This is the starting position.\nWhile keeping your feet and head stationary, move your waist from side to side so that your oblique muscles feel the contraction. Only move from side to side as far as your waist will allow you to go. Stretching or moving too far can cause an injury to occur. Tip: Use a slow and controlled motion.\nRemember to breathe out while twisting your body to the side and in when moving back to the starting position.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Otáčení trupu s velkou činkou vsedě",
+      "description": "Posaď se na konec rovné lavice s činkou na stehnech a chodidly na šířku ramen. Uchop osu dlaněmi dolů šířeji než na šířku ramen. Zvedni činku nad hlavu až do úplného natažení paží. Podle zdroje ji pak spusť za hlavu až ke kořeni krku, kde má spočívat. Tuto výchozí polohu je nutné odborně ověřit. S nehybnými chodidly a hlavou se otáčej v pase ze strany na stranu tak, abys cítil stažení šikmých břišních svalů. Otáčej se jen v rozsahu, který ti pas dovolí. Přílišné protažení nebo pohyb za tuto mez může způsobit zranění. Cvič pomalu a kontrolovaně. Při otočení do strany vydechuj a při návratu do výchozí polohy se nadechuj. Proveď doporučený počet opakování."
+    },
+    "fedb_seated_bent_over_one_arm_dumbbell_triceps_extension": {
+      "source": {
+        "name": "Seated Bent-Over One-Arm Dumbbell Triceps Extension",
+        "description": "Sit down at the end of a flat bench with a dumbbell in one arm using a neutral grip (palms of the hand facing you).\nBend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Make sure that you keep the head up.\nThe upper arm with the dumbbell should be close to the torso and aligned with it (lifted up until it is parallel to the floor while the forearms are pointing towards the floor as the hands hold the weights). Tip: There should be a 90-degree angle between the forearms and the upper arm. This is your starting position.\nKeeping the upper arm stationary, use the triceps to lift the weight as you exhale until the forearm is parallel to the floor and the whole arm is extended. Like many other arm exercises, only the forearm moves.\nAfter a second contraction at the top, slowly lower the dumbbell back to the starting position as you inhale.\nRepeat the movement for the prescribed amount of repetitions.\nSwitch arms and repeat the exercise."
+      },
+      "name": "Tricepsové zapažování s jednoručkou v předklonu vsedě jednou paží",
+      "description": "Posaď se na konec rovné lavice s jednoručkou v jedné ruce, dlaní k sobě (neutrální úchop). Mírně pokrč kolena a předkloň se v pase s rovnými zády téměř rovnoběžně se zemí. Hlavu drž nahoře. Nadloktí cvičící paže drž u trupu v jeho linii, zvednuté rovnoběžně se zemí. Předloktí s činkou směřuje k zemi a svírá s nadloktím úhel 90°. To je výchozí poloha. S nehybným nadloktím zvedej činku pomocí tricepsu s výdechem, až bude předloktí rovnoběžně se zemí a celá paže natažená. Jako u mnoha dalších cviků na paže se pohybuje jen předloktí. Nahoře na sekundu zatni sval a s nádechem pomalu spusť činku do výchozí polohy. Proveď předepsaný počet opakování. Vystřídej paže a cvik zopakuj."
+    },
+    "fedb_seated_bent_over_rear_delt_raise": {
+      "source": {
+        "name": "Seated Bent-Over Rear Delt Raise",
+        "description": "Place a couple of dumbbells looking forward in front of a flat bench.\nSit on the end of the bench with your legs together and the dumbbells behind your calves.\nBend at the waist while keeping the back straight in order to pick up the dumbbells. The palms of your hands should be facing each other as you pick them. This will be your starting position.\nKeeping your torso forward and stationary, and the arms slightly bent at the elbows, lift the dumbbells straight to the side until both arms are parallel to the floor. Exhale as you lift the weights. (Note: avoid swinging the torso or bringing the arms back as opposed to the side.)\nAfter a one second contraction at the top, slowly lower the dumbbells back to the starting position.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Upažování v předklonu vsedě na zadní část ramen",
+      "description": "Před rovnou lavici polož dvě jednoručky směřující dopředu. Posaď se na konec lavice s nohama u sebe a činkami za lýtky. S rovnými zády se předkloň v pase a zvedni činky dlaněmi proti sobě. To je výchozí poloha. Drž trup nehybně v předklonu a lokty mírně pokrčené. S výdechem zvedej činky přímo do stran, až budou obě paže rovnoběžně se zemí. Nehoupej trupem a neveď paže dozadu místo do stran. Nahoře na sekundu zatni svaly a pak činky pomalu spusť do výchozí polohy. Proveď doporučený počet opakování."
     }
   }
 }

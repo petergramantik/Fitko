@@ -74,6 +74,70 @@
       },
       "name": "Tricepsové natahování paží vleže na spodní kladce",
       "description": "Zvol zátěž a lehni si na záda na lavičku stroje pro přítahy vsedě s připojeným lanovým nástavcem. Hlavou směřuj k nástavci. Uchop konce lana zvenku dlaněmi proti sobě (neutrálním úchopem). Pokrč lokty do 90° a nadloktí drž kolmo k trupu (90°). Lokty drž u sebe, nadloktí směřují ke stropu a předloktí ke kladce za hlavou. To je výchozí poloha. S výdechem natahuj paže v loktech, až budou předloktí svisle a paže rovné. Nadloktí a lokty zůstanou na místě, pohybují se jen předloktí. Na sekundu silně zatni svaly na zadní straně paží (tricepsy). S nádechem se pomalu vrať do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_low_pulley_row_to_neck": {
+      "source": {
+        "name": "Low Pulley Row To Neck",
+        "description": "Sit on a low pulley row machine with a rope attachment.\nGrab the ends of the rope using a palms-down grip and sit with your back straight and your knees slightly bent. Tip: Keep your back almost completely vertical and your arms fully extended in front of you. This will be your starting position.\nWhile keeping your torso stationary, lift your elbows and start bending them as you pull the rope towards your neck while exhaling. Throughout the movement your upper arms should remain parallel to the floor. Tip: Continue this motion until your hands are almost next to your ears (the forearms will not be parallel to the floor at the end of the movement as they will be angled a bit upwards) and your elbows are out away from your sides.\nAfter holding for a second or so at the contracted position, come back slowly to the starting position as you inhale. Tip: Again, during no part of the movement should the torso move.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Přítahy spodní kladky ke krku",
+      "description": "Sedni si ke spodní kladce s lanovým nástavcem. Uchop konce lana dlaněmi dolů a seď s rovnými zády a lehce pokrčenými koleny. Záda drž téměř svisle a paže zcela natáhni před sebe. To je výchozí poloha. Trup drž v klidu, zvedni lokty a začni je ohýbat, zatímco s výdechem přitahuješ lano ke krku. Nadloktí drž po celou dobu rovnoběžně se zemí. Pokračuj, až budou ruce skoro u uší a lokty od těla. Předloktí budou na konci směřovat mírně vzhůru místo vodorovně. Ve stažení vydrž asi sekundu a s nádechem se pomalu vrať do výchozí polohy. Trupem v žádné fázi nehýbej. Proveď doporučený počet opakování."
+    },
+    "fedb_lower_back_smr": {
+      "source": {
+        "name": "Lower Back-SMR",
+        "description": "In a seated position, place a foam roll under your lower back. Cross your arms in front of you and protract your shoulders. This will be your starting position.\nRaise your hips off of the floor and lean back, keeping your weight on your lower back. Now shift your weight slightly to one side, keeping your weight off of the spine and on the muscles to the side of it. Roll over your lower back, holding points of tension for 10-30 seconds. Repeat on the other side."
+      },
+      "name": "Uvolnění beder na válci",
+      "description": "Vsedě si pod bedra dej pěnový válec. Překřiž paže před sebou a vysuň ramena vpřed. To je výchozí poloha. Zvedni pánev ze země a zakloň se s vahou na bedrech. Přenes váhu lehce na jednu stranu, aby spočívala na svalech vedle páteře a mimo samotnou páteř. Přejížděj bedry po válci a na místech napětí vydrž 10–30 sekund. Opakuj na druhou stranu. Zatížení beder na válci podle zdroje vyžaduje odbornou revizi."
+    },
+    "fedb_lower_back_curl": {
+      "source": {
+        "name": "Lower Back Curl",
+        "description": "Lie on your stomach with your arms out to your sides. This will be your starting position.\nUsing your lower back muscles, extend your spine lifting your chest off of the ground. Do not use your arms to push yourself up. Keep your head up during the movement. Repeat for 10-20 repetitions."
+      },
+      "name": "Zvedání hrudníku vleže na břiše",
+      "description": "Lehni si na břicho s pažemi do stran. To je výchozí poloha. Pomocí svalů beder prohni páteř dozadu a zvedni hrudník ze země. Neodtlačuj se pažemi. Během pohybu drž hlavu vzhůru. Proveď 10–20 opakování."
+    },
+    "fedb_lunge_pass_through": {
+      "source": {
+        "name": "Lunge Pass Through",
+        "description": "Stand with your torso upright holding a kettlebell in your right hand. This will be your starting position.\nStep forward with your left foot and lower your upper body down by flexing the hip and the knee, keeping the torso upright. Lower your back knee until it nearly touches the ground.\nAs you lunge, pass the kettlebell under your front leg to your opposite hand.\nPressing through the heel of your foot, return to the starting position.\nRepeat the movement for the recommended amount of repetitions, alternating legs."
+      },
+      "name": "Výpad s předáním kettlebellu pod nohou",
+      "description": "Postav se se vzpřímeným trupem a kettlebellem v pravé ruce. To je výchozí poloha. Vykroč levou nohou vpřed a pokrčením v kyčli a koleni spusť vzpřímený trup dolů. Zadní koleno spusť téměř k zemi. Během výpadu předej kettlebell pod přední nohou do druhé ruky. Tlakem přes patu se vrať do výchozí polohy. Proveď doporučený počet opakování a střídej nohy."
+    },
+    "fedb_lunge_sprint": {
+      "source": {
+        "name": "Lunge Sprint",
+        "description": "Adjust a bar in a Smith machine to an appropriate height. Position yourself under the bar, racking it across the back of your shoulders. Unrack the bar, and then split your feet, moving one foot forward and one foot back. This will be your starting position.\nLower your back knee nearly to the ground, flexing the knees and lowering your hips as you do so.\nAt the bottom of the descent, immediately reverse direction. Explosively drive through the heel of your front foot with light pressure from your back foot. Jump up and reverse the position of your legs.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Výpady s přeskokem v multipressu",
+      "description": "Nastav osu multipressu do vhodné výšky. Postav se pod ni a ulož ji na zadní stranu ramen. Odjisti osu a dej jednu nohu vpřed a druhou vzad. To je výchozí poloha. Pokrč kolena a spouštěj pánev, až bude zadní koleno téměř na zemi. Dole hned obrať směr. Prudce zatlač patou přední nohy a lehce se odraz zadní nohou. Vyskoč a vyměň polohu nohou. Proveď doporučený počet opakování. Přeskok s vedenou osou na ramenou vyžaduje odborné posouzení bezpečnosti."
+    },
+    "fedb_lying_bent_leg_groin": {
+      "source": {
+        "name": "Lying Bent Leg Groin",
+        "description": "Lie on your back with your knees bent and the soles of the feet pressed together. Have your partner hold your knees. This will be your starting position.\nAttempt to squeeze your knees together, while your partner prevents any movement from occurring.\nAfter 10-20 seconds, relax your muscles as your partner gently pushes your knees towards the floor. Be sure to inform your helper when the stretch is adequate to prevent injury or overstretching."
+      },
+      "name": "Protažení třísel vleže s pokrčenými koleny",
+      "description": "Lehni si na záda s pokrčenými koleny a chodidly přitisknutými k sobě. Partner ti přidrží kolena. To je výchozí poloha. Snaž se stisknout kolena k sobě, zatímco partner zabrání jakémukoli pohybu. Po 10–20 sekundách uvolni svaly a partner ti jemně zatlačí kolena k zemi. Jakmile je protažení dostatečné, určitě mu to řekni, aby nedošlo ke zranění nebo nadměrnému protažení."
+    },
+    "fedb_lying_cable_curl": {
+      "source": {
+        "name": "Lying Cable Curl",
+        "description": "Grab a straight bar or E-Z bar attachment that is attached to the low pulley with both hands, using an underhand (palms facing up) shoulder-width grip.\nLie flat on your back on top of an exercise mat in front of the weight stack with your feet flat against the frame of the pulley machine and your legs straight.\nWith your arms extended and your elbows close to your body slightly bend your arms. This will be your starting position.\nWhile keeping your upper arms stationary and the elbows close to your body, curl the bar up slowly toward your chest as you breathe out and you squeeze the biceps.\nAfter a second squeeze at the top of the movement, slowly return to the starting position.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsový zdvih vleže na spodní kladce",
+      "description": "Uchop oběma rukama rovnou nebo lomenou tyč EZ připojenou ke spodní kladce. Použij podhmat (dlaně vzhůru) na šířku ramen. Lehni si na záda na podložku před sloupec závaží, celá chodidla opři o rám stroje a nohy natáhni. Natažené paže s lokty u těla lehce pokrč. To je výchozí poloha. Nadloktí drž v klidu a lokty u těla. S výdechem pomalu ohýbej paže, přitahuj tyč k hrudníku a zatínej svaly na přední straně paží (bicepsy). Nahoře vydrž sekundu ve stažení a pomalu se vrať do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_lying_cambered_barbell_row": {
+      "source": {
+        "name": "Lying Cambered Barbell Row",
+        "description": "Place a cambered bar underneath an exercise bench.\nLie face down on the exercise bench and grab the bar using a palms down (pronated grip) that is wider than shoulder width. This will be your starting position.\nAs you exhale row the bar up as you keep the elbows close to your body to either your chest, in order to target the upper mid back, or to your stomach if targeting the lats is your goal.\nAfter a second hold at the top, lower back down to the starting position slowly as you inhale."
+      },
+      "name": "Přítahy prohnuté osy vleže na lavičce",
+      "description": "Pod lavičku polož prohnutou osu. Lehni si na lavičku obličejem dolů a uchop osu nadhmatem (dlaně dolů) šířeji než na šířku ramen. To je výchozí poloha. S výdechem přitáhni osu vzhůru s lokty u těla. Pro zaměření na horní část středu zad ji táhni k hrudníku, pro široké svaly zádové k břichu. Nahoře sekundu vydrž a s nádechem ji pomalu spusť do výchozí polohy."
     }
   }
 }
