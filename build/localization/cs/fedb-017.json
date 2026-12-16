@@ -1,0 +1,295 @@
+{
+  "locale": "cs",
+  "sourceLibrary": "fitko-catalog",
+  "sourceVersion": "0.1.0",
+  "entries": {
+    "fedb_rack_delivery": {
+      "source": {
+        "name": "Rack Delivery",
+        "description": "This drill teaches the delivery of the barbell to the rack position on the shoulders. Begin holding a bar in the scarecrow position, with the upper arms parallel to the floor, and the forearms hanging down. Use a hook grip, with your fingers wrapped over your thumbs.\nBegin by rotating the elbows around the bar, delivering the bar to the shoulders. As your elbows come forward, relax your grip. The shoulders should be protracted, providing a shelf for the bar, which should lightly contact the throat.\nIt is important that the bar stay close to the body at all times, as with a heavier load any distance will result in an unwanted collision. As the movement becomes smoother, speed and load can be increased before progressing further."
+      },
+      "name": "Nácvik přemístění osy na ramena",
+      "description": "Nauč se dostat činku do přední polohy na ramenou. Začni s osou v poloze strašáka, nadloktí rovnoběžně s podlahou, předloktí svěšená. Použij zámkový úchop, při němž prsty překrývají palce. Protoč lokty kolem osy a přenes ji na ramena. Jak lokty míří vpřed, povol úchop. Vysuň ramena dopředu, aby vytvořila oporu pro osu. Podle zdroje se má osa lehce dotýkat hrdla, což vyžaduje odborné posouzení. Drž ji stále blízko těla, protože při větší zátěži by odstup vedl k nežádoucímu nárazu. Jakmile bude pohyb plynulejší, můžeš před dalším postupem zvýšit rychlost a zátěž."
+    },
+    "fedb_rack_pull_with_bands": {
+      "source": {
+        "name": "Rack Pull with Bands",
+        "description": "Set up in a power rack with the bar on the pins. The pins should be set to the desired point; just below the knees, just above, or in the mid thigh position. Attach bands to the base of the rack, or secure them with dumbbells. Attach the other end to the bar. You may need to choke the bands to provide tension.\nPosition yourself against the bar in proper deadlifting position. Your feet should be under your hips, your grip shoulder width, back arched, and hips back to engage the hamstrings. Since the weight is typically heavy, you may use a mixed grip, a hook grip, or use straps to aid in holding the weight.\nWith your head looking forward, extend through the hips and knees, pulling the weight up and back until lockout. Be sure to pull your shoulders back as you complete the movement. Return the weight to the pins and repeat."
+      },
+      "name": "Částečný mrtvý tah ze zarážek proti gumám",
+      "description": "Ve stojanu polož osu na zarážky nastavené podle potřeby těsně pod kolena, těsně nad ně nebo doprostřed stehen. Gumy připevni ke spodku stojanu nebo je zajisti jednoručkami. Druhé konce připevni k ose. Pro napnutí možná budeš muset gumy provléknout smyčkou. Zaujmi u osy postoj pro mrtvý tah. Chodidla měj pod kyčlemi, úchop na šířku ramen, záda prohnutá a boky vzadu, aby se zapojily svaly zadní strany stehen (hamstringy). Kvůli obvykle vysoké zátěži si můžeš pomoci střídavým či zámkovým úchopem nebo trhačkami. Dívej se vpřed, napřimuj se v kyčlích a kolenou a táhni činku vzhůru a dozadu až do úplného narovnání. Na závěr stáhni ramena dozadu. Vrať činku na zarážky a opakuj. Upevnění gum a míru prohnutí zad je třeba odborně ověřit."
+    },
+    "fedb_rack_pulls": {
+      "source": {
+        "name": "Rack Pulls",
+        "description": "Set up in a power rack with the bar on the pins. The pins should be set to the desired point; just below the knees, just above, or in the mid thigh position. Position yourself against the bar in proper deadlifting position. Your feet should be under your hips, your grip shoulder width, back arched, and hips back to engage the hamstrings. Since the weight is typically heavy, you may use a mixed grip, a hook grip, or use straps to aid in holding the weight.\nWith your head looking forward, extend through the hips and knees, pulling the weight up and back until lockout. Be sure to pull your shoulders back as you complete the movement.\nReturn the weight to the pins and repeat."
+      },
+      "name": "Částečný mrtvý tah ze zarážek",
+      "description": "Ve stojanu polož osu na zarážky nastavené podle potřeby těsně pod kolena, těsně nad ně nebo doprostřed stehen. Zaujmi u osy postoj pro mrtvý tah. Chodidla měj pod kyčlemi, úchop na šířku ramen, záda prohnutá a boky vzadu, aby se zapojily svaly zadní strany stehen (hamstringy). Kvůli obvykle vysoké zátěži si můžeš pomoci střídavým či zámkovým úchopem nebo trhačkami. Dívej se vpřed, napřimuj se v kyčlích a kolenou a táhni činku vzhůru a dozadu až do úplného narovnání. Na závěr stáhni ramena dozadu. Vrať činku na zarážky a opakuj. Míru prohnutí zad je třeba odborně ověřit."
+    },
+    "fedb_rear_leg_raises": {
+      "source": {
+        "name": "Rear Leg Raises",
+        "description": "Place yourself on your hands knees on an exercise mat. Your head should be looking forward and the bend of the knees should create a 90-degree angle between the hamstrings and the calves. This will be your starting position.\nExtend one leg up and behind you. The knee and hip should both extend. Repeat for 5-10 repetitions, and then switch sides."
+      },
+      "name": "Zanožování v kleku na čtyřech",
+      "description": "Na podložce se opři o ruce a kolena. Dívej se dopředu a pokrč kolena tak, aby zadní strana stehen svírala s lýtky úhel 90°. To je výchozí poloha. Natáhni jednu nohu vzhůru za sebe, narovnej ji v koleni i kyčli. Proveď 5–10 opakování a vystřídej strany."
+    },
+    "fedb_recumbent_bike": {
+      "source": {
+        "name": "Recumbent Bike",
+        "description": "To begin, seat yourself on the bike and adjust the seat to your height.\nSelect the desired option from the menu. You may have to start pedaling to turn it on. You can use the manual setting, or you can select a program to use. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. The level of resistance can be changed throughout the workout. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity.\nRecumbent bikes offer convenience, cardiovascular benefits, and have less impact than other activities. A 150 lb person will burn about 230 calories cycling at a moderate rate for 30 minutes, compared to 450 calories or more running."
+      },
+      "name": "Rotoped s opěrkou zad",
+      "description": "Posaď se na rotoped a nastav sedadlo podle své výšky. V nabídce vyber požadovanou možnost. K zapnutí možná bude třeba začít šlapat. Můžeš využít ruční nastavení nebo vybrat program. Obvykle lze zadat věk a hmotnost pro odhad spálených kalorií. Odpor můžeš měnit po celý trénink. Pomocí rukojetí můžeš sledovat tep a udržovat vhodnou intenzitu. Podle zdroje je tento rotoped pohodlný, prospívá srdci a cévám a přináší méně otřesů než jiné aktivity. U člověka o hmotnosti 68 kg (150 lb) zdroj odhaduje za 30 minut jízdy středním tempem asi 230 kcal oproti 450 kcal či více při běhu."
+    },
+    "fedb_return_push_from_stance": {
+      "source": {
+        "name": "Return Push from Stance",
+        "description": "You will need a partner for this drill.\nBegin in an athletic 2 or 3 point stance.\nAt the signal, move into a position to receive the pass from your partner.\nCatch the medicine ball with both hands and immediately throw it back to your partner.\nYou can modify this drill by running different routes."
+      },
+      "name": "Vrácení přihrávky medicinbalem ze sportovního postoje",
+      "description": "Potřebuješ partnera. Začni ve sportovním postoji se dvěma nebo třemi body opory. Na signál se přesuň do polohy pro příjem partnerovy přihrávky. Chyť medicinbal oběma rukama a okamžitě ho hoď zpět partnerovi. Cvik můžeš obměnit během po různých trasách."
+    },
+    "fedb_reverse_band_bench_press": {
+      "source": {
+        "name": "Reverse Band Bench Press",
+        "description": "Position a bench inside a power rack, with the bar set to the correct height. Begin by anchoring bands either to band pegs or to the top of the rack. Ensure that you will be position properly under the bands. Attach the other end to the barbell.\nLie on the bench, tuck your feet underneath you and arch your back. Using the bar to help support your weight, lift your shoulder off the bench and retract them, squeezing the shoulder blades together. Use your feet to drive your traps into the bench. Maintain this tight body position throughout the movement. However wide your grip, it should cover the ring on the bar.\nPull the bar out of the rack without protracting your shoulders. Focus on squeezing the bar and trying to pull it apart. Lower the bar to your lower chest or upper stomach. The bar, wrist, and elbow should stay in line at all times.\nPause when the barbell touches your torso, and then drive the bar up with as much force as possible. The elbows should be tucked in until lockout."
+      },
+      "name": "Bench press s dopomocí gum shora",
+      "description": "Dej lavici do stojanu a nastav osu do správné výšky. Gumy upevni na kolíky nebo nahoru na stojan. Ověř, že budeš správně pod gumami. Druhé konce připevni k ose. Lehni si na lavici, zasuň chodidla pod sebe a prohni záda. Přidržuj se osy, nadzvedni ramena z lavice a stáhni je dozadu s lopatkami k sobě. Tlakem chodidel zatlač horní část zad (trapézy) do lavice. Udržuj toto zpevnění po celý pohyb. Při jakékoli šířce úchopu máš zakrývat kroužek na ose. Vytáhni činku ze stojanu bez vysunutí ramen vpřed. Soustřeď se na pevný stisk osy a snaž se ji roztáhnout do stran. Spusť ji na spodní část hrudníku nebo horní část břicha. Osu, zápěstí a loket drž stále v jedné linii. Při dotyku s trupem zastav a pak tlač osu vzhůru co největší silou. Lokty drž u těla až do propnutí. Prohnutí zad a šířku úchopu musí posoudit odborník."
+    },
+    "fedb_reverse_band_box_squat": {
+      "source": {
+        "name": "Reverse Band Box Squat",
+        "description": "Begin in a power rack with a box at the appropriate height behind you. Set up the bands either on band pegs or attached to the top of the rack, ensuring they will be directly above the bar during the squat. Attach the other end to the bar.\nBegin by stepping under the bar and placing it across the back of the shoulders. Squeeze your shoulder blades together and rotate your elbows forward, attempting to bend the bar across your shoulders. Remove the bar from the rack, creating a tight arch in your lower back, and step back into position. Place your feet wider for more emphasis on the back, glutes, adductors, and hamstrings, or closer together for more quad development. Keep your head facing forward.\nWith your back, shoulders, and core tight, push your knees and butt out and you begin your descent. Sit back with your hips until you are seated on the box. Ideally, your shins should be perpendicular to the ground. Pause when you reach the box, and relax the hip flexors. Never bounce off of a box.\nKeeping the weight on your heels and pushing your feet and knees out, drive upward off of the box as you lead the movement with your head. Continue upward, maintaining tightness head to toe. Use care to return the barbell to the rack."
+      },
+      "name": "Dřep na bednu s dopomocí gum shora",
+      "description": "Ve stojanu si za sebe připrav vhodně vysokou bednu. Gumy upevni na kolíky nebo nahoru na stojan přímo nad osu při dřepu. Druhé konce připevni k ose. Stoupni si pod osu a polož si ji zezadu přes ramena. Stáhni lopatky k sobě a otoč lokty dopředu, jako bys chtěl osu přes ramena ohnout. Vyjmi činku ze stojanu, pevně prohni bedra a ustup do postoje. Širším postojem víc zapojíš záda, hýždě, svaly vnitřní strany stehen (přitahovače) a zadní strany stehen (hamstringy), užším spíš přední stranu stehen (kvadricepsy). Dívej se vpřed. Zpevni záda, ramena a střed těla, při klesání tlač kolena ven a hýždě dozadu. Posouvej boky vzad až do sedu na bedně. Holeně mají být ideálně kolmo k zemi. Na bedně zastav a uvolni ohybače kyčlí. Nikdy se od bedny neodrážej. S váhou na patách tlač chodidla a kolena ven a silou se zvedni z bedny. Pohyb veď hlavou. Pokračuj vzhůru se zpevněním od hlavy až k patě. Činku opatrně vrať do stojanu. Prohnutí beder a uvolnění v sedu vyžadují odbornou revizi."
+    },
+    "fedb_reverse_band_deadlift": {
+      "source": {
+        "name": "Reverse Band Deadlift",
+        "description": "Set the bar up in a power rack. Attach bands to the top of the rack, using either bands pegs or the frame itself. Attach the other end of the bands to the bar.\nApproach the bar so that it is centered over your feet. You feet should be about hip width apart. Bend at the hip to grip the bar at shoulder width, allowing your shoulder blades to protract. Typically, you would use an overhand grip or an over/under grip on heavier sets.\nWith your feet, and your grip set, take a big breath and then lower your hips and bend the knees until your shins contact the bar. Look forward with your head, keep your chest up and your back arched, and begin driving through the heels to move the weight upward.\nAfter the bar passes the knees, aggressively pull the bar back, pulling your shoulder blades together as you drive your hips forward into the bar.\nLower the bar by bending at the hips and guiding it to the floor."
+      },
+      "name": "Mrtvý tah s dopomocí gum shora",
+      "description": "Připrav si osu ve stojanu. Gumy připevni nahoře ke kolíkům nebo přímo k rámu a druhými konci k ose. Přistup k ose tak, aby byla nad středy chodidel. Stůj přibližně na šířku kyčlí. Předkloň se v kyčlích, uchop osu na šířku ramen a nech lopatky rozestoupit. Obvykle použiješ nadhmat, u těžších sérií případně střídavý úchop. Po nastavení postoje a úchopu se zhluboka nadechni, spusť boky a pokrč kolena, až se holeně dotknou osy. Dívej se vpřed, drž hrudník vzhůru a záda prohnutá. Tlakem přes paty začni zvedat činku. Jakmile osa mine kolena, prudce ji táhni dozadu, stáhni lopatky k sobě a současně tlač boky vpřed do osy. Předklonem v kyčlích veď činku zpět na zem. Prohnutí zad a prudký tah dozadu podle zdroje vyžadují odborné posouzení."
+    },
+    "fedb_reverse_band_power_squat": {
+      "source": {
+        "name": "Reverse Band Power Squat",
+        "description": "Begin in a power rack with the pins and bar set at the appropriate height. After loading the bar, attach bands to the top of the rack, using either pegs or the frame itself. Attach the other end of the bands to the bar.\nBegin by stepping under the bar and placing it across the back of the shoulders. Squeeze your shoulder blades together and rotate your elbows forward, attempting to bend the bar across your shoulders. Remove the bar from the rack, creating a tight arch in your lower back, and step back into position. Place your feet wide for more emphasis on the back, glutes, adductors, and hamstrings.\nKeep your head facing forward. With your back, shoulders, and core tight, push your knees and butt out and you begin your descent. Sit back with your hips as much as possible. Ideally, your shins should be perpendicular to the ground. Lower bar position necessitates a greater torso lean to keep the bar over the heels. Continue until you break parallel, which is defined as the crease of the hip being in line with the top of the knee.\nKeeping the weight on your heels and pushing your feet and knees out, drive upward as you lead the movement with your head. Continue upward, maintaining tightness head to toe, until you have returned to the starting position."
+      },
+      "name": "Silový dřep s dopomocí gum shora",
+      "description": "Ve stojanu nastav zarážky a osu do vhodné výšky. Nalož činku, upevni gumy nahoře ke kolíkům nebo přímo k rámu a druhými konci k ose. Stoupni si pod osu a polož si ji zezadu přes ramena. Stáhni lopatky k sobě a otoč lokty dopředu, jako bys chtěl osu přes ramena ohnout. Vyjmi činku ze stojanu, pevně prohni bedra a ustup do postoje. Postav se široce pro větší zapojení zad, hýždí, svalů vnitřní strany stehen (přitahovačů) a zadní strany stehen (hamstringů). Dívej se vpřed. Zpevni záda, ramena a střed těla, při klesání tlač kolena ven a hýždě dozadu. Posouvej boky co nejdál vzad. Holeně mají být ideálně kolmo k zemi. Nižší poloha osy vyžaduje větší předklon trupu, aby osa zůstala nad patami. Zdroj žádá dřep pod rovnoběžku, ale popisuje kyčelní rýhu v úrovni horního okraje kolena. Hloubku a prohnutí beder je nutné odborně ověřit. S váhou na patách tlač chodidla a kolena ven a silou se zvedej. Pohyb veď hlavou. Pokračuj vzhůru se zpevněním od hlavy až k patě až do výchozí polohy."
+    },
+    "fedb_reverse_band_sumo_deadlift": {
+      "source": {
+        "name": "Reverse Band Sumo Deadlift",
+        "description": "Begin with a bar loaded on the floor inside of a power rack. Attach bands to the top of the rack, using either pegs or the frame itself. Attach the other end to the barbell.\nApproach the bar so that the bar intersects the middle of the feet. The feet should be set very wide, near the collars. Bend at the hips to grip the bar. The arms should be directly below the shoulders, inside the legs, and you can use a pronated grip, a mixed grip, or hook grip. Relax the shoulders, which in effect lengthens your arms.\nTake a breath, and then lower your hips, looking forward with your head with your chest up. Drive through the floor, spreading your feet apart, with your weight on the back half of your feet. Extend through the hips and knees.\nAs the bar passes through the knees, lean back and drive the hips into the bar, pulling your shoulder blades together.\nReturn the weight to the ground by bending at the hips and controlling the weight on the way down."
+      },
+      "name": "Sumo mrtvý tah s dopomocí gum shora",
+      "description": "Začni s naloženou činkou na zemi ve stojanu. Gumy připevni nahoře ke kolíkům nebo přímo k rámu a druhými konci k ose. Přistup tak, aby osa vedla nad středy chodidel. Stůj velmi široce, chodidla blízko objímek. Předkloň se v kyčlích a uchop osu. Paže měj přímo pod rameny mezi nohama. Můžeš použít nadhmat, střídavý nebo zámkový úchop. Uvolni ramena, čímž prodloužíš dosah paží. Nadechni se, spusť boky, dívej se vpřed a drž hrudník vzhůru. Zatlač do podlahy, tlač chodidla od sebe a váhu drž na jejich zadní polovině. Napřim se v kyčlích a kolenou. Jak osa míjí kolena, podle zdroje se zakloň, zatlač boky do osy a stáhni lopatky k sobě. Záklon pod zátěží vyžaduje odbornou revizi. Předkloň se v kyčlích a kontrolovaně spusť činku na zem."
+    },
+    "fedb_reverse_barbell_curl": {
+      "source": {
+        "name": "Reverse Barbell Curl",
+        "description": "Stand up with your torso upright while holding a barbell at shoulder width with the elbows close to the torso. The palm of your hands should be facing down (pronated grip). This will be your starting position.\nWhile holding the upper arms stationary, curl the weights while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second as you squeeze the muscle.\nSlowly begin to bring the bar back to starting position as your breathe in.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsový zdvih s velkou činkou nadhmatem",
+      "description": "Stůj vzpřímeně a drž činku na šířku ramen s lokty u trupu a dlaněmi dolů (nadhmatem). To je výchozí poloha. S výdechem stáhni bicepsy a ohýbáním loktů zvedej činku. Nadloktí drž nehybně, pohybují se jen předloktí. Pokračuj do úplného stažení bicepsů s osou ve výši ramen. Na sekundu vydrž a svaly silně zatni. S nádechem pomalu vrať osu do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_reverse_barbell_preacher_curls": {
+      "source": {
+        "name": "Reverse Barbell Preacher Curls",
+        "description": "Grab an EZ-bar using a shoulder width and palms down (pronated) grip.\nNow place the upper part of both arms on top of the preacher bench and have your arms extended. This will be your starting position.\nAs you exhale, use the biceps to curl the weight up until your biceps are fully contracted and the barbell is at shoulder height. Squeeze the biceps hard for a second at the contracted position.\nAs you breathe in, slowly lower the barbell until your upper arms are extended and the biceps is fully stretched.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsový zdvih nadhmatem na Scottově lavici s lomenou osou",
+      "description": "Uchop lomenou osu EZ na šířku ramen dlaněmi dolů (nadhmatem). Opři obě nadloktí o Scottovu lavici a natáhni paže. To je výchozí poloha. S výdechem pomocí bicepsů zvedej činku ohýbáním loktů až do úplného stažení bicepsů a výšky ramen. Na sekundu bicepsy silně zatni. S nádechem pomalu spusť činku do natažení paží a plného protažení bicepsů. Zdroj zde mluví o natažení samotných nadloktí, což je nejasné a vyžaduje odborné ověření. Proveď doporučený počet opakování."
+    },
+    "fedb_reverse_cable_curl": {
+      "source": {
+        "name": "Reverse Cable Curl",
+        "description": "Stand up with your torso upright while holding a bar attachment that is attached to a low pulley using a pronated (palms down) and shoulder width grip. Make sure also that you keep the elbows close to the torso. This will be your starting position.\nWhile holding the upper arms stationary, curl the weights while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second as you squeeze the muscle.\nSlowly begin to bring the bar back to starting position as your breathe in.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsový zdvih nadhmatem na spodní kladce",
+      "description": "Stůj vzpřímeně a drž tyč spodní kladky dlaněmi dolů (nadhmatem) na šířku ramen. Lokty měj u trupu. To je výchozí poloha. S výdechem stáhni bicepsy a ohýbáním loktů zvedej zátěž. Nadloktí drž nehybně, pohybují se jen předloktí. Pokračuj do úplného stažení bicepsů s tyčí ve výši ramen. Na sekundu vydrž a svaly silně zatni. S nádechem pomalu vrať tyč do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_reverse_crunch": {
+      "source": {
+        "name": "Reverse Crunch",
+        "description": "Lie down on the floor with your legs fully extended and arms to the side of your torso with the palms on the floor. Your arms should be stationary for the entire exercise.\nMove your legs up so that your thighs are perpendicular to the floor and feet are together and parallel to the floor. This is the starting position.\nWhile inhaling, move your legs towards the torso as you roll your pelvis backwards and you raise your hips off the floor. At the end of this movement your knees will be touching your chest.\nHold the contraction for a second and move your legs back to the starting position while exhaling.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Obrácené zkracovačky",
+      "description": "Lehni si na zem s úplně nataženýma nohama a pažemi podél trupu, dlaněmi na zemi. Paže nech po celý cvik bez pohybu. Zvedni nohy tak, aby stehna byla kolmo k zemi a chodidla u sebe a rovnoběžně se zemí. To je výchozí poloha. S nádechem přitahuj nohy k trupu, podsazuj pánev a zvedej boky ze země. Na konci se kolena dotknou hrudníku. Na sekundu udrž stažení a s výdechem vrať nohy do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_reverse_flyes": {
+      "source": {
+        "name": "Reverse Flyes",
+        "description": "To begin, lie down on an incline bench with the chest and stomach pressing against the incline. Have the dumbbells in each hand with the palms facing each other (neutral grip).\nExtend the arms in front of you so that they are perpendicular to the angle of the bench. The legs should be stationary while applying pressure with the ball of your toes. This is the starting position.\nMaintaining the slight bend of the elbows, move the weights out and away from each other (to the side) in an arc motion while exhaling. Tip: Try to squeeze your shoulder blades together to get the best results from this exercise.\nThe arms should be elevated until they are parallel to the floor.\nFeel the contraction and slowly lower the weights back down to the starting position while inhaling.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Obrácené rozpažování na šikmé lavici",
+      "description": "Lehni si hrudníkem a břichem na šikmou lavici. V každé ruce drž jednoručku, dlaně proti sobě (neutrální úchop). Natáhni paže před sebe kolmo k ploše lavice. Nohy drž nehybně a tlač do přední části chodidel pod prsty. To je výchozí poloha. S mírně pokrčenými lokty a s výdechem veď činky obloukem od sebe do stran. Pro co nejlepší výsledek se snaž stáhnout lopatky k sobě. Zvedej paže až do rovnoběžné polohy se zemí. Vnímej stažení svalů a s nádechem pomalu spusť činky do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_reverse_flyes_with_external_rotation": {
+      "source": {
+        "name": "Reverse Flyes With External Rotation",
+        "description": "To begin, lie down on an incline bench set at a 30-degree angle with the chest and stomach pressing against the incline.\nHave the dumbbells in each hand with the palms facing down to the floor. Your arms should be in front of you so that they are perpendicular to the angle of the bench. Tip: Your elbows should have a slight bend. The legs should be stationary while applying pressure with the ball of your toes (your heels should not be touching the floor). This is the starting position.\nMaintaining the slight bend of the elbows, move the weights out and away from each other in an arc motion while exhaling.\nAs you lift the weight, your wrist should externally rotate by 90-degrees so that you go from a palms down (pronated) grip to a palms facing each other (neutral) grip. Tip: Try to squeeze your shoulder blades together to get the best results from this exercise.\nThe arms should be elevated until they are level with the head.\nFeel the contraction and slowly lower the weights back down to the starting position while inhaling.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Obrácené rozpažování s vytočením ven",
+      "description": "Lehni si hrudníkem a břichem na lavici se sklonem 30°. V každé ruce drž jednoručku dlaní k zemi. Paže měj před sebou kolmo k ploše lavice, lokty lehce pokrčené. Nohy drž nehybně, tlač do přední části chodidel pod prsty a paty nech nad zemí. To je výchozí poloha. S mírně pokrčenými lokty a s výdechem veď činky obloukem od sebe. Při zvedání podle zdroje vytoč zápěstí ven o 90° z polohy dlaněmi dolů (nadhmat) do polohy dlaněmi proti sobě (neutrální úchop). Připsání rotace zápěstí vyžaduje odborné ověření. Pro co nejlepší výsledek se snaž stáhnout lopatky k sobě. Zvedej paže až do výše hlavy. Vnímej stažení svalů a s nádechem pomalu spusť činky do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_reverse_grip_bent_over_rows": {
+      "source": {
+        "name": "Reverse Grip Bent-Over Rows",
+        "description": "Stand erect while holding a barbell with a supinated grip (palms facing up).\nBend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.\nWhile keeping the torso stationary, lift the barbell as you breathe out, keeping the elbows close to the body and not doing any force with the forearm other than holding the weights. On the top contracted position, squeeze the back muscles and hold for a second.\nSlowly lower the weight again to the starting position as you inhale.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Přítahy velké činky v předklonu podhmatem",
+      "description": "Stůj vzpřímeně s činkou v rukou dlaněmi vzhůru (podhmatem). Mírně pokrč kolena a předkloň se v pase s rovnými zády téměř rovnoběžně se zemí. Hlavu drž nahoře. Činku nech viset přímo před sebou, paže kolmo k zemi a trupu. To je výchozí poloha. Bez pohybu trupu s výdechem přitáhni činku, lokty drž u těla a předloktí používej jen k držení zátěže. Nahoře zatni zádové svaly a sekundu vydrž. S nádechem pomalu spusť činku do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_reverse_grip_triceps_pushdown": {
+      "source": {
+        "name": "Reverse Grip Triceps Pushdown",
+        "description": "Start by setting a bar attachment (straight or e-z) on a high pulley machine.\nFacing the bar attachment, grab it with the palms facing up (supinated grip) at shoulder width. Lower the bar by using your lats until your arms are fully extended by your sides. Tip: Elbows should be in by your sides and your feet should be shoulder width apart from each other. This is the starting position.\nSlowly elevate the bar attachment up as you inhale so it is aligned with your chest. Only the forearms should move and the elbows/upper arms should be stationary by your side at all times.\nThen begin to lower the cable bar back down to the original staring position while exhaling and contracting the triceps hard.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Stlačování horní kladky podhmatem na tricepsy",
+      "description": "Na horní kladku připevni rovnou nebo lomenou tyč EZ. Postav se čelem k ní a uchop ji na šířku ramen dlaněmi vzhůru (podhmatem). Pomocí širokých svalů zádových stáhni tyč dolů až do úplného natažení paží po stranách těla. Lokty měj u boků a chodidla na šířku ramen. To je výchozí poloha. S nádechem pomalu zvedej tyč do výše hrudníku. Pohybuj pouze předloktími, lokty a nadloktí drž stále nehybně u těla. Pak s výdechem a silným stažením tricepsů stlač tyč do původní výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_reverse_hyperextension": {
+      "source": {
+        "name": "Reverse Hyperextension",
+        "description": "Place your feet between the pads after loading an appropriate weight. Lay on the top pad, allowing your hips to hang off the back, while grasping the handles to hold your position.\nTo begin the movement, flex the hips, pulling the legs forward.\nReverse the motion by extending the hips, kicking the leg back. It is very important not to over-extend the hip on this movement, stopping short of your full range of motion.\nReturn by again flexing the hip, pulling the carriage forward as far as you can.\nRepeat for the desired number of repetitions."
+      },
+      "name": "Obrácené zanožování na stroji (reverzní hyperextenze)",
+      "description": "Nalož vhodnou zátěž a vlož chodidla mezi opěrky. Lehni si na horní polstrování tak, aby boky přesahovaly přes zadní okraj, a přidržuj se madel. Ohnutím v kyčlích přitáhni nohy vpřed. Pak narovnávej kyčle a vykopni dozadu. Je velmi důležité nepřepínat kyčle, zastav ještě před dosažením plného rozsahu pohybu. Znovu se ohni v kyčlích a přitáhni pohyblivou část stroje co nejdál dopředu. Proveď požadovaný počet opakování. Zdroj při zanožení přechází od obou nohou k jedné, provedení vyžaduje odborné ověření."
+    },
+    "fedb_reverse_machine_flyes": {
+      "source": {
+        "name": "Reverse Machine Flyes",
+        "description": "Adjust the handles so that they are fully to the rear. Make an appropriate weight selection and adjust the seat height so the handles are at shoulder level. Grasp the handles with your hands facing inwards. This will be your starting position.\nIn a semicircular motion, pull your hands out to your side and back, contracting your rear delts.\nKeep your arms slightly bent throughout the movement, with all of the motion occurring at the shoulder joint.\nPause at the rear of the movement, and slowly return the weight to the starting position."
+      },
+      "name": "Obrácené rozpažování na stroji",
+      "description": "Nastav madla úplně dozadu. Zvol vhodnou zátěž a uprav výšku sedadla tak, aby madla byla ve výši ramen. Uchop je dlaněmi dovnitř. To je výchozí poloha. Půlkruhem táhni ruce do stran a dozadu a stahuj zadní části ramenních (deltových) svalů. Paže nech po celou dobu mírně pokrčené a pohybuj jimi pouze v ramenou. Vzadu se zastav a pomalu vrať zátěž do výchozí polohy."
+    },
+    "fedb_reverse_plate_curls": {
+      "source": {
+        "name": "Reverse Plate Curls",
+        "description": "Start by standing straight with a weighted plate held by both hands and arms fully extended. Use a pronated grip (palms facing down) and make sure your fingers grab the rough side of the plate while your thumb grabs the smooth side. Note: For the best results, grab the weighted plate at an 11:00 and 1:00 o'clock position.\nYour feet should be shoulder width apart from each other and the weighted plate should be near the groin area. This is the starting position.\nSlowly lift the plate up while keeping the elbows in and the upper arms stationary until your biceps and forearms touch while exhaling. The plate should be evenly aligned with your torso at this point.\nFeel the contraction for a second and begin to lower the weight back down to the starting position while inhaling\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Bicepsový zdvih s kotoučem nadhmatem",
+      "description": "Stůj rovně, oběma rukama drž kotouč a paže měj úplně natažené. Uchop ho dlaněmi dolů (nadhmatem), prsty na drsné a palci na hladké straně. Pro nejlepší výsledek zdroj doporučuje úchop v poloze jedenácté a jedné hodiny na ciferníku. Chodidla měj na šířku ramen a kotouč poblíž třísel. To je výchozí poloha. S výdechem pomalu zvedej kotouč, lokty drž u těla a nadloktí nehybně, až se předloktí dotknou bicepsů. Kotouč má být v tu chvíli zarovnaný s trupem. Sekundu vnímej stažení svalů a s nádechem spouštěj kotouč do výchozí polohy. Proveď doporučený počet opakování."
+    },
+    "fedb_reverse_triceps_bench_press": {
+      "source": {
+        "name": "Reverse Triceps Bench Press",
+        "description": "Lie back on a flat bench. Using a close, supinated grip (around shoulder width), lift the bar from the rack and hold it straight over you with your arms locked extended in front of you and perpendicular to the floor. This will be your starting position.\nAs you breathe in, come down slowly until you feel the bar on your middle chest. Tip: Make sure that as opposed to a regular bench press, you keep the elbows close to the torso at all times in order to maximize triceps involvement.\nAfter a second pause, bring the bar back to the starting position as you breathe out and push the bar using your triceps muscles. Lock your arms in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up.\nRepeat the movement for the prescribed amount of repetitions.\nWhen you are done, place the bar back in the rack."
+      },
+      "name": "Tricepsový bench press podhmatem",
+      "description": "Lehni si na záda na rovnou lavici. Úzkým podhmatem přibližně na šířku ramen zvedni osu ze stojanu a drž ji přímo nad sebou s propnutými pažemi kolmo k zemi. To je výchozí poloha. S nádechem pomalu spouštěj osu, až ji ucítíš na středu hrudníku. Na rozdíl od běžného bench pressu drž lokty stále u trupu pro co největší zapojení tricepsů. Po sekundové pauze s výdechem vytlač osu tricepsy do výchozí polohy. V horní poloze s napjatými svaly propni paže, sekundu vydrž a znovu pomalu spouštěj. Cesta dolů má trvat alespoň dvakrát déle než cesta vzhůru. Proveď předepsaný počet opakování. Po skončení vrať osu do stojanu. Podhmat při tlaku nad tělem vyžaduje odborné posouzení."
+    },
+    "fedb_rhomboids_smr": {
+      "source": {
+        "name": "Rhomboids-SMR",
+        "description": "Lay down with your back on the floor. Place a foam roll underneath your upper back, and cross your arms in front of you, protracting your shoulders. This will be your starting position.\nRaise your hips off of the ground, placing your weight onto the foam roll. Shift your weight to one side at a time, rolling over your middle and upper back. Pause at points of tension for 10-30 seconds."
+      },
+      "name": "Automasáž svalů mezi lopatkami (rombických svalů) na válci",
+      "description": "Lehni si na záda na zem. Pod horní část zad dej pěnový válec, překřiž paže před tělem a vysuň ramena vpřed. To je výchozí poloha. Zvedni boky ze země a přenes váhu na válec. Přenášej váhu vždy na jednu stranu a přejížděj po válci střední a horní částí zad. Na místech s napětím se zastav na 10–30 sekund."
+    },
+    "fedb_rickshaw_carry": {
+      "source": {
+        "name": "Rickshaw Carry",
+        "description": "Position the frame at the starting point, and load with the appropriate weight. Standing in the center of the frame, begin by gripping the handles and driving through your heels to lift the frame. Ensure your chest and head are up and your back is straight.\nImmediately begin walking briskly with quick, controlled steps. Keep your chest up and head forward, and make sure you continue breathing. Bring the frame to the ground after you have reached the end point."
+      },
+      "name": "Chůze se zátěžovým rámem Rickshaw",
+      "description": "Na start připrav rám a nalož vhodnou zátěž. Postav se doprostřed rámu, uchop madla a tlakem přes paty rám zvedni. Hrudník a hlavu drž vzhůru a záda rovně. Ihned vykroč svižně rychlými, kontrolovanými kroky. Hrudník drž vzhůru, hlavu směruj vpřed a nezapomínej dál dýchat. V cíli polož rám na zem."
+    },
+    "fedb_rickshaw_deadlift": {
+      "source": {
+        "name": "Rickshaw Deadlift",
+        "description": "Load the frame with the desired weight. Center yourself between the handles. You feet should be about hip width apart. Bend at the hips to grip the handles, allowing your shoulder blades to protract.\nWith your feet and your grip set, take a big breath and then lower your hips and flex the knees. Look forward with your head, keep your chest up and your back arched, and begin driving through the heels to move the weight upward. As the weight comes up, pull your shoulder blades together as you drive your hips forward.\nLower the weight by bending at the hips and guiding it to the ground."
+      },
+      "name": "Mrtvý tah s rámem Rickshaw",
+      "description": "Nalož na rám požadovanou zátěž. Postav se doprostřed mezi madla s chodidly přibližně na šířku kyčlí. Předkloň se v kyčlích, uchop madla a nech lopatky rozestoupit. Po nastavení postoje a úchopu se zhluboka nadechni, spusť boky a pokrč kolena. Dívej se vpřed, drž hrudník vzhůru a záda prohnutá a tlakem přes paty začni zvedat zátěž. Při zvedání stahuj lopatky k sobě a tlač boky vpřed. Předklonem v kyčlích veď zátěž zpět na zem. Míru prohnutí zad je třeba odborně ověřit."
+    },
+    "fedb_ring_dips": {
+      "source": {
+        "name": "Ring Dips",
+        "description": "Grip a ring in each hand, and then take a small jump to help you get into the starting position with your arms locked out.\nBegin by flexing the elbow, lowering your body until your arms break 90 degrees. Avoid swinging, and maintain good posture throughout the descent.\nReverse the motion by extending the elbow, pushing yourself back up into the starting position.\nRepeat for the desired number of repetitions."
+      },
+      "name": "Kliky na kruzích",
+      "description": "Do každé ruky uchop jeden kruh a malým výskokem si pomoz do výchozí polohy s propnutými pažemi. Pokrč lokty a spusť tělo tak, aby ohnutí paží překročilo 90°. Při klesání se nehoupej a stále drž správné postavení těla. Pak narovnej lokty a vytlač se zpět do výchozí polohy. Proveď požadovaný počet opakování. Hloubku kliku na nestabilní opoře je třeba odborně posoudit."
+    },
+    "fedb_rocket_jump": {
+      "source": {
+        "name": "Rocket Jump",
+        "description": "Begin in a relaxed stance with your feet shoulder width apart and hold your arms close to the body.\nTo initiate the move, squat down halfway and explode back up as high as possible.\nFully extend your entire body, reaching overhead as far as possible. As you land, absorb your impact through the legs."
+      },
+      "name": "Raketový výskok",
+      "description": "Začni v uvolněném postoji s chodidly na šířku ramen a pažemi u těla. Klesni do polodřepu a výbušně vyskoč co nejvýš. Úplně napni celé tělo a dosáhni rukama co nejdál nad hlavu. Dopad ztlum nohama."
+    },
+    "fedb_rocking_standing_calf_raise": {
+      "source": {
+        "name": "Rocking Standing Calf Raise",
+        "description": "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack that best matches your height. Once the correct height is chosen and the bar is loaded, step under the bar and place it on the back of your shoulders (slightly below the neck).\nHold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.\nStep away from the rack and position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times as looking down will get you off balance. Also maintain a straight back and keep the knees with a slight bend; never locked. This will be your starting position.\nRaise your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending (other than the slight initial bend we created during positioning) at any time. Hold the contracted position by a second before you start to go back down.\nGo back slowly to the starting position as you breathe in by lowering your heels as you bend the ankles until calves are stretched.\nNow lift your toes by contracting the tibia muscles in the front of the calves as you breathe out.\nHold for a second and bring them back down as you breathe in.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Výpony ve stoji s přenášením váhy na paty",
+      "description": "Kvůli bezpečnosti zdroj doporučuje cvičit uvnitř dřepovacího stojanu. Osu ve stojanu nastav podle své výšky. Po nastavení výšky a naložení činky pod ni stoupni a polož si ji zezadu na ramena těsně pod krk. Drž osu oběma rukama po stranách a tlakem nohou se současným napřímením trupu ji zvedni ze stojanu. Odstup a zaujmi středně široký postoj na šířku ramen se špičkami mírně ven. Hlavu drž stále nahoře, pohled dolů může podle zdroje narušit rovnováhu. Záda drž rovně a kolena mírně pokrčená, nikdy propnutá. To je výchozí poloha. S výdechem propni kotníky co nejvíc, zatni lýtka a zvedni paty co nejvýš. Kolena drž stále nehybně, kromě počátečního mírného pokrčení je dál neohýbej. Ve stažení sekundu vydrž. S nádechem se pomalu vrať do výchozí polohy, ohýbej kotníky a spouštěj paty až do protažení lýtek. S výdechem zvedni špičky stažením svalů na přední straně bérců. Sekundu vydrž a s nádechem špičky spusť. Proveď doporučený počet opakování. Přenášení váhy s činkou na ramenou vyžaduje odbornou revizi."
+    },
+    "fedb_rocky_pull_ups_pulldowns": {
+      "source": {
+        "name": "Rocky Pull-Ups/Pulldowns",
+        "description": "Grab the pull-up bar with the palms facing forward using a wide grip.\nAs you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.\nPull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.\nAfter a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.\nNow repeat the same movements as described above except this time your torso will remain straight as you go up and the bar will touch the back of the neck instead of the upper chest. Tip: Use the head to lean forward slightly as it will help you properly execute this portion of the exercise.\nOnce you have lowered yourself back down to the starting position, repeat the exercise for the prescribed amount of repetitions in your program."
+      },
+      "name": "Rockyho shyby a stahování kladky",
+      "description": "Uchop hrazdu široce dlaněmi vpřed. S nataženými pažemi před sebou a zvolenou šířkou úchopu zakloň trup asi o 30°, prohni bedra a vypni hrudník. To je výchozí poloha. Táhni ramena a nadloktí dolů a dozadu a s výdechem přitahuj trup vzhůru, až se hrazda dotkne horní části hrudníku. V úplném přítahu se soustřeď na stažení zádových svalů. Při přesunu těla udržuj horní část trupu ve stejné poloze, pohybuj jen pažemi. Předloktími pouze drž hrazdu. Po sekundě ve stažení začni s nádechem pomalu spouštět trup zpět do výchozí polohy s úplně nataženými pažemi a plně protaženými širokými svaly zádovými. Zopakuj stejný postup, tentokrát podle zdroje při přítahu drž trup rovně a hrazdou se místo hrudníku dotkni šíje. Pro snazší provedení zdroj doporučuje mírně předklonit hlavu. Varianta za hlavou vyžaduje odborné posouzení. Po spuštění do výchozí polohy cvik opakuj podle počtu předepsaného v programu. Návod popisuje jen shyby."
+    },
+    "fedb_romanian_deadlift": {
+      "source": {
+        "name": "Romanian Deadlift",
+        "description": "Put a barbell in front of you on the ground and grab it using a pronated (palms facing down) grip that a little wider than shoulder width. Tip: Depending on the weight used, you may need wrist wraps to perform the exercise and also a raised platform in order to allow for better range of motion.\nBend the knees slightly and keep the shins vertical, hips back and back straight. This will be your starting position.\nKeeping your back and arms completely straight at all times, use your hips to lift the bar as you exhale. Tip: The movement should not be fast but steady and under control.\nOnce you are standing completely straight up, lower the bar by pushing the hips back, only slightly bending the knees, unlike when squatting. Tip: Take a deep breath at the start of the movement and keep your chest up. Hold your breath as you lower and exhale as you complete the movement.\nRepeat for the recommended amount of repetitions."
+      },
+      "name": "Rumunský mrtvý tah",
+      "description": "Polož činku před sebe na zem a uchop ji dlaněmi dolů (nadhmatem) o něco šířeji než na šířku ramen. Podle zátěže můžeš potřebovat bandáže zápěstí a pro větší rozsah pohybu i vyvýšenou plošinu. Mírně pokrč kolena, holeně drž svisle, boky vzadu a záda rovně. To je výchozí poloha. Se stále rovnými zády a nataženými pažemi zvedej činku pohybem v kyčlích s výdechem. Postupuj plynule a kontrolovaně, bez spěchu. Po úplném napřímení spusť činku posunem boků dozadu. Na rozdíl od dřepu pokrč kolena jen mírně. Zdroj doporučuje na začátku pohybu hluboký nádech, hrudník vzhůru, při spouštění zadržení dechu a při dokončení pohybu výdech. Zadržování dechu pod zátěží vyžaduje odborné posouzení. Proveď doporučený počet opakování."
+    },
+    "fedb_romanian_deadlift_from_deficit": {
+      "source": {
+        "name": "Romanian Deadlift from Deficit",
+        "description": "Begin standing while holding a bar at arm's length in front of you. You can stand on a raised platform to increase the range of motion.\nBegin by flexing the knees slightly, and then flex at the hip, moving your butt back as far as possible, lowering the torso as far as flexibility allows. The back should remain in absolute extension at all times, and the bar should remain in contact with the legs. If done properly, there should be heavy tension felt in the hamstrings.\nReverse the motion to return to the starting position."
+      },
+      "name": "Rumunský mrtvý tah z vyvýšené plošiny",
+      "description": "Stůj s činkou před sebou v natažených pažích. Pro zvětšení rozsahu pohybu můžeš stát na vyvýšené plošině. Nejprve mírně pokrč kolena, pak se ohni v kyčlích, posuň hýždě co nejdál dozadu a spusť trup, kam až ti pružnost dovolí. Záda podle zdroje drž stále v úplném napřímení a osu v kontaktu s nohama. Při správném provedení bys měl cítit silné napětí ve svalech zadní strany stehen (hamstringách). Opačným pohybem se vrať do výchozí polohy. Krajní rozsah a poloha zad vyžadují odborné ověření."
+    },
+    "fedb_rope_climb": {
+      "source": {
+        "name": "Rope Climb",
+        "description": "Grab the rope with both hands above your head. Pull down on the rope as you take a small jump.\nWrap the rope around one leg, using your feet to pinch the rope. Reach up as high as possible with your arms, gripping the rope tightly.\nRelease the rope from your feet as you pull yourself up with your arms, bringing your knees towards your chest.\nResecure your feet on the rope, and then stand up to take another high hold on the rope. Continue until you reach the top of the rope.\nTo lower yourself, loosen the grip of your feet on the rope as you slide down using a hand over hand motion."
+      },
+      "name": "Šplh na laně",
+      "description": "Uchop lano oběma rukama nad hlavou. S malým výskokem zatáhni za lano dolů. Oviň lano kolem jedné nohy a sevři ho chodidly. Sáhni rukama co nejvýš a pevně lano uchop. Při přítahu pažemi uvolni lano z chodidel a přitáhni kolena k hrudníku. Znovu zajisti lano chodidly, postav se a přehmátni vysoko nad sebe. Pokračuj až na vrchol lana. Při sestupu povol sevření chodidly a při klouzání dolů střídavě přehmatávej rukama. Sestup z výšky vyžaduje odborné posouzení."
+    },
+    "fedb_rope_crunch": {
+      "source": {
+        "name": "Rope Crunch",
+        "description": "Kneel 1-2 feet in front of a cable system with a rope attached.\nAfter selecting an appropriate weight, grasp the rope with both hands reaching overhead. Your torso should be upright in the starting position.\nTo begin, flex at the spine, attempting to bring your rib cage to your legs as you pull the cable down.\nPause at the bottom of the motion, and then slowly return to the starting position.\nThese can be done with twists or to the side to hit the obliques."
+      },
+      "name": "Zkracovačky vkleče s lanem na kladce",
+      "description": "Klekni si 30–60 cm (1–2 stopy) před kladku s připevněným lanem. Zvol vhodnou zátěž a oběma rukama sáhni nad hlavu pro lano. Ve výchozí poloze drž trup vzpřímeně. Ohýbej páteř a při stahování lana dolů se snaž přiblížit hrudní koš k nohám. Dole zastav a pak se pomalu vrať do výchozí polohy. Pro zapojení šikmých břišních svalů můžeš přidat otáčení nebo cvičit do strany."
+    },
+    "fedb_rope_jumping": {
+      "source": {
+        "name": "Rope Jumping",
+        "description": "Hold an end of the rope in each hand. Position the rope behind you on the ground. Raise your arms up and turn the rope over your head bringing it down in front of you. When it reaches the ground, jump over it. Find a good turning pace that can be maintained. Different speeds and techniques can be used to introduce variation.\nRope jumping is exciting, challenges your coordination, and requires a lot of energy. A 150 lb person will burn about 350 calories jumping rope for 30 minutes, compared to over 450 calories running."
+      },
+      "name": "Skákání přes švihadlo",
+      "description": "V každé ruce drž jeden konec švihadla. Švihadlo polož na zem za sebe. Zvedni paže, přetoč švihadlo přes hlavu a veď ho dolů před sebe. Jakmile dosáhne země, přeskoč ho. Najdi si udržitelné tempo otáčení. Pro obměnu střídej rychlosti a techniky. Skákání přes švihadlo je zábavné, prověří koordinaci a vyžaduje hodně energie. U člověka o hmotnosti 68 kg (150 lb) zdroj odhaduje za 30 minut skákání asi 350 kcal oproti více než 450 kcal při běhu."
+    },
+    "fedb_rope_straight_arm_pulldown": {
+      "source": {
+        "name": "Rope Straight-Arm Pulldown",
+        "description": "Attach a rope to a high pulley and make your weight selection. Stand a couple feet back from the pulley with your feet staggered and take the rope with both hands. Lean forward from the hip, keeping your back straight, with your arms extended up in front of you. This will be your starting position.\nKeeping your arms straight, extend the shoulder to pull the rope down to your thighs.\nPause at the bottom of the motion, squeezing your lats.\nReturn to the starting position without allowing the weight to fully rest on the stack."
+      },
+      "name": "Stahování lana na horní kladce s nataženými pažemi",
+      "description": "Připevni lano k horní kladce a zvol zátěž. Stůj asi 60 cm (2 stopy) od kladky s jednou nohou vpředu a oběma rukama uchop lano. Předkloň se v kyčlích s rovnými zády a pažemi nataženými šikmo vzhůru před sebe. To je výchozí poloha. Drž paže natažené a pohybem v ramenou dozadu stáhni lano ke stehnům. Dole zastav a zatni široké svaly zádové. Vrať se do výchozí polohy, aniž by zátěž zcela dosedla na ostatní cihličky."
+    }
+  }
+}
