@@ -1,3 +1,4 @@
+import {useLanguage} from "../../components/ContentLanguage";
 import {AppSelectField,useAppConfirm} from "../../components/AppDialog";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {ArrowLeft,BookOpen,Pause,Play,RotateCcw,SkipForward,Volume2,Settings,X} from "lucide-react";
@@ -12,13 +13,13 @@ import {useBackStep} from "../../domain/useBackStep";
 import {PlusGuide} from "../library/PlusGuide";
 
 const clock=(ms:number)=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
-const name=(step:SetStep|undefined)=>step?localized(step.exercise.name):"Konec tréninku";
 
 function AutoGuide({step,active,catalog}:{step:SetStep;active:ActiveOpenSet;catalog:Catalog}){
+ const {content}=useLanguage();
  const [plus,setPlus]=useState<LoadedPlus>();
  useEffect(()=>{let live=true;void loadExercisePlus({...catalog,library:active.library},step.exercise).then(p=>{if(live)setPlus(p);}).catch(()=>{});return()=>{live=false;};},[step,active.library,catalog]);
- const locale=plus?resolvePlusLocale(plus.manifest,"cs"):undefined;
- const sections=exerciseTextSections(name(step),localized(step.exercise.description),locale,step.instruction?[{label:"Poznámka k cviku",text:step.instruction}]:[]);
+ const locale=plus?resolvePlusLocale(plus.manifest,content.language):undefined;
+ const sections=exerciseTextSections(content.name(step.exercise),content.description(step.exercise),locale,step.instruction?[{label:"Poznámka k cviku",text:step.instruction}]:[]);
  const extra=locale?sections.filter(s=>s.label==="Základní popis"||s.label==="Poznámka k cviku"):sections;
  return <div className="auto-guide-body">{extra.map((s,i)=><div className="dash-description-section" key={i}>{s.label&&<b>{s.label}</b>}<p>{s.text}</p></div>)}{plus&&<PlusGuide plus={plus}/>} {!sections.length&&<p>Popis zatím není v knihovně dostupný.</p>}</div>;
 }
@@ -33,6 +34,8 @@ function ManualEntry({step,disabled,onSave}:{step:SetStep;disabled:boolean;onSav
  <button className="primary" disabled={disabled} onClick={()=>{const actuals:Record<string,Actual>={};for(const d of step.prescription.dimensions){if(values[d]?.trim())actuals[d]={value:Number(values[d]),...(step.prescription[d].unit!==undefined?{unit:step.prescription[d].unit}:{})};}if(recordLoad&&values.load?.trim())actuals.load={value:Number(values.load),unit:"kg"};onSave(actuals,rpe.trim()?Number(rpe):undefined,{...(rir.trim()?{rir:Number(rir)}:{}),...(stable?{techniqueStable:true}:{})});}}>Potvrdit sérii</button></div>;
 }
 export function AutoPlayer({initial,catalog,onExit,onChange}:{initial:ActiveOpenSet;catalog:Catalog;onExit:()=>void;onChange:()=>Promise<void>}){
+ const {content}=useLanguage();
+ const name=(step:SetStep|undefined)=>step?content.name(step.exercise):"Konec tréninku";
  const confirmAction=useAppConfirm();
  const [active,setActive]=useState(initial),current=useRef(initial);
  const [running,setRunning]=useState(false),runningRef=useRef(false),busyRef=useRef(false),[busy,setBusy]=useState(false);
@@ -44,8 +47,17 @@ export function AutoPlayer({initial,catalog,onExit,onChange}:{initial:ActiveOpen
  const following=state.phase==="prepare"||state.phase==="rest"?step:steps[active.results.length+1];
  const remaining=autoRemaining(steps,active.results.length,state);
  function beep(freq:number=680){try{if(!settingsRef.current.sound||!audio.current||audio.current.state!=="running")return;const a=audio.current,o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.055,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.17);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.18);}catch{}}
- function speak(text:string){try{if(!settingsRef.current.voice||!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(text);u.lang="cs-CZ";const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith("cs"));if(!voice)return;u.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(u);}catch{}}
- function announce(next:ActiveOpenSet){const p=next.auto!,s=steps[next.results.length];beep(p.phase==="done"?480:p.phase==="rest"?450:850);try{if(settingsRef.current.vibration)navigator.vibrate?.(120);}catch{}speak(p.phase==="done"?"Trénink dokončen":p.phase==="rest"?"Odpočinek. Následuje "+name(s):p.phase==="prepare"?"Připrav se. "+name(s):name(s));}
+ function speak(text:string){try{if(!settingsRef.current.voice||!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(text);u.lang=content.language==="cs"?"cs-CZ":"en-US";const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(content.language));if(!voice)return;u.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(u);}catch{}}
+ function announce(next:ActiveOpenSet){
+  const phase=next.auto!.phase,step=steps[next.results.length];
+  beep(phase==="done"?480:phase==="rest"?450:850);
+  try{if(settingsRef.current.vibration)navigator.vibrate?.(120);}catch{}
+  const english=content.language==="en";
+  if(phase==="done")return speak(english?"Workout complete":"Trénink dokončen");
+  const prefix=phase==="rest"?(english?"Rest. Next: ":"Odpočinek. Následuje "):
+   phase==="prepare"?(english?"Get ready. ":"Připrav se. "):"";
+  speak(prefix+name(step));
+ }
  function pause(){runningRef.current=false;resumeRef.current=0;setRunning(false);setResume(0);try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch{}}
  async function apply(action:AutoAction){
   if(busyRef.current)return;busyRef.current=true;setBusy(true);
@@ -78,7 +90,7 @@ export function AutoPlayer({initial,catalog,onExit,onChange}:{initial:ActiveOpen
    void apply({type:"tick",ms:delta});
   },200);
   return()=>window.clearInterval(interval);
- },[running]);
+ },[running,content]);
  useEffect(()=>{const hidden=()=>{if(document.visibilityState!=="visible")pause();};document.addEventListener("visibilitychange",hidden);window.addEventListener("pagehide",pause);return()=>{document.removeEventListener("visibilitychange",hidden);window.removeEventListener("pagehide",pause);};},[]);
  useEffect(()=>{
   if(!running||!settings.wakeLock)return;let cancelled=false;let lock:{release:()=>Promise<void>}|undefined;

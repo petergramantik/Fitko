@@ -1,3 +1,4 @@
+import {ContentLanguageProvider} from "./components/ContentLanguage";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
@@ -9,7 +10,7 @@ const root=createRoot(document.getElementById("root")!);
 function boot(){
  root.render(<main className="page-section"><section className="panel" role="status"><h1>Fitko</h1><p>Ověřuji místní data…</p></section></main>);
  void bootstrapNative().then(()=>{
-  root.render(<React.StrictMode><AppDialogProvider><App/></AppDialogProvider></React.StrictMode>);
+  root.render(<React.StrictMode><AppDialogProvider><ContentLanguageProvider><App/></ContentLanguageProvider></AppDialogProvider></React.StrictMode>);
  }).catch(error=>{
   const message=error instanceof Error?error.message:"Místní úložiště není dostupné.";
   // Do not mount any writable screen until migration succeeds.

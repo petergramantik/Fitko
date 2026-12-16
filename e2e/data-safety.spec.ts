@@ -58,6 +58,8 @@ const test = base.extend<{ app: { url: string; publishUpdate: () => void } }>({
   },
 });
 
+test.use({locale:"cs-CZ"});
+
 async function openControlled(page: Page, url: string) {
   await page.goto(url);
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
@@ -87,7 +89,7 @@ test("OpenSet workout survives offline reload and completes exactly once",async(
 });
 test("independent Plus works offline without changing workout prescriptions",async({app,page,context})=>{
  await openControlled(page,app.url);await context.setOffline(true);await page.reload();await library(page);await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("bench press");
- const row=page.locator("details.library-exercise").filter({has:page.getByText("Bench press",{exact:true})}).first();await row.locator("summary").click();await expect(row.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem")).toHaveCount(3);await expect(row.getByRole("region",{name:"Časté chyby a opravy"})).toBeVisible();await expect(row.getByRole("list",{name:"Fáze pohybu"}).getByRole("img")).toHaveCount(3);
+ const row=page.locator("details.library-exercise").filter({has:page.getByText("Tlaky s velkou činkou na rovné lavici",{exact:true})}).first();await row.locator("summary").click();await expect(row.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem")).toHaveCount(3);await expect(row.getByRole("region",{name:"Časté chyby a opravy"})).toBeVisible();await expect(row.getByRole("list",{name:"Fáze pohybu"}).getByRole("img")).toHaveCount(3);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360);
 });
 test("paused timer survives offline restart",async({app,page,context})=>{
@@ -245,13 +247,21 @@ test("mixed private library inherits matching Plus and runs new base-only exerci
 test("local Plus can replace and remove a guide without altering the exercise definition",async({app,page})=>{
  await openControlled(page,app.url);const base=await catalog(page);
  const index=await page.evaluate(async()=>await (await fetch("./spec/catalog-index.json")).json());
- const plus={format:"fitko-plus",version:"1.0.0",id:"test_bench_plus",revision:1,target:{libraryId:base.id,exerciseId:"bench_press",libraryVersion:base.version,fingerprint:index.fingerprints.bench_press},author:"Test",license:"MIT",review:{status:"unreviewed"},sources:[],locales:{cs:{setup:"Testovací místní Plus návod"}},assets:[]};
+ const plus={format:"fitko-plus",version:"1.0.0",id:"test_bench_plus",revision:1,target:{libraryId:base.id,exerciseId:"bench_press",libraryVersion:base.version,fingerprint:index.fingerprints.bench_press},author:"Test",license:"MIT",review:{status:"unreviewed"},sources:[],locales:{cs:{setup:"Testovací místní Plus návod"},"en-US":{setup:"Local English instructions"}},assets:[]};
  await library(page);await page.getByText("Správa Plus balíčků",{exact:true}).click();
  await page.getByLabel("Importovat Plus").setInputFiles({name:"local-plus.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(plus))});
  await expect(page.getByText(/bench_press · test_bench_plus · revize 1/)).toBeVisible();
  await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("bench press");
- const row=page.locator("details.library-exercise").filter({has:page.getByText("Bench press",{exact:true})}).first();await row.locator("summary").click();
+ const row=page.locator("details.library-exercise").filter({has:page.getByText("Tlaky s velkou činkou na rovné lavici",{exact:true})}).first();await row.locator("summary").click();
  await expect(row.getByText("Testovací místní Plus návod")).toBeVisible();
+ const other=await page.context().newPage();
+ await openControlled(other,app.url);
+ await chooseLanguage(other,"English");
+ await expect(page.locator("details.library-exercise[open] summary")).toContainText("Bench Press");
+ await expect(page.locator("details.library-exercise[open] .guide-body").first()).toContainText("Local English instructions");
+ await chooseLanguage(other,"Automaticky podle zařízení");
+ await expect(row.getByText("Testovací místní Plus návod")).toBeVisible();
+ await other.close();
  await page.getByRole("button",{name:"Odstranit",exact:true}).click();await confirmApp(page,"Odstranit");
  await expect(row.getByText("Testovací místní Plus návod")).toHaveCount(0);
  await expect(row.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem")).toHaveCount(3);
@@ -395,7 +405,7 @@ test("dashboard renders all existing Plus movement phases, not just the first",a
  // Check actual source phase titles and text rather than assuming specific wording.
  const displayed=await desc.locator(".dash-description-section>p").allTextContents();
  await library(page);await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("bench press");
- const entry=page.locator("details.library-exercise").filter({has:page.getByText("Bench press",{exact:true})}).first();await entry.locator("summary").click();
+ const entry=page.locator("details.library-exercise").filter({has:page.getByText("Tlaky s velkou činkou na rovné lavici",{exact:true})}).first();await entry.locator("summary").click();
  const phases=entry.getByRole("list",{name:"Fáze pohybu"}).getByRole("listitem");await expect(phases).toHaveCount(3);
  for(const phase of await phases.all()){const instruction=await phase.locator("p").innerText();expect(displayed).toContain(instruction);}
 });
@@ -408,7 +418,7 @@ test("inline variant menu opens only one row, preserves selection and closes on 
  await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
  const card=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"Inline variant test",exact:true})});await card.locator("summary").click();
  const one=card.getByRole("button",{name:"Varianty cviku 1",exact:true}),two=card.getByRole("button",{name:"Varianty cviku 2",exact:true});
- await one.click();await expect(card.locator(".dash-variant-menu")).toHaveCount(1);await expect(card.getByRole("group",{name:"Výběr varianty cviku 1"}).getByRole("button",{name:/Bench press/}).first()).toHaveAttribute("aria-pressed","true");
+ await one.click();await expect(card.locator(".dash-variant-menu")).toHaveCount(1);await expect(card.getByRole("group",{name:"Výběr varianty cviku 1"}).getByRole("button",{name:/Tlaky s velkou činkou na rovné lavici/}).first()).toHaveAttribute("aria-pressed","true");
  await two.click();await expect(one).toHaveAttribute("aria-expanded","false");await expect(two).toHaveAttribute("aria-expanded","true");
  await one.click();await card.getByRole("group",{name:"Výběr varianty cviku 1"}).getByRole("button",{name:/Tlaky s jednoručkami na rovné lavici/}).click();
  await expect(card.locator(".dash-variant-menu")).toHaveCount(0);await expect(card.locator(".dash-changed")).toContainText("Tlaky s jednoručkami na rovné lavici");
@@ -632,4 +642,90 @@ test("planned activity uses blue styling without changing the workout accent",as
  const colors=await activity.evaluate(el=>({border:getComputedStyle(el).borderTopColor,title:getComputedStyle(el.querySelector("h2")!).color,icon:getComputedStyle(el.querySelector(".daily-activity-head svg")!).color}));expect(colors).toEqual({border:"rgb(96, 165, 250)",title:"rgb(96, 165, 250)",icon:"rgb(96, 165, 250)"});
  const doc=await fixture(page,"Green training",true);Object.assign(doc,{x_extensions:["app_fitko"],app_fitko_schedule:"regular"});await importWorkout(page,doc);await page.getByRole("button",{name:"Dnes",exact:true}).click();
  const training=page.locator(".dash-workout").filter({has:page.getByRole("heading",{name:"Green training",exact:true})});await expect(training).toBeVisible();expect(await training.evaluate(el=>getComputedStyle(el).borderTopColor)).toBe("rgb(163, 230, 53)");
+});
+
+async function chooseLanguage(page:Page,option:string){
+ await settings(page);
+ await page.getByRole("button",{name:"Jazyk obsahu",exact:true}).click();
+ await page.getByRole("option",{name:option,exact:true}).click();
+ await expect(page.getByRole("button",{name:"Jazyk obsahu",exact:true})).toHaveText(option);
+}
+
+test("V3.4 switches content offline, searches aliases in either language and marks unavailable instructions",async({app,page,context})=>{
+ await page.setViewportSize({width:320,height:568});
+ await openControlled(page,app.url);
+ await context.setOffline(true);
+ await library(page);
+ const search=page.getByRole("searchbox",{name:"Vyhledat cvik"});
+ const summaries=page.locator("details.library-exercise > summary");
+ await search.fill("BARBELL BACK SQUAT");
+ await expect(summaries.getByText("Dřep s velkou činkou na zádech",{exact:true})).toBeVisible();
+ await search.fill("fedb_iron_cross");
+ await summaries.getByText("Železný kříž",{exact:true}).click();
+ await expect(page.getByText("Základní návod není k dispozici.",{exact:true})).toBeVisible();
+ await chooseLanguage(page,"English");
+ await library(page);
+ await search.fill("ZADNI DREP S CINKOU");
+ await summaries.getByText("Back Squat",{exact:true}).click();
+ await expect(page.getByText(/A squat variation with the barbell/)).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+ await page.reload();
+ await openTraining(page);
+ await page.getByRole("button",{name:"+ Nový trénink",exact:true}).click();
+ await page.getByRole("searchbox",{name:"Filtrovat cviky"}).fill("zadni drep s cinkou");
+ await page.getByRole("button",{name:"Cvik 1",exact:true}).click();
+ await expect(page.getByRole("option",{name:"Back Squat",exact:true})).toBeVisible();
+});
+
+test("V3.4 legacy plan stays on 0.2.0 through offline execution, history, progress and backup",async({app,page,context})=>{
+ test.setTimeout(60000);
+ await openControlled(page,app.url);
+ const doc=await fixture(page,"Legacy workout");
+ doc.library.version="0.2.0";
+ await context.setOffline(true);
+ await importWorkout(page,doc);
+ const csName="Tlaky s velkou činkou na rovné lavici";
+ const card=await expandCard(page,doc.name);
+ await expect(card.locator(".dash-exercise-toggle")).toContainText(csName);
+ await start(page,doc.name);
+ await expect(page.getByRole("heading",{name:csName})).toBeVisible();
+ await expect(page.getByText(/Vodorovný tlakový pohyb/)).toBeVisible();
+ await record(page);
+ await expect(page.getByText("1 / 2 sérií")).toBeVisible();
+ await chooseLanguage(page,"English");
+ await page.getByRole("button",{name:"Trénink",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"Bench Press",exact:true})).toBeVisible();
+ await record(page);
+ await page.getByRole("button",{name:"Dokončit trénink"}).click();
+ await page.getByRole("button",{name:"Progres",exact:true}).click();
+ const history=page.locator("details").filter({has:page.locator("summary").filter({hasText:/Legacy workout ·/})}).last();
+ await history.locator("summary").click();
+ await expect(history.getByText("Bench Press",{exact:true})).toHaveCount(2);
+ await expect(page.locator(".fit-select-trigger").filter({hasText:"Bench Press"})).toBeVisible();
+ const saved=await backup(page);
+ expect(saved.snapshot.workouts[0].document.library.version).toBe("0.2.0");
+ const original=saved.snapshot.libraries[0].library;
+ expect(original.version).toBe("0.2.0");
+ expect(original.exercises.find((e:{id:string})=>e.id==="bench_press").name.cs).toBe("Bench press");
+ expect(saved.snapshot.executions[0].library.version).toBe("0.2.0");
+});
+
+test.describe("V3.4 English device",()=>{
+ test.use({locale:"en-US"});
+ test("AUTO guide follows the language preference without changing the Plus fallback",async({app,page})=>{
+  await openControlled(page,app.url);
+  const doc=await fixture(page,"Language AUTO",true);
+  await importWorkout(page,doc);
+  const card=await expandCard(page,doc.name);
+  await expect(card.locator(".dash-exercise-toggle")).toContainText("Bench Press");
+  await chooseLanguage(page,"Čeština");
+  await openTraining(page);
+  const changed=await expandCard(page,doc.name);
+  await changed.getByRole("button",{name:"AUTO",exact:true}).click();
+  await page.getByRole("button",{name:"Technika cviku",exact:true}).click();
+  const dialog=page.getByRole("dialog",{name:"Technika cviku"});
+  await expect(dialog.getByRole("heading",{name:"Tlaky s velkou činkou na rovné lavici"})).toBeVisible();
+  await expect(dialog.getByText(/Vodorovný tlakový pohyb/)).toBeVisible();
+  await expect(dialog.getByText("Fitko Plus",{exact:true})).toBeVisible();
+ });
 });

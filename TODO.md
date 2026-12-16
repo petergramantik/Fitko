@@ -1,6 +1,13 @@
 # Fitko – evidence vývoje
 
-Stav k 30. 11. 2026. Produkční commit zveřejňuje [release.json](https://petergramantik.github.io/Fitko/release.json). GitHub Pages nasazuje větev `main`.
+Produkční commit zveřejňuje [release.json](https://petergramantik.github.io/Fitko/release.json). GitHub Pages nasazuje větev `main`.
+
+## Aktuální vývoj
+
+- **V3.4 – lokalizace obsahu je připravena k revizi.** [Dokumentace a přehled kontrol](docs/architecture/localization-v34.md) popisují 982 českých názvů, 977 dostupných popisů a pět výjimek. Knihovna, tréninky včetně AUTO, historie, progres a Plus používají volbu ve Více → Nastavení a zálohy → Jazyk obsahu. Rozhraní zůstává české.
+- **Před vydáním** posoudit sporná místa v [záznamech revizí](docs/localization/reviews/), ověřit aktualizaci na skutečném zařízení a postupovat podle [kontrol před nasazením](docs/architecture/openset-release-checklist.md). V3.4 zatím nebyla nasazena.
+- **V3.5** má oddělit volitelné moduly Plus. Základní OpenSet cviky musí zůstat použitelné bez nich.
+- **V3.6** má rozšířit obsah včetně techniky cviků. Nové návody pro pět chybějících zdrojových popisů vyžadují odbornou přípravu.
 
 ## Dokončeno
 

@@ -6,23 +6,35 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Zdrojová data a kontrola
 
-- `public/spec/catalog-base.json`: 937 převzatých cviků (50 OpenSet, 887 Free Exercise DB), všechny mají anglický název, 932 má neprázdný anglický popis; u pěti je originální popis prázdný. Sestavený katalog má podle výchozí evidence obsahovat dalších 45 vlastních českých definic.
+- `public/spec/catalog-base.json`: 937 převzatých cviků (50 OpenSet, 887 Free Exercise DB), všechny mají anglický název, 932 má neprázdný anglický popis; u pěti je originální popis prázdný. Sestavený katalog obsahuje dalších 45 vlastních českých definic.
 - Překladové soubory v `build/localization/cs/` jsou zdrojové vstupy pro generování nativní OpenSet jazykové mapy, nikoli nová databáze nebo nový výměnný formát. Každý překlad je vázán na původní ID a přesný zdrojový text; změna zdroje vyžaduje kontrolu překladu.
 - OpenSet 1.2 podporuje lokalizované name, description a aliases. Při generování zachovat původní anglický text beze změny. Původní české názvy a popisy vlastních cviků zachovat.
 - Finální release až po pokrytí všech 937 převzatých položek a kontrole výsledných 982 cviků; chybějící překlad se nesmí vydávat za hotový.
 
-## Kompatibilita – plán implementace
+## Sestavení a zpětná kompatibilita
 
-- Nová revize distribuované knihovny, neboť stejná verze uložené knihovny je v IndexedDB neměnná. Nepřepisovat uložené knihovny ani historii. Pro starší kompatibilní definice doplňovat jazyk při zobrazení podle stejného ID a ověřené identity pohybu; testovat i kopírované cviky v soukromých knihovnách, aktivní trénink a export.
-- Otisk Plus používá primární popis (en před cs); přidání cs ke stávajícímu en nesmí změnit původní anglický text ani otisk. U původně českých cviků neprovádět změnu otisku přidáním nového anglického primárního popisu.
-- Volba jazyka zařízení (BCP 47), lokální ruční volba a deterministický fallback. Vyhledávání napříč všemi dostupnými názvy a aliasy. Plus lokalizace bude sjednocena s volbou jazyka.
-- Přidat testy schématu, zdrojové shody, kompletnosti, otisků a zpětné kompatibility. Před vydáním ověřit offline chování i skutečné UI.
+Generátor `build/opensetCatalog.ts` před sestavením ověřuje všechny překlady stejnou kontrolou jako `node scripts/check-localization.mjs --complete`. Výstup `spec/catalog.json` je knihovna `fitko-catalog` verze `0.3.0` podle schématu OpenSet 1.2. Převzaté názvy a popisy mají jazykové mapy `en` a `cs`. Aliasy vznikají jen tam, kde existují v předloze. Původní názvy karet Plus jsou dohledatelné přes `legacyNames` v indexu.
+
+Verze uložené v IndexedDB jsou neměnné. Při importu samostatného tréninku nebo kolekce odkazující na verzi `0.2.0` se přednostně použije již uložená knihovna. Na novém zařízení je k dispozici přesná kopie předchozího sestavení v `spec/catalog-0.2.0.json`. Obě verze jsou součástí offline mezipaměti. Test hlídá SHA-256 předchozího dokumentu, aby budoucí úprava karet nepozorovaně nezměnila starou verzi.
+
+Pro starší záznamy a kopie v soukromých knihovnách se překlad doplňuje při zobrazení jen při shodě ID a `exerciseIdentity`. Vlastní přejmenování a upravené pokyny mají přednost. Zobrazení nemění uložené dokumenty, zálohy, předpisy ani export OpenSet. Textový rozpis ke sdílení používá zvolený jazyk. Otisk Plus vychází z primárního popisu v pořadí angličtina, čeština. Všech 982 otisků se shoduje s verzí `0.2.0`.
+
+## Jazyk obsahu
+
+Ve Více → Nastavení a zálohy → Jazyk obsahu lze vybrat automatickou volbu, češtinu nebo angličtinu. Volba se ukládá do `localStorage` pod klíčem `fitko-content-language` a platí i v dalších otevřených kartách. Automatika vybírá první podporovaný jazyk ze seznamu zařízení podle hlavní části značky BCP 47. Bez shody použije angličtinu. U jednotlivých textů a karet Plus má přednost požadovaný jazyk včetně regionálních variant, poté angličtina, čeština a první zbývající dostupný jazyk podle seřazených značek.
+
+Jazyk se týká obsahu cviků. Rozhraní zůstává české. Vlastní české definice a vestavěné karty Plus mají zatím pouze český obsah. Knihovna, editor a filtr tréninků prohledávají názvy a aliasy napříč jazyky bez rozlišení velikosti písmen a diakritiky. Zobrazované názvy svalů a vybavení vycházejí ze slovníku v `src/domain/contentLabels.ts`.
+
+## Ověření
+
+- `tests/content-language.test.js` kontroluje předchozí dokument, identitu pohybu, jazykové varianty, vyhledávání, soukromé úpravy, čitelný rozpis při sdílení, kompatibilitu všech 67 balíčků Plus a společnou řadu výkonů napříč verzemi.
+- `e2e/data-safety.spec.ts` pokrývá Chromium a WebKit, mobilní rozložení, vyhledávání offline, přepínání jazyka včetně otevřeného návodu Plus v druhé kartě, AUTO a import tréninku z verze `0.2.0` až po historii a zálohu.
 
 ## Stav
 
 Kontrola převzatých definic potvrzuje 937/937 českých názvů (OpenSet 50/50, Free Exercise DB 887/887) a 932/932 dostupných popisů. Oproti výchozím 325 položkám přibylo 612 názvů a 607 popisů. Všech 12 skupin má po 51 položkách. Kontrola `--complete` prošla a výstup `--json` neobsahuje chyby ani chybějící ID.
 
-Počet 45 vlastních českých definic a očekávaný součet 982 názvů je třeba ověřit při následné integraci sestaveného katalogu. Změny jsou určeny k revizi před integrací. Překlady neprošly doloženou lidskou odbornou recenzí a nepředstavují zdravotní doporučení.
+Sestavení ověřilo 45 vlastních definic, celkem 982 českých názvů, 977 dostupných českých popisů a 67 balíčků Plus. Změny jsou určeny k revizi před vydáním. Překlady neprošly doloženou lidskou odbornou recenzí a nepředstavují zdravotní doporučení.
 
 ### Záznamy o kontrole dokončených skupin
 
@@ -36,7 +48,7 @@ Při porovnání s originálem jsme kontrolovali pořadí pokynů, dýchání, r
 - Přesný výchozí seznam a 12 skupin: [work-plan.json](../localization/work-plan.json).
 - Kontrola: `node scripts/check-localization.mjs` (rozpracovaný stav), `node scripts/check-localization.mjs --complete` (povinná úplnost převzatých položek).
 - Strukturální kontrola nehodnotí význam ani bezpečnost. Shodný název `sprint` („Sprint“) je běžné české sportovní označení.
-- Pět zdrojových výjimek: `fedb_iron_cross`, `fedb_one_arm_kettlebell_swings`, `fedb_push_press`, `fedb_side_bridge`, `fedb_side_jackknife`. Názvy jsou přeložené. Popisy zůstávají v obou jazycích prázdné a při integraci se nesmějí zobrazovat jako hotové návody. Odborné doplnění je samostatná etapa.
+- Pět zdrojových výjimek: `fedb_iron_cross`, `fedb_one_arm_kettlebell_swings`, `fedb_push_press`, `fedb_side_bridge`, `fedb_side_jackknife`. Názvy jsou přeložené. Popisy zůstávají v obou jazycích prázdné a aplikace upozorní na nedostupnost základního návodu. Odborné doplnění je samostatná etapa.
 
 ## Zjištěné nejasnosti ve zdroji
 

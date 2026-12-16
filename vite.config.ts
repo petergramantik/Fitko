@@ -1,4 +1,4 @@
-import { opensetCatalog } from "./build/opensetCatalog";
+import { opensetCatalog } from "./build/opensetCatalog.ts";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { ocrAssets } from "./build/ocrAssets.mjs";

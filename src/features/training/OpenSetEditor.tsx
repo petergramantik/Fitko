@@ -1,14 +1,15 @@
+import {useLanguage} from "../../components/ContentLanguage";
 import {AppSelect,AppSelectField} from "../../components/AppDialog";
 import {sports,efforts,focuses,bodyAreas} from "../../domain/workoutCatalog";
 import {workoutKind} from "../../domain/opensetActivity";
 import {useState} from "react";
-import {localized} from "../../domain/opensetCatalog";
 import {validateOpenSet,type ExerciseLibrary} from "../../domain/opensetValidation";
 import {expandOpenSet} from "../../domain/opensetEngine";
 type Doc=Record<string,any>;
 type Row={exercise:string;sets:string;mode:"reps"|"duration"|"distance";min:string;max:string;load:string;rest:string};
 const blank=():Row=>({exercise:"",sets:"3",mode:"reps",min:"8",max:"12",load:"",rest:"60"});
 export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:Doc;library:ExerciseLibrary;onSave:(d:Doc)=>Promise<void>;onCancel:()=>void;busy:boolean}){
+ const {content}=useLanguage();
  const [raw,setRaw]=useState(initial?JSON.stringify(initial,null,2):""),[advanced,setAdvanced]=useState(!!initial),[name,setName]=useState(""),[category,setCategory]=useState(initial?workoutKind(initial):"strength"),[schedule,setSchedule]=useState(initial?.app_fitko_schedule==="regular"?"regular":"one-off"),[rows,setRows]=useState<Row[]>([blank()]),[error,setError]=useState("");
  const [query,setQuery]=useState("");
  const group=initial?.app_fitko_variant_group;
@@ -16,7 +17,7 @@ export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:D
  const [classificationDirty,setClassificationDirty]=useState(false),[effort,setEffort]=useState<string>(typeof meta.effort==="string"?meta.effort:""),[minutes,setMinutes]=useState(meta.minutes===undefined?"":String(meta.minutes)),[focus,setFocus]=useState<string[]>(Array.isArray(meta.focus)?meta.focus:[]),[areas,setAreas]=useState<string[]>(Array.isArray(meta.areas)?meta.areas:[]);
  const dirty=()=>setClassificationDirty(true);
  const [groupId,setGroupId]=useState(typeof group?.id==="string"?group.id:""),[groupLabel,setGroupLabel]=useState(typeof group?.label==="string"?group.label:""),[groupMinutes,setGroupMinutes]=useState(group?.minutes===undefined?"":String(group.minutes)),[groupArea,setGroupArea]=useState(group?.area==="upper"||group?.area==="lower"?group.area:"general"),[groupDirty,setGroupDirty]=useState(false);
- const exercises=library.exercises.filter(e=>[localized(e.name),localized(e.name,"en"),e.id].join(" ").toLowerCase().includes(query.toLowerCase()));
+ const matches=content.matching(query);
  function edit(i:number,patch:Partial<Row>){setRows(rs=>rs.map((r,j)=>i===j?{...r,...patch}:r));}
  function make():Doc{
   if(!name.trim())throw Error("Vyplň název tréninku");
@@ -37,7 +38,7 @@ export function OpenSetEditor({initial,library,onSave,onCancel,busy}:{initial?:D
  {!initial&&<label className="check-label"><input type="checkbox" checked={advanced} onChange={e=>{if(e.target.checked&&!raw){try{setRaw(JSON.stringify(make(),null,2));}catch{setRaw("");}}setAdvanced(e.target.checked);}}/> Přímá editace OpenSet JSON</label>}
  {advanced?<label className="stack-label">OpenSet JSON<textarea rows={20} value={raw} onChange={e=>setRaw(e.target.value)}/></label>:<>
  <label className="stack-label">Název<input value={name} onChange={e=>setName(e.target.value)}/></label><label>Filtrovat cviky<input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
- {rows.map((r,i)=><div key={i} className="personal-slot"><h3>Cvik {i+1}</h3><AppSelectField aria-label={"Cvik "+(i+1)} value={r.exercise} onChange={e=>edit(i,{exercise:e.target.value})}><option value="">Vyber cvik</option>{library.exercises.filter(e=>e.id===r.exercise||exercises.includes(e)).map(e=><option key={e.id} value={e.id}>{localized(e.name)}</option>)}</AppSelectField>
+ {rows.map((r,i)=><div key={i} className="personal-slot"><h3>Cvik {i+1}</h3><AppSelectField aria-label={"Cvik "+(i+1)} value={r.exercise} onChange={e=>edit(i,{exercise:e.target.value})}><option value="">Vyber cvik</option>{library.exercises.filter(e=>e.id===r.exercise||matches(e)).map(e=><option key={e.id} value={e.id}>{content.name(e)}</option>)}</AppSelectField>
  <label>Počet sérií<input type="number" min="1" value={r.sets} onChange={e=>edit(i,{sets:e.target.value})}/></label>
  <label>Typ<AppSelectField value={r.mode} onChange={e=>edit(i,{mode:e.target.value as Row["mode"],min:e.target.value==="reps"?"8":"30",max:e.target.value==="reps"?"12":""})}><option value="reps">Opakování</option><option value="duration">Čas (s)</option><option value="distance">Vzdálenost (m)</option></AppSelectField></label>
  <label>Cíl / minimum<input type="number" min="0" value={r.min} onChange={e=>edit(i,{min:e.target.value})}/></label><label>Maximum (volitelné)<input type="number" min="0" value={r.max} onChange={e=>edit(i,{max:e.target.value})}/></label><label>Zátěž (kg, volitelné)<input type="number" min="0" step="any" value={r.load} onChange={e=>edit(i,{load:e.target.value})}/></label><label>Pauza (s)<input type="number" min="0" value={r.rest} onChange={e=>edit(i,{rest:e.target.value})}/></label>

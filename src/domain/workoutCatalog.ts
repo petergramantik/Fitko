@@ -1,3 +1,4 @@
+import type {BaseExercise} from "./fitplus.ts";
 import type {Data,Equipment} from "./data.ts";
 import type {StoredWorkout,StoredExecution} from "./opensetStore.ts";
 import type {ExerciseLibrary} from "./opensetValidation.ts";
@@ -24,8 +25,8 @@ export function saveCatalogFilters(f:CatalogFilters){try{localStorage.setItem(st
 export function catalogText(v:unknown){if(typeof v==="string")return v;if(v&&typeof v==="object"){const d=v as Record<string,string>;return d.cs??d.en??Object.values(d)[0]??"";}return "";}
 export function normalizeCatalog(s:string){return s.normalize("NFD").replace(/\p{Mark}/gu,"").toLowerCase().trim();}
 const unique=(v:string[])=>[...new Set(v)];
-export type CatalogItem={plan:StoredWorkout;name:string;kind:string;group?:ReturnType<typeof workoutGroup>;minutes?:number;effort:string;focus:string[];areas:string[];muscles:string[];equipment:string[];auto:boolean;regular:boolean;suitable:boolean;last:number;count:number;today:boolean;shortPreferred:boolean;library?:ExerciseLibrary};
-export function classifyWorkout(plan:StoredWorkout,library:ExerciseLibrary|undefined,runs:StoredExecution[],context:GroupContext,entries:Occurrence[],date:string,today:boolean):CatalogItem{
+export type CatalogItem={exerciseSearch?:string;plan:StoredWorkout;name:string;kind:string;group?:ReturnType<typeof workoutGroup>;minutes?:number;effort:string;focus:string[];areas:string[];muscles:string[];equipment:string[];auto:boolean;regular:boolean;suitable:boolean;last:number;count:number;today:boolean;shortPreferred:boolean;library?:ExerciseLibrary};
+export function classifyWorkout(plan:StoredWorkout,library:ExerciseLibrary|undefined,runs:StoredExecution[],context:GroupContext,entries:Occurrence[],date:string,today:boolean,search?:(e:BaseExercise)=>string):CatalogItem{
  const doc=plan.document,kind=workoutKind(doc),group=workoutGroup(doc,kind),name=catalogText(doc.name??doc.id),meta=doc.app_fitko_catalog??{};
  let steps:ReturnType<typeof expandOpenSet>=[];try{if(library)steps=expandOpenSet(doc,library);}catch{}
  const duration=plannedMinutes(plan,library),minutes=group?.minutes??(!duration.estimated?duration.minutes:undefined);
@@ -41,21 +42,22 @@ export function classifyWorkout(plan:StoredWorkout,library:ExerciseLibrary|undef
  const equipment=unique(steps.flatMap(s=>s.exercise.equipment??[]));
  const history=runs.filter(r=>r.planId===plan.id);
  const rec=recommendDuration(area,entries,date,context),suitable=!!effort&&!rec.rest&&(!rec.short||effort==="Nízká"||group!==undefined&&minutes!==undefined&&minutes<=10)&&!context.ill;
- return {plan,name,kind,group,minutes,effort,focus,areas,muscles:muscle,equipment,auto:steps.length>0&&autoCompatible(steps),regular:doc.app_fitko_schedule==="regular",suitable,last:Math.max(0,...history.map(r=>Date.parse(r.document.completed_at)||0)),count:history.length,today,shortPreferred:rec.short,library};
+ const exerciseSearch=search?[...new Set(steps.map(s=>s.exercise))].map(search).join(" "):"";
+ return {exerciseSearch,plan,name,kind,group,minutes,effort,focus,areas,muscles:muscle,equipment,auto:steps.length>0&&autoCompatible(steps),regular:doc.app_fitko_schedule==="regular",suitable,last:Math.max(0,...history.map(r=>Date.parse(r.document.completed_at)||0)),count:history.length,today,shortPreferred:rec.short,library};
 }
-export function catalogItems(plans:StoredWorkout[],runs:StoredExecution[],data:Data,date:string,libraryFor:(p:StoredWorkout)=>ExerciseLibrary|undefined){
+export function catalogItems(plans:StoredWorkout[],runs:StoredExecution[],data:Data,date:string,libraryFor:(p:StoredWorkout)=>ExerciseLibrary|undefined,search?:(e:BaseExercise)=>string){
  const entries=projectNative(data,executionOccurrences(runs),addDays(date,-7),addDays(date,366),true),daily=dailySelection(data,date),hidden=new Set(daily.dismissed.map(d=>d.key)),health=currentHealth(data,date);
  const context={checkin:data.checkins?.find(c=>c.date===date),ill:health.ill,areas:health.areas};
  const manual=new Set(daily.manualIds),regular=nativeChoices(plans,runs,entries,date,context).filter(c=>!hidden.has(dailyCardKey(c.plan,c.kind,true)));
  const scheduled=scheduledDashboardChoices(plans,runs,entries,date,context,manual);
  const ids=new Set([...regular.map(c=>c.plan.id),...scheduled.groups.filter(c=>!hidden.has(dailyCardKey(c.plan,workoutKind(c.plan.document)))).map(c=>c.plan.id),...scheduled.remaining.filter(e=>e.date===date&&["planned","confirmed"].includes(e.status)).flatMap(e=>{const p=plans.find(p=>p.id===e.event?.openSetWorkoutId);return p&&!hidden.has(dailyCardKey(p,workoutKind(p.document)))?[p.id]:[];})]);
- return plans.map(p=>classifyWorkout(p,libraryFor(p),runs,context,entries,date,ids.has(p.id)));
+ return plans.map(p=>classifyWorkout(p,libraryFor(p),runs,context,entries,date,ids.has(p.id),search));
 }
 export function matchesCatalog(item:CatalogItem,f:CatalogFilters,available:ReadonlySet<string>){
  const m=item.minutes,d=f.duration;
  const durationMatch=!d||m!==undefined&&(d==="10"?m<=10:d==="20"?m>10&&m<=20:d==="40"?m>20&&m<=40:d==="60"?m>40&&m<=60:m>60);
  const required=item.equipment.map(e=>normalizeCatalog(e).replace(/[ -]/g,"_")).filter(e=>!["none","bodyweight","body_weight"].includes(e));
- return (!f.favorite||!!item.plan.favorite)&&(!f.auto||item.auto)&&(!f.sport||item.kind===f.sport)&&(!f.effort||item.effort===f.effort)&&durationMatch&&(!f.focus||item.focus.includes(f.focus))&&(!f.area||item.areas.includes(f.area)||item.muscles.includes(f.area))&&(!f.type||item.regular===(f.type==="regular"))&&(!f.suitable||item.suitable)&&(!f.query||normalizeCatalog(item.name+" "+(item.group?.label??"")+" "+item.focus.join(" ")).includes(normalizeCatalog(f.query)))&&(!f.equipment||!!item.library&&(f.equipment==="none"?required.length===0:f.equipment==="own"?required.every(e=>available.has(e)):required.length>0));
+ return (!f.favorite||!!item.plan.favorite)&&(!f.auto||item.auto)&&(!f.sport||item.kind===f.sport)&&(!f.effort||item.effort===f.effort)&&durationMatch&&(!f.focus||item.focus.includes(f.focus))&&(!f.area||item.areas.includes(f.area)||item.muscles.includes(f.area))&&(!f.type||item.regular===(f.type==="regular"))&&(!f.suitable||item.suitable)&&(!f.query||normalizeCatalog(item.name+" "+(item.group?.label??"")+" "+item.focus.join(" ")+" "+(item.exerciseSearch??"")).includes(normalizeCatalog(f.query)))&&(!f.equipment||!!item.library&&(f.equipment==="none"?required.length===0:f.equipment==="own"?required.every(e=>available.has(e)):required.length>0));
 }
 export type CatalogGroup={key:string;label:string;items:CatalogItem[];selected:CatalogItem};
 export function groupCatalog(items:CatalogItem[],filters:CatalogFilters,available:ReadonlySet<string>,selected:Record<string,string>):CatalogGroup[]{
@@ -83,4 +85,3 @@ export function availableEquipment(items:Equipment[]):Set<string>{
  }
  return available;
 }
-export function muscleLabel(raw:string){const names:Record<string,string>={chest:"Prsa",pectorals:"Prsní svaly",quadriceps:"Kvadricepsy",hamstrings:"Hamstringy",glutes:"Hýždě",calves:"Lýtka",abdominals:"Břicho",abs:"Břicho",obliques:"Šikmé břišní svaly",core:"Střed těla",shoulders:"Ramena",deltoids:"Deltové svaly",back:"Záda",lats:"Široký sval zádový",biceps:"Biceps",triceps:"Triceps",forearms:"Předloktí",trapezius:"Trapézy",lower_back:"Bedra",adductors:"Přitahovače",abductors:"Odtahovače"};return names[raw.toLowerCase()]??raw.replace(/_/g," ");}

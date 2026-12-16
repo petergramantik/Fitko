@@ -1,4 +1,5 @@
-import {exerciseIdentity} from "./fitplus.ts";
+import {localized} from "./contentLanguage.ts";
+import {exerciseIdentity,type BaseExercise} from "./fitplus.ts";
 import type {StoredExecution} from "./opensetStore.ts";
 import type {Point} from "./progress.ts";
 import {localDay} from "./opensetActivity.ts";
@@ -6,15 +7,14 @@ export type NativeMetric={key:string;dimension:string;unit:string;points:Point[]
 export type NativeExerciseProgress={name:string;metrics:NativeMetric[]};
 const metricNames:Record<string,string>={reps:"Opakování",load:"Zátěž",duration:"Doba",duration_per_side:"Doba na stranu",distance:"Vzdálenost",speed:"Rychlost",pace:"Tempo",volume:"Pracovní objem",rpe:"RPE",rir:"RIR",power:"Výkon",heart_rate:"Tepová frekvence"};
 export const nativeMetricLabel=(d:string)=>metricNames[d]??d;
-function name(value:unknown,fallback:string){if(typeof value==="string")return value;if(value&&typeof value==="object"){const v=value as Record<string,string>;return v.cs??v.en??Object.values(v)[0]??fallback;}return fallback;}
-export function nativeProgress(runs:StoredExecution[]){
+export function nativeProgress(runs:StoredExecution[],display?:(e:BaseExercise)=>string){
  const result=new Map<string,NativeExerciseProgress>();
  for(const run of runs){
   const day=localDay(run.document.completed_at),perRun=new Map<string,{exercise:string;metric:NativeMetric;value:number}>();
   for(const set of run.document.set_executions??[]){
    if(set.status==="skipped"||!set.exercise_id)continue;
    const ex=run.library.exercises.find(e=>e.id===set.exercise_id);if(!ex)continue;
-   const key=exerciseIdentity(ex),group=result.get(key)??{name:name(ex.name,ex.id),metrics:[]};result.set(key,group);
+   const key=exerciseIdentity(ex),group=result.get(key)??{name:display?.(ex)??(localized(ex.name)||ex.id),metrics:[]};result.set(key,group);
    function add(dimension:string,unit:string,value:number,sum=false){
     if(!Number.isFinite(value)||value<0)return;
     const metricKey=JSON.stringify([dimension,unit]),lower=dimension==="pace";

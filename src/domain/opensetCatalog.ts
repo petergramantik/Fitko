@@ -1,10 +1,10 @@
 import {validateLibrary,type ExerciseLibrary} from "./opensetValidation.ts";
-import {decodeFitPlus,plusCompatible,exerciseFingerprint,type FitPlus,type BaseExercise,type LocalizedText} from "./fitplus.ts";
+import {decodeFitPlus,plusCompatible,exerciseFingerprint,type FitPlus,type BaseExercise} from "./fitplus.ts";
 export type PlusEntry={path:string;revision:number;review:string;locale:string;legacyId?:string;fingerprint?:string};
-export type CatalogIndex={provenance:{exercises:Record<string,{provider:string;sourceId:string;license:string}>};plus:Record<string,PlusEntry>;fingerprints?:Record<string,string>};
+export type CatalogIndex={provenance:{exercises:Record<string,{provider:string;sourceId:string;license:string}>};plus:Record<string,PlusEntry>;legacyNames?:Record<string,string>;fingerprints?:Record<string,string>};
 export type Catalog={library:ExerciseLibrary;index:CatalogIndex};
 export type LoadedPlus={manifest:FitPlus;entries:Map<string,Uint8Array>};
-export function localized(text:LocalizedText|undefined,language="cs"){if(typeof text==="string")return text;if(!text)return "";return text[language]??text[language.split("-")[0]]??text.en??Object.values(text)[0]??"";}
+export {localized} from "./contentLanguage.ts";
 const path=(relative:string)=>import.meta.env.BASE_URL+relative;
 let pending:Promise<Catalog>|undefined;
 async function json(relative:string){const response=await fetch(path(relative));if(!response.ok)throw Error("Katalog není dostupný: "+response.status);return response.json();}
@@ -33,4 +33,14 @@ export async function loadExercisePlus(catalog:Catalog,exercise:BaseExercise):Pr
  const inherited=await selectedLocalPlus(base.library,original.id);
  if(inherited)return decodeFitPlus(inherited.bytes);
  return loadBuiltInPlus(base,original);
+}
+
+// A standalone export may refer to the previous built-in version even on a fresh device.
+export async function importLibraries(doc:Record<string,any>,libraries:ExerciseLibrary[]){
+ const workouts=doc.type==="program"?doc.phases.flatMap((p:Record<string,any>)=>p.workouts):doc.workouts??[doc];
+ const legacy=(l?:{id?:string;version?:string})=>l?.id==="fitko-catalog"&&l.version==="0.2.0";
+ if(libraries.some(legacy)||!workouts.some((w:Record<string,any>)=>legacy(w.library)))return libraries;
+ const old=validateLibrary(await json("spec/catalog-0.2.0.json"));
+ if(!legacy(old))throw Error("Chybná verze historického katalogu");
+ return [...libraries,old];
 }

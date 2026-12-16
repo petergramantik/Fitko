@@ -1,3 +1,4 @@
+import {useLanguage} from "../../components/ContentLanguage";
 import {useEffect,useState} from "react";
 import {resolvePlusLocale,type MediaRef} from "../../domain/fitplus";
 import type {LoadedPlus} from "../../domain/opensetCatalog";
@@ -12,7 +13,8 @@ function Media({value,plus}:{value:MediaRef;plus:LoadedPlus}){
  return c&&asset.width&&asset.height?<div className="technique-frame" style={{aspectRatio:c[2]+"/"+c[3],position:"relative",overflow:"hidden"}}><img src={url} alt={value.alt} style={{position:"absolute",width:100*asset.width/c[2]+"%",maxWidth:"none",left:-100*c[0]/c[2]+"%",top:-100*c[1]/c[3]+"%"}}/></div>:<img src={url} alt={value.alt} loading="lazy" style={{maxWidth:"100%"}}/>;
 }
 export function PlusGuide({plus}:{plus:LoadedPlus}){
- const c=resolvePlusLocale(plus.manifest,"cs");if(!c)return null;
+ const {content}=useLanguage();
+ const c=resolvePlusLocale(plus.manifest,content.language);if(!c)return null;
  const media=(m?:MediaRef)=>m&&<Media value={m} plus={plus}/>;
  return <div className="guide-body"><h3>Fitko Plus</h3><p className="muted">{plus.manifest.review.status==="expert"?"Deklarována odborná revize: "+plus.manifest.review.reviewer:"Návod bez doložené odborné revize"}</p>
  {c.setup&&<p><b>Příprava</b> {c.setup}</p>}{c.mediaNote&&<p>{c.mediaNote}</p>}

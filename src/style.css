@@ -635,6 +635,9 @@ textarea.field {
   background: var(--surface-raised);
 }
 
+.library-exercise {
+  overflow-wrap: anywhere;
+}
 .library-exercise > summary {
   scroll-margin-block-start: var(--exercise-sticky-top);
 }

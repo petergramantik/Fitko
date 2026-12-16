@@ -1,10 +1,11 @@
+import {localeValue} from "./localeValue.ts";
 import {crc32,readZip,sha256,validateAssets} from "./mediaArchive.ts";
 
 // The archive codec is shared temporarily with the existing transport layer.
 // No FITKO 2 workout schema or prescription is used by Plus.
 type Obj=Record<string,unknown>;
 export type LocalizedText=string|Record<string,string>;
-export type BaseExercise={id:string;name:LocalizedText;description?:LocalizedText;equipment?:string[];category?:string;laterality?:string;mechanic?:string;target_muscles?:string[];synergist_muscles?:string[];common_dimensions:string[][]};
+export type BaseExercise={id:string;name:LocalizedText;aliases?:string[]|Record<string,string[]>;description?:LocalizedText;equipment?:string[];category?:string;laterality?:string;mechanic?:string;target_muscles?:string[];synergist_muscles?:string[];common_dimensions:string[][]};
 export type PlusAsset={id:string;path:string;mime:string;bytes:number;sha256:string;alt:string;license:string;credit:string;width?:number;height?:number};
 export type MediaRef={assetId:string;alt:string;crop?:[number,number,number,number]};
 export type PlusPhase={title:string;instruction:string;media?:MediaRef};
@@ -71,7 +72,7 @@ export function exerciseIdentity(ex:BaseExercise){
 }
 export async function exerciseFingerprint(ex:BaseExercise){return sha256(utf8.encode(exerciseIdentity(ex)));}
 export async function plusCompatible(plus:FitPlus,libraryId:string,exercise:BaseExercise){return plus.target.libraryId===libraryId&&plus.target.exerciseId===exercise.id&&plus.target.fingerprint===await exerciseFingerprint(exercise);}
-export function resolvePlusLocale(plus:FitPlus,locale:string){const entries=Object.entries(plus.locales);const find=(key:string)=>entries.find(([k])=>k.toLowerCase()===key.toLowerCase())?.[1];return find(locale)??find(locale.split("-")[0])??find("en")??entries.sort(([a],[b])=>a.localeCompare(b))[0]?.[1];}
+export function resolvePlusLocale(plus:FitPlus,locale:string){return localeValue(plus.locales,locale);}
 export async function decodeFitPlus(bytes:Uint8Array){
  const entries=await readZip(bytes),raw=entries.get("manifest.json");if(!raw)return invalid("Chybí manifest");
  const manifest=validatePlus(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw)));
