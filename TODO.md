@@ -2,12 +2,24 @@
 
 Produkční commit zveřejňuje [release.json](https://petergramantik.github.io/Fitko/release.json). GitHub Pages nasazuje větev `main`.
 
-## Aktuální vývoj
+## Priority UX
+
+Nejdřív doladíme ovládání stávajících funkcí na telefonu. **Dnes** je hotová karta a schválený vzor pro typografii, barvy, ikony, rozestupy a práci s detaily. Pro každou další kartu nejprve předložíme návrh, po schválení jej realizujeme a ověříme.
+
+1. **Trénink** – katalog, filtry, editor plánů, ruční cvičení a režim AUTO. [Návrh úprav](docs/architecture/training-ux.md) čeká na schválení.
+2. **Kalendář** – orientace v týdnu, detail dne, úpravy plánů a odlišení plánovaných a skutečných aktivit.
+3. **Progres** – čitelnost trendů, výběr období a srozumitelnost osobních rekordů a měření.
+4. **Více** – uspořádání nabídky a snadný návrat k hlavním částem aplikace.
+5. **Knihovna cviků** – vyhledávání, seznam, detail cviku a správa Plus.
+6. **Zdraví, výživa, vybavení a trenér** – přehlednost formulářů, výsledků a návazností.
+7. **Nastavení a zálohy** – srozumitelnost voleb, jazyk obsahu a bezpečné obnovení dat.
+8. **Celková kontrola** – sjednocení ovládání a návratů mezi kartami, úzké displeje, přístupnost, instalace na iOS a VoiceOver.
+
+## Připraveno k revizi
 
 - **V3.4 – lokalizace obsahu je připravena k revizi.** [Dokumentace a přehled kontrol](docs/architecture/localization-v34.md) popisují 982 českých názvů, 977 dostupných popisů a pět výjimek. Knihovna, tréninky včetně AUTO, historie, progres a Plus používají volbu ve Více → Nastavení a zálohy → Jazyk obsahu. Rozhraní zůstává české.
 - **Před vydáním** posoudit sporná místa v [záznamech revizí](docs/localization/reviews/), ověřit aktualizaci na skutečném zařízení a postupovat podle [kontrol před nasazením](docs/architecture/openset-release-checklist.md). V3.4 zatím nebyla nasazena.
 - **V3.5 – [jedno rozšíření Plus](docs/architecture/plus-v35.md)** obsahuje tři nezávislé podmoduly Language, Technique a Media. Pod názvem cviku se zobrazují ikony dostupných částí. Otevření detailu automaticky zobrazí celý obsah. Základní OpenSet cviky fungují i bez Plus. Změna je připravena k revizi. Prošlo 26 souborů jednotkových testů a 64 testů v Chromiu a WebKitu. Nasazení zatím neproběhlo.
-- **V3.6** má rozšířit obsah včetně techniky cviků. Nové návody pro pět chybějících zdrojových popisů vyžadují odbornou přípravu.
 
 ## Dokončeno
 
@@ -64,10 +76,10 @@ Produkční commit zveřejňuje [release.json](https://petergramantik.github.io/
 - Kontrola dnešní bolesti a aktivních omezení vybírá kompatibilní pohybové varianty. Záznam nemoci pozastaví doporučení a zahájení silového tréninku. Lze přesunout nebo zrušit konkrétní výskyt, který nemá vazbu na rozepsaný nebo hotový trénink. [AAOS](https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-and-shoulder-conditioning-program/) · [IOC](https://bjsm.bmj.com/content/56/19/1066)
 - Výsun na glute ham rolleru se nabídne po potvrzení, že konkrétní model dovoluje oporu rukou. Při nepotvrzeném náčiní může Trenér nabídnout například Dead bug. Zátěž u landmine se eviduje v kg přidaných kotoučů. [Catalyst Athletics](https://catalystathletics.com/exercise/135/Ab-Rollout/) · [Power Lift](https://www.powerliftusa.com/store/equipment/glute-ham-ab-roller)
 
-## Budoucí vývoj
+## Odloženo do dokončení UX
 
+- **V3.6 – rozšíření obsahu Plus.** Nové návody pro pět cviků bez zdrojového popisu vyžadují odbornou přípravu. Další obsah a nové funkce přijdou na řadu po dokončení UX.
 - **AI trenér napříč zařízeními.** Zbývá vyhodnocení při zavřené aplikaci a externí model. Před propojením vyřešit souhlas, zabezpečený server, správu klíčů a rozsah dat. Pro tělesné složení předávat jen zvolené aktuální hodnoty a vypočtené trendy. Zachovat historii změn a možnost návratu.
-- **Prohlížeče.** Ověřit instalaci v Safari na iOS, VoiceOver a souběžné ukládání v prohlížečích bez Web Locks.
 - **Přímá záloha.** Podle rozhodnutí uživatele zůstává ruční export JSON. Případné připojení Google Drive potřebuje OAuth klienta a návrh konfliktů mezi zařízeními. [Google Drive API](https://developers.google.com/workspace/drive/api/quickstart/js)
 
 ## Produkční kontrola
@@ -78,6 +90,7 @@ Produkční commit zveřejňuje [release.json](https://petergramantik.github.io/
 
 ## Kontroly před dalším nasazením
 
+- Ověřit souběžné ukládání v prohlížečích bez Web Locks.
 - Fitko při čekající aktualizaci zobrazí upozornění k zavření všech otevřených karet i samostatných oken. Aktualizace se aktivuje po zavření poslední instance a zachová místní data.
 - Sada Playwright běží v Chromium a WebKit při kontrole PR i před nasazením. Pokrývá zachování rozepsaného tréninku při neúspěšném zápisu, neplatný import, obnovu předchozího stavu a čekání aktualizace PWA na zavření poslední karty.
 - Instalace a VoiceOver na skutečném iOS zařízení jsou nadále otevřené.
@@ -85,7 +98,7 @@ Produkční commit zveřejňuje [release.json](https://petergramantik.github.io/
 
 ## Karty techniky
 
-- Všech 18 položek výchozích plánů A a B má přímou kartu nebo výběr konkrétního provedení. Katalog obsahuje 67 konkrétních postupů se zdroji a ilustracemi. Údaje o již zaznamenaných variantách používají původní identifikátory.
+- Všech 18 položek výchozích plánů A a B má přímou kartu nebo výběr konkrétního provedení. Katalog obsahuje 67 konkrétních postupů. Média jsou dostupná u 59 z nich. Údaje o již zaznamenaných variantách používají původní identifikátory.
 - Každá karta obsahuje nastavení, tři fáze, dýchání, kontrolní znak, chyby s opravami a bezpečnost. Vyhledávání přijímá české názvy bez diakritiky i běžné zkratky včetně RDL a OSA Row.
 - **Bench press** má tři fáze v boční projekci se zkontrolovanou oporou, úchopem a dráhou osy. Samostatná ilustrace zdvižených hýždí ukazuje chybu. [Miami Dade College](https://www.mdc.edu/wolfsonfitness/virtual-trainer/chest-muscle-group-part-2/) · [Noteboom a kol.](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1393235/full)
 - **Rumunský tah s osou** má tři boční fáze se zkontrolovaným pohybem v kyčlích a vedením osy u nohou. [NSCA](https://dxpprod.nsca.com/education/articles/kinetic-select/romanian-deadlift-rdl/)
