@@ -2,6 +2,8 @@
 
 **Stav** – návrh k posouzení. Schválené je pořadí prací v [TODO](../../TODO.md). Rozhraní V3.5 zůstává beze změn.
 
+[Čtyři porovnání obrazovek v PDF](training-ux.pdf) ukazují vlevo současnou aplikaci a vpravo statický návrh při šířce 360 px.
+
 ## Co zdržuje uživatele
 
 Karta Dnes ukazuje nejdůležitější akci přímo pod názvem tréninku. V katalogu je spuštění až za celým rozpisem. V ručním režimu je mezi názvem cviku a zápisem výsledku celý návod včetně ilustrací a zdrojů. Čím bohatší je Plus, tím dál uživatel roluje při každé sérii.
@@ -23,7 +25,7 @@ Při šířce 360 px zabírá spodní navigace posledních 72 px obrazovky. Po o
 
 **Cíl** – uživatel najde trénink, zkontroluje variantu a může jej spustit i s otevřeným návodem.
 
-- Zachovat horní lištu, spodní navigaci a rychlé přidání jako na Dnes. Mezi nimi dát nahoru vyhledávání a vedle něj nabídku pro vytvoření a import. V prázdném katalogu zobrazit rovnou dvě akce **Nový trénink** a **Importovat**. Skrýt filtry, pokud není co filtrovat.
+- Zachovat horní lištu, spodní navigaci a rychlé přidání jako na Dnes. Pod horní lištu dát vyhledávání, tlačítko **Nový** a nabídku s importem. V prázdném katalogu zobrazit rovnou dvě akce **Nový trénink** a **Importovat**. Skrýt filtry, pokud není co filtrovat.
 - Zachovat na jednom řádku oblíbené, AUTO, sport a tlačítko filtrů. Pod nimi ponechat volby Všechny, Pravidelné a Jednorázové. Sjednotit jejich výšku, pozadí a zaoblení s kartou Dnes. Aktivní volbu vyznačit také tvarem a stavem pro čtečku.
 - Pokročilé filtry otevřít ve stávajícím typu aplikačního dialogu. Ponechat všech šest voleb včetně řazení a volbu Vhodné na dnes. Filtrování zůstává průběžné. Tlačítko **Zobrazit výsledky** s aktuálním počtem zavře dialog. Zpět jej také zavře. U aktivních filtrů nabídnout viditelnou možnost **Zrušit filtry** i při nulovém výsledku. Po návratu zachovat dosavadní ukládání filtrů.
 - Na sbalené kartě zachovat název, sport, délku, náročnost, příznak AUTO a případný počet variant. Hvězdička a Přidat na Dnes zůstanou dostupné jedním klepnutím. Klepnutí na název nebo šipku rozbalí tutéž kartu. Celý název se může zalomit.
@@ -54,7 +56,7 @@ Při šířce 360 px zabírá spodní navigace posledních 72 px obrazovky. Po o
 - Za cviky ponechat **Přidat cvik**, sbalenou kategorizaci a skupinu variant. Akce **Uložit trénink** a **Zrušit** mají zůstat dostupné při dlouhém plánu. Chybu uvést u příslušného pole a přejít na první neplatný cvik.
 - V současném editoru lze nový plán sestavit formulářem, zatímco úpravy existujících plánů otevírají JSON. Pro současnou etapu navrhuji otevřeně označit **Upravit v JSON** a u nového plánu přesunout přímou editaci do pokročilých možností. Před změnou způsobu editace vysvětlit, která data se použijí. Nikdy tiše nepřepsat novější vstup starší verzí. Plnohodnotný převod libovolného OpenSet dokumentu do formuláře je samostatné rozšíření mimo tento návrh.
 
-**Ověření** – přidání a změna druhého cviku neovlivní první. Při neplatném vyplnění zůstane formulář zachovaný. Uložení zachová verzi knihovny, identitu plánu, jeho podporovaná metadata, historii a nezávislou kopii již zahájeného tréninku.
+**Ověření** – přidání a změna druhého cviku neovlivní první. U dlouhého plánu musí být celé tlačítko Uložit trénink dostupné nad spodní navigací a poslední pole lze posunout nad něj. Při neplatném vyplnění zůstane formulář zachovaný. Uložení zachová verzi knihovny, identitu plánu, jeho podporovaná metadata, historii a nezávislou kopii již zahájeného tréninku.
 
 ## 4. AUTO
 

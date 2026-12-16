@@ -10,7 +10,9 @@ Pravidla spolupráce jsou v [AGENTS.md](../AGENTS.md). Uživatel schválil aktua
 
 Nejdřív doladit UX dalších karet podle karty Dnes. Rozšíření obsahu ve V3.6 a přidávání funkcí se odkládají.
 
-Na větvi `work` už je připravená aktualizace priorit v `TODO.md` a písemný [návrh UX](architecture/training-ux.md) včetně měření v Chromiu. Zbývá doplnit ukázky rozložení obrazovek, zkontrolovat odkazy a předložit návrh ke schválení. Zkušební podklady k mobilním obrazovkám jsou v pracovním adresáři `/workspace/scratch/ux-review`.
+Na větvi `work` je v commitu `2eeb311` aktualizované TODO a [návrh UX Tréninku](architecture/training-ux.md). Navazující dokumentace obsahuje [čtyři ukázky v PDF](architecture/training-ux.pdf). Současná aplikace byla změřena v Chromiu na šířkách 320, 360 a 390 px se zkušebními daty. Návrhy jsou statické. Proběhla vizuální kontrola PDF a kontrola odkazů. Aplikace se nezměnila.
+
+Čeká se na schválení návrhu uživatelem. Samostatné **P** schvaluje realizaci návrhu karty Trénink. Začni katalogem a ručním zápisem, poté uprav editor a AUTO. Případné připomínky uživatele mají přednost. Zachovej automatické zobrazení Plus, chování Dnes, předpisy a historii. Proveď kontroly podle závěru návrhu. Před změnami Kalendáře připrav samostatný návrh. K nasazení je potřeba **IMP**.
 
 ## Schválené pořadí
 
