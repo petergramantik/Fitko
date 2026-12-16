@@ -6,7 +6,7 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Zdrojová data a kontrola
 
-- `public/spec/catalog-base.json`: 937 převzatých cviků (50 OpenSet, 887 Free Exercise DB), všechny mají původní anglický název a popis. Build doplní dalších 45 vlastních českých definic, celkem 982 položek.
+- `public/spec/catalog-base.json`: 937 převzatých cviků (50 OpenSet, 887 Free Exercise DB), všechny mají anglický název, 932 má neprázdný anglický popis; u pěti je originální popis prázdný. Build doplní dalších 45 vlastních českých definic, celkem 982 položek.
 - Překladové soubory v `build/localization/cs/` jsou zdrojové vstupy pro generování nativní OpenSet jazykové mapy, nikoli nová databáze nebo nový výměnný formát. Každý překlad je vázán na původní ID a přesný zdrojový text; změna zdroje vyžaduje kontrolu překladu.
 - OpenSet 1.2 podporuje lokalizované name, description a aliases. Při generování zachovat původní anglický text beze změny. Původní české názvy a popisy vlastních cviků zachovat.
 - Finální release až po pokrytí všech 937 převzatých položek a kontrole výsledných 982 cviků; chybějící překlad se nesmí vydávat za hotový.
@@ -21,6 +21,14 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 ## Stav
 
 První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 275/887 položek (fedb-001.json až fedb-010.json). Zbývá 612 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+
+## Předání do Codex Cloud
+
+- Závazné zadání: [CODEX-HANDOFF.md](../localization/CODEX-HANDOFF.md).
+- Přesný výchozí seznam a 12 skupin: [work-plan.json](../localization/work-plan.json).
+- Kontrola: `node scripts/check-localization.mjs` (rozpracovaný stav), `node scripts/check-localization.mjs --complete` (povinná úplnost převzatých položek).
+- Předání ověřeno na 325 existujících překladech; 612 ID zbývá, z toho 607 má popis. Vývojová větev se zatím nenasazuje. Strukturální kontrola nenahrazuje významovou ani odbornou revizi.
+- Pět zdrojových výjimek: `fedb_iron_cross`, `fedb_one_arm_kettlebell_swings`, `fedb_push_press`, `fedb_side_bridge`, `fedb_side_jackknife`. Přeložit názvy, prázdný popis ponechat prázdný, nevymýšlet návod. Odborné doplnění je samostatná etapa.
 
 ## Zjištěné nejasnosti ve zdroji
 
