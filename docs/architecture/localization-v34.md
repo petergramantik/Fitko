@@ -20,7 +20,7 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 65/887 položek (fedb-001.json až fedb-003.json). Zbývá 822 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 95/887 položek (fedb-001.json až fedb-004.json). Zbývá 792 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
 
 ## Zjištěné nejasnosti ve zdroji
 
@@ -32,3 +32,8 @@ První dávka: 50/50 původních OpenSet cviků má připravený český název,
 - `fedb_barbell_lunge`, `fedb_barbell_squat`: omezení přesahu kolene před špičky je tvrzení původního návodu, nikoli obecné biomechanické pravidlo; vyžaduje odbornou revizi.
 - `fedb_barbell_guillotine_bench_press`: zátěž těsně nad krkem je riziková varianta, vyžaduje odborné posouzení před označením za ověřený návod.
 - `fedb_barbell_full_squat`: výška stojanu nad rameny je převzatý pokyn, který vyžaduje kontrolu.
+
+- `fedb_barbell_squat_to_a_bench`: převzaté tvrzení o přesahu kolen přes špičky není obecné biomechanické pravidlo.
+- `fedb_bent_over_two_arm_long_bar_row`: zdrojová instrukce o opření druhé ruky o koleno odporuje obouručnímu úchopu; rozpor je výslovně označen.
+- `fedb_behind_head_chest_stretch`: zřejmý překlep „behind your hand“ je podle zbytku instrukce přeložen jako „za hlavou“.
+- `fedb_bodyweight_flyes`, `fedb_bent_press`, `fedb_board_press`: nestabilní vybavení nebo náročná technika a potřeba kontroly bezpečného provedení; překlad není odborné schválení.
