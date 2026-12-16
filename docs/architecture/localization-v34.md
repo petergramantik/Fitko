@@ -20,7 +20,7 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 95/887 položek (fedb-001.json až fedb-004.json). Zbývá 792 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 125/887 položek (fedb-001.json až fedb-005.json). Zbývá 762 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
 
 ## Zjištěné nejasnosti ve zdroji
 
@@ -37,3 +37,8 @@ První dávka: 50/50 původních OpenSet cviků má připravený český název,
 - `fedb_bent_over_two_arm_long_bar_row`: zdrojová instrukce o opření druhé ruky o koleno odporuje obouručnímu úchopu; rozpor je výslovně označen.
 - `fedb_behind_head_chest_stretch`: zřejmý překlep „behind your hand“ je podle zbytku instrukce přeložen jako „za hlavou“.
 - `fedb_bodyweight_flyes`, `fedb_bent_press`, `fedb_board_press`: nestabilní vybavení nebo náročná technika a potřeba kontroly bezpečného provedení; překlad není odborné schválení.
+
+- `fedb_cable_hip_adduction`: popis pohybu odpovídá addukci, nikoli abdukci uvedené v originálu; rozpor je označen.
+- `fedb_cable_incline_pushdown`, `fedb_cable_internal_rotation`: nejednoznačné či protichůdné pokyny k poloze paží jsou označeny.
+- `fedb_burpees`: energetický výdej je orientační tvrzení původního zdroje, nikoli individuální výpočet.
+- `fedb_bradford_rocky_presses`, `fedb_cable_crunch`: pokyny k tlaku za hlavou a hyperextenzi beder vyžadují odbornou revizi. 
