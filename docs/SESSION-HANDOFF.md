@@ -2,7 +2,7 @@
 
 ## Stav
 
-Na větvi `work` je hotové schválené UX Tréninku. Po V3.5 (`0c90d3d`) a původním návrhu (`4782b4d`) následovaly změny v `ed710e4`, `0c8736a` a `7d30810`. Změny jsou uložené místně. Nasazení vyžaduje **IMP**.
+Na větvi `work` je hotové schválené UX Tréninku. Po V3.5 (`0c90d3d`) a původním návrhu (`4782b4d`) následovaly změny v `ed710e4`, `0c8736a` a `7d30810`. Výsledek je v `9d74b93`. Uživatel schválil nasazení přes **IMP**. Výchozí produkce je `1239e2e` (V3.3.2). Vydání spojuje lokalizaci V3.4, Plus V3.5 a Trénink. Při navázání ověřit stav workflow „Deploy Fitko to GitHub Pages“ a shodu [release.json](https://petergramantik.github.io/Fitko/release.json) s vydávaným commitem na `main`.
 
 - V `src/features/training` a `src/style.css` je jeden řádek pro hledání, oblíbené a rozbalení filtrů. Vytvoření plánu a import jsou až po rozbalení. Pod variantami jsou ruční start a případně AUTO. Rozpis je pouze ke čtení.
 - Ruční zápis je po startu před obsahem Plus. Editor má samostatné vyhledávání pro každý cvik, kontrolu polí a ochranu rozepsaného JSON. AUTO odlišuje připravený a pozastavený trénink, souhrn a zrušení bez uložení.

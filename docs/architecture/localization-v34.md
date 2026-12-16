@@ -52,9 +52,9 @@ Při porovnání s originálem jsme kontrolovali pořadí pokynů, dýchání, r
 
 ## Zjištěné nejasnosti ve zdroji
 
-- `fedb_band_hip_adductions`: zdrojový název označuje přitahování nohy ke středu těla (addukci), popis však zvedání do strany (abdukci). Rozpor je přiznán v překladu názvu; před odborným schválením vyžaduje kontrolu. 
-- `fedb_aqua_jogging`: odhad energetického výdeje je převzaté tvrzení zdroje, nikoli individuálně ověřený výpočet. 
-- `fedb_axle_deadlift`, `fedb_band_good_morning`, `fedb_band_good_morning_pull_through`: specifické pokyny k postavení zad či umístění gumy u krku vyžadují odbornou revizi před označením za ověřený návod. Překlad nemění původní instrukce. 
+- `fedb_band_hip_adductions`: zdrojový název označuje přitahování nohy ke středu těla (addukci), popis však zvedání do strany (abdukci). Rozpor je přiznán v překladu názvu; před odborným schválením vyžaduje kontrolu.
+- `fedb_aqua_jogging`: odhad energetického výdeje je převzaté tvrzení zdroje, nikoli individuálně ověřený výpočet.
+- `fedb_axle_deadlift`, `fedb_band_good_morning`, `fedb_band_good_morning_pull_through`: specifické pokyny k postavení zad či umístění gumy u krku vyžadují odbornou revizi před označením za ověřený návod. Překlad nemění původní instrukce.
 
 - `fedb_barbell_shoulder_press`: zdrojová výchozí poloha si odporuje (nad hlavou versus u ramen); nejasnost označena v překladu.
 - `fedb_barbell_lunge`, `fedb_barbell_squat`: omezení přesahu kolene před špičky je tvrzení původního návodu, nikoli obecné biomechanické pravidlo; vyžaduje odbornou revizi.
@@ -69,7 +69,7 @@ Při porovnání s originálem jsme kontrolovali pořadí pokynů, dýchání, r
 - `fedb_cable_hip_adduction`: popis pohybu odpovídá addukci, nikoli abdukci uvedené v originálu; rozpor je označen.
 - `fedb_cable_incline_pushdown`, `fedb_cable_internal_rotation`: nejednoznačné či protichůdné pokyny k poloze paží jsou označeny.
 - `fedb_burpees`: energetický výdej je orientační tvrzení původního zdroje, nikoli individuální výpočet.
-- `fedb_bradford_rocky_presses`, `fedb_cable_crunch`: pokyny k tlaku za hlavou a hyperextenzi beder vyžadují odbornou revizi. 
+- `fedb_bradford_rocky_presses`, `fedb_cable_crunch`: pokyny k tlaku za hlavou a hyperextenzi beder vyžadují odbornou revizi.
 
 - `fedb_cable_seated_lateral_raise`: „stationary arms“ je v rozporu se zvedáním nadloktí; závěrečná instrukce upřesňuje fixní úhel loktů, podle ní je formulován překlad.
 - `fedb_calf_raise_on_a_dumbbell`: záměrně pohyblivá opora vyžaduje bezpečnostní revizi.

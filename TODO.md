@@ -6,7 +6,7 @@ Produkční commit zveřejňuje [release.json](https://petergramantik.github.io/
 
 Nejdřív doladíme ovládání stávajících funkcí na telefonu. **Dnes** je hotová karta a schválený vzor pro typografii, barvy, ikony, rozestupy a práci s detaily. Pro každou další kartu nejprve předložíme návrh, po schválení jej realizujeme a ověříme.
 
-1. **Trénink** – hotovo na pracovní větvi. [Katalog, editor, ruční cvičení a AUTO](docs/architecture/training-ux.md) a [srovnání obrazovek](docs/architecture/training-ux-result.pdf).
+1. **Trénink** – hotovo. [Katalog, editor, ruční cvičení a AUTO](docs/architecture/training-ux.md) a [srovnání obrazovek](docs/architecture/training-ux-result.pdf).
 2. **Kalendář** – následuje návrh. Orientace v týdnu, detail dne, úpravy plánů a odlišení plánovaných a skutečných aktivit.
 3. **Progres** – čitelnost trendů, výběr období a srozumitelnost osobních rekordů a měření.
 4. **Více** – uspořádání nabídky a snadný návrat k hlavním částem aplikace.
@@ -15,11 +15,11 @@ Nejdřív doladíme ovládání stávajících funkcí na telefonu. **Dnes** je 
 7. **Nastavení a zálohy** – srozumitelnost voleb, jazyk obsahu a bezpečné obnovení dat.
 8. **Celková kontrola** – sjednocení ovládání a návratů mezi kartami, úzké displeje, přístupnost, instalace na iOS a VoiceOver.
 
-## Připraveno k revizi
+## Součásti vydání s kartou Trénink
 
-- **V3.4 – lokalizace obsahu je připravena k revizi.** [Dokumentace a přehled kontrol](docs/architecture/localization-v34.md) popisují 982 českých názvů, 977 dostupných popisů a pět výjimek. Knihovna, tréninky včetně AUTO, historie, progres a Plus používají volbu ve Více → Nastavení a zálohy → Jazyk obsahu. Rozhraní zůstává české.
-- **Před vydáním** posoudit sporná místa v [záznamech revizí](docs/localization/reviews/), ověřit aktualizaci na skutečném zařízení a postupovat podle [kontrol před nasazením](docs/architecture/openset-release-checklist.md). V3.4 zatím nebyla nasazena.
-- **V3.5 – [jedno rozšíření Plus](docs/architecture/plus-v35.md)** obsahuje tři nezávislé podmoduly Language, Technique a Media. Pod názvem cviku se zobrazují ikony dostupných částí. Otevření detailu automaticky zobrazí celý obsah. Základní OpenSet cviky fungují i bez Plus. Změna je připravena k revizi. Prošlo 26 souborů jednotkových testů a 64 testů v Chromiu a WebKitu. Nasazení zatím neproběhlo.
+- **V3.4 – lokalizace obsahu.** [Dokumentace a přehled kontrol](docs/architecture/localization-v34.md) popisují 982 českých názvů, 977 dostupných popisů a pět výjimek. Knihovna, tréninky včetně AUTO, historie, progres a Plus používají volbu ve Více → Nastavení a zálohy → Jazyk obsahu. Rozhraní zůstává české.
+- Sporná místa jsou označená v [záznamech revizí](docs/localization/reviews/). Odborné posouzení těchto pokynů a kontrola aktualizace na fyzickém iPhonu zůstávají otevřené. Platí [kontroly vydání](docs/architecture/openset-release-checklist.md).
+- **V3.5 – [jedno rozšíření Plus](docs/architecture/plus-v35.md)** obsahuje tři nezávislé podmoduly Language, Technique a Media. Pod názvem cviku se zobrazují ikony dostupných částí. Otevření detailu automaticky zobrazí celý obsah. Základní OpenSet cviky fungují i bez Plus.
 
 ## Dokončeno
 
