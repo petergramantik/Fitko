@@ -978,7 +978,13 @@ test("AUTO from catalog accepts a manual set, pauses in settings and requires co
  await card.getByRole("button",{name:"AUTO",exact:true}).click();
  const player=page.locator(".auto-player");
  const click=async(name:string)=>player.getByRole("button",{name,exact:true}).click();
- await click("Spustit");
+ await page.setViewportSize({width:320,height:568});
+ await page.addStyleTag({content:"html {font-size:125% !important}"});
+ for(const label of ["Spustit","Pozastavit","Pokračovat"]){
+  const skip=player.getByRole("button",{name:"Přeskočit",exact:true}).locator("span");
+  expect(await skip.evaluate(el=>el.clientHeight/parseFloat(getComputedStyle(el).lineHeight))).toBeLessThan(1.1);
+  await click(label);
+ }
  await expect(player.locator(".auto-status")).toHaveText("Ruční zápis");
  await record(page);
  await expect(player.locator(".auto-status")).toHaveText("Odpočinek");
@@ -989,4 +995,36 @@ test("AUTO from catalog accepts a manual set, pauses in settings and requires co
  await confirmApp(page,"Přejít k souhrnu");
  await expect(player.getByText("1 dokončeno · 1 přeskočeno")).toBeVisible();
  await expect(player.getByRole("button",{name:"Uložit trénink",exact:true})).toBeVisible();
+});
+
+test("returning to the workout form preserves a separate JSON draft and protects it against overwrite",async({app,page})=>{
+ await openControlled(page,app.url);
+ await openTraining(page);
+ await openAdvancedFilters(page);
+ const click=async(name:string)=>page.getByRole("button",{name,exact:true}).click();
+ await click("Nový trénink");
+ const name=page.getByRole("textbox",{name:"Název",exact:true});
+ await name.fill("Plán z formuláře");
+ await page.getByRole("searchbox",{name:"Vyhledat cvik"}).fill("bench_press");
+ await click("Cvik 1");
+ await page.getByRole("option",{name:"Tlaky s velkou činkou na rovné lavici",exact:true}).click();
+ await click("Pokročilé možnosti");
+ await click("Vytvořit JSON z formuláře");
+ const json=page.getByRole("textbox",{name:"OpenSet JSON"});
+ const doc=JSON.parse(await json.inputValue());
+ expect(doc.name).toBe("Plán z formuláře");
+ doc.name="Plán z JSON";
+ await json.fill(JSON.stringify(doc));
+ await click("Zpět k formuláři");
+ await confirmApp(page,"Vrátit se k formuláři");
+ await expect(name).toHaveValue("Plán z formuláře");
+ await click("Pokročilé možnosti");
+ await click("Vytvořit JSON z formuláře");
+ await expect(page.getByRole("dialog",{name:"Nahradit rozpracovaný JSON?"})).toBeVisible();
+ await page.keyboard.press("Escape");
+ await click("Pokračovat v rozpracovaném JSON");
+ await expect(json).toHaveValue(JSON.stringify(doc));
+ await click("Uložit trénink");
+ await trainingCard(page,doc.name);
+ await expect(page.locator(".training-catalog-card")).toHaveCount(1);
 });
