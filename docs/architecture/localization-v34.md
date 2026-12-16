@@ -20,7 +20,7 @@ Původní OpenSet 1.2 a Free Exercise DB jsou autoritativní zdroje. Překládat
 
 ## Stav
 
-První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 235/887 položek (fedb-001.json až fedb-009.json). Zbývá 652 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
+První dávka: 50/50 původních OpenSet cviků má připravený český název, popis a existující aliasy. Free Exercise DB: 275/887 položek (fedb-001.json až fedb-010.json). Zbývá 612 položek Free Exercise DB, integrační kód a QA. Vlastní české cviky nejsou započítány do počtu nově přeložených položek. Tato vývojová větev se zatím nenasazuje.
 
 ## Zjištěné nejasnosti ve zdroji
 
@@ -60,3 +60,11 @@ První dávka: 50/50 původních OpenSet cviků má připravený český název,
 - `fedb_dumbbell_lying_rear_lateral_raise`: zdroj popisuje současné rozpažování oběma pažemi, ale závěrem požaduje vystřídání paží; rozpor je označen.
 - `fedb_dumbbell_lunges`: převzaté tvrzení o přesahu kolen přes špičky není obecné biomechanické pravidlo.
 - `fedb_depth_jump_leap`, `fedb_drop_push`, `fedb_double_kettlebell_jerk`, `fedb_double_kettlebell_snatch`, `fedb_double_kettlebell_windmill`: výbušné a pokročilé cviky vyžadují odborné ověření techniky a bezpečnosti.
+
+- `fedb_dumbbell_lying_supination`: zdrojový název supinace neodpovídá popsané vnější rotaci ramene; rozpor je označen.
+- `fedb_dumbbell_seated_one_leg_calf_raise`: zdroj uvádí zvedání špiček namísto výponu; nejasnost je označena.
+- `fedb_dumbbell_scaption`: popis 30° od středu je nejednoznačný vzhledem k obvyklé rovině lopatky; vyžaduje kontrolu.
+- `fedb_dumbbell_rear_lunge`, `fedb_dumbbell_squat`, `fedb_dumbbell_squat_to_a_bench`: převzaté tvrzení o přesahu kolen přes špičky není obecné biomechanické pravidlo.
+- `fedb_dumbbell_squat_to_a_bench`: zřejmý překlep 'raise the bar' opraven podle popsaného vybavení na jednoručky.
+- `fedb_external_rotation_with_cable`: zřejmý překlep 'band' v popisu postoje přeložen podle kladkového vybavení; zdroj končí bez návratové fáze, nebyla domyšlena.
+- `fedb_fan_bike`: energetický výdej je orientační tvrzení původního zdroje, nikoli individuální výpočet.
